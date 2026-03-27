@@ -13,11 +13,11 @@ using DevExpress.XtraLayout.Helpers;
 using DevExpress.XtraLayout;
 using DevExpress.Xpo;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlStudentTimekeepingSetup : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlStudentTimekeepingSetup : McREAD.Controls.DerivedClasses.McControl
     {
-        public  Enterprise.Types.Generated.XPO.Timekeeping.Timekeeping_User UserSelected
+        public  McREAD.Types.Generated.XPO.Timekeeping.Timekeeping_User UserSelected
         {
             get;
             set;
@@ -139,10 +139,10 @@ namespace Enterprise.Controls
                 this.radioGroupGender.EditValue = UserSelected.Gender;
                 this.spinEditEmployeeId.EditValue = UserSelected.Employee_Id;
 
-                this.textEditJobTitle.EditValue = Enterprise.Types.Generated.XPO.Payroll.JobPosition.GetJobPositionDescriptionByJobCode(Convert.ToInt32(UserSelected.JobPositionCode),this.UserDataViewRecord );
-                if (Enterprise.Controls.Globals.PersonnelPhotoURL != null)
+                this.textEditJobTitle.EditValue = McREAD.Types.Generated.XPO.Payroll.JobPosition.GetJobPositionDescriptionByJobCode(Convert.ToInt32(UserSelected.JobPositionCode),this.UserDataViewRecord );
+                if (McREAD.Controls.Globals.PersonnelPhotoURL != null)
                 {
-                    string photoPath = @Enterprise.Controls.Globals.PersonnelPhotoURL + UserSelected.User_Id + ".jpg";
+                    string photoPath = McREAD.Controls.Globals.PersonnelPhotoURL + UserSelected.User_Id + ".jpg";
                     if (System.IO.File.Exists(photoPath))
                         this.pictureEditPhoto.LoadAsync(photoPath);
                     else
@@ -150,7 +150,7 @@ namespace Enterprise.Controls
                         if (UserSelected.Photo != null)
                             this.pictureEditPhoto.EditValue = UserSelected.Photo;
                         else
-                            this.pictureEditPhoto.EditValue = Enterprise.Controls.Properties.Resources.noimage;
+                            this.pictureEditPhoto.EditValue = McREAD.Controls.Properties.Resources.noimage;
                     }
                 }
                 else
@@ -158,14 +158,14 @@ namespace Enterprise.Controls
                     if (UserSelected.Photo != null)
                         this.pictureEditPhoto.EditValue = UserSelected.Photo;
                     else
-                        this.pictureEditPhoto.EditValue = Enterprise.Controls.Properties.Resources.noimage;
+                        this.pictureEditPhoto.EditValue = McREAD.Controls.Properties.Resources.noimage;
                 }            
                 
                 if (UserSelected.DeviceDeptId != null)
                 {
                     if (this.layoutControlItemOfficeDept.Visibility == DevExpress.XtraLayout.Utils.LayoutVisibility.Always)
                     {
-                        var office = Enterprise.Types.Generated.XPO.Timekeeping.Office_tk.GetByDeviceDeptId((int)UserSelected.DeviceDeptId);
+                        var office = McREAD.Types.Generated.XPO.Timekeeping.Office_tk.GetByDeviceDeptId((int)UserSelected.DeviceDeptId);
                         if (office != null)
                         {
                             this.textEditOfficeDept.EditValue = office.OfficeName;
@@ -224,14 +224,14 @@ namespace Enterprise.Controls
 
 
             // this.xctlNameInfo1.DisplayName();
-            this.textEditJobTitle.EditValue = Enterprise.Types.Generated.XPO.Payroll.JobPosition.GetJobPositionDescriptionByJobCode(Convert.ToInt32(UserSelected.JobPositionCode), this.UserDataViewRecord);
+            this.textEditJobTitle.EditValue = McREAD.Types.Generated.XPO.Payroll.JobPosition.GetJobPositionDescriptionByJobCode(Convert.ToInt32(UserSelected.JobPositionCode), this.UserDataViewRecord);
 
             if (this.pictureEditPhoto.EditValue != null)
                 UserSelected.Photo = McREAD.Utilities.CFunctions.ConvertImageToByte(this.pictureEditPhoto.EditValue as Image);
             
             UserSelected.Save();
 
-            var employee = Enterprise.Types.Generated.XPO.Timekeeping.Employee_tk.GetByEmployeeId(Convert.ToInt32(UserSelected.Employee_Id));
+            var employee = McREAD.Types.Generated.XPO.Timekeeping.Employee_tk.GetByEmployeeId(Convert.ToInt32(UserSelected.Employee_Id));
             if (employee == null)
             {
                 employee = new Types.Generated.XPO.Timekeeping.Employee_tk();
@@ -247,7 +247,7 @@ namespace Enterprise.Controls
             employee.JobPositionCode = Convert.ToInt32( UserSelected.JobPositionCode);
             if (UserSelected.DeviceDeptId != 0)
             {
-                var office = Enterprise.Types.Generated.XPO.Timekeeping.Office_tk.GetByDeviceDeptId((int)UserSelected.DeviceDeptId);
+                var office = McREAD.Types.Generated.XPO.Timekeeping.Office_tk.GetByDeviceDeptId((int)UserSelected.DeviceDeptId);
                 if (office != null)
                 {
                     employee.OfficeCode = office.OfficeCode;

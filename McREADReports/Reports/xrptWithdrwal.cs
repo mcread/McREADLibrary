@@ -4,7 +4,7 @@ using System.Collections;
 using System.ComponentModel;
 using DevExpress.XtraReports.UI;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class XtraReportWithdrawal : McREAD.Utilities.McXtraReport
     {
@@ -20,11 +20,11 @@ namespace Enterprise.Reports
         }
 
         //int? DocumentId = null;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.StockIssuanceDetailViewTableAdapter stockIssuanceDetailViewTableAdapter;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.StockIssuanceTableAdapter stockIssuanceTableAdapter;
-        private Enterprise.Reports.InventoryDataset inventoryDataset1=null;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.StockIssuanceHeaderViewTableAdapter stockIssuanceHeaderViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.StockIssuanceDetailViewTableAdapter stockIssuanceDetailViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.StockIssuanceTableAdapter stockIssuanceTableAdapter;
+        private McREAD.Reports.InventoryDataset inventoryDataset1=null;
+        private McREAD.Reports.InventoryDatasetTableAdapters.StockIssuanceHeaderViewTableAdapter stockIssuanceHeaderViewTableAdapter;
 
         public void LoadData(int? DocumentId)
         {

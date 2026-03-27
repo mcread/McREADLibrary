@@ -7,9 +7,9 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.XtraRichEdit.Model;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Types.GeneratedTypes.XPO ;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xdlgStock : McREAD.Utilities.rfrmGridBaseForm
     {
@@ -45,7 +45,7 @@ namespace Enterprise.Controls
         
         private string _StockGenericDescription;
         private int _StockId;
-        public Enterprise.Types.GeneratedTypes.XPO.Stock stock;
+        public McREAD.Types.GeneratedTypes.XPO.Stock stock;
 
         public string StockGenericDescription
         {
@@ -60,10 +60,10 @@ namespace Enterprise.Controls
         private void xdlgStock_Load(object sender, EventArgs e)
         {
             // TODO: This line of code loads data into the 'enterpriseDataset.StockCategory' table. You can move, or remove it, as needed.
-            this.stockCategoryTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.stockCategoryTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
             this.stockCategoryTableAdapter.Fill(this.enterpriseDataset.StockCategory);
             // TODO: This line of code loads data into the 'enterpriseDataset.StockClass' table. You can move, or remove it, as needed.
-            this.stockClassTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.stockClassTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
             this.stockClassTableAdapter.Fill(this.enterpriseDataset.StockClass);
             this.iSave.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
             this.iPrintPreview.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
@@ -71,7 +71,7 @@ namespace Enterprise.Controls
             this.RestoreLayout(this.Name);
         }
 
-        public Enterprise.Types.GeneratedTypes.XPO.StockGenericDescription GenericStock
+        public McREAD.Types.GeneratedTypes.XPO.StockGenericDescription GenericStock
         {
             get;
             set;
@@ -163,10 +163,10 @@ namespace Enterprise.Controls
                         stock.Description = this.textEditDescription.EditValue.ToString();
                         stock.UnitOfMeasure = this.lookUpEditUoM.EditValue.ToString();
                         stock.CostingMethod = "Average";
-                        stock.InventoryAccountId = Enterprise.Controls.Globals.CompanyAccountSetup.MerchandiseInventoryId;
-                        stock.SalesAccountId = Enterprise.Controls.Globals.CompanyAccountSetup.SalesOfStockId;
-                        stock.CostOfSalesAccountId = Enterprise.Controls.Globals.CompanyAccountSetup.CostOfGoodsSoldId;
-                        stock.ARSalesAccountId = Enterprise.Controls.Globals.CompanyAccountSetup.AccountsReceivableTradeId;
+                        stock.InventoryAccountId = McREAD.Controls.Globals.CompanyAccountSetup.MerchandiseInventoryId;
+                        stock.SalesAccountId = McREAD.Controls.Globals.CompanyAccountSetup.SalesOfStockId;
+                        stock.CostOfSalesAccountId = McREAD.Controls.Globals.CompanyAccountSetup.CostOfGoodsSoldId;
+                        stock.ARSalesAccountId = McREAD.Controls.Globals.CompanyAccountSetup.AccountsReceivableTradeId;
 
                         if (stock.Description != null || stock.UnitOfMeasure != null)
                         {
@@ -310,13 +310,13 @@ namespace Enterprise.Controls
             {
                 McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
 
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName+"Generic", ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName+"Generic", ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             }
             else
             {
                 McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
 
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
             }
         }
@@ -327,13 +327,13 @@ namespace Enterprise.Controls
             {
                 McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
 
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName+"Generic", this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName+"Generic", this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             }
             else
             {
                 McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
 
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
 
             }
@@ -352,7 +352,7 @@ namespace Enterprise.Controls
                 var strInnerJoin = " INNER JOIN Stock ON StockClass.StockClassId=Stock.StockClassId ";
                 strInnerJoin += " INNER JOIN StockInventory ON Stock.StockId=StockInventory.StockId ";
 
-                var strWhere = " WHERE StockInventory.WarehouseId=" + Enterprise.Controls.Globals.DefaultBranch.WarehouseId;
+                var strWhere = " WHERE StockInventory.WarehouseId=" + McREAD.Controls.Globals.DefaultBranch.WarehouseId;
                 ShowStockClass(strInnerJoin: strInnerJoin, strWhere: strWhere);
                 // ShowStockClass();
             }
@@ -363,7 +363,7 @@ namespace Enterprise.Controls
             //strWhere += strWhere != null ? " AND " : " WHERE " + " IsActive=1";            strWhere += strWhere!=null ? " AND  StockClass.IsActive=1": " WHERE StockClass.IsActive=1";
             strWhere += strWhere != null ? " AND  StockClass.IsActive=1" : " WHERE StockClass.IsActive=1";
 
-            Enterprise.Controls.Dialogs.xdlgStockClass dlg = new Controls.Dialogs.xdlgStockClass();
+            McREAD.Controls.Dialogs.xdlgStockClass dlg = new Controls.Dialogs.xdlgStockClass();
             dlg.strInnerJoin = strInnerJoin;
             dlg.strWhere = strWhere;
             dlg.LoadData();

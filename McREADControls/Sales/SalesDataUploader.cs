@@ -7,9 +7,9 @@ using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Controls.Sales
+namespace McREAD.Controls.Sales
 {
     public partial class SalesDataUploader : Component
     {
@@ -33,7 +33,7 @@ namespace Enterprise.Controls.Sales
             if (SalesHeaderQueue.Count > 0)
             {
                 var salesHeader = SalesHeaderQueue.Dequeue();
-                SalesHeader salesHeaderUL = new SalesHeader(Enterprise.Controls.Globals.DataSessions.SessionCloud);
+                SalesHeader salesHeaderUL = new SalesHeader(McREAD.Controls.Globals.DataSessions.SessionCloud);
                 salesHeaderUL.BranchId = salesHeader.BranchId;
                 salesHeaderUL.ContactId = salesHeader.ContactId;
                 salesHeaderUL.CustomerId = salesHeader.CustomerId;
@@ -68,7 +68,7 @@ namespace Enterprise.Controls.Sales
                 {
                     foreach (SalesDetail item in salesDetails)
                     {
-                        SalesDetail itemUL = new SalesDetail(Enterprise.Controls.Globals.DataSessions.SessionCloud);
+                        SalesDetail itemUL = new SalesDetail(McREAD.Controls.Globals.DataSessions.SessionCloud);
                         itemUL.SalesHeaderId = salesHeaderUL.SalesHeaderId;
                         itemUL.ReceiptNumber = item.ReceiptNumber;
                         itemUL.Quantity = item.Quantity;

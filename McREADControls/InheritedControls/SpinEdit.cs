@@ -5,7 +5,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     public partial class SpinEdit : Component
     {

@@ -5,7 +5,7 @@ using DevExpress.XtraGrid.Views.Base.Handler;
 using DevExpress.XtraGrid.Views.Base.ViewInfo;
 using DevExpress.XtraGrid.Registrator;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
 	public class McGridViewInfoRegistrator : GridInfoRegistrator {
 		public override string ViewName { get { return "McGridView"; } }

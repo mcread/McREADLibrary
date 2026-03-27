@@ -3,11 +3,11 @@ using System.Collections;
 using System.Linq;
 using System.Text;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class PersonnelLedger
     {

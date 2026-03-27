@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Forms
+﻿namespace McREAD.Controls.Forms
 {
     partial class xfrmRRHeader
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xfrmRRHeader));
-            this.xctlRRHeader1 = new Enterprise.Controls.xctlRRHeader();
+            this.xctlRRHeader1 = new McREAD.Controls.xctlRRHeader();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.printingSystem0)).BeginInit();
@@ -239,8 +239,8 @@
             this.ClientSize = new System.Drawing.Size(1274, 450);
             this.Name = "xfrmRRHeader";
             this.Text = "xfrmRRHeader";
-            this.OnSaveLayoutToCommonEvent += new Enterprise.Controls.Forms.xfrmBaseForm.OnSaveLayoutToCommonEventHandler(this.xfrmRRHeader_OnSaveLayoutToCommonEvent);
-            this.OnRestoreLayoutFromCommonEvent += new Enterprise.Controls.Forms.xfrmBaseForm.OnRestoreLayoutFromCommonEventHandler(this.xfrmRRHeader_OnRestoreLayoutFromCommonEvent);
+            this.OnSaveLayoutToCommonEvent += new McREAD.Controls.Forms.xfrmBaseForm.OnSaveLayoutToCommonEventHandler(this.xfrmRRHeader_OnSaveLayoutToCommonEvent);
+            this.OnRestoreLayoutFromCommonEvent += new McREAD.Controls.Forms.xfrmBaseForm.OnRestoreLayoutFromCommonEventHandler(this.xfrmRRHeader_OnRestoreLayoutFromCommonEvent);
             this.OnRestoreLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnRestoreLayoutActivatedEventHandler(this.xfrmRRHeader_OnRestoreLayoutActivatedEvent);
             this.OnSaveLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnSaveLayoutActivatedEventHandler(this.xfrmRRHeader_OnSaveLayoutActivatedEvent);
             this.OnSaveActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnSaveActivatedEventHandler(this.xfrmRRHeader_OnSaveActivatedEvent);

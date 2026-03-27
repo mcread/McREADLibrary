@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlContact
     {
@@ -29,13 +29,13 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            Enterprise.Types.NameInfo nameInfo2 = new Enterprise.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo2 = new McREAD.Types.NameInfo();
             this.checkEditIsActive = new DevExpress.XtraEditors.CheckEdit();
             this.lookUpEditHomeBranch = new DevExpress.XtraEditors.LookUpEdit();
             this.xpDataViewBranches = new DevExpress.Xpo.XPDataView(this.components);
             this.checkEditIsSalesAgent = new DevExpress.XtraEditors.CheckEdit();
-            this.xctlContactInfo1 = new Enterprise.Controls.xctlContactInfo();
-            this.xctlNameInfo1 = new Enterprise.Controls.xctlNameInfo();
+            this.xctlContactInfo1 = new McREAD.Controls.xctlContactInfo();
+            this.xctlNameInfo1 = new McREAD.Controls.xctlNameInfo();
             this.imageEditPhoto = new DevExpress.XtraEditors.PictureEdit();
             this.imageEditSignature = new DevExpress.XtraEditors.PictureEdit();
             this.layoutControlItemPersonnelStatus = new DevExpress.XtraLayout.LayoutControlItem();

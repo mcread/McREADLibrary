@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xdlgPayment
     {
@@ -36,8 +36,8 @@
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItemTotalPayment = new DevExpress.XtraLayout.LayoutControlItem();
             this.jobBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
-            this.jobTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.JobTableAdapter();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
+            this.jobTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.JobTableAdapter();
             this.barButtonItemOK = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController1.Controller)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.printingSystem1)).BeginInit();
@@ -185,7 +185,7 @@
             // 
             this.barButtonItemOK.Caption = "OK";
             this.barButtonItemOK.Id = 11;
-            this.barButtonItemOK.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_721;
+            this.barButtonItemOK.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_721;
             this.barButtonItemOK.Name = "barButtonItemOK";
             this.barButtonItemOK.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItemOK_ItemClick);
             // 

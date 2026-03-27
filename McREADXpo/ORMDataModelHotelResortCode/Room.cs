@@ -5,7 +5,7 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 namespace McREAD.Types.HotelResort
 {

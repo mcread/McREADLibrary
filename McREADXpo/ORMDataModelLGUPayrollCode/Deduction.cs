@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 
 
-namespace Enterprise.Types.Generated.XPO.Payroll
+namespace McREAD.Types.Generated.XPO.Payroll
 {
 
     public partial class Deduction

@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Controls.Resolver
+namespace McREAD.Controls.Resolver
 {
-    public  class XpoEntityResolver : Enterprise.Types.IEntityResolver
+    public  class XpoEntityResolver : McREAD.Types.IEntityResolver
     {
         private readonly Session _session;
 

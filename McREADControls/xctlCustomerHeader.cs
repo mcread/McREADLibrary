@@ -7,25 +7,25 @@ using DevExpress.Utils.Menu;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using McREAD.Utilities;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Database;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraRichEdit.Model;
 using DevExpress.Utils.MVVM;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 //using xdb=Enterprise.DB;
-using xp = Enterprise.Types.GeneratedTypes.XPO;
+using xp = McREAD.Types.GeneratedTypes.XPO;
 //using DevExpress.Web.Internal;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlCustomerHeader : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlCustomerHeader : McREAD.Controls.DerivedClasses.McControl
     {
 
         #region "Properties"
@@ -600,7 +600,7 @@ namespace Enterprise.Controls
         public xctlCustomerHeader()
         {
             InitializeComponent();
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 if (Globals.DataSessions.SessionCloud != null)
                     session = Globals.DataSessions.SessionCloud;
@@ -610,8 +610,8 @@ namespace Enterprise.Controls
                 // this.lookUpEditSalesman.Properties.ValueMember = "SellerId";
                 this.salesHeader = null;
                 this.salesOrder = null;
-                this.lookUpEditPreparedBy.Properties.DataSource = Enterprise.Controls.Globals.PersonnelLookUp;
-                this.lookUpEditPreparedBy.EditValue = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                this.lookUpEditPreparedBy.Properties.DataSource = McREAD.Controls.Globals.PersonnelLookUp;
+                this.lookUpEditPreparedBy.EditValue = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
                 this.layoutControl.SetLayoutControlDefaultOptions();
                 this.xctEntityType1.SetControlBackColor((this.BackColor));
                 this.checkEditSalesIsCredit.Checked = true;
@@ -635,7 +635,7 @@ namespace Enterprise.Controls
         {
             if (!this.IsInDesignMode())
             {
-                string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewSalesOrderHeaderView) + " FROM SalesOrderHeaderView WHERE HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId + " AND IsServed=0";
+                string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewSalesOrderHeaderView) + " FROM SalesOrderHeaderView WHERE HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId + " AND IsServed=0";
                 SelectedData salesOrders = session.ExecuteQuery(strSQL);
                 this.xpDataViewSalesOrderHeaderView.LoadData(salesOrders);
             }
@@ -676,7 +676,7 @@ namespace Enterprise.Controls
 
             if (!this.IsInDesignMode()) {
 
-                xpDataViewJobOrder.WhereClause = " HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                xpDataViewJobOrder.WhereClause = " HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId;
                 xpDataViewJobOrder.LoadData();
             }
         }
@@ -730,7 +730,7 @@ namespace Enterprise.Controls
                 if (!IsGetByEntity)
                     strWhere = "";
 
-                string strSQL = "SELECT distinct " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDRHeader, "DRHeaderView.") + " FROM DRHeaderView  inner join DeliveryDetail on DeliveryDetail.DeliveryId=DRHeaderView.DeliveryId left join SalesDetail on SalesDetail.DeliveryDetailId=DeliveryDetail.DeliveryDetailId \r\n    WHERE SalesDetail.DeliveryDetailId is null AND DRHeaderView.HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId + " AND DRHeaderView.BranchId Is Null AND DRHeaderView.IssuanceTypeId IN (" + Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase).ToString() + ", " + Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase).ToString() + ")" + strWhere;
+                string strSQL = "SELECT distinct " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDRHeader, "DRHeaderView.") + " FROM DRHeaderView  inner join DeliveryDetail on DeliveryDetail.DeliveryId=DRHeaderView.DeliveryId left join SalesDetail on SalesDetail.DeliveryDetailId=DeliveryDetail.DeliveryDetailId \r\n    WHERE SalesDetail.DeliveryDetailId is null AND DRHeaderView.HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId + " AND DRHeaderView.BranchId Is Null AND DRHeaderView.IssuanceTypeId IN (" + Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase).ToString() + ", " + Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CashPurchase).ToString() + ")" + strWhere;
                 SelectedData DeliveryReceipts = session.ExecuteQuery(strSQL);
                 this.xpDataViewDRHeader.LoadData(DeliveryReceipts);
             }
@@ -784,7 +784,7 @@ namespace Enterprise.Controls
                 }
             }
 
-            transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(buyerName) + " Amount: " + Convert.ToString(this.TotalPrice), "Sales-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+            transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(buyerName) + " Amount: " + Convert.ToString(this.TotalPrice), "Sales-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
 
             this.TransactionId = transLog.TransactionId;
             salesHeader.TransactionId = transLog.TransactionId;
@@ -910,7 +910,7 @@ namespace Enterprise.Controls
             {
                 salesHeader.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(salesHeader.TransactionDate), Globals.DefaultBranch.BranchId, session: session, lastDocReference: textEditReferenceDoc.EditValue == null ? null : textEditReferenceDoc.EditValue.ToString(), DocReference2: textEditCustomerReferenceDoc.EditValue == null ? null : textEditCustomerReferenceDoc.EditValue.ToString(), ForcedDocNo: forcedDocNo, currentSeries: currentSeries);
             }
-            salesHeader.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            salesHeader.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
 
             if (this.textEditRemarks.EditValue != null)
             {
@@ -1093,7 +1093,7 @@ namespace Enterprise.Controls
             else
                 custName = this.xctEntityType1.VoucherHeaderName;
 
-            transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(custName) + " Amount: " + Convert.ToString(this.TotalPrice), "Sales-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+            transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(custName) + " Amount: " + Convert.ToString(this.TotalPrice), "Sales-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
 
             this.TransactionId = transLog.TransactionId;
 
@@ -1145,7 +1145,7 @@ namespace Enterprise.Controls
             if (this.Provider != null)
                 salesOrder.ProviderId = Convert.ToInt32(this.Provider.ProviderId);
 
-            salesOrder.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            salesOrder.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
 
             // salesOrder.SaleIsCash = this.SalesIsCash;
             //if (this.SalesIsCash)
@@ -1375,7 +1375,7 @@ namespace Enterprise.Controls
 
             salesHeader.Reload();
 
-            transLog.GetTransactionLogId(Convert.ToInt32(this.lookUpEditPersonnel.EditValue == null ? Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId : this.lookUpEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(salesHeader.NameOfBuyer) + " Amount: " + Convert.ToString(this.TotalPrice), "Edit Sales-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: salesHeader.DocumentId);
+            transLog.GetTransactionLogId(Convert.ToInt32(this.lookUpEditPersonnel.EditValue == null ? McREAD.Controls.Globals.LoggedPersonnel.PersonnelId : this.lookUpEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(salesHeader.NameOfBuyer) + " Amount: " + Convert.ToString(this.TotalPrice), "Edit Sales-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: salesHeader.DocumentId);
 
             salesHeader.TransactionId = transLog.TransactionId;
 
@@ -1395,7 +1395,7 @@ namespace Enterprise.Controls
                 if (!string.IsNullOrEmpty(this.lookUpEditCostCenter.EditValue.ToString()))
                     salesHeader.CostCenterId = Convert.ToInt32(lookUpEditCostCenter.EditValue);
 
-            salesHeader.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            salesHeader.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             salesHeader.Save();
             salesHeader.Reload();
 
@@ -1428,7 +1428,7 @@ namespace Enterprise.Controls
                     if (salesPerson != null)
                         salesOrder.SellerPersonnelId = Convert.ToInt32(salesPerson.PersonnelId);
                 }
-            transLog.GetTransactionLogId(Convert.ToInt32(this.lookUpEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(customer.CustomerName) + " Amount: " + Convert.ToString(this.TotalPrice), "Edit Sales-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+            transLog.GetTransactionLogId(Convert.ToInt32(this.lookUpEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(customer.CustomerName) + " Amount: " + Convert.ToString(this.TotalPrice), "Edit Sales-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
             this.TransactionId = transLog.TransactionId;
 
             salesOrder.TransactionId = TransactionLog.GetByTransactionLogId(transLog.TransactionId, session: salesOrder.Session);
@@ -1467,7 +1467,7 @@ namespace Enterprise.Controls
                     salesOrder.CostCenterId = Convert.ToInt32(lookUpEditCostCenter.EditValue);
 
 
-            salesOrder.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            salesOrder.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             salesOrder.Save();
             salesOrder.Reload();
             transLog.DocumentId = salesOrder.DocumentId;
@@ -1506,7 +1506,7 @@ namespace Enterprise.Controls
                 {
                     this.layoutControlItemCashPurchaseType.Enabled = false;
 
-                    this.DocCode = Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode;
+                    this.DocCode = McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode;
                     GetNextDocNo();
                     this.layoutControlItemPaymentTerms.Enabled = true;
 
@@ -1517,9 +1517,9 @@ namespace Enterprise.Controls
                 {
                     this.layoutControlItemCashPurchaseType.Enabled = true;
                     if (IsCashPurchaseWithReceipt)
-                        this.DocCode = Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode;
+                        this.DocCode = McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode;
                     else
-                        this.DocCode = Enterprise.Controls.DocumentTypeCodes.AcknowledgementReceiptDocumentCode;
+                        this.DocCode = McREAD.Controls.DocumentTypeCodes.AcknowledgementReceiptDocumentCode;
 
                     // this.lookUpEditSalesDocNo.Properties.NullText = docType.GetNextDocNo(this.DocCode);
                     this.layoutControlItemPaymentTerms.Enabled = false;
@@ -1553,10 +1553,10 @@ namespace Enterprise.Controls
 
         public void LoadRef()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 // this.customerTableAdapter.Fill(this.enterpriseDataset.Customer);
-                if (Enterprise.Controls.Globals.IsUpdateInventoryOnSales)
+                if (McREAD.Controls.Globals.IsUpdateInventoryOnSales)
                     checkEditDonotUpdateInventory.Checked = false;
                 else
                     checkEditDonotUpdateInventory.Checked = true;
@@ -1566,7 +1566,7 @@ namespace Enterprise.Controls
                 if (Globals.DefaultBranch.DefaultCustomerId != null)
                     this.lookUpEditCustomer.EditValue = (int)Globals.DefaultBranch.DefaultCustomerId;
                 if (!IsSalesOrder)
-                    this.DocCode = Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode;
+                    this.DocCode = McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode;
 
                 if (this.layoutControlItemSalesman.Visible)
                     LoadSalesPersons();
@@ -1613,8 +1613,8 @@ namespace Enterprise.Controls
             this.documentInfoViewTableAdapter.Connection = Globals.DefaultSqlConnection;
             //this.documentInfoViewTableAdapter.Connection = Globals.DefaultSqlConnection;
 
-            this.documentInfoViewTableAdapter.FillByDocCode(this.enterpriseDataset.DocumentInfoView, Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode);
-            this.documentInfoViewTableAdapter.FillByDocCode(this.enterpriseDataset.DocumentInfoView, Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode);
+            this.documentInfoViewTableAdapter.FillByDocCode(this.enterpriseDataset.DocumentInfoView, McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode);
+            this.documentInfoViewTableAdapter.FillByDocCode(this.enterpriseDataset.DocumentInfoView, McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode);
         }
         private void lookUpEditCustomer_EditValueChanged(object sender, EventArgs e)
         {
@@ -1802,7 +1802,7 @@ namespace Enterprise.Controls
 
 
                         if (arg == null)
-                            arg = new Enterprise.Controls.CustomerHeaderEventArgs();
+                            arg = new McREAD.Controls.CustomerHeaderEventArgs();
                         arg.SalesHeader = this.salesHeader;
                         RaiseOnSalesHeaderSelectedEvent();
                     }
@@ -2151,7 +2151,7 @@ namespace Enterprise.Controls
                 SetNameClass(salesOrder);
 
                 if (arg == null)
-                    arg = new Enterprise.Controls.CustomerHeaderEventArgs();
+                    arg = new McREAD.Controls.CustomerHeaderEventArgs();
                 arg.SalesOrder = salesOrder;
                 RaiseOnSalesOrderSelectedEvent();
             }
@@ -2208,7 +2208,7 @@ namespace Enterprise.Controls
         {
             if (!this.IsInDesignMode())
             {
-                this.xpDataViewSalesHeader.WhereClause = "HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                this.xpDataViewSalesHeader.WhereClause = "HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId;
 
                 this.xpDataViewSalesHeader.PopulateProperties();
                 this.xctEntityType1.ChangeCaption("Sold To");
@@ -2816,7 +2816,7 @@ namespace Enterprise.Controls
 
 
                 if (arg == null)
-                    arg = new Enterprise.Controls.CustomerHeaderEventArgs();
+                    arg = new McREAD.Controls.CustomerHeaderEventArgs();
                 arg.Delivery = deliveryReceipt;
 
                 RaiseOnDeliveryReceiptSelectedEvent();
@@ -2863,9 +2863,9 @@ namespace Enterprise.Controls
                         string assignedDocNo = "";
                         currentSeries = Convert.ToInt32(e.Value);
                         BranchDocumentCounter docType = new BranchDocumentCounter();
-                        string nextDocNo = docType.GetNextDocNo(this.DocCode, Enterprise.Controls.Globals.DefaultBranch.BranchId, currentSeries);
-                        if (!string.IsNullOrEmpty(Enterprise.Controls.Globals.DefaultBranch.OfficeCode))
-                            assignedDocNo = Enterprise.Controls.Globals.DefaultBranch.OfficeCode.Trim() + "-" + nextDocNo;
+                        string nextDocNo = docType.GetNextDocNo(this.DocCode, McREAD.Controls.Globals.DefaultBranch.BranchId, currentSeries);
+                        if (!string.IsNullOrEmpty(McREAD.Controls.Globals.DefaultBranch.OfficeCode))
+                            assignedDocNo = McREAD.Controls.Globals.DefaultBranch.OfficeCode.Trim() + "-" + nextDocNo;
                         else
                             assignedDocNo = nextDocNo;
 
@@ -3064,12 +3064,12 @@ namespace Enterprise.Controls
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.xpDataViewCustomer1 = new Enterprise.Controls.InheritedControls.xpDataViewCustomer();
-            this.xctEntityType1 = new Enterprise.Controls.xctlEntityType();
+            this.xpDataViewCustomer1 = new McREAD.Controls.InheritedControls.xpDataViewCustomer();
+            this.xctEntityType1 = new McREAD.Controls.xctlEntityType();
             this.xpDataViewSalesOrderHeaderView = new DevExpress.Xpo.XPDataView(this.components);
             this.xpDataViewSalesPersons = new DevExpress.Xpo.XPDataView(this.components);
-            this.documentInfoViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.documentInfoViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.layoutControlItemEntityType = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemPersonnel = new DevExpress.XtraLayout.LayoutControlItem();
             this.lookUpEditPersonnel = new DevExpress.XtraEditors.LookUpEdit();
@@ -3085,13 +3085,13 @@ namespace Enterprise.Controls
             this.lookUpEditSalesman = new DevExpress.XtraEditors.SearchLookUpEdit();
             this.gridView2 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.layoutControlItemSalesDocNo = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lookUpEditSalesDocNo = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.xpDataViewSalesHeader = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.mcGridColumn55 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colNameOfBuyer = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn56 = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.lookUpEditSalesDocNo = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.xpDataViewSalesHeader = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
+            this.mcGridColumn55 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocNo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colNameOfBuyer = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn56 = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.documentInfoViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.layoutControlItemSoldto = new DevExpress.XtraLayout.LayoutControlItem();
             this.lookUpEditCustomer = new DevExpress.XtraEditors.SearchLookUpEdit();
@@ -3111,73 +3111,73 @@ namespace Enterprise.Controls
             this.layoutControlItemTransactionDate = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemIsSalesCredit = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemDRNo = new DevExpress.XtraLayout.LayoutControlItem();
-            this.searchLookUpEditDRNo = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView3 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.mcGridColumn25 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn26 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn27 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn28 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn29 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn30 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn31 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn32 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn33 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn34 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn35 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn36 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn37 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn38 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn39 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn40 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn41 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn42 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn43 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn44 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn45 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn46 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn47 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn48 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn49 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn50 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn51 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn52 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn53 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn54 = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.searchLookUpEditDRNo = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView3 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.mcGridColumn25 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn26 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn27 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn28 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn29 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn30 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn31 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn32 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn33 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn34 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn35 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn36 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn37 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn38 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn39 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn40 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn41 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn42 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn43 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn44 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn45 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn46 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn47 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn48 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn49 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn50 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn51 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn52 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn53 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn54 = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.layoutControlItemDocNo = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemCustomerReference = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemSalesOrder = new DevExpress.XtraLayout.LayoutControlItem();
-            this.textEditSalesOrder = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView2 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.mcGridColumn1 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn2 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn3 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn4 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn5 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn6 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn7 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn8 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn9 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn10 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn11 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn12 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn13 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn14 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn15 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn16 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn17 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn18 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn19 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn20 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn21 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn22 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn23 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn24 = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.textEditSalesOrder = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView2 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.mcGridColumn1 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn2 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn3 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn4 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn5 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn6 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn7 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn8 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn9 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn10 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn11 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn12 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn13 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn14 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn15 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn16 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn17 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn18 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn19 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn20 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn21 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn22 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn23 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn24 = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.layoutControlItemRemarks = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemReferenceDocReceiptDate = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemIsGiveDiscount = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemCashPurchaseType = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemBuyerName = new DevExpress.XtraLayout.LayoutControlItem();
-            this.xctlCashReceiptDocument1 = new Enterprise.Controls.xctlCashReceiptDocument();
+            this.xctlCashReceiptDocument1 = new McREAD.Controls.xctlCashReceiptDocument();
             this.layoutControlItemCashReceiptDoc = new DevExpress.XtraLayout.LayoutControlItem();
             this.lookUpEditPreparedBy = new DevExpress.XtraEditors.LookUpEdit();
             this.layoutControlItemPreparedBy = new DevExpress.XtraLayout.LayoutControlItem();
@@ -3185,31 +3185,31 @@ namespace Enterprise.Controls
             this.layoutControlItemCreditType = new DevExpress.XtraLayout.LayoutControlItem();
             this.radioGroupBuyerAddress = new DevExpress.XtraEditors.RadioGroup();
             this.layoutControlItemBuyerAddresses = new DevExpress.XtraLayout.LayoutControlItem();
-            this.mcSearchLookUpEditPRNo = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.xpDataViewPRHeader = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colPRNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTransactionDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPurchaseRequestId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocumentId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPRStatus = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colRequiredDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colRemarks = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.mcSearchLookUpEditPRNo = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.xpDataViewPRHeader = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colPRNo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTransactionDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPurchaseRequestId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocumentId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPRStatus = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colRequiredDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colRemarks = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.layoutControlItemPRNo = new DevExpress.XtraLayout.LayoutControlItem();
-            this.xpDataViewCostCenter = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewCostCenter = new McREAD.Controls.InheritedControls.XPDataView();
             this.layoutControlItemCostCenter = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lookUpEditCostCenter = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView4 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colCostCenterId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colCostCenterName = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.lookUpEditCostCenter = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView4 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colCostCenterId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colCostCenterName = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.layoutControlItemJobOrder = new DevExpress.XtraLayout.LayoutControlItem();
-            this.mcSearchLookUpEditJobOrder = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.xpDataViewJobOrder = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcGridViewJobOrder = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colJobOrderId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn57 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn58 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn59 = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.mcSearchLookUpEditJobOrder = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.xpDataViewJobOrder = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcGridViewJobOrder = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colJobOrderId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn57 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn58 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn59 = new McREAD.Controls.DerivedClasses.McGridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
             this.layoutControl.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
@@ -3440,15 +3440,15 @@ namespace Enterprise.Controls
             this.xctEntityType1.VoucherHeaderName = null;
             this.xctEntityType1.WhereClause = null;
             this.xctEntityType1.XML_LayoutPath = null;
-            this.xctEntityType1.OnCustomerSelectedEvent += new Enterprise.Controls.xctlEntityType.OnCustomerSelectedEventHandler(this.xctlNameType1_OnCustomerSelectedEvent);
-            this.xctEntityType1.OnContactSelectedEvent += new Enterprise.Controls.xctlEntityType.OnContactSelectedEventHandler(this.xctlNameType1_OnContactSelectedEvent);
-            this.xctEntityType1.OnPersonnelSelectedEvent += new Enterprise.Controls.xctlEntityType.OnPersonnelSelectedEventHandler(this.xctlNameType1_OnPersonnelSelectedEvent);
-            this.xctEntityType1.OnProviderSelectedEvent += new Enterprise.Controls.xctlEntityType.OnProviderSelectedEventHandler(this.xctlNameType1_OnProviderSelectedEvent);
-            this.xctEntityType1.OnMemberSelectedEvent += new Enterprise.Controls.xctlEntityType.OnMemberSelectedEventHandler(this.xctlNameType1_OnMemberSelectedEvent);
-            this.xctEntityType1.OnBranchSelectedEvent += new Enterprise.Controls.xctlEntityType.OnBranchSelectedEventHandler(this.xctlNameType1_OnBranchSelectedEvent);
-            this.xctEntityType1.OnClientSelectedEvent += new Enterprise.Controls.xctlEntityType.OnClientSelectedEventHandler(this.xctEntityType1_OnClientSelectedEvent);
-            this.xctEntityType1.OnSubsidiaryAccountSelectedEvent += new Enterprise.Controls.xctlEntityType.OnSubsidiaryAccountSelectedEventHandler(this.xctlNameType1_OnSubsidiaryAccountSelectedEvent);
-            this.xctEntityType1.OnEntityTypeChangedEvent += new Enterprise.Controls.xctlEntityType.OnEntityTypeChangedEventHandler(this.xctlNameType1_OnEntityTypeChangedEvent);
+            this.xctEntityType1.OnCustomerSelectedEvent += new McREAD.Controls.xctlEntityType.OnCustomerSelectedEventHandler(this.xctlNameType1_OnCustomerSelectedEvent);
+            this.xctEntityType1.OnContactSelectedEvent += new McREAD.Controls.xctlEntityType.OnContactSelectedEventHandler(this.xctlNameType1_OnContactSelectedEvent);
+            this.xctEntityType1.OnPersonnelSelectedEvent += new McREAD.Controls.xctlEntityType.OnPersonnelSelectedEventHandler(this.xctlNameType1_OnPersonnelSelectedEvent);
+            this.xctEntityType1.OnProviderSelectedEvent += new McREAD.Controls.xctlEntityType.OnProviderSelectedEventHandler(this.xctlNameType1_OnProviderSelectedEvent);
+            this.xctEntityType1.OnMemberSelectedEvent += new McREAD.Controls.xctlEntityType.OnMemberSelectedEventHandler(this.xctlNameType1_OnMemberSelectedEvent);
+            this.xctEntityType1.OnBranchSelectedEvent += new McREAD.Controls.xctlEntityType.OnBranchSelectedEventHandler(this.xctlNameType1_OnBranchSelectedEvent);
+            this.xctEntityType1.OnClientSelectedEvent += new McREAD.Controls.xctlEntityType.OnClientSelectedEventHandler(this.xctEntityType1_OnClientSelectedEvent);
+            this.xctEntityType1.OnSubsidiaryAccountSelectedEvent += new McREAD.Controls.xctlEntityType.OnSubsidiaryAccountSelectedEventHandler(this.xctlNameType1_OnSubsidiaryAccountSelectedEvent);
+            this.xctEntityType1.OnEntityTypeChangedEvent += new McREAD.Controls.xctlEntityType.OnEntityTypeChangedEventHandler(this.xctlNameType1_OnEntityTypeChangedEvent);
             this.xctEntityType1.Load += new System.EventHandler(this.xctEntityType1_Load);
             // 
             // xpDataViewSalesOrderHeaderView
@@ -5020,7 +5020,7 @@ namespace Enterprise.Controls
             this.xctlCashReceiptDocument1.strWhere = null;
             this.xctlCashReceiptDocument1.TabIndex = 27;
             this.xctlCashReceiptDocument1.XML_LayoutPath = null;
-            this.xctlCashReceiptDocument1.OnDocCodeChangedEvent += new Enterprise.Controls.xctlCashReceiptDocument.OnDocCodeChangedEventHandler(this.xctlCashReceiptDocument1_OnDocCodeChangedEvent);
+            this.xctlCashReceiptDocument1.OnDocCodeChangedEvent += new McREAD.Controls.xctlCashReceiptDocument.OnDocCodeChangedEventHandler(this.xctlCashReceiptDocument1_OnDocCodeChangedEvent);
             // 
             // layoutControlItemCashReceiptDoc
             // 
@@ -5795,7 +5795,7 @@ namespace Enterprise.Controls
 
 
                         if (arg == null)
-                            arg = new Enterprise.Controls.CustomerHeaderEventArgs();
+                            arg = new McREAD.Controls.CustomerHeaderEventArgs();
                         arg.JobOrder = this.jobOrder;
                         RaiseOnJobOrderSelectedEvent();
                     }

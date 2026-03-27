@@ -15,7 +15,7 @@ using System.Text;
 using System.Windows.Forms;
 using System.Windows.Forms.Design;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     [ToolboxItem(true)]
     [Designer(typeof(ControlDesigner))]
@@ -44,7 +44,7 @@ namespace Enterprise.Controls.DerivedClasses
 
         public void SaveLayout(bool IsSaveToCommon = false, string name = null, string folderPath = "")
         {
-            this.SaveLayoutToXML(name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            this.SaveLayoutToXML(name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
            
            // McREAD.Utilities.CFunctions.SaveLayoutToXML(name != null ? name : this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon, FolderPath: folderPath);
             //McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);

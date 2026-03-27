@@ -7,15 +7,15 @@ using System.Data;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using xp=Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.GeneratedTypes;
+using xp=McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes;
 //using DB = Enterprise.DB;
 using McREAD.Utilities;
 using Microsoft.VisualBasic.FileIO;
 using DevExpress.Xpo ;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlStockQuotationDetail : DevExpress.XtraEditors.XtraUserControl
     {
@@ -179,17 +179,17 @@ namespace Enterprise.Controls
 
         private void xctlStockTransactionDetail_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
-                this.stockInventoryLookUpTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.packageTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.packageTypeTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockGenericDescriptionViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.brandTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.measurementUnitTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockClassBrandViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.pRStockDetailsByGenericDescriptionViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockQuotationViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.stockInventoryLookUpTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.packageTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.packageTypeTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockGenericDescriptionViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.brandTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.measurementUnitTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockClassBrandViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.pRStockDetailsByGenericDescriptionViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockQuotationViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                 this.stockInventoryLookUpTableAdapter.Fill(this.enterpriseDataset.StockInventoryLookUp);
                 this.packageTableAdapter.Fill(this.enterpriseDataset.Package);
@@ -229,8 +229,8 @@ namespace Enterprise.Controls
                     {
                         drs["StockGenericDescriptionId"] = Convert.ToInt32(dr["StockGenericDescriptionId"]);
 
-                        if (Enterprise.Controls.Globals.StockNamingConventionPrefix != null)
-                            drs["Description"] = Convert.ToString(dr["StockGenericDescriptionBy" + Enterprise.Controls.Globals.StockNamingConventionPrefix.Trim()]);
+                        if (McREAD.Controls.Globals.StockNamingConventionPrefix != null)
+                            drs["Description"] = Convert.ToString(dr["StockGenericDescriptionBy" + McREAD.Controls.Globals.StockNamingConventionPrefix.Trim()]);
                         else
                             drs["Description"] = Convert.ToString(dr["StockGenericDescription"]);
                     }
@@ -300,17 +300,17 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(string frmName)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         public void SaveLayout(string name)
         {
             this.gridView1.FindFilterText = null;
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(name + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(name + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -345,7 +345,7 @@ namespace Enterprise.Controls
         private void repositoryItemLookUpEditPackageType_EditValueChanged(object sender, EventArgs e)
         {
 
-            this.packageTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.packageTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
             LookUpEdit lokup = sender as LookUpEdit;
             this.packageTableAdapter.FillByPackageType(this.enterpriseDataset.Package, Convert.ToString(lokup.EditValue));
             if (this.enterpriseDataset.Package.Rows.Count == 1)
@@ -616,7 +616,7 @@ namespace Enterprise.Controls
                     var dr = drs[i] as DataRow;
                     if (!Convert.IsDBNull(dr["StockQuotationId"]))
                     {
-                        var vdtl = new Enterprise.Types.GeneratedTypes.XPO.StockQuotation();
+                        var vdtl = new McREAD.Types.GeneratedTypes.XPO.StockQuotation();
                         vdtl = vdtl.Load(Convert.ToInt32(dr["StockQuotationId"]));
                         vdtl.Delete();
                         //vdtl.Session.PurgeDeletedObjects();

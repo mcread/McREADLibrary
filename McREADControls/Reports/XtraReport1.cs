@@ -7,14 +7,14 @@ using System.ComponentModel;
 using DevExpress.Data;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraReports.UI;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Drawing.Printing;
 using System.Globalization;
 using DevExpress.XtraReports.Expressions;
 
-namespace Enterprise.Controls.Reports
+namespace McREAD.Controls.Reports
 {
 
     public partial class XtraReport1 : DevExpress.XtraReports.UI.XtraReport
@@ -30,7 +30,7 @@ namespace Enterprise.Controls.Reports
             InitializeComponent();
         }
  
-        public XtraReport1(Enterprise.Controls.InheritedControls.GridView gv)
+        public XtraReport1(McREAD.Controls.InheritedControls.GridView gv)
         {
             InitializeComponent();
 
@@ -438,7 +438,7 @@ namespace Enterprise.Controls.Reports
  
         }
 
-        public XtraReport1(object gridData, Enterprise.Controls.InheritedControls.GridView gv)
+        public XtraReport1(object gridData, McREAD.Controls.InheritedControls.GridView gv)
         {
             InitializeComponent();
 
@@ -527,7 +527,7 @@ namespace Enterprise.Controls.Reports
 
         public int pagewidth;
 
-        public XtraReport1(DevExpress.Xpo.XPDataView gridData, Enterprise.Controls.InheritedControls.GridView gv)
+        public XtraReport1(DevExpress.Xpo.XPDataView gridData, McREAD.Controls.InheritedControls.GridView gv)
         {
             InitializeComponent();
             ArrayList columnAL = new ArrayList();
@@ -1256,7 +1256,7 @@ namespace Enterprise.Controls.Reports
             Bands[BandKind.Detail].Controls.Add(tableDetail);
         }
 
-        public void InitTables(ArrayList columns, Enterprise.Controls.InheritedControls.GridView vw)
+        public void InitTables(ArrayList columns, McREAD.Controls.InheritedControls.GridView vw)
         {
             int colCount = columns.Count;
             pagewidth = ((int)(vw.IsLandscape ? PageHeight : PageWidth) - (int)(Margins.Left + Margins.Right));
@@ -2096,13 +2096,13 @@ namespace Enterprise.Controls.Reports
 
         private void XtraReport1_BeforePrint(object sender, CancelEventArgs e)
         {
-            if (Enterprise.Controls.Globals.DefaultBranch != null)
+            if (McREAD.Controls.Globals.DefaultBranch != null)
             {
-                xrLabelCompanyName.Text = Enterprise.Controls.Globals.DefaultCompany.CompanyName;
-                xrLabelBranchName.Text = Enterprise.Controls.Globals.DefaultBranch.BranchName;
+                xrLabelCompanyName.Text = McREAD.Controls.Globals.DefaultCompany.CompanyName;
+                xrLabelBranchName.Text = McREAD.Controls.Globals.DefaultBranch.BranchName;
                 xrLabelCompanyName.TextAlignment = TextAlignment.MiddleCenter;
 
-                xrLabelAddress.Text = Enterprise.Controls.Globals.DefaultBranch.BranchAddress;
+                xrLabelAddress.Text = McREAD.Controls.Globals.DefaultBranch.BranchAddress;
                 xrLabelAddress.TextAlignment = TextAlignment.MiddleCenter;
             }
             //xrLabelReportTitle.Text 
@@ -2116,7 +2116,7 @@ namespace Enterprise.Controls.Reports
 
         private void xrPictureBoxLogo_BeforePrint(object sender, CancelEventArgs e)
         {
-            var image = McREAD.Utilities.MoreFunctions.ByteArrayToImage(Enterprise.Controls.Globals.DefaultCompany.CompanyLogo);
+            var image = McREAD.Utilities.MoreFunctions.ByteArrayToImage(McREAD.Controls.Globals.DefaultCompany.CompanyLogo);
             if (image != null)
             {
                 (sender as XRPictureBox).Image = image;

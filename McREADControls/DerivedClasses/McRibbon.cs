@@ -1,32 +1,32 @@
 ﻿using DevExpress.Xpo;
 using DevExpress.XtraBars.Ribbon;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Enterprise;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Enterprise;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static Enterprise.Controls.Helpers.FormHelper;
+using static McREAD.Controls.Helpers.FormHelper;
 using System.Windows.Forms;
 using DevExpress.XtraBars;
 using System.Threading;
 using McREAD.Utilities;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     partial  class McRibbonForm : RibbonForm
     {
         public void InitForm()
         {
 
-            if (Enterprise.Controls.Globals.LoggedPersonnel.AccessRoleId.Contains(Convert.ToInt32(Enterprise.Controls.AccessRole.Admin).ToString()))
+            if (McREAD.Controls.Globals.LoggedPersonnel.AccessRoleId.Contains(Convert.ToInt32(McREAD.Controls.AccessRole.Admin).ToString()))
             {
                 if (!McREAD.Utilities.CFunctions.IsUserHasDirectoryAccessRights(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + "\\" + "McREAD", System.Security.AccessControl.FileSystemRights.FullControl))
                     McREAD.Utilities.CFunctions.SetFolderPermission(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + "\\" + "McREAD", System.Security.AccessControl.FileSystemRights.FullControl); ;
 
             }
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 if (!McREAD.Utilities.CFunctions.IsUserHasDirectoryAccessRights(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + "\\" + "McREAD", System.Security.AccessControl.FileSystemRights.FullControl))
                     McREAD.Utilities.CFunctions.SetFolderPermission(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData) + "\\" + "McREAD", System.Security.AccessControl.FileSystemRights.FullControl); ;
@@ -34,11 +34,11 @@ namespace Enterprise.Controls.DerivedClasses
                 // this.ribbonPageHousing.Visible = true;
             }
 
-            Enterprise.Controls.Globals.AccessPermissions = Enterprise.Types.Generated.XPO.Enterprise.AccessPermission.GetAll(Enterprise.Controls.Globals.DataSessions.SessionCloud);
-            Enterprise.Controls.Globals.PermissionDetails = Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail.GetAll(Enterprise.Controls.Globals.DataSessions.SessionCloud);
+            McREAD.Controls.Globals.AccessPermissions = McREAD.Types.Generated.XPO.Enterprise.AccessPermission.GetAll(McREAD.Controls.Globals.DataSessions.SessionCloud);
+            McREAD.Controls.Globals.PermissionDetails = McREAD.Types.Generated.XPO.Enterprise.AccessPermissionDetail.GetAll(McREAD.Controls.Globals.DataSessions.SessionCloud);
 
 
-            this.GetPermission(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId);
+            this.GetPermission(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId);
             this.SetBackground();
 
         }
@@ -58,25 +58,25 @@ namespace Enterprise.Controls.DerivedClasses
                     foreach (DevExpress.XtraBars.Ribbon.RibbonPageCategory item in CurrentRibbon.PageCategories)
                     {
 
-                        Enterprise.Types.Generated.XPO.Enterprise.AccessPermission access;
+                        McREAD.Types.Generated.XPO.Enterprise.AccessPermission access;
 
 
-                        var key = new Enterprise.Types.Generated.XPO.Enterprise.AccessPermission.CompositeKeyFieldStruct();
+                        var key = new McREAD.Types.Generated.XPO.Enterprise.AccessPermission.CompositeKeyFieldStruct();
                         key.ItemName = item.Name;
                         key.Namespace = form.GetType().Namespace;
 
-                        access = Enterprise.Controls.Globals.AccessPermissions.Lookup(key) as Enterprise.Types.Generated.XPO.Enterprise.AccessPermission;
+                        access = McREAD.Controls.Globals.AccessPermissions.Lookup(key) as McREAD.Types.Generated.XPO.Enterprise.AccessPermission;
 
 
                         // if (Enterprise.Types.Generated.XPO.Enterprise.AccessPermission.IsExists(item.Name, form.GetType().Namespace, out access, session: session))
                         if (access != null)
                         {
-                            var key2 = new Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail.CompositeKeyFieldStruct();
+                            var key2 = new McREAD.Types.Generated.XPO.Enterprise.AccessPermissionDetail.CompositeKeyFieldStruct();
                             key2.ItemName = item.Name;
                             key2.Namespace = form.GetType().Namespace;
-                            key2.PersonnelId = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                            key2.PersonnelId = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
 
-                            var ctrl = Enterprise.Controls.Globals.PermissionDetails.Lookup(key2) as Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail;
+                            var ctrl = McREAD.Controls.Globals.PermissionDetails.Lookup(key2) as McREAD.Types.Generated.XPO.Enterprise.AccessPermissionDetail;
 
                             // var ctrl = Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail.GetByNameAndPersonnelId(item.Name, form.GetType().Namespace, Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId, session: session);
                             if (ctrl != null)
@@ -96,7 +96,7 @@ namespace Enterprise.Controls.DerivedClasses
                             }
                             else
                             {
-                                if (!Enterprise.Controls.Globals.IsConfigure)
+                                if (!McREAD.Controls.Globals.IsConfigure)
                                 {
                                     if (!access.HasAccess(Globals.LoggedPersonnel))
                                         item.Visible = false;
@@ -112,29 +112,29 @@ namespace Enterprise.Controls.DerivedClasses
                             access = null;
                             if (page is DevExpress.XtraBars.Ribbon.RibbonPage)
                             {
-                                key = new Enterprise.Types.Generated.XPO.Enterprise.AccessPermission.CompositeKeyFieldStruct();
+                                key = new McREAD.Types.Generated.XPO.Enterprise.AccessPermission.CompositeKeyFieldStruct();
                                 key.ItemName = item.Name;
                                 key.Namespace = form.GetType().Namespace;
 
-                                access = Enterprise.Controls.Globals.AccessPermissions.Lookup(key) as Enterprise.Types.Generated.XPO.Enterprise.AccessPermission;
+                                access = McREAD.Controls.Globals.AccessPermissions.Lookup(key) as McREAD.Types.Generated.XPO.Enterprise.AccessPermission;
 
                                 //if (Enterprise.Types.Generated.XPO.Enterprise.AccessPermission.IsExists(page.Name, form.GetType().Namespace, out access, session: session))
 
                                 if (access != null)
                                 {
-                                    var key2 = new Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail.CompositeKeyFieldStruct();
+                                    var key2 = new McREAD.Types.Generated.XPO.Enterprise.AccessPermissionDetail.CompositeKeyFieldStruct();
                                     key2.ItemName = page.Name;
                                     key2.Namespace = form.GetType().Namespace;
-                                    key2.PersonnelId = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                                    key2.PersonnelId = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
 
-                                    var ctrl = Enterprise.Controls.Globals.PermissionDetails.Lookup(key2) as Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail;
+                                    var ctrl = McREAD.Controls.Globals.PermissionDetails.Lookup(key2) as McREAD.Types.Generated.XPO.Enterprise.AccessPermissionDetail;
 
                                     //var ctrl = Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail.GetByNameAndPersonnelId(page.Name, form.GetType().Namespace, Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId, session: session);
                                     if (ctrl != null)
                                     {
                                         if (ctrl.Enabled != null)
                                         {
-                                            bool isEnabled = HasAccess(page.Name, form.GetType().Namespace, Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId);
+                                            bool isEnabled = HasAccess(page.Name, form.GetType().Namespace, McREAD.Controls.Globals.LoggedPersonnel.PersonnelId);
 
                                             foreach (RibbonPageGroup Group in page.Groups)
                                             {
@@ -493,7 +493,7 @@ namespace Enterprise.Controls.DerivedClasses
                             if (frm.GetType().Name.Equals(type.Name))
                             {
 
-                                foreach (Thread thread in Enterprise.Controls.Helpers.FormHelper.Threads)
+                                foreach (Thread thread in McREAD.Controls.Helpers.FormHelper.Threads)
                                 {
                                     if (thread.Name.Equals(e.Item.Name))
                                     {
@@ -547,7 +547,7 @@ namespace Enterprise.Controls.DerivedClasses
 
                     else
                     {
-                        Enterprise.Controls.Helpers.FormHelper.CustomBarItem_ItemClick(sender, e);
+                        McREAD.Controls.Helpers.FormHelper.CustomBarItem_ItemClick(sender, e);
                     }
 
 

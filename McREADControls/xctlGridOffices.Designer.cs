@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlGridOffices
     {
@@ -29,53 +29,53 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.gridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
+            this.gridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
             this.xpCollectionOffices = new DevExpress.Xpo.XPCollection(this.components);
             this.session1 = new DevExpress.Xpo.Session(this.components);
-            this.gridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colOfficeCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colOfficeName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colShortName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPreparedBy = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPreparedByPosition = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colNotedBy = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colNotedByPosition = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colApprovedBy = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colApprovedByPosition = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPayrollJournalSheet1Path = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPayrollJournalSheet2Path = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colFunctionCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPreparedByEmpId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colAddress = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colNotedByEmpId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colApprovedByEmpId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIsCMDelegated = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIsPayrollIncluded = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colLGUCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colEMailAddress = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDeviceDeptId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIsActive = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIsVisible = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPreparedByUser_Id = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colApprovedByUser_Id = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colNotedByUser_Id = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.gridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colOfficeCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colOfficeName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colShortName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPreparedBy = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPreparedByPosition = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colNotedBy = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colNotedByPosition = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colApprovedBy = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colApprovedByPosition = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPayrollJournalSheet1Path = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPayrollJournalSheet2Path = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colFunctionCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPreparedByEmpId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colAddress = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colNotedByEmpId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colApprovedByEmpId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIsCMDelegated = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIsPayrollIncluded = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colLGUCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colEMailAddress = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDeviceDeptId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIsActive = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIsVisible = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPreparedByUser_Id = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colApprovedByUser_Id = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colNotedByUser_Id = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.repositoryItemCheckEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
             this.repositoryItemCheckEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
             this.repositoryItemSearchLookUpEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit();
             this.xpDataViewOffice = new DevExpress.Xpo.XPDataView(this.components);
             this.repositoryItemSearchLookUpEdit1View = new DevExpress.XtraGrid.Views.Grid.GridView();
-            this.colEmployeeName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDesignation = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colOffice = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colOfficeCode1 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colEmployee_Id = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.colEmployeeName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDesignation = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colOffice = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colOfficeCode1 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colEmployee_Id = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.repositoryItemSearchLookUpEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit();
             this.repositoryItemSearchLookUpEdit2View = new DevExpress.XtraGrid.Views.Grid.GridView();
-            this.colEmployee_Id1 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colEmployeeName1 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colOffice1 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colOfficeCode2 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDesignation1 = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.colEmployee_Id1 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colEmployeeName1 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colOffice1 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colOfficeCode2 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDesignation1 = new McREAD.Controls.DerivedClasses.McGridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
@@ -147,7 +147,7 @@
             // xpCollectionOffices
             // 
             this.xpCollectionOffices.BindingBehavior = DevExpress.Xpo.CollectionBindingBehavior.AllowNone;
-            this.xpCollectionOffices.ObjectType = typeof(Enterprise.Types.Generated.XPO.Timekeeping.Office_tk);
+            this.xpCollectionOffices.ObjectType = typeof(McREAD.Types.Generated.XPO.Timekeeping.Office_tk);
             this.xpCollectionOffices.Session = this.session1;
             // 
             // gridView1
@@ -921,26 +921,26 @@
 
         #endregion
 
-        private Enterprise.Controls.DerivedClasses.McGridControl gridControl1;
-        private Enterprise.Controls.DerivedClasses.McGridView gridView1;
+        private McREAD.Controls.DerivedClasses.McGridControl gridControl1;
+        private McREAD.Controls.DerivedClasses.McGridView gridView1;
         private DevExpress.Xpo.XPCollection xpCollectionOffices;
         private DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit repositoryItemSearchLookUpEdit1;
         private DevExpress.XtraGrid.Views.Grid.GridView repositoryItemSearchLookUpEdit1View;
         private DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit repositoryItemCheckEdit1;
         private DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit repositoryItemCheckEdit2;
         private DevExpress.Xpo.XPDataView xpDataViewOffice;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colEmployeeName;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colDesignation;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colOffice;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colOfficeCode1;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colEmployee_Id;
+        private McREAD.Controls.DerivedClasses.McGridColumn colEmployeeName;
+        private McREAD.Controls.DerivedClasses.McGridColumn colDesignation;
+        private McREAD.Controls.DerivedClasses.McGridColumn colOffice;
+        private McREAD.Controls.DerivedClasses.McGridColumn colOfficeCode1;
+        private McREAD.Controls.DerivedClasses.McGridColumn colEmployee_Id;
         private DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit repositoryItemSearchLookUpEdit2;
         private DevExpress.XtraGrid.Views.Grid.GridView repositoryItemSearchLookUpEdit2View;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colEmployee_Id1;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colEmployeeName1;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colOffice1;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colOfficeCode2;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colDesignation1;
+        private McREAD.Controls.DerivedClasses.McGridColumn colEmployee_Id1;
+        private McREAD.Controls.DerivedClasses.McGridColumn colEmployeeName1;
+        private McREAD.Controls.DerivedClasses.McGridColumn colOffice1;
+        private McREAD.Controls.DerivedClasses.McGridColumn colOfficeCode2;
+        private McREAD.Controls.DerivedClasses.McGridColumn colDesignation1;
         private DerivedClasses.McGridColumn colOfficeCode;
         private DerivedClasses.McGridColumn colOfficeName;
         private DerivedClasses.McGridColumn colShortName;

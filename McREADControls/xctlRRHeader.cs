@@ -9,12 +9,12 @@ using DevExpress.XtraEditors.Controls ;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraLayout;
 using DevExpress.XtraReports.UI;
-using Enterprise.Controls.Helpers;
-using Enterprise.Controls.Liquidation;
-using Enterprise.Types.Generated.XPO.Coop;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.HelperClasses;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
+using McREAD.Controls.Liquidation;
+using McREAD.Types.Generated.XPO.Coop;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.GlobalClasses;
 using McREAD.Utilities;
 using McREAD.Utilities.Helpers;
@@ -27,13 +27,13 @@ using System.Text;
 using System.Linq;
 using System.Windows.Forms;
 using dx1 = DevExpress.XtraEditors;
-using Member = Enterprise.Types.Generated.XPO.Coop.Member;
+using Member = McREAD.Types.Generated.XPO.Coop.Member;
 using PopupMenuShowingEventArgs = DevExpress.XtraGrid.Views.Grid.PopupMenuShowingEventArgs;
-using VoucherDetail = Enterprise.Types.GeneratedTypes.XPO.VoucherDetail;
+using VoucherDetail = McREAD.Types.GeneratedTypes.XPO.VoucherDetail;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlRRHeader : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlRRHeader : McREAD.Controls.DerivedClasses.McControl
     {
         #region "Properties"
         //private bool _IsValid;
@@ -861,12 +861,12 @@ namespace Enterprise.Controls
                 if (IsEditOnly)
                 {
 
-                    this.TransactionIdEdit = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), stockSourceEntityName + " Amount: " + Convert.ToString(this.TotalCost), "RR-Edit", Globals.DefaultBranch, "RR-Edit", MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: RRHeader.DocumentId);
+                    this.TransactionIdEdit = transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), stockSourceEntityName + " Amount: " + Convert.ToString(this.TotalCost), "RR-Edit", Globals.DefaultBranch, "RR-Edit", MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: RRHeader.DocumentId);
                     this.TransactionId = transLog.TransactionId;
                 }
                 else
                 {
-                    transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), stockSourceEntityName + " Amount: " + Convert.ToString(this.TotalCost), "RR-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: RRHeader.DocumentId);
+                    transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), stockSourceEntityName + " Amount: " + Convert.ToString(this.TotalCost), "RR-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: RRHeader.DocumentId);
                     this.TransactionId = transLog.TransactionId;
                     RRHeader.TransactionId = this.TransactionId;
                 }
@@ -874,7 +874,7 @@ namespace Enterprise.Controls
                 if (this.comboBoxEditPersonnel.EditValue != null)
                     RRHeader.StockReceivedBy = Convert.ToInt32(this.comboBoxEditPersonnel.EditValue);
                 else
-                    RRHeader.StockReceivedBy = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                    RRHeader.StockReceivedBy = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
 
                 RRHeader.DueDate = Convert.ToDateTime(this.dateEditDueDate.EditValue);
 
@@ -896,7 +896,7 @@ namespace Enterprise.Controls
                         RRHeader.DeliveryId = this.DeliveryId;
                         this.DRHeader.IsDelivered = true;
                         this.DRHeader.IsInTransit = false;
-                        this.DRHeader.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                        this.DRHeader.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
 
                         if (this.DRHeader.StockRequestId > 0)
                         {
@@ -904,7 +904,7 @@ namespace Enterprise.Controls
                             if (stockRequest != null)
                             {
                                 stockRequest.IsDelivered = true;
-                                stockRequest.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                                stockRequest.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
 
                                 stockRequest.IsInTransit = false;
                                 stockRequest.Save();
@@ -920,14 +920,14 @@ namespace Enterprise.Controls
                         {
                             this.DRHeader.IsDelivered = true;
                             this.DRHeader.IsInTransit = false;
-                            this.DRHeader.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                            this.DRHeader.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
                             if (this.DRHeader.StockRequestId > 0)
                             {
                                 StockRequest stockRequest = StockRequest.GetByStockRequestId((int)this.DRHeader.StockRequestId);
                                 if (stockRequest != null)
                                 {
                                     stockRequest.IsDelivered = true;
-                                    stockRequest.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                                    stockRequest.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
 
                                     stockRequest.IsInTransit = false;
                                     stockRequest.Save();
@@ -943,13 +943,13 @@ namespace Enterprise.Controls
                         RRHeader.DeliveryId = this.DeliveryId;
                         this.DRHeader.IsDelivered = true;
                         this.DRHeader.IsInTransit = false;
-                        this.DRHeader.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                        this.DRHeader.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
 
                         if (this.DRHeader.StockRequestId > 0)
                         {
                             StockRequest stockRequest = StockRequest.GetByStockRequestId((int)this.DRHeader.StockRequestId);
                             stockRequest.IsDelivered = true;
-                            stockRequest.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                            stockRequest.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
 
                             stockRequest.IsInTransit = false;
                             stockRequest.Save();
@@ -959,7 +959,7 @@ namespace Enterprise.Controls
                         DRHeader.Reload();
                     }
                 }
-                RRHeader.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                RRHeader.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                 if (this.textEditRR_Remarks.EditValue != null)
                     RRHeader.Remarks = this.textEditRR_Remarks.EditValue.ToString();
                 RRHeader.Save();
@@ -997,13 +997,13 @@ namespace Enterprise.Controls
                 this.LoggedPersonnel = Globals.LoggedPersonnel;
                 if (!IsEditOnly)
                 {
-                    transLog.GetTransactionLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(this.Branch.BranchCode) + " Amount: " + Convert.ToString(this.TotalCost), "RR-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: RRHeader.DocumentId);
+                    transLog.GetTransactionLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(this.Branch.BranchCode) + " Amount: " + Convert.ToString(this.TotalCost), "RR-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: RRHeader.DocumentId);
                     this.TransactionId = transLog.TransactionId;
                     RRHeader.TransactionId = this.TransactionId;
                 }
                 else
                 {
-                    transLog.GetTransactionLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(this.Branch.BranchCode) + " Amount: " + Convert.ToString(this.TotalCost), "RR-Edit", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: RRHeader.DocumentId);
+                    transLog.GetTransactionLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(this.Branch.BranchCode) + " Amount: " + Convert.ToString(this.TotalCost), "RR-Edit", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: RRHeader.DocumentId);
                     this.TransactionId = Convert.ToInt32(RRHeader.TransactionId);
                     RRHeader.TransactionId = this.TransactionId;
                 }
@@ -1035,7 +1035,7 @@ namespace Enterprise.Controls
                 {
                     RRHeader.ReferenceDoc = this.textEditReferenceDoc.Text;
                 }
-                RRHeader.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                RRHeader.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                 RRHeader.Save();
                 RRHeader.Reload();
                 this.DocumentId = Convert.ToInt32(RRHeader.DocumentId);
@@ -1181,12 +1181,12 @@ namespace Enterprise.Controls
                 if (IsEditOnly)
                 {
 
-                    this.TransactionIdEdit = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), stockSourceEntityName + " Amount: " + Convert.ToString(this.TotalCost), "RR-Edit", Globals.DefaultBranch, "RR-Edit", MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: SRHeader.DocumentId);
+                    this.TransactionIdEdit = transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), stockSourceEntityName + " Amount: " + Convert.ToString(this.TotalCost), "RR-Edit", Globals.DefaultBranch, "RR-Edit", MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: SRHeader.DocumentId);
                     this.TransactionId = transLog.TransactionId;
                 }
                 else
                 {
-                    transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), stockSourceEntityName + " Amount: " + Convert.ToString(this.TotalCost), "RR-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: SRHeader.DocumentId);
+                    transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), stockSourceEntityName + " Amount: " + Convert.ToString(this.TotalCost), "RR-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: SRHeader.DocumentId);
                     this.TransactionId = transLog.TransactionId;
                     SRHeader.TransactionId = this.TransactionId;
                 }
@@ -1194,7 +1194,7 @@ namespace Enterprise.Controls
                 if (this.comboBoxEditPersonnel.EditValue != null)
                     SRHeader.StockReceivedBy = Convert.ToInt32(this.comboBoxEditPersonnel.EditValue);
                 else
-                    SRHeader.StockReceivedBy = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                    SRHeader.StockReceivedBy = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
 
                 SRHeader.DueDate = Convert.ToDateTime(this.dateEditDueDate.EditValue);
                 if (this.PurchaseOrderId > 0)
@@ -1214,7 +1214,7 @@ namespace Enterprise.Controls
                         SRHeader.DeliveryId = this.DeliveryId;
                         this.DRHeader.IsDelivered = true;
                         this.DRHeader.IsInTransit = false;
-                        this.DRHeader.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                        this.DRHeader.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
 
                         if (this.DRHeader.StockRequestId > 0)
                         {
@@ -1222,7 +1222,7 @@ namespace Enterprise.Controls
                             if (stockRequest != null)
                             {
                                 stockRequest.IsDelivered = true;
-                                stockRequest.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                                stockRequest.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
 
                                 stockRequest.IsInTransit = false;
                                 stockRequest.Save();
@@ -1237,14 +1237,14 @@ namespace Enterprise.Controls
                         {
                             this.DRHeader.IsDelivered = true;
                             this.DRHeader.IsInTransit = false;
-                            this.DRHeader.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                            this.DRHeader.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
                             if (this.DRHeader.StockRequestId > 0)
                             {
                                 StockRequest stockRequest = StockRequest.GetByStockRequestId((int)this.DRHeader.StockRequestId);
                                 if (stockRequest != null)
                                 {
                                     stockRequest.IsDelivered = true;
-                                    stockRequest.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                                    stockRequest.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
 
                                     stockRequest.IsInTransit = false;
                                     stockRequest.Save();
@@ -1260,13 +1260,13 @@ namespace Enterprise.Controls
                         SRHeader.DeliveryId = this.DeliveryId;
                         this.DRHeader.IsDelivered = true;
                         this.DRHeader.IsInTransit = false;
-                        this.DRHeader.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                        this.DRHeader.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
 
                         if (this.DRHeader.StockRequestId > 0)
                         {
                             StockRequest stockRequest = StockRequest.GetByStockRequestId((int)this.DRHeader.StockRequestId);
                             stockRequest.IsDelivered = true;
-                            stockRequest.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.Delivered);
+                            stockRequest.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.Delivered);
 
                             stockRequest.IsInTransit = false;
                             stockRequest.Save();
@@ -1276,7 +1276,7 @@ namespace Enterprise.Controls
                         DRHeader.Reload();
                     }
                 }
-                SRHeader.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                SRHeader.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                 if (this.textEditRR_Remarks.EditValue != null)
                     SRHeader.Remarks = this.textEditRR_Remarks.EditValue.ToString();
                 SRHeader.Save();
@@ -1314,13 +1314,13 @@ namespace Enterprise.Controls
                 this.LoggedPersonnel = Globals.LoggedPersonnel;
                 if (!IsEditOnly)
                 {
-                    transLog.GetTransactionLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(this.Branch.BranchCode) + " Amount: " + Convert.ToString(this.TotalCost), "RR-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: SRHeader.DocumentId);
+                    transLog.GetTransactionLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(this.Branch.BranchCode) + " Amount: " + Convert.ToString(this.TotalCost), "RR-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: SRHeader.DocumentId);
                     this.TransactionId = transLog.TransactionId;
                     SRHeader.TransactionId = this.TransactionId;
                 }
                 else
                 {
-                    transLog.GetTransactionLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(this.Branch.BranchCode) + " Amount: " + Convert.ToString(this.TotalCost), "RR-Edit", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: SRHeader.DocumentId);
+                    transLog.GetTransactionLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(this.Branch.BranchCode) + " Amount: " + Convert.ToString(this.TotalCost), "RR-Edit", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: SRHeader.DocumentId);
                     this.TransactionId = Convert.ToInt32(SRHeader.TransactionId);
                     SRHeader.TransactionId = this.TransactionId;
                 }
@@ -1352,7 +1352,7 @@ namespace Enterprise.Controls
                 {
                     SRHeader.ReferenceDoc = this.textEditReferenceDoc.Text;
                 }
-                SRHeader.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                SRHeader.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                 SRHeader.Save();
                 this.DocumentId = Convert.ToInt32(SRHeader.DocumentId);
 
@@ -1424,7 +1424,7 @@ namespace Enterprise.Controls
                 if (this.xctlEntityType1.SubsidiaryAccountId != null)
                     stockReceipt.SubsidiaryAccountId = this.xctlEntityType1.SubsidiaryAccountId;
             }
-            transLog.GetTransactionLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString("this Company ") + " Amount: " + Convert.ToString(this.TotalCost), "BeginningBalance-Edit", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: stockReceipt.DocumentId);
+            transLog.GetTransactionLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString("this Company ") + " Amount: " + Convert.ToString(this.TotalCost), "BeginningBalance-Edit", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: stockReceipt.DocumentId);
             this.TransactionId = transLog.TransactionId;
 
             stockReceipt.StockReceivedBy = Convert.ToInt32(this.LoggedPersonnel.PersonnelId);
@@ -1439,7 +1439,7 @@ namespace Enterprise.Controls
                 stockReceipt.ReferenceDoc = this.textEditReferenceDoc.Text;
             }
 
-            stockReceipt.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            stockReceipt.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
 
             stockReceipt.Save();
             stockReceipt.Reload();
@@ -1542,9 +1542,9 @@ namespace Enterprise.Controls
                 this.xpDataViewWarehouse1.LoadData();
                 if (this.layoutControlItemDRNo.Visibility == DevExpress.XtraLayout.Utils.LayoutVisibility.Always)
                 {
-                    if (Enterprise.Controls.Globals.DataSessions.SessionMain != null)
+                    if (McREAD.Controls.Globals.DataSessions.SessionMain != null)
                     {
-                        this.xpDataViewDR1.LoadData(branchId: Globals.DefaultBranch.BranchId, session: Enterprise.Controls.Globals.DataSessions.SessionMain);
+                        this.xpDataViewDR1.LoadData(branchId: Globals.DefaultBranch.BranchId, session: McREAD.Controls.Globals.DataSessions.SessionMain);
                     }
                     else
                         this.xpDataViewDR1.LoadData(branchId: Globals.DefaultBranch.BranchId);
@@ -1552,7 +1552,7 @@ namespace Enterprise.Controls
                 }
                 if (this.layoutControlItemPONo.Visibility == DevExpress.XtraLayout.Utils.LayoutVisibility.Always)
                 {
-                    this.xpDataViewPOHeader1.WhereClause = " POStatus <>" + Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Served).ToString();
+                    this.xpDataViewPOHeader1.WhereClause = " POStatus <>" + Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Served).ToString();
                     Application.DoEvents();
                     this.xpDataViewPOHeader1.LoadData();
                 }
@@ -1564,7 +1564,7 @@ namespace Enterprise.Controls
 
                 string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewRRHeader) + " FROM StockReceiptHeaderView ";
 
-                strSQL += " WHERE HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                strSQL += " WHERE HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId;
                 Application.DoEvents();
 
                 this.xpDataViewRRHeader.LoadData(new DevExpress.Xpo.Session().ExecuteQuery(strSQL));
@@ -1587,7 +1587,7 @@ namespace Enterprise.Controls
                     //this.documentInfoViewTableAdapter.FillByDocCode(this.enterpriseDataset.DocumentInfoView, this.DocCode);
 
                 }
-                if (Enterprise.Controls.Globals.LoggedCashier != null)
+                if (McREAD.Controls.Globals.LoggedCashier != null)
                 {
                     //cashRegister = CashRegister.GetByCashRegisterId(Enterprise.Controls.Globals.LoggedCashier.CashRegisterId);
                     //if (cashRegister.IsOpen)
@@ -1761,15 +1761,15 @@ namespace Enterprise.Controls
             if (this.POHeader.PaymentTerm > 0)
             {
                 this.dateEditDueDate.EditValue = DateTime.Now.AddDays(this.POHeader.PaymentTerm);
-                this.radiopGroupRcptMode.EditValue = Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase);
+                this.radiopGroupRcptMode.EditValue = Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase);
             }
             else
-                this.radiopGroupRcptMode.EditValue = Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase);
+                this.radiopGroupRcptMode.EditValue = Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CashPurchase);
 
             foreach (RadioGroupItem item in this.radiopGroupRcptMode.Properties.Items)
             {
-                if (Convert.ToInt32(item.Value) == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase) ||
-                        Convert.ToInt32(item.Value) == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase))
+                if (Convert.ToInt32(item.Value) == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase) ||
+                        Convert.ToInt32(item.Value) == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CashPurchase))
                 {
                     item.Enabled = true;
                 }
@@ -1777,7 +1777,7 @@ namespace Enterprise.Controls
                     item.Enabled = false;
             }
 
-            if (this.POHeader.POStatus == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served))
+            if (this.POHeader.POStatus == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served))
                 MessageBox.Show("PO already marked SERVED");
             else
 
@@ -1867,29 +1867,29 @@ namespace Enterprise.Controls
 
         public void SetStatusMessage(int actionTaken, string docType)
         {
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Served))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Served))
                 MessageBox.Show(docType + " is marked SERVED");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved))
                 MessageBox.Show(docType + " is marked APPROVED");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Pending))
                 MessageBox.Show(docType + " is marked PENDING");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Partial))
                 MessageBox.Show(docType + " is marked PARTIALLY SERVED");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Cancelled))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Cancelled))
                 MessageBox.Show(docType + " is marked CANCELLED");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Paid))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Paid))
                 MessageBox.Show(docType + " is marked PAID");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Released))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Released))
                 MessageBox.Show(docType + " is marked RELEASED");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Audited))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Audited))
                 MessageBox.Show(docType + " is marked AUDITED");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.DisApproved))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.DisApproved))
                 MessageBox.Show(docType + " is marked DISAPPROVED");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Checked))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Checked))
                 MessageBox.Show(docType + " is marked CHECKED");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Held))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Held))
                 MessageBox.Show(docType + " is marked HELD");
-            if (actionTaken == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Closed))
+            if (actionTaken == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Closed))
                 MessageBox.Show(docType + " is marked CLOSED");
 
         }
@@ -1942,35 +1942,35 @@ namespace Enterprise.Controls
             bool retVal = false;
             if (radiopGroupRcptMode.EditValue != null)
 
-                if ((int)radiopGroupRcptMode.EditValue == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                if ((int)radiopGroupRcptMode.EditValue == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                 {
                     PurchaseIsCash = false;
                     PurchaseIsCredit = true;
                     // if (Enterprise.Controls.Globals.CompanyAccountSetup.PurchasesTradeId != null )
-                    if (Enterprise.Controls.Globals.CompanyAccountSetup.AccountsPayableId > 0)
+                    if (McREAD.Controls.Globals.CompanyAccountSetup.AccountsPayableId > 0)
                         retVal = true;
                     else
                         MessageBox.Show("Cannot continue. Purchases Account Not Setup");
                 }
-                else if ((int)radiopGroupRcptMode.EditValue == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase))
+                else if ((int)radiopGroupRcptMode.EditValue == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CashPurchase))
                 {
                     PurchaseIsCash = true;
                     PurchaseIsCredit = false;
 
-                    if (Enterprise.Controls.Globals.CompanyAccountSetup.CashPurchasesId != null)
+                    if (McREAD.Controls.Globals.CompanyAccountSetup.CashPurchasesId != null)
                     {
-                        if (Enterprise.Controls.Globals.CompanyAccountSetup.CashPurchasesId > 0)
+                        if (McREAD.Controls.Globals.CompanyAccountSetup.CashPurchasesId > 0)
                             retVal = true;
                     }
                     else
                         MessageBox.Show("Cannot continue. Cash Purchases Account Not Setup");
                 }
-                else if ((int)radiopGroupRcptMode.EditValue == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.SalesReturn))
+                else if ((int)radiopGroupRcptMode.EditValue == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.SalesReturn))
                 {
                     PurchaseIsCash = false;
                     PurchaseIsCredit = false;
 
-                    if (Enterprise.Controls.Globals.CompanyAccountSetup.SalesReturnAndAllowanceId > 0)
+                    if (McREAD.Controls.Globals.CompanyAccountSetup.SalesReturnAndAllowanceId > 0)
                     {
                         retVal = true;
                     }
@@ -1978,11 +1978,11 @@ namespace Enterprise.Controls
                         MessageBox.Show("Cannot continue. Sales Return and Allowance Account Not Setup");
 
                 }
-                else if ((int)radiopGroupRcptMode.EditValue == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.StockReturn))
+                else if ((int)radiopGroupRcptMode.EditValue == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.StockReturn))
                 {
                     PurchaseIsCash = false;
                     PurchaseIsCredit = false;
-                    if (Enterprise.Controls.Globals.CompanyAccountSetup.SalesReturnAndAllowanceId > 0)
+                    if (McREAD.Controls.Globals.CompanyAccountSetup.SalesReturnAndAllowanceId > 0)
                     {
                         retVal = true;
                     }
@@ -1990,7 +1990,7 @@ namespace Enterprise.Controls
                         MessageBox.Show("Cannot continue. Sales Return and Allowance Account Not Setup");
 
                 }
-                else if ((int)radiopGroupRcptMode.EditValue == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.StockReplacement))
+                else if ((int)radiopGroupRcptMode.EditValue == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.StockReplacement))
                 {
                     PurchaseIsCash = false;
                     PurchaseIsCredit = false;
@@ -1998,8 +1998,8 @@ namespace Enterprise.Controls
                 }
                 else if ((int)radiopGroupRcptMode.EditValue == 3)
                 {
-                    if (Enterprise.Controls.Globals.CompanyAccountSetup.MerchandiseInventoryId != null)
-                        if (Enterprise.Controls.Globals.CompanyAccountSetup.MerchandiseInventoryId > 0)
+                    if (McREAD.Controls.Globals.CompanyAccountSetup.MerchandiseInventoryId != null)
+                        if (McREAD.Controls.Globals.CompanyAccountSetup.MerchandiseInventoryId > 0)
                             retVal = true;
                         else
                             MessageBox.Show("Cannot continue. Inventory Account Not Setup");
@@ -2106,11 +2106,11 @@ namespace Enterprise.Controls
                 this.textEditName.EditValue = this.Branch.BranchCode;
                 this.WarehouseID = DestinationBranch.WarehouseId;
                 this.lookUpEditWarehouse.EditValue = DestinationBranch.WarehouseId;
-                this.CheckStockReceiptStatus(Enterprise.Controls.StockInventoryMovementMode.StockTransfer, true);
-                if (this.DRHeader.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
-                    this.radiopGroupRcptMode.EditValue = Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase);
-                else if (this.DRHeader.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase))
-                    this.radiopGroupRcptMode.EditValue = Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase);
+                this.CheckStockReceiptStatus(McREAD.Controls.StockInventoryMovementMode.StockTransfer, true);
+                if (this.DRHeader.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
+                    this.radiopGroupRcptMode.EditValue = Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase);
+                else if (this.DRHeader.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CashPurchase))
+                    this.radiopGroupRcptMode.EditValue = Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CashPurchase);
 
             }
             if (DRHeader.DestinationBranchId > 0)
@@ -2203,7 +2203,7 @@ namespace Enterprise.Controls
                 }
             }
         }
-        public void CheckStockReceiptStatus(Enterprise.Controls.StockInventoryMovementMode statusMode, bool IsDisableRest = false)
+        public void CheckStockReceiptStatus(McREAD.Controls.StockInventoryMovementMode statusMode, bool IsDisableRest = false)
         {
             foreach (DevExpress.XtraEditors.Controls.RadioGroupItem item in radiopGroupRcptMode.Properties.Items)
             {
@@ -2235,7 +2235,7 @@ namespace Enterprise.Controls
 
         }
 
-        public void ChangeStockReceiptModeStatus(Enterprise.Controls.StockInventoryMovementMode statusMode, bool IsShown)
+        public void ChangeStockReceiptModeStatus(McREAD.Controls.StockInventoryMovementMode statusMode, bool IsShown)
         {
             radiopGroupRcptMode.EditValue = Convert.ToInt32(statusMode);
 
@@ -2244,7 +2244,7 @@ namespace Enterprise.Controls
 
         private void layoutControlItemDRNo_Hiding(object sender, EventArgs e)
         {
-            ChangeStockReceiptModeStatus(Enterprise.Controls.StockInventoryMovementMode.StockTransfer, false);
+            ChangeStockReceiptModeStatus(McREAD.Controls.StockInventoryMovementMode.StockTransfer, false);
         }
 
         private void layoutControlItemDRNo_Showing(object sender, EventArgs e)
@@ -2467,7 +2467,7 @@ namespace Enterprise.Controls
 
                 foreach (RadioGroupItem item in this.radiopGroupRcptMode.Properties.Items)
                 {
-                    if (Convert.ToInt32(item.Value) == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.SalesReturn))
+                    if (Convert.ToInt32(item.Value) == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.SalesReturn))
                     //Convert.ToInt32(item.Value) == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase))
                     {
                         item.Enabled = true;
@@ -2942,7 +2942,7 @@ namespace Enterprise.Controls
                                     //if liquidation not cancelled
                                     if (!liquidationJV.IsCancelled)
                                         //cancel the liquidation for reason that PO was replaced by a new one
-                                        Enterprise.Controls.xfrmVoucher.CancelVoucher(liquidationJV, $"Liquidation voucher was cancelled reason: PO# {old_poLog.DocNo} was replaced by {poDocInfo.DocNo}"); //cancel the liquidation JV
+                                        McREAD.Controls.xfrmVoucher.CancelVoucher(liquidationJV, $"Liquidation voucher was cancelled reason: PO# {old_poLog.DocNo} was replaced by {poDocInfo.DocNo}"); //cancel the liquidation JV
 
                                     jvLiquidation.IsCancelled = true;
                                     jvLiquidation.Save();
@@ -3081,7 +3081,7 @@ namespace Enterprise.Controls
                                 //if prepayment voucher is cancelled, cancel the liquidation
                                 if (prePaymentVoucher.IsCancelled)
                                 {
-                                    Enterprise.Controls.xfrmVoucher.CancelVoucher(jvHeader, $"Prepayment voucher {prePaymentVoucher.DocNo} was cancelled");
+                                    McREAD.Controls.xfrmVoucher.CancelVoucher(jvHeader, $"Prepayment voucher {prePaymentVoucher.DocNo} was cancelled");
                                     jvHeader.Reload();
                                 }
                                 //if not cancelled, get the total liquidation amount 
@@ -3239,7 +3239,7 @@ namespace Enterprise.Controls
                         if (!prePaymentVoucher.IsCancelled)
                         {
                             //cancel the prepayment voucher
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(prePaymentVoucher, "Prepayment voucher was cancelled reason: not processed");
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(prePaymentVoucher, "Prepayment voucher was cancelled reason: not processed");
                             prePaymentVoucher.Reload();
                             IsPrepaymentVoucherCancelled = true;
                         }
@@ -3365,7 +3365,7 @@ namespace Enterprise.Controls
                     }
                     else
                     {
-                        Enterprise.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation voucher exceeded Prepayment amount");
+                        McREAD.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation voucher exceeded Prepayment amount");
                         IsProceedLiquidation = false;
                     }
 
@@ -3388,12 +3388,12 @@ namespace Enterprise.Controls
                     {
                         if (!vHeader.IsCancelled)
                         {
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation JV was cancelled because the prepayment voucher was cancelled");
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation JV was cancelled because the prepayment voucher was cancelled");
                             vHeader.Reload();
                         }
                         if (!IsProceedLiquidation && !vHeader.IsCancelled)
                         {
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation JV was cancelled because the prepayment amount was exceeded");
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation JV was cancelled because the prepayment amount was exceeded");
                             vHeader.Reload();
                         }
                     }
@@ -3513,7 +3513,7 @@ namespace Enterprise.Controls
                     {
                         if (!vHeader.IsCancelled)
                         {
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(vHeader, "Prepayment voucher was cancelled");
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(vHeader, "Prepayment voucher was cancelled");
                             vHeader.Reload();
                             IsPrepaymentVoucherCancelled = true;
                         }
@@ -3528,7 +3528,7 @@ namespace Enterprise.Controls
 
                         cVoucher voucherHeader = new cVoucher();
                       
-                        voucherHeader.DocCode = Enterprise.Controls.DocumentTypeCodes.GeneralJournalDocumentCode;
+                        voucherHeader.DocCode = McREAD.Controls.DocumentTypeCodes.GeneralJournalDocumentCode;
 
                         voucherHeader.TransactionDate = stockReceipt.TransactionDate;
                         voucherHeader.ProviderId = stockReceipt.ProviderId;
@@ -3577,7 +3577,7 @@ namespace Enterprise.Controls
                         voucherDetailDebit.Debit = netAmountToBeLiquidated;
                         voucherDetailDebit.Credit = 0;
                         voucherDetailDebit.AccountId = accSetup.PurchasesTradeId;
-                        voucherDetailDebit.SetJournalEntity(accountId: voucherDetailDebit.AccountId, branchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                        voucherDetailDebit.SetJournalEntity(accountId: voucherDetailDebit.AccountId, branchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                         voucherDetails.Add(voucherDetailDebit);
 
                         if (Convert.ToDecimal(currentLiquidation != null ? currentLiquidation.VAT_InputAmount : VAT_InputAmountToBeLiquidated) > 0)
@@ -3689,10 +3689,10 @@ namespace Enterprise.Controls
 
             AccountsReceivableConfig ARConfig = null;
 
-            if (Enterprise.Controls.Globals.DefaultAccountsReceivableTradeConfigId != null)
-                ARConfig = AccountsReceivableConfig.GetByAccountsReceivableConfigId(Convert.ToInt32(Enterprise.Controls.Globals.DefaultAccountsReceivableTradeConfigId));
+            if (McREAD.Controls.Globals.DefaultAccountsReceivableTradeConfigId != null)
+                ARConfig = AccountsReceivableConfig.GetByAccountsReceivableConfigId(Convert.ToInt32(McREAD.Controls.Globals.DefaultAccountsReceivableTradeConfigId));
             else
-                ARConfig = AccountsReceivableConfig.GetByCreditAccountId((int)Enterprise.Controls.Globals.CompanyAccountSetup.SalesOfStockId);
+                ARConfig = AccountsReceivableConfig.GetByCreditAccountId((int)McREAD.Controls.Globals.CompanyAccountSetup.SalesOfStockId);
 
             if (IsEditRR)
             {
@@ -3976,7 +3976,7 @@ namespace Enterprise.Controls
                     }
                     else
                     {
-                        Enterprise.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation voucher exceeded Prepayment amount");
+                        McREAD.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation voucher exceeded Prepayment amount");
                         IsProceedAdjustment = false;
                     }
 
@@ -3997,12 +3997,12 @@ namespace Enterprise.Controls
                     {
                         if (!vHeader.IsCancelled)
                         {
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation JV was cancelled because the prepayment voucher was cancelled");
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation JV was cancelled because the prepayment voucher was cancelled");
                             vHeader.Reload();
                         }
                         if (!IsProceedAdjustment && !vHeader.IsCancelled)
                         {
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation JV was cancelled because the prepayment amount was exceeded");
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(vHeader, "Liquidation JV was cancelled because the prepayment amount was exceeded");
                             vHeader.Reload();
                         }
                     }
@@ -4107,7 +4107,7 @@ namespace Enterprise.Controls
                     {
                         if (!vHeader.IsCancelled)
                         {
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(vHeader, "Prepayment voucher was cancelled");
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(vHeader, "Prepayment voucher was cancelled");
                             vHeader.Reload();
                             IsSalesVoucherCancelled = true;
                         }
@@ -4121,7 +4121,7 @@ namespace Enterprise.Controls
                         docLog = new DocumentLog(session);
                         voucherHeader = new VoucherHeader(session);
 
-                        voucherHeader.DocumentId = docLog.GetNextDocNo(Enterprise.Controls.DocumentTypeCodes.CreditMemoDocumentCode, Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), salesReturn.TransactionDate, Convert.ToInt32(hostBranchId), session);
+                        voucherHeader.DocumentId = docLog.GetNextDocNo(McREAD.Controls.DocumentTypeCodes.CreditMemoDocumentCode, Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), salesReturn.TransactionDate, Convert.ToInt32(hostBranchId), session);
 
                         voucherHeader.VoucherNumber = docLog.BranchDocNo;
                         voucherHeader.TransactionId = this.TransactionId;
@@ -4359,7 +4359,7 @@ namespace Enterprise.Controls
         {
             CompanyAccountingSetup accSetup = CompanyAccountingSetup.GetByBranchId(hostBranchId);
 
-            Enterprise.Controls.APParameter app = new Enterprise.Controls.APParameter();
+            McREAD.Controls.APParameter app = new McREAD.Controls.APParameter();
             app.HostBranchId = hostBranchId;
             app.APAccountId = accSetup.PurchasesTradeId;
             app.APConfig = AccountsPayableConfig.GetByDebitAccountId(Convert.ToInt32(app.APAccountId), session: session);
@@ -4407,7 +4407,7 @@ namespace Enterprise.Controls
                                             //VoucherHead.DisApprove(this.Tag as Personnel);
                                             DocumentInfoView voucherDocInfo = DocumentInfoView.GetByDocumentId(vHead.DocumentId, session);
                                             vHead.Particulars = "*** CANCELLED: Reason: supplier was changed to " + this.SourceEntityName + "..." + vHead.Particulars;
-                                            vHead.CancelEntry(Enterprise.Controls.Globals.LoggedPersonnel);
+                                            vHead.CancelEntry(McREAD.Controls.Globals.LoggedPersonnel);
                                             Globals.UpdateSubsidiaryLedgers(vHead.VoucherId);
 
 
@@ -4416,7 +4416,7 @@ namespace Enterprise.Controls
                                             //vHead.Save();
 
                                             TransactionLog transLog = new TransactionLog();
-                                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(vHead.VoucherNumber)) + "  " + Convert.ToString(vHead.Name), "Cancelled " + voucherDocInfo.DocNo, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: vHead.DocumentId);
+                                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(vHead.VoucherNumber)) + "  " + Convert.ToString(vHead.Name), "Cancelled " + voucherDocInfo.DocNo, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: vHead.DocumentId);
 
                                             //check if voucher cancelled is prepayment
                                             var po = PurchaseOrder.GetByPrepaymentCheckVoucherDocumentId(vHead.DocumentId, session);
@@ -4428,7 +4428,7 @@ namespace Enterprise.Controls
                                                 po.CheckVoucherDocumentId = null;
                                                 po.UpdateCheckVoucherDocumentIds(voucherDocInfo.DocumentId, isRemove: true);
                                                 po.Save();
-                                                transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, "Remove prepayment CV from " + Convert.ToString(poDocInfo.DocNo) + "  Re:" + Convert.ToString(voucherDocInfo.DocNo), "Cancelled " + voucherDocInfo.DocNo, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: po.DocumentId);
+                                                transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, "Remove prepayment CV from " + Convert.ToString(poDocInfo.DocNo) + "  Re:" + Convert.ToString(voucherDocInfo.DocNo), "Cancelled " + voucherDocInfo.DocNo, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: po.DocumentId);
                                             }
                                             // retval = true;
                                             //   Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
@@ -4456,7 +4456,7 @@ namespace Enterprise.Controls
                                             //VoucherHead.DisApprove(this.Tag as Personnel);
                                             DocumentInfoView voucherDocInfo = DocumentInfoView.GetByDocumentId(vHead.DocumentId, session);
                                             vHead.Particulars = "*** CANCELLED: Reason: wrong host branch or cost center " + this.SourceEntityName + "..." + vHead.Particulars;
-                                            vHead.CancelEntry(Enterprise.Controls.Globals.LoggedPersonnel);
+                                            vHead.CancelEntry(McREAD.Controls.Globals.LoggedPersonnel);
                                             Globals.UpdateSubsidiaryLedgers(vHead.VoucherId);
 
                                         }
@@ -4564,7 +4564,7 @@ namespace Enterprise.Controls
             app.TotalAmount = Convert.ToDouble(netCost) + Convert.ToDouble(app.VATInputAmount);
             app.DueDate = this.DueDate;
             app.TransactionDate = stockReceipt.TransactionDate;
-            app.SessionUser = Enterprise.Controls.Globals.LoggedPersonnel;
+            app.SessionUser = McREAD.Controls.Globals.LoggedPersonnel;
             app.RRTransactionId = this.TransactionId;
 
             if (liquidationTransactionAccount != null)
@@ -4572,7 +4572,7 @@ namespace Enterprise.Controls
 
             //  app.APTradeConfig = app.APTradeConfig.GetByDebitAccountId(Convert.ToInt32(app.APAccountId));
 
-            Enterprise.Controls.xctlAPEntry apt = new Enterprise.Controls.xctlAPEntry();
+            McREAD.Controls.xctlAPEntry apt = new McREAD.Controls.xctlAPEntry();
 
             int? liquidationVoucherId = null;
 
@@ -4603,7 +4603,7 @@ namespace Enterprise.Controls
             //AP_VoucherId = null;
             CompanyAccountingSetup accSetup = CompanyAccountingSetup.GetByBranchId(hostBranchId);
 
-            Enterprise.Controls.APParameter app = new Enterprise.Controls.APParameter();
+            McREAD.Controls.APParameter app = new McREAD.Controls.APParameter();
             app.HostBranchId = hostBranchId;
             app.APAccountId = accSetup.PurchasesTradeId;
 
@@ -4678,12 +4678,12 @@ namespace Enterprise.Controls
             app.TotalAmount = Convert.ToDouble(netCost) - Convert.ToDouble(app.VATInputAmount);
             app.DueDate = this.DueDate;
             app.TransactionDate = stockReceipt.TransactionDate;
-            app.SessionUser = Enterprise.Controls.Globals.LoggedPersonnel;
+            app.SessionUser = McREAD.Controls.Globals.LoggedPersonnel;
             app.APConfig = AccountsPayableConfig.GetByDebitAccountId(Convert.ToInt32(app.APAccountId), session: session);
             app.RRTransactionId = this.TransactionId;
             //  app.APTradeConfig = app.APTradeConfig.GetByDebitAccountId(Convert.ToInt32(app.APAccountId));
 
-            Enterprise.Controls.xctlAPEntry apt = new Enterprise.Controls.xctlAPEntry();
+            McREAD.Controls.xctlAPEntry apt = new McREAD.Controls.xctlAPEntry();
             int? liquidationVoucherId = null;
             VoucherHeader apvHeader = apt.SaveAPTradeEntry(liquidationVoucherId: out liquidationVoucherId, app: app, IsEdit: app.DocumentId == null ? false : true);
             apt = null;
@@ -4703,11 +4703,11 @@ namespace Enterprise.Controls
 
         private void xctlRRHeader_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.layoutControl.SetLayoutControlDefaultOptions();
                 this.checkEditByPassCashRegister.Checked = true;
-                this.lookUpEditProvider.Properties.DataSource = Enterprise.Controls.Globals.ProviderLookUp;
+                this.lookUpEditProvider.Properties.DataSource = McREAD.Controls.Globals.ProviderLookUp;
             }
         }
 
@@ -4773,7 +4773,7 @@ namespace Enterprise.Controls
 
                 foreach (RadioGroupItem item in this.radiopGroupRcptMode.Properties.Items)
                 {
-                    if (Convert.ToInt32(item.Value) == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.SalesReturn))
+                    if (Convert.ToInt32(item.Value) == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.SalesReturn))
                     //Convert.ToInt32(item.Value) == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase))
                     {
                         item.Enabled = true;
@@ -4823,7 +4823,7 @@ namespace Enterprise.Controls
             //FormHelper.RestoreChildControlSettings(this);
             RegistryTools.LoadChildSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
             //this.layoutControl1.ParentFormName = rootLayoutControlName;
-            this.layoutControl.RestoreLayout(rootLayoutControlName + "_" + this.Name.ToString(), settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            this.layoutControl.RestoreLayout(rootLayoutControlName + "_" + this.Name.ToString(), settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
            // this.layoutControlItemReferenceDoc.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
             this.xctlEntityType1.RestoreLayout(rootLayoutControlName, IsRestoreFromCommon: IsRestoreFromCommon);
         }
@@ -4879,7 +4879,7 @@ namespace Enterprise.Controls
             }
         }
         */
-        public List<Enterprise.Controls.Liquidation.LiquidationRecord> ProcessNewReceivingReport(List<StockReceivingCostingInfo> rrLineItems)
+        public List<McREAD.Controls.Liquidation.LiquidationRecord> ProcessNewReceivingReport(List<StockReceivingCostingInfo> rrLineItems)
         {
             Session session = null;
 
@@ -4890,7 +4890,7 @@ namespace Enterprise.Controls
                 
 
                 // Get accounting setup
-                var accSetup = Enterprise.Controls.Globals.CompanyAccountSetup; //.CompanyAccountingSetup.GetByBranchId((int)stockReceipt.BranchId);
+                var accSetup = McREAD.Controls.Globals.CompanyAccountSetup; //.CompanyAccountingSetup.GetByBranchId((int)stockReceipt.BranchId);
 
                 // Get RR line items using helper
                 //var rrLineItems = StockReceiptHelper.GetRRLineItems(
@@ -4900,7 +4900,7 @@ namespace Enterprise.Controls
                 // Create liquidation service
                 var liquidationService = new Liquidation.PrepaymentLiquidationService0(session, accSetup);
 
-                List<Enterprise.Controls.Liquidation.PrepaymentState> prepayments = new List<Liquidation.PrepaymentState>();
+                List<McREAD.Controls.Liquidation.PrepaymentState> prepayments = new List<Liquidation.PrepaymentState>();
                 List<Liquidation.LiquidationState> liquidations = new List<Liquidation.LiquidationState>();
                 List<Liquidation.LiquidationRecord> liquidationRecords = new List<Liquidation.LiquidationRecord>();
                 VoucherHeader prePaymentVoucher = null;
@@ -4989,7 +4989,7 @@ namespace Enterprise.Controls
 
                 foreach (VoucherLiquidationRecord voucherLiqRecord in voucherLiquidationRecords)
                 {
-                    IVoucherContext voucherContext = Enterprise.Controls.Liquidation.LiquidationVoucherContextFactory.Create(voucherLiqRecord);
+                    IVoucherContext voucherContext = McREAD.Controls.Liquidation.LiquidationVoucherContextFactory.Create(voucherLiqRecord);
                     voucherContexts.Add(voucherContext);
                 }
 

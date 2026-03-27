@@ -10,16 +10,16 @@ using System.Windows.Forms;
 using DevExpress.Xpo;
 using McREAD.Utilities;
 using DevExpress.XtraGrid.Views.Base;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.LookAndFeel;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraCharts.Design;
 //using DevExpress.XtraCharts.Designer;
 using McREAD.Utilities.Database;
 using DevExpress.XtraPivotGrid;
 using DevExpress.XtraBars;
 using DevExpress.Xpo.DB;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 using ChartDesigner = DevExpress.XtraCharts.Designer.ChartDesigner;
 using DevExpress.XtraGrid.Design;
 using DevExpress.Web.Internal.XmlProcessor;
@@ -31,9 +31,9 @@ using DevExpress.XtraReports.UI;
 using DevExpress.XtraCharts;
 using System.Runtime.InteropServices.WindowsRuntime;
 
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
-    public partial class xfrmDataBrowser : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xfrmDataBrowser : McREAD.Controls.Forms.xfrmBaseForm
     {
 
         public string FormName
@@ -88,7 +88,7 @@ namespace Enterprise.Controls.Forms
             this.IsLoadDataOnOpen = Convert.ToBoolean(viewInfo[3]);
 
             this.barEditItemTitle.EditValue = this.ReportHeader;
-            var skin = Enterprise.Controls.Helpers.FormHelper.GetSkin(this.FormName);
+            var skin = McREAD.Controls.Helpers.FormHelper.GetSkin(this.FormName);
             if (skin != null)
             {
                 this.SkinName = Convert.ToString(skin);
@@ -197,19 +197,19 @@ namespace Enterprise.Controls.Forms
 
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
             ReturnValue =  this.mcGridView1.RestoreLayout(parentName: ReportName, IsRestoreFromCommon: IsRestoreFromCommmon, RootFolder: folderPath, FilePath: filePath);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(ReportName, ref this.splitContainerControlRoot, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(ReportName, ref this.splitContainerControlPivot, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(ReportName, ref this.splitContainerControlRoot, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(ReportName, ref this.splitContainerControlPivot, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
-            this.pivotGridControl1.RestoreLayoutFromXML(ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            this.vGridControl1.RestoreLayoutFromXML(ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            this.chartControl1.RestoreLayoutFromXML(ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.pivotGridControl1.RestoreLayoutFromXML(ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            this.vGridControl1.RestoreLayoutFromXML(ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            this.chartControl1.RestoreLayoutFromXML(ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
            
             return ReturnValue;
         }
 
         public void SaveChartLayout()
         {
-            this.chartControl1.SaveLayoutToXML(this.Name.ToString() + this.xpDataViewData.ViewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.chartControl1.SaveLayoutToXML(this.Name.ToString() + this.xpDataViewData.ViewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -220,7 +220,7 @@ namespace Enterprise.Controls.Forms
 
         public void LoadChartLayout()
         {
-            this.chartControl1.RestoreLayoutFromXML(this.Name.ToString() + this.xpDataViewData.ViewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.chartControl1.RestoreLayoutFromXML(this.Name.ToString() + this.xpDataViewData.ViewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
            
         }
         public void SaveLayout(string viewName, bool IsSaveToCommon = false, string folderPath = "")
@@ -241,17 +241,17 @@ namespace Enterprise.Controls.Forms
 
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
             this.mcGridView1.SaveLayout(IsSaveToCommon: IsSaveToCommon, name: viewName, folderPath: folderPath);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(viewName, this.splitContainerControlRoot, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(viewName, this.splitContainerControlPivot, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(viewName, this.splitContainerControlRoot, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(viewName, this.splitContainerControlPivot, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             this.pivotGridControl1.OptionsView.ShowFilterHeaders = false;
             this.pivotGridControl1.OptionsView.ShowDataHeaders = false;
             this.pivotGridControl1.OptionsView.ShowColumnHeaders = false;
             this.pivotGridControl1.OptionsView.ShowRowHeaders = true;
             
-            this.pivotGridControl1.SaveLayoutToXML(viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            this.vGridControl1.SaveLayoutToXML(viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.pivotGridControl1.SaveLayoutToXML(viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            this.vGridControl1.SaveLayoutToXML(viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
-            this.chartControl1.SaveLayoutToXML(viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.chartControl1.SaveLayoutToXML(viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
           
         }
 
@@ -275,7 +275,7 @@ namespace Enterprise.Controls.Forms
 
         private void iSaveChartLayout_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            this.chartControl1.SaveLayoutToXML(this.xpDataViewData.ViewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.chartControl1.SaveLayoutToXML(this.xpDataViewData.ViewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         private void iLoadChartControl_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -419,7 +419,7 @@ namespace Enterprise.Controls.Forms
 
         private void xfrmDataBrowser_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 if (biStartingDate.EditValue == null)
                     biStartingDate.EditValue = Convert.ToDateTime("01/01/" + DateTime.Now.Year.ToString().Trim());
@@ -496,7 +496,7 @@ namespace Enterprise.Controls.Forms
                 if (IsLoadProperties)
                 {
                     this.xpDataViewData.Properties.Clear();
-                    this.xpDataViewData.PopulateXPDataViewProperties(McREAD.Utilities.Database.CFunctions.GetViewSchema(ViewName, sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+                    this.xpDataViewData.PopulateXPDataViewProperties(McREAD.Utilities.Database.CFunctions.GetViewSchema(ViewName, sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
                 }
 
                 //this.xpDataViewData.Properties.Clear();
@@ -568,7 +568,7 @@ namespace Enterprise.Controls.Forms
 
         private void pivotGridControl1_CustomFieldValueCells(object sender, PivotCustomFieldValueCellsEventArgs e)
         {
-            Enterprise.Controls.Helpers.GridHelper.HideEmptyValues(true, e);
+            McREAD.Controls.Helpers.GridHelper.HideEmptyValues(true, e);
 
         }
 

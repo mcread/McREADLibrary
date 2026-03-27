@@ -8,7 +8,7 @@ using DevExpress.Xpo.DB;
 using System.Windows.Forms;
 
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class PurchaseOrder : IEntityReadOnly
     {
@@ -142,7 +142,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
        
         public bool Approve(Personnel approvingPersonnel, DateTime approvalDate, bool IsDoNotChangeTransactionDate = false, DocumentType docType = null)
         {
-            int actionTakenId = Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+            int actionTakenId = Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
             if (docType == null)
             {
                 var docLog = DocumentLog.GetByDocumentId(this.DocumentId);
@@ -151,7 +151,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             }
 
             DocumentLog doc = DocumentLog.GetByDocumentId(this.DocumentId);
-            var docTakenLog = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, session: this.Session);
+            var docTakenLog = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, session: this.Session);
             if ( docTakenLog == null)
             {
                 if (docType.NumberOfApprovingPersonnel == 1 || docType.NumberOfApprovingPersonnel == 0)
@@ -192,17 +192,17 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                     }
                 }
 
-                Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, approvalDate);
+                McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, approvalDate);
 
                 int numberOfApprovers = docType.NumberOfApprovingPersonnel;
-                int numberOfApproved = DocumentActionLog.CountNumberOfActionTakenByDocumentIdAndActionTaken((int)this.DocumentId, (byte)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                int numberOfApproved = DocumentActionLog.CountNumberOfActionTakenByDocumentIdAndActionTaken((int)this.DocumentId, (byte)McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
 
-                this.IsApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(this.DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
+                this.IsApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(this.DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
                 
                 if (!this.IsApproved)
                 {
                     if (numberOfApproved < numberOfApprovers && numberOfApprovers > 0 && numberOfApproved > 0)
-                        this.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.PartiallyApproved);
+                        this.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.PartiallyApproved);
 
                 }
 
@@ -219,7 +219,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
 
 
                 if (this.IsApproved)
-                    this.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                    this.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
                 this.Save();
                 this.Reload();
 
@@ -263,13 +263,13 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             int totalItemServed = Convert.ToInt32(session.ExecuteScalar(strSQLServed));
 
             if (totalItemCount == totalItemServed)
-                this.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                this.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
             else
             {
                 if (totalItemCountPartiallyServed > 0|| ( totalItemServed > 0 && totalItemServed <  totalItemCount ))
-                    this.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                    this.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
                 else
-                    this.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+                    this.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
             }
             this.Save();
             this.Reload();
@@ -293,13 +293,13 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             int totalItemServed = Convert.ToInt32(session.ExecuteScalar(strSQLServed));
 
             if (totalItemCount == totalItemServed)
-                this.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                this.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
             else
             {
                 if (totalItemCountPartiallyServed > 0 || totalItemServed < totalItemCount)
-                    this.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                    this.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
                 else
-                    this.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+                    this.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
             }
             this.Save();
             this.Reload();

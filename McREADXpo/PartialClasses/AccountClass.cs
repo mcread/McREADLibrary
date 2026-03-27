@@ -1,7 +1,7 @@
 using System;
 using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
 
     public partial class AccountClass

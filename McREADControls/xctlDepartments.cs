@@ -8,15 +8,15 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo.DB;
 using DevExpress.XtraGrid.Views.Grid;
 using McREAD.Utilities;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlDepartments :Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlDepartments :McREAD.Controls.DerivedClasses.McControl
     {      
         //private Enterprise.Controls.ServiceReferenceDepartment.DepartmentsRequest officesRequest;
         //private Enterprise.Controls.ServiceReferenceDepartment.DepartmentsResponse officesResponse;
@@ -83,7 +83,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataView1) + " FROM EmployeeView
             }
         }
 
-        public Enterprise.Types.GeneratedTypes.XPO.Department DepartmentSelected
+        public McREAD.Types.GeneratedTypes.XPO.Department DepartmentSelected
         {
             get;
             set;
@@ -241,7 +241,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataView1) + " FROM EmployeeView
 
         private void xctlGridDepartments_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.gridControl1.SetDefaultOptions(this, this.gridView1);
                 FillDepartmentNames();

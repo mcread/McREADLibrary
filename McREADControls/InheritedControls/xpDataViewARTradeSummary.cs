@@ -4,12 +4,12 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using McREAD.Utilities.Database.MsSql;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     [ToolboxItem(true)]
     public class xpDataViewARTradeSummary : DevExpress.Xpo.XPDataView
@@ -137,20 +137,20 @@ namespace Enterprise.Controls.InheritedControls
         public void PopulateProperties()
         {
 
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
 
                 this.Properties.Clear();
 
                 // this.PopulateProperties(new Session().GetClassInfo(typeof(CashRegisterTransactionDetail)));
-                McREAD.Utilities.Database.CFunctions.PopulateProperties(this, McREAD.Utilities.Database.CFunctions.GetViewSchema("ARTradeSummaryByCustomerMonthYear", sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+                McREAD.Utilities.Database.CFunctions.PopulateProperties(this, McREAD.Utilities.Database.CFunctions.GetViewSchema("ARTradeSummaryByCustomerMonthYear", sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
                 LoadData();
             }
         }
 
         public void LoadData()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 string strSQL = "SELECT " +
 McREAD.Utilities.MoreFunctions.GetFields(this) + " FROM ARTradeSummaryByCustomerMonthYear";

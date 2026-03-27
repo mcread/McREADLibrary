@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public static class POS_Functions
     {

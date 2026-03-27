@@ -4,7 +4,7 @@ using System.Collections;
 using System.ComponentModel;
 using DevExpress.XtraReports.UI;
 
-namespace Enterprise.Controls.Reports
+namespace McREAD.Controls.Reports
 {
     public partial class xrptVoucher0 : DevExpress.XtraReports.UI.XtraReport
     {

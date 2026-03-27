@@ -2,14 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xfrmAR_Invoices : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xfrmAR_Invoices : McREAD.Controls.Forms.xfrmBaseForm
     {
 
 

@@ -9,15 +9,15 @@ using System.Windows.Forms;
 using DevExpress.LookAndFeel;
 using DevExpress.Xpo;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
+using McREAD.Types.GeneratedTypes.XPO;
 
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xfrmItemTrackingSearch : McREAD.Utilities.xfrmBaseForm
     {
-        public Enterprise.Types.GeneratedTypes.XPO.ItemTracking ItemTracked
+        public McREAD.Types.GeneratedTypes.XPO.ItemTracking ItemTracked
         {
             get;
             set;
@@ -71,7 +71,7 @@ namespace Enterprise.Controls.Dialogs
 
             this.iOK.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
             this.iRefresh.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)) || Enterprise.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Inventory)) || Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)) || McREAD.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Inventory)) || McREAD.Controls.Globals.IsConfigure)
             {
                 this.iEdit.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
             }
@@ -80,8 +80,8 @@ namespace Enterprise.Controls.Dialogs
             this.RestoreLayout();
             // Company company = new Company();
             // company = company.Load(Convert.ToInt32(global::Enterprise.UI.Properties.Settings.Default.DefaultCompanyId));
-            this.CompanyBusinessName = Enterprise.Controls.Globals.DefaultCompany.CompanyName;
-            this.CompanyAddress = Enterprise.Controls.Globals.DefaultCompany.CompanyAddress;
+            this.CompanyBusinessName = McREAD.Controls.Globals.DefaultCompany.CompanyName;
+            this.CompanyAddress = McREAD.Controls.Globals.DefaultCompany.CompanyAddress;
             //company = null;
             this.SubHeading = "As of " + DateTime.Now.Date.ToShortDateString();
 
@@ -95,7 +95,7 @@ namespace Enterprise.Controls.Dialogs
 
             this.iOK.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
             this.iRefresh.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)) || Enterprise.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Inventory)) || Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)) || McREAD.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Inventory)) || McREAD.Controls.Globals.IsConfigure)
             {
                 this.iEdit.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
             }
@@ -104,8 +104,8 @@ namespace Enterprise.Controls.Dialogs
             this.RestoreLayout();
             // Company company = new Company();
             // company = company.Load(Convert.ToInt32(global::Enterprise.UI.Properties.Settings.Default.DefaultCompanyId));
-            this.CompanyBusinessName = Enterprise.Controls.Globals.DefaultCompany.CompanyName;
-            this.CompanyAddress = Enterprise.Controls.Globals.DefaultCompany.CompanyAddress;
+            this.CompanyBusinessName = McREAD.Controls.Globals.DefaultCompany.CompanyName;
+            this.CompanyAddress = McREAD.Controls.Globals.DefaultCompany.CompanyAddress;
             //company = null;
             this.SubHeading = "As of " + DateTime.Now.Date.ToShortDateString();
             this.barEditItemTargetSerialNumber.EditValue = serialNumber;
@@ -124,8 +124,8 @@ namespace Enterprise.Controls.Dialogs
             this.RestoreLayout();
             // Company company = new Company();
             // company = company.Load(Convert.ToInt32(global::Enterprise.UI.Properties.Settings.Default.DefaultCompanyId));
-            this.CompanyBusinessName = Enterprise.Controls.Globals.DefaultCompany.CompanyName;
-            this.CompanyAddress = Enterprise.Controls.Globals.DefaultCompany.CompanyAddress;
+            this.CompanyBusinessName = McREAD.Controls.Globals.DefaultCompany.CompanyName;
+            this.CompanyAddress = McREAD.Controls.Globals.DefaultCompany.CompanyAddress;
             //company = null;
             this.SubHeading = "As of " + DateTime.Now.Date.ToShortDateString();
 
@@ -229,7 +229,7 @@ namespace Enterprise.Controls.Dialogs
         }
         public void LoadItemTrackingStatus()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataView1) + " FROM ItemTrackingStatusView ";
                 if (WhereClause != string.Empty)
@@ -294,13 +294,13 @@ namespace Enterprise.Controls.Dialogs
         public void SaveLayout()
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         public void RestoreLayout()
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -373,7 +373,7 @@ namespace Enterprise.Controls.Dialogs
             DataViewRecord drv = this.mcGridView1.GetFocusedRow() as DataViewRecord;
             if (drv != null)
             {
-                Enterprise.Controls.Dialogs.xfrmItemTrackingLedger xfrm = new xfrmItemTrackingLedger();
+                McREAD.Controls.Dialogs.xfrmItemTrackingLedger xfrm = new xfrmItemTrackingLedger();
                 xfrm.SerialNumbers = Convert.ToString(drv["SerialNumber"]);
                 //xfrm.ItemTracked = this.ItemTracked;
                 xfrm.Provider = Provider.GetByProviderId(Convert.ToInt32(drv["ProviderId"]));
@@ -420,8 +420,8 @@ namespace Enterprise.Controls.Dialogs
                 if (serialNumber != string.Empty)
                 {
                     var transLog = new TransactionLog(item.Session);
-                    transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: "Change serial number of stock: " + item.ItemDescription.Trim() + " /w (ItemTracking#" + item.ItemTrackingId.ToString() + ") from " + item.SerialNumber + " to " + serialNumber,
-                    action: "Change Serial Number", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+                    transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: "Change serial number of stock: " + item.ItemDescription.Trim() + " /w (ItemTracking#" + item.ItemTrackingId.ToString() + ") from " + item.SerialNumber + " to " + serialNumber,
+                    action: "Change Serial Number", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
                     item.SerialNumber = serialNumber.Trim();
                     item.Save();
                     item.Reload();
@@ -445,8 +445,8 @@ namespace Enterprise.Controls.Dialogs
 
         private void xfrmItemTrackingSearch_Load(object sender, EventArgs e)
         {
-            this.repositoryItemCheckedComboBoxEditItemTrackingStatus.DataSource = Enterprise.Controls.Globals.ItemTrackingStatusLookup;
-            this.repositoryItemCheckedComboBoxEditBranchSelection.DataSource = Enterprise.Controls.Globals.BranchLookUp;
+            this.repositoryItemCheckedComboBoxEditItemTrackingStatus.DataSource = McREAD.Controls.Globals.ItemTrackingStatusLookup;
+            this.repositoryItemCheckedComboBoxEditBranchSelection.DataSource = McREAD.Controls.Globals.BranchLookUp;
         }
 
         private void xfrmItemTrackingSearch_OnRefreshDataActivatedEvent(object sender, EventArgs e)
@@ -499,7 +499,7 @@ namespace Enterprise.Controls.Dialogs
             if (this.barEditItemBranchSelection.EditValue != null)
                 this.WhereClause += (this.WhereClause == null ? "" : " AND ") + " HostBranchId IN (" + this.barEditItemBranchSelection.EditValue.ToString() + ")";
             else
-                this.WhereClause += (this.WhereClause == null ? "" : " AND ") + " HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId.ToString();
+                this.WhereClause += (this.WhereClause == null ? "" : " AND ") + " HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId.ToString();
 
 
 

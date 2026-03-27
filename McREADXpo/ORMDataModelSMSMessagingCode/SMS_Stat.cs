@@ -5,7 +5,7 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-namespace Enterprise.Types.Generated.XPO.SMSMessaging
+namespace McREAD.Types.Generated.XPO.SMSMessaging
 {
 
     public partial class SMS_Stat

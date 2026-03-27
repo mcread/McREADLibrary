@@ -1,4 +1,4 @@
-﻿namespace Enterprise.UI.Reports
+﻿namespace McREAD.UI.Reports
 {
     partial class xrptBarcodeByStockReceiptDetailId
     {
@@ -35,8 +35,8 @@
             this.xrBarCode1 = new DevExpress.XtraReports.UI.XRBarCode();
             this.TopMargin = new DevExpress.XtraReports.UI.TopMarginBand();
             this.BottomMargin = new DevExpress.XtraReports.UI.BottomMarginBand();
-            this.inventoryDataset1 = new  Enterprise.Reports.InventoryDataset();
-            this.documentInfoViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.inventoryDataset1 = new  McREAD.Reports.InventoryDataset();
+            this.documentInfoViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.inventoryDataset1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
@@ -152,7 +152,7 @@
         private DevExpress.XtraReports.UI.BottomMarginBand BottomMargin;
         public DevExpress.XtraReports.UI.XRBarCode xrBarCode1;
         private DevExpress.XtraReports.UI.XRLabel xrLabelDescription;
-        private Enterprise.Reports.InventoryDataset inventoryDataset1;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
+        private McREAD.Reports.InventoryDataset inventoryDataset1;
+        private McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
     }
 }

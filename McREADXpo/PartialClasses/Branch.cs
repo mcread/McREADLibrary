@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     partial class Branch
     {

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.InheritedControls
+﻿namespace McREAD.Controls.InheritedControls
 {
     partial class xpDataViewAPConfig
     {

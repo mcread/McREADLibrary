@@ -7,11 +7,11 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo.DB;
 using DevExpress.Data.Filtering;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlFormulationHeader : DevExpress.XtraEditors.XtraUserControl
     {
@@ -146,7 +146,7 @@ namespace Enterprise.Controls
                 Formulation = new Formulation(session);
                 this.Formulation.DocumentId = this.Document.GetNextDocNo(this.DocumentCode, Globals.LoggedPersonnel, this.TransactionDate, Globals.DefaultBranch.BranchId, session);
             }
-            this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.Product.Description),action, hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address,documentId:Formulation.DocumentId);
+            this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.Product.Description),action, hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address,documentId:Formulation.DocumentId);
             Formulation.IsActive = Convert.ToBoolean(this.checkEditIsActive.EditValue);
             Formulation.StockId = Convert.ToInt32(this.Product.StockId);
             Formulation.TransactionDate = this.TransactionDate;
@@ -168,13 +168,13 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(string rootLayoutControlName, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(rootLayoutControlName+this.Name.ToString() + "-" + this.Name.ToString(), ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(rootLayoutControlName+this.Name.ToString() + "-" + this.Name.ToString(), ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
 
         public void SaveLayout(string rootLayoutControlName, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(rootLayoutControlName + "-" + this.Name.ToString(), this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(rootLayoutControlName + "-" + this.Name.ToString(), this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
 

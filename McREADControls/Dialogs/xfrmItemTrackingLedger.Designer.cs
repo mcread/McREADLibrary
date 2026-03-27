@@ -1,6 +1,6 @@
-﻿using Enterprise.Controls.DerivedClasses;
+﻿using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     partial class xfrmItemTrackingLedger
     {
@@ -46,23 +46,23 @@ namespace Enterprise.Controls.Dialogs
             this.layoutControlItemProvider = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemRRNo = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemSerialNumber = new DevExpress.XtraLayout.LayoutControlItem();
-            this.mcGridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
+            this.mcGridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
             this.xpDataView1 = new DevExpress.Xpo.XPDataView(this.components);
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colTransactionDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemTransactionDescription = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemStatus = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colReferenceDoc = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colReferenceDoc2 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemTrackingTypeId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemTrackingLedgerId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemTrackingId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSerialNumber = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocumentId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colProviderId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colUnitCost = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.enterpriseDataset1 = new Enterprise.Controls.EnterpriseDataset();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colTransactionDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemTransactionDescription = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemStatus = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colReferenceDoc = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colReferenceDoc2 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemTrackingTypeId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemTrackingLedgerId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemTrackingId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSerialNumber = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocNo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocumentId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colProviderId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colUnitCost = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.enterpriseDataset1 = new McREAD.Controls.EnterpriseDataset();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.printingSystem0)).BeginInit();

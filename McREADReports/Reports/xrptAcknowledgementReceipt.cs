@@ -4,7 +4,7 @@ using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
 
-namespace Enterprise.Reports.Accounting
+namespace McREAD.Reports.Accounting
 {
     public partial class xrptAcknowledgementReceipt : DevExpress.XtraReports.UI.XtraReport
     {

@@ -3,7 +3,7 @@ using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
-namespace Enterprise.Types.Generated.XPO.Enterprise
+namespace McREAD.Types.Generated.XPO.Enterprise
 {
 
     public partial class AccessPermissionDetail

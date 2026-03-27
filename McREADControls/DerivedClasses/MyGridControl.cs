@@ -5,7 +5,7 @@ using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Registrator;
 using DevExpress.Xpo;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     [ToolboxItem(true)]
 

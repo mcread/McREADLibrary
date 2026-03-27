@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlAdjustHeader
     {
@@ -39,7 +39,7 @@
             DevExpress.Xpo.DataViewProperty dataViewProperty8 = new DevExpress.Xpo.DataViewProperty();
             this.layoutControlAdjustHeader = new DevExpress.XtraLayout.LayoutControl();
             this.lookUpEditWarehouse = new DevExpress.XtraEditors.LookUpEdit();
-            this.xpDataViewWarehouse1 = new Enterprise.Controls.InheritedControls.xpDataViewWarehouse();
+            this.xpDataViewWarehouse1 = new McREAD.Controls.InheritedControls.xpDataViewWarehouse();
             this.lookUpEditAdjustdBy = new DevExpress.XtraEditors.LookUpEdit();
             this.xpCollectionPersonnel = new DevExpress.Xpo.XPCollection(this.components);
             this.radioGroupNameClass = new DevExpress.XtraEditors.RadioGroup();
@@ -185,7 +185,7 @@
             // 
             // xpCollectionPersonnel
             // 
-            this.xpCollectionPersonnel.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.Personnel);
+            this.xpCollectionPersonnel.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.Personnel);
             this.xpCollectionPersonnel.Session = this.session1;
             // 
             // radioGroupNameClass
@@ -265,7 +265,7 @@
             // xpCollectionAdjustType
             // 
             this.xpCollectionAdjustType.BindingBehavior = DevExpress.Xpo.CollectionBindingBehavior.AllowNone;
-            this.xpCollectionAdjustType.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.StockIssuanceType);
+            this.xpCollectionAdjustType.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.StockIssuanceType);
             this.xpCollectionAdjustType.Session = this.session1;
             // 
             // textEditRemarks

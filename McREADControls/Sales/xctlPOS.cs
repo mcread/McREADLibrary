@@ -10,9 +10,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Sales
+namespace McREAD.Controls.Sales
 {
-    public partial class xctlPOS : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlPOS : McREAD.Controls.DerivedClasses.McControl
     {
         public event Action<string> BarcodeScanned;  // event to notify parent form
 

@@ -1,13 +1,13 @@
 ﻿using DevExpress.DXperience.Demos;
-using Enterprise.Controls.Liquidation;
-using Enterprise.Types.Generated.XPO.HelperClasses;
+using McREAD.Controls.Liquidation;
+using McREAD.Types.Generated.XPO.HelperClasses;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Controls.Liquidation
+namespace McREAD.Controls.Liquidation
 {
     public static class LiquidationRecordMerger
     {

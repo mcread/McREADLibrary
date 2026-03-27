@@ -7,7 +7,7 @@ using DevExpress.Data.Filtering;
 using DevExpress.Xpo.DB;
 
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class SalesReturn : IEntityReadOnly
     {
@@ -63,7 +63,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                 {
                     this.Remarks = "*** CANCELLED: Reason:" + strReason + "..." + this.Remarks;
                     this.IsCancelled = true;
-                    this.Status = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Cancelled);
+                    this.Status = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Cancelled);
 
                     this.Save();
                     this.Reload();

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgContactInfo
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgContactInfo));
-            this.xctlContactInfo1 = new Enterprise.Controls.xctlContactInfo();
+            this.xctlContactInfo1 = new McREAD.Controls.xctlContactInfo();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.printingSystem0)).BeginInit();

@@ -6,7 +6,7 @@ using System.ComponentModel;
 using DevExpress.XtraRichEdit.Model;
 using System.Runtime.InteropServices.ComTypes;
 
-namespace Enterprise.Types.Generated.XPO.Payroll
+namespace McREAD.Types.Generated.XPO.Payroll
 {
 
     public partial class PayrollSession

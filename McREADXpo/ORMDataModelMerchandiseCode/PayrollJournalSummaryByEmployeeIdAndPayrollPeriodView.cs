@@ -5,9 +5,9 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using Enterprise.Types.Generated.XPO.Enterprise.Payroll;
+using McREAD.Types.Generated.XPO.Enterprise.Payroll;
 
-namespace Enterprise.Types.Generated.XPO.Database
+namespace McREAD.Types.Generated.XPO.Database
 {
 
     public partial class PayrollJournalSummaryByEmployeeIdAndPayrollPeriodView

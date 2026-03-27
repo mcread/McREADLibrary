@@ -10,7 +10,7 @@
 
 #pragma warning disable 1591
 
-namespace Enterprise.Controls.Datasets {
+namespace McREAD.Controls.Datasets {
     
     
     /// <summary>
@@ -40204,7 +40204,7 @@ namespace Enterprise.Controls.Datasets {
         }
     }
 }
-namespace Enterprise.Controls.Datasets.AccountingDatasetTableAdapters {
+namespace McREAD.Controls.Datasets.AccountingDatasetTableAdapters {
     
     
     /// <summary>
@@ -40361,7 +40361,7 @@ namespace Enterprise.Controls.Datasets.AccountingDatasetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -40543,7 +40543,7 @@ namespace Enterprise.Controls.Datasets.AccountingDatasetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -40725,7 +40725,7 @@ namespace Enterprise.Controls.Datasets.AccountingDatasetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -40917,7 +40917,7 @@ namespace Enterprise.Controls.Datasets.AccountingDatasetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -41096,7 +41096,7 @@ namespace Enterprise.Controls.Datasets.AccountingDatasetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -41282,7 +41282,7 @@ namespace Enterprise.Controls.Datasets.AccountingDatasetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -41502,7 +41502,7 @@ namespace Enterprise.Controls.Datasets.AccountingDatasetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -41763,7 +41763,7 @@ WHERE        (DocumentId = @documentId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -42527,7 +42527,7 @@ WHERE        (DocumentId = @documentId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -44273,7 +44273,7 @@ FROM     CompanyAccountingSetup";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -44468,11 +44468,12 @@ FROM            TrialBalanceDetailSummary";
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        private void InitConnection() {
+        private void InitConnection()
+        {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
-        
+
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitCommandCollection() {
@@ -44721,7 +44722,7 @@ SELECT TrialBalanceDetailId, TrialBalanceId, CompanyId, DivisionId, DepartmentId
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -45322,7 +45323,7 @@ SELECT TrialBalanceId, DocumentId, StartDate, EndDate, DebitTotal, CreditTotal, 
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -45998,7 +45999,7 @@ SELECT AccountingPeriodId, StartDate, EndDate, IsActive, IsArchive, OptimisticLo
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -46515,7 +46516,7 @@ SELECT AccountingPeriodId, StartDate, EndDate, IsActive, IsArchive, OptimisticLo
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -46728,7 +46729,7 @@ FROM            VoucherHeaderView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -46970,7 +46971,7 @@ FROM            VoucherHeaderView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -47192,7 +47193,7 @@ WHERE        (VoucherId = @voucherId) AND (IsCancelled = 0)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -47391,7 +47392,7 @@ WHERE        (VoucherId = @voucherId) AND (IsCancelled = 0)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -47833,7 +47834,7 @@ SELECT CheckRegisterId, VoucherId, VoucherDetailId, PayingBank, CheckNumber, Vou
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -49151,7 +49152,7 @@ SELECT CheckRegisterId, VoucherId, PayingBank, CheckNumber, VoucherNumber, Trans
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -50467,7 +50468,7 @@ WHERE        (VoucherId = @voucherId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -50660,7 +50661,7 @@ WHERE        (VoucherId = @voucherId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -51003,7 +51004,7 @@ SELECT CashReceiptId, DocumentId, VoucherId, TransactionDate, CustomerId, Payor,
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -51956,7 +51957,7 @@ SELECT CashReceiptDetailId, CashReceiptId, Amount, OptimisticLockField, GCRecord
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -52904,7 +52905,7 @@ WHERE        (CashReceiptId = @cashReceiptId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -53126,7 +53127,7 @@ WHERE        (CashReceiptId = @cashReceiptId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Controls.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Controls.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

@@ -6,15 +6,15 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Types.GeneratedTypes.XPO ;
 using DevExpress.XtraEditors.Controls ;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlQuotationHeader : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlQuotationHeader : McREAD.Controls.DerivedClasses.McControl
     {
 
         private DateTime _DueDate;
@@ -201,7 +201,7 @@ namespace Enterprise.Controls
             Provider provider = new Provider();
 
 
-            transLog.GetTransactionLogId(Convert.ToInt32(this.personnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(provider.ProviderName) + " Amount: " + Convert.ToString(this.TotalCost), "PQ-Entry", hostBranch: Globals.DefaultBranch,MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+            transLog.GetTransactionLogId(Convert.ToInt32(this.personnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(provider.ProviderName) + " Amount: " + Convert.ToString(this.TotalCost), "PQ-Entry", hostBranch: Globals.DefaultBranch,MACAddress: McREAD.Controls.Globals.System_MAC_Address);
             this.TransactionId = transLog.TransactionId;
             priceQuotation.PurchaseRequestId = this.PurchaseRequestId;
             priceQuotation.TransactionId = transLog.TransactionId;
@@ -244,12 +244,12 @@ namespace Enterprise.Controls
  
         public void LoadRef()
         {
-            this.personnelViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.pRHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.pQHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.purchaseRequestTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.personnelViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.pRHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.pQHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.purchaseRequestTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
-            Enterprise.Controls.Globals.ProviderClass = "GS";
+            McREAD.Controls.Globals.ProviderClass = "GS";
             this.providerBindingSource.DataSource = Globals.ProviderLookUp;
             //this.providerTableAdapter.Fill(this.enterpriseDataset.Provider);
             this.personnelViewTableAdapter.Fill(this.enterpriseDataset.PersonnelView);
@@ -260,7 +260,7 @@ namespace Enterprise.Controls
 
         private void xctlQuotationHeader_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 // LoadRef(); 
                 this.DocCode = "PQ";

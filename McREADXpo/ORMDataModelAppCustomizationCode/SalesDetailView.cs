@@ -5,7 +5,7 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-namespace Enterprise.Types.Generated.XPO.mcread_test_db
+namespace McREAD.Types.Generated.XPO.mcread_test_db
 {
 
     public partial class SalesDetailView

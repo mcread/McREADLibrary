@@ -9,15 +9,15 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.XtraCharts.Native;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Enterprise.Payroll;
-using Enterprise.Types.Generated.XPO.Timekeeping;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Enterprise.Payroll;
+using McREAD.Types.Generated.XPO.Timekeeping;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Utilities;
 
-namespace Enterprise.Controls.Payroll
+namespace McREAD.Controls.Payroll
 {
-    public partial class xctlPayrollSession : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlPayrollSession : McREAD.Controls.DerivedClasses.McControl
     {
 
         // Declare the delegate (if using non-generic pattern).

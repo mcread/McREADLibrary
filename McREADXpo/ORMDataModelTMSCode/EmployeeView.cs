@@ -4,7 +4,7 @@ using DevExpress.Xpo.DB;
 using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
-namespace Enterprise.Types.Generated.XPO.Timekeeping
+namespace McREAD.Types.Generated.XPO.Timekeeping
 {
 
     public partial class EmployeeView

@@ -5,7 +5,7 @@ using DevExpress.XtraGrid.Columns;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     public class McGridViewInfo : DevExpress.XtraGrid.Views.Grid.ViewInfo.GridViewInfo
     {

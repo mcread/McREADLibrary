@@ -9,13 +9,13 @@ using System.Text;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo.DB;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlMember : DevExpress.XtraEditors.XtraUserControl
     {
@@ -112,7 +112,7 @@ namespace Enterprise.Controls
             }
             catch (Exception err)
             {
-                Enterprise.Controls.Globals.LogError(err);
+                McREAD.Controls.Globals.LogError(err);
                 
             }
             return null;
@@ -285,7 +285,7 @@ namespace Enterprise.Controls
             this.xctlContactInfo1.RestoreLayout(name);
             this.xctlContactInfo2.RestoreLayout(name);
             this.xctlNameInfo1.RestoreLayout(name);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name, ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name, ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
 
@@ -294,7 +294,7 @@ namespace Enterprise.Controls
             this.xctlContactInfo1.SaveLayout(name);
             this.xctlContactInfo2.SaveLayout(name);
             this.xctlNameInfo1.SaveLayout(name);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(name, this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(name, this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         private void layoutControlGroupMemberContactInfo_Showing(object sender, EventArgs e)
@@ -322,7 +322,7 @@ namespace Enterprise.Controls
 
         public void LoadRef()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 string strSQL = "SELECT " +
 McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewPrimaryCoop) + " FROM Member ";

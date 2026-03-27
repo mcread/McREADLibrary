@@ -11,12 +11,12 @@ using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraPrinting;
 using DevExpress.XtraScheduler;
 using DevExpress.XtraSplashScreen;
-using Enterprise.Controls.Helpers;
-using Enterprise.Controls.Tools;
-using Enterprise.Types.Generated.XPO.Coop;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.Enterprise;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
+using McREAD.Controls.Tools;
+using McREAD.Types.Generated.XPO.Coop;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.Enterprise;
+using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -29,10 +29,10 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Member = Enterprise.Types.Generated.XPO.Coop.Member;
+using Member = McREAD.Types.Generated.XPO.Coop.Member;
 //using DevExpress.XtraSpreadsheet.Model;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xfrmVoucherEntry : Forms.xfrmBaseForm
     {
@@ -54,15 +54,15 @@ namespace Enterprise.Controls
             this.SetFormSkin(this.GetType().Name);
 
             InitializeComponent();
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.ShowCommonLayoutButton(true);
 
-                if (this.xctlAccountDetails1.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                if (this.xctlAccountDetails1.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                     this.xctlAccountDetails1.IsFundTransfer = true;
 
-                if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                    this.xctlAccountDetails1.LookUpSession = Enterprise.Controls.Globals.DataSessions.SessionLocal;
+                if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                    this.xctlAccountDetails1.LookUpSession = McREAD.Controls.Globals.DataSessions.SessionLocal;
 
                 if (Globals.LoggedPersonnel.UserAccountIsRoaming)
                 {
@@ -142,8 +142,8 @@ namespace Enterprise.Controls
                         //try
                         //{
                         Session session = null;
-                        if (Enterprise.Controls.Globals.DataSessions.SessionCloud != null)
-                            session = Enterprise.Controls.Globals.DataSessions.SessionCloud;
+                        if (McREAD.Controls.Globals.DataSessions.SessionCloud != null)
+                            session = McREAD.Controls.Globals.DataSessions.SessionCloud;
                         else
                             session = new Session();
 
@@ -156,7 +156,7 @@ namespace Enterprise.Controls
 
                         while (!isFree)
                         {
-                            semaphoreMsg =Enterprise.Controls.Globals.AcquireSemaphore(semaphoreID: 1, description:" save voucher entry transaction ", ip_address: Enterprise.Controls.Globals.System_IP_Address, mac_address: Enterprise.Controls.Globals.System_MAC_Address, session: session);
+                            semaphoreMsg =McREAD.Controls.Globals.AcquireSemaphore(semaphoreID: 1, description:" save voucher entry transaction ", ip_address: McREAD.Controls.Globals.System_IP_Address, mac_address: McREAD.Controls.Globals.System_MAC_Address, session: session);
                            
                             if (semaphoreMsg == string.Empty)
                                 isFree = true;
@@ -166,8 +166,8 @@ namespace Enterprise.Controls
 
                         if (semaphoreMsg == string.Empty)
                         {
-                            Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                            Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                            McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                            McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
                             try
                             {
                                 this.xctlVoucherHeader1.Tag = this.Tag;
@@ -240,7 +240,7 @@ namespace Enterprise.Controls
                                 {
                                     // UpdateSubsidiaryLedgers(voucherId, Enterprise.Controls.Globals.LoggedPersonnel);
 
-                                    UpdateSubsidiaryLedgers(this.xctlVoucherHeader1.VoucherHeader.VoucherId, Enterprise.Controls.Globals.LoggedPersonnel);
+                                    UpdateSubsidiaryLedgers(this.xctlVoucherHeader1.VoucherHeader.VoucherId, McREAD.Controls.Globals.LoggedPersonnel);
                                     this.xctlVoucherHeader1.VoucherHeader.Reload();
                                     this.xctlVoucherHeader1.VoucherHeader.UpdateStatus(Types.Enum.DocumentStatusActionTaken.Validated);
 
@@ -258,8 +258,8 @@ namespace Enterprise.Controls
                                     }
 
 
-                                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
                                 //   this.CloseWaitForm();
 
                                 retVal = true;
@@ -274,9 +274,9 @@ namespace Enterprise.Controls
                             {
                                 retVal = false;
 
-                                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                                Enterprise.Controls.Globals.LogError(ex);
+                                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                                McREAD.Controls.Globals.LogError(ex);
 
                                 Semaphore.ReleaseSemaphore(semaphoreID: 1, session: session);
 
@@ -297,9 +297,9 @@ namespace Enterprise.Controls
                             {
                                 retVal = false;
 
-                                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                                Enterprise.Controls.Globals.LogError(err);
+                                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                                McREAD.Controls.Globals.LogError(err);
 
                                 Semaphore.ReleaseSemaphore(semaphoreID: 1, session: session);
 
@@ -339,8 +339,8 @@ namespace Enterprise.Controls
             {
                 this.ShowWaitForm();
                 this.SetWaitFormDescription("Saving " + this.xctlVoucherHeader1.DocCode + " ....");
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
                 try
                 {
 
@@ -378,11 +378,11 @@ namespace Enterprise.Controls
 
                     if (IsValidate)
                     {
-                        UpdateSubsidiaryLedgers(this.xctlVoucherHeader1.VoucherHeader.VoucherId, Enterprise.Controls.Globals.LoggedPersonnel);
+                        UpdateSubsidiaryLedgers(this.xctlVoucherHeader1.VoucherHeader.VoucherId, McREAD.Controls.Globals.LoggedPersonnel);
                         this.xctlVoucherHeader1.VoucherHeader.Reload();
                     }
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
 
                     // this.CloseWaitForm();
 
@@ -394,9 +394,9 @@ namespace Enterprise.Controls
                 {
                     retVal = false;
 
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.LogError(err);
 
                     MessageBox.Show(err.Message);
                 }
@@ -439,7 +439,7 @@ namespace Enterprise.Controls
                 this.splitContainerControlAccountDetails.PanelVisibility = DevExpress.XtraEditors.SplitPanelVisibility.Both;
                 if (this.xctlVoucherHeader1.VoucherHeader != null)
                 {
-                    if (this.xctlAccountDetails1.DocCode == Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode)
+                    if (this.xctlAccountDetails1.DocCode == McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode)
                     {
                         CheckRegister check = CheckRegister.GetByVoucherId(this.xctlVoucherHeader1.VoucherHeader.VoucherId);
                         if (check != null)
@@ -464,7 +464,7 @@ namespace Enterprise.Controls
                     else
                     {
                         XPCollection check = CashMovementRegister.GetByVoucherId(this.xctlVoucherHeader1.VoucherHeader.VoucherId);
-                        if (this.xctlAccountDetails1.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                        if (this.xctlAccountDetails1.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                         {
                             this.xctlCVFooter1.Enabled = true;
                             this.xctlCVFooter1.CheckNo = string.Empty;
@@ -491,7 +491,7 @@ namespace Enterprise.Controls
                     this.xctlCVFooter1.BankId = this.xctlCVFooter1.Bank.BankId;
                 }
 
-                if (this.xctlAccountDetails1.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                if (this.xctlAccountDetails1.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                 {
                     this.xctlCVFooter1.Enabled = true;
                     this.xctlCVFooter1.CheckNo = string.Empty;
@@ -545,7 +545,7 @@ namespace Enterprise.Controls
                     this.xctlCVFooter1.BankId = this.xctlCVFooter1.Bank.BankId;
                 }
 
-                if (this.xctlAccountDetails1.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                if (this.xctlAccountDetails1.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                 {
                     this.xctlCVFooter1.Enabled = true;
                    // this.xctlCVFooter1.CheckNo = this.xctlCVFooter1.Bank.LastCheckNumber.GetStringPart() + (this.xctlCVFooter1.Bank.LastCheckNumber.GetNumberPart() + 1).ToString().PadLeft(this.xctlCVFooter1.Bank.NumberOfCheckDigits - this.xctlCVFooter1.Bank.LastCheckNumber.GetStringPart().Length, '0');
@@ -694,7 +694,7 @@ namespace Enterprise.Controls
                     this.xctlCVFooter1.CheckDate = this.xctlVoucherHeader1.TransactionDate;
                     //this.xctlCVFooter1.BankId = this.xctlCVFooter1.Bank.BankId;
                 }
-                if (this.xctlAccountDetails1.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                if (this.xctlAccountDetails1.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                 {
                     this.xctlCVFooter1.Enabled = true;
                     // this.xctlCVFooter1.CheckNo = this.xctlCVFooter1.Bank.LastCheckNumber.GetStringPart() + (this.xctlCVFooter1.Bank.LastCheckNumber.GetNumberPart() + 1).ToString().PadLeft(this.xctlCVFooter1.Bank.NumberOfCheckDigits - this.xctlCVFooter1.Bank.LastCheckNumber.GetStringPart().Length, '0');
@@ -708,7 +708,7 @@ namespace Enterprise.Controls
                     this.xctlCVFooter1.layoutControlItemNumber.Text = "Reference Transaction Number";
                     this.xctlCVFooter1.layoutControlItemAmount.Text = " Transfer Amount";
                 }
-                if (this.xctlAccountDetails1.DocCode == Enterprise.Controls.DocumentTypeCodes.CashVoucherDocumentCode || this.xctlAccountDetails1.DocCode == Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
+                if (this.xctlAccountDetails1.DocCode == McREAD.Controls.DocumentTypeCodes.CashVoucherDocumentCode || this.xctlAccountDetails1.DocCode == McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
                 {
                     this.xctlCVFooter1.Enabled = true;
                     // this.xctlCVFooter1.CheckNo = this.xctlCVFooter1.Bank.LastCheckNumber.GetStringPart() + (this.xctlCVFooter1.Bank.LastCheckNumber.GetNumberPart() + 1).ToString().PadLeft(this.xctlCVFooter1.Bank.NumberOfCheckDigits - this.xctlCVFooter1.Bank.LastCheckNumber.GetStringPart().Length, '0');
@@ -751,7 +751,7 @@ namespace Enterprise.Controls
 
         private void xfrmVoucher_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.ShowWaitForm();
 
@@ -765,15 +765,15 @@ namespace Enterprise.Controls
                 // TODO: This line of code loads data into the 'enterpriseDataset1.CashReceiptView' table. You can move, or remove it, as needed.
                 //  this.cashReceiptViewTableAdapter.Fill(this.enterpriseDataset1.CashReceiptView);
                 this.splitContainerControlAccountDetails.PanelVisibility = DevExpress.XtraEditors.SplitPanelVisibility.Panel1;
-                this.xctlVoucherHeader1.Tag = Enterprise.Controls.Globals.LoggedPersonnel;
-                this.xctlAccountDetails1.Tag = Enterprise.Controls.Globals.LoggedPersonnel;
+                this.xctlVoucherHeader1.Tag = McREAD.Controls.Globals.LoggedPersonnel;
+                this.xctlAccountDetails1.Tag = McREAD.Controls.Globals.LoggedPersonnel;
                 this.tscrnAccountDialog1.LoadRef(this.tscrnAccountDialog1.InstanceName);
 
-                if (this.xctlAccountDetails1.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                if (this.xctlAccountDetails1.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                     this.xctlAccountDetails1.IsFundTransfer = true;
                 //this.xctlVoucherHeader1.SetDefaultNameClass("Supplier");
                 // this.xctlVoucherHeader1.RestoreLayout(this.Name.ToString());
-                this.PersonnelApprovalRestriction = PersonnelApprovalRestriction.GetByPersonnelIdDocCodeBranchId(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId, this.xctlVoucherHeader1.DocCode, this.xctlVoucherHeader1.BranchId == null ? Enterprise.Controls.Globals.DefaultBranch.BranchId : (int)this.xctlVoucherHeader1.BranchId);
+                this.PersonnelApprovalRestriction = PersonnelApprovalRestriction.GetByPersonnelIdDocCodeBranchId(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId, this.xctlVoucherHeader1.DocCode, this.xctlVoucherHeader1.BranchId == null ? McREAD.Controls.Globals.DefaultBranch.BranchId : (int)this.xctlVoucherHeader1.BranchId);
 
                 this.CloseWaitForm();
             }
@@ -992,7 +992,7 @@ namespace Enterprise.Controls
                         {
                             if (MessageBox.Show("No A/R Config found for Account:" + acc.AccountName + ". Create A/R config?", "A/P Config Not Found", MessageBoxButtons.OKCancel) == DialogResult.OK)
                             {
-                                arConfig = Enterprise.Controls.Utils.SetupARConfig(acc, false);
+                                arConfig = McREAD.Controls.Utils.SetupARConfig(acc, false);
                             }
                         }
 
@@ -1486,7 +1486,7 @@ namespace Enterprise.Controls
             voucherHeader = voucherHeader.Load(VoucherId);
             if (voucherHeader.IsApproved || voucherHeader.IsCancelled || voucherHeader.IsChecked || voucherHeader.IsValidated)
             {
-                using (Enterprise.Controls.xctlAccountDetails xdtls = new Controls.xctlAccountDetails() { Tag = loggedPersonnel })
+                using (McREAD.Controls.xctlAccountDetails xdtls = new Controls.xctlAccountDetails() { Tag = loggedPersonnel })
                 {
                     if (voucherHeader.IsCancelled)
                     {
@@ -1620,8 +1620,8 @@ namespace Enterprise.Controls
 
                     if (MessageBox.Show("About to CANCEL " + Convert.ToString(voucherHeader.VoucherNumber), "CANCEL " + Convert.ToString(voucherHeader.VoucherNumber), MessageBoxButtons.OKCancel) == System.Windows.Forms.DialogResult.OK)
                     {
-                        Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                        Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                        McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                        McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
                         try
                         {
 
@@ -1631,25 +1631,25 @@ namespace Enterprise.Controls
                             xxfrm.SetWaitFormDescription("Cancelling " + Convert.ToString(voucherHeader.VoucherNumber) + " entry...");
 
                             //VoucherHead.DisApprove(Enterprise.Controls.Globals.LoggedPersonnel);
-                            voucherHeader.CancelEntry(Enterprise.Controls.Globals.LoggedPersonnel);
-                            UpdateSubsidiaryLedgers(voucherHeader.VoucherId, Enterprise.Controls.Globals.LoggedPersonnel);
+                            voucherHeader.CancelEntry(McREAD.Controls.Globals.LoggedPersonnel);
+                            UpdateSubsidiaryLedgers(voucherHeader.VoucherId, McREAD.Controls.Globals.LoggedPersonnel);
                             voucherHeader.Reload();
                             CancelSpecialSubsidiary(voucherHeader);
                             TransactionLog transLog = new TransactionLog();
-                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(voucherHeader.VoucherNumber)) + "  " + Convert.ToString(voucherHeader.Name), "Cancelled " + voucherHeader.VoucherNumber, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address,documentId:voucherHeader.DocumentId);
+                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(voucherHeader.VoucherNumber)) + "  " + Convert.ToString(voucherHeader.Name), "Cancelled " + voucherHeader.VoucherNumber, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address,documentId:voucherHeader.DocumentId);
                             retval = true;
                             xxfrm.CloseWaitForm();
-                            Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                            Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                            McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                            McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
                             MessageBox.Show("Cancel Operation Completed Succesfully.");
                             xxfrm.Dispose();
                             xxfrm = null;
                         }
                         catch (Exception err)
                         {
-                            Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                            Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                            Enterprise.Controls.Globals.LogError(err);
+                            McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                            McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                            McREAD.Controls.Globals.LogError(err);
 
                             MessageBox.Show("TRANSACTION ABORTED: " + err.Message);
                         }
@@ -1737,7 +1737,7 @@ namespace Enterprise.Controls
                         {
                             if (MessageBox.Show("No A/R Config found for Account:" + acc.AccountName + ". Create A/R config?", "A/P Config Not Found", MessageBoxButtons.OKCancel) == DialogResult.OK)
                             {
-                                arConfig = Enterprise.Controls.Utils.SetupARConfig(acc, true);
+                                arConfig = McREAD.Controls.Utils.SetupARConfig(acc, true);
                             }
 
                         }
@@ -1770,7 +1770,7 @@ namespace Enterprise.Controls
                         {
                             if (MessageBox.Show("No A/R Config found for Account:" + acc.AccountName + ". Create A/R config?", "A/P Config Not Found", MessageBoxButtons.OKCancel) == DialogResult.OK)
                             {
-                                arConfig = Enterprise.Controls.Utils.SetupARConfig(acc, false);
+                                arConfig = McREAD.Controls.Utils.SetupARConfig(acc, false);
                             }
 
                         }
@@ -1820,7 +1820,7 @@ namespace Enterprise.Controls
                         {
                             if (MessageBox.Show("No A/R Config found for Account:" + acc.AccountName + ". Create A/R config?", "A/P Config Not Found", MessageBoxButtons.OKCancel) == DialogResult.OK)
                             {
-                                arConfig = Enterprise.Controls.Utils.SetupARConfig(acc, true);
+                                arConfig = McREAD.Controls.Utils.SetupARConfig(acc, true);
                             }
 
                         }
@@ -1857,7 +1857,7 @@ namespace Enterprise.Controls
                         {
                             if (MessageBox.Show("No A/R Config found for Account:" + acc.AccountName + ". Create A/R config?", "A/P Config Not Found", MessageBoxButtons.OKCancel) == DialogResult.OK)
                             {
-                                arConfig = Enterprise.Controls.Utils.SetupARConfig(acc, false);
+                                arConfig = McREAD.Controls.Utils.SetupARConfig(acc, false);
                             }
 
                         }
@@ -1880,7 +1880,7 @@ namespace Enterprise.Controls
             AccountsPayableTrade APTrade = new AccountsPayableTrade(session);
             XPCollection pendingAPs = null;
             if (strWhere == null)
-                pendingAPs = APTrade.GetUnPaidPayablesByProviderId(Convert.ToInt32(xctlVoucherHeader1.ProviderId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, session);
+                pendingAPs = APTrade.GetUnPaidPayablesByProviderId(Convert.ToInt32(xctlVoucherHeader1.ProviderId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, session);
             else
                 pendingAPs = APTrade.GetUnPaidPayablesByProviderId(Convert.ToInt32(xctlVoucherHeader1.ProviderId), strWhere: strWhere, session);
 
@@ -1967,7 +1967,7 @@ namespace Enterprise.Controls
             ICollection pendingAPs = null;
             if (strWhere == null)
             {
-                pendingAPs = APTrade.GetUnPaidByProviderIdAndHostBranchId(Convert.ToInt32(xctlVoucherHeader1.ProviderId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                pendingAPs = APTrade.GetUnPaidByProviderIdAndHostBranchId(Convert.ToInt32(xctlVoucherHeader1.ProviderId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                 //pendingAPs = APTrade.GetUnPaidPayablesByProviderId(Convert.ToInt32(xctlVoucherHeader1.ProviderId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, session);
             }
             else
@@ -2060,7 +2060,7 @@ namespace Enterprise.Controls
             XPCollection pendingAPs = null;
 
             if (strWhere == null)
-             pendingAPs = APTrade.GetUnPaidPayablesByMemberId(Convert.ToInt32(xctlVoucherHeader1.MemberId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, session);
+             pendingAPs = APTrade.GetUnPaidPayablesByMemberId(Convert.ToInt32(xctlVoucherHeader1.MemberId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, session);
             else
              pendingAPs = APTrade.GetUnPaidPayablesByMemberId(Convert.ToInt32(xctlVoucherHeader1.MemberId), strWhere : strWhere, session);
 
@@ -2148,7 +2148,7 @@ namespace Enterprise.Controls
             XPCollection pendingAPs = null;
 
             if (strWhere == null)
-                pendingAPs = APTrade.GetUnPaidPayablesByClientId(Convert.ToInt32(xctlVoucherHeader1.ClientId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, session);
+                pendingAPs = APTrade.GetUnPaidPayablesByClientId(Convert.ToInt32(xctlVoucherHeader1.ClientId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, session);
             else
                 pendingAPs = APTrade.GetUnPaidPayablesByClientId(Convert.ToInt32(xctlVoucherHeader1.ClientId), strWhere: strWhere, session);
 
@@ -2235,7 +2235,7 @@ namespace Enterprise.Controls
             AccountsPayableTrade APTrade = new AccountsPayableTrade(session);
             XPCollection pendingAPs = null;
             if (strWhere == null)
-             pendingAPs = APTrade.GetUnPaidPayablesBySubsidiaryAccountId(Convert.ToInt32(xctlVoucherHeader1.SubsidiaryAccountId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, session);
+             pendingAPs = APTrade.GetUnPaidPayablesBySubsidiaryAccountId(Convert.ToInt32(xctlVoucherHeader1.SubsidiaryAccountId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, session);
             else
              pendingAPs = APTrade.GetUnPaidPayablesBySubsidiaryAccountId(Convert.ToInt32(xctlVoucherHeader1.SubsidiaryAccountId), strWhere : strWhere , session);
 
@@ -2321,7 +2321,7 @@ namespace Enterprise.Controls
             AccountsPayableTrade APTrade = new AccountsPayableTrade(session);
             XPCollection pendingAPs = null;
             if (strWhere == null)
-                pendingAPs = APTrade.GetUnPaidPayablesByBranchId(Convert.ToInt32(xctlVoucherHeader1.BranchId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, session);
+                pendingAPs = APTrade.GetUnPaidPayablesByBranchId(Convert.ToInt32(xctlVoucherHeader1.BranchId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, session);
             else
                 pendingAPs = APTrade.GetUnPaidPayablesByBranchId(Convert.ToInt32(xctlVoucherHeader1.BranchId), strWhere: strWhere, session);
 
@@ -2402,9 +2402,9 @@ namespace Enterprise.Controls
             if (session == null)
                 session = new Session();
 
-            if (e is Enterprise.Controls.SaveVoucherDetailsEventArgs)
+            if (e is McREAD.Controls.SaveVoucherDetailsEventArgs)
             {
-                Enterprise.Controls.SaveVoucherDetailsEventArgs arg = (Enterprise.Controls.SaveVoucherDetailsEventArgs)e;
+                McREAD.Controls.SaveVoucherDetailsEventArgs arg = (McREAD.Controls.SaveVoucherDetailsEventArgs)e;
                 if (arg != null)
                 {
                     if (arg.CRB_Credit > 0 || arg.CRB_Debit > 0)
@@ -2475,7 +2475,7 @@ namespace Enterprise.Controls
         }
         public void RestoreLayout(string formName, bool IsRestoreFromCommon = false)
         {
-            if (!Enterprise.Controls.Globals.IsDoNotLoadLayout)
+            if (!McREAD.Controls.Globals.IsDoNotLoadLayout)
             {
                 // McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName, ref this.layoutControlVoucher, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
                 McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
@@ -2492,7 +2492,7 @@ namespace Enterprise.Controls
                 session = new Session();
 
             AccountsPayableTrade APTrade = new AccountsPayableTrade(session);
-            XPCollection pendingAPs = APTrade.GetAllUnPaidPayables(hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId,session);
+            XPCollection pendingAPs = APTrade.GetAllUnPaidPayables(hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId,session);
             if (pendingAPs.Count > 0)
             {
                 Provider provider = null;
@@ -2598,7 +2598,7 @@ namespace Enterprise.Controls
         public void SetDefaults(string docCode, string caption, string defaultNameClass, int? defaultSourceFundAccountId = null)
         {
             this.xctlVoucherHeader1.DocCode = docCode; // Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode;
-            this.Text = "[" + caption + "] - " + Enterprise.Controls.Globals.DefaultBranch.BranchCode;
+            this.Text = "[" + caption + "] - " + McREAD.Controls.Globals.DefaultBranch.BranchCode;
             this.DefaultNameClass = defaultNameClass;
            // this.xctlVoucherHeader1.SetDefaultNameClass(defaultNameClass);
             if (defaultSourceFundAccountId != null)
@@ -2662,11 +2662,11 @@ namespace Enterprise.Controls
             this.SaveLayout(this.formName, IsSaveToCommon: true);
         }
 
-        public Enterprise.Controls.Dialogs.xdlgDocumentMedia xDlgDocumentAttachment;
+        public McREAD.Controls.Dialogs.xdlgDocumentMedia xDlgDocumentAttachment;
         private void iAttachDocuments_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             if (xDlgDocumentAttachment == null)
-                xDlgDocumentAttachment = new Enterprise.Controls.Dialogs.xdlgDocumentMedia();
+                xDlgDocumentAttachment = new McREAD.Controls.Dialogs.xdlgDocumentMedia();
 
             if (this.xctlVoucherHeader1.VoucherHeader != null)
             {

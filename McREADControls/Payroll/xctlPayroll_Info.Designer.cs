@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Payroll
+﻿namespace McREAD.Controls.Payroll
 {
     partial class xctlPayroll_Info
     {
@@ -29,40 +29,40 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            Enterprise.Types.NameInfo nameInfo1 = new Enterprise.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo1 = new McREAD.Types.NameInfo();
             this.textEditEmployeeID = new DevExpress.XtraEditors.TextEdit();
             this.layoutControlItemEmployeeID = new DevExpress.XtraLayout.LayoutControlItem();
-            this.xctlNameInfo1 = new Enterprise.Controls.xctlNameInfo();
+            this.xctlNameInfo1 = new McREAD.Controls.xctlNameInfo();
             this.layoutControlItemNameInfo = new DevExpress.XtraLayout.LayoutControlItem();
-            this.mcSearchLookUpEditJobPosition = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.xpDataViewJobPosition = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colJobPositionCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colJobPositionDescription = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.mcSearchLookUpEditJobPosition = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.xpDataViewJobPosition = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colJobPositionCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colJobPositionDescription = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.layoutControlItemJobPosition = new DevExpress.XtraLayout.LayoutControlItem();
-            this.mcSearchLookUpEditOffice = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.xpDataViewOffice = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.mcSearchLookUpEditOffice = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.xpDataViewOffice = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
             this.layoutControlItemOffice = new DevExpress.XtraLayout.LayoutControlItem();
             this.dateEditHireDate = new DevExpress.XtraEditors.DateEdit();
             this.layoutControlItemHireDate = new DevExpress.XtraLayout.LayoutControlItem();
             this.lookUpEditPayType = new DevExpress.XtraEditors.LookUpEdit();
-            this.xpDataViewPayType = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewPayType = new McREAD.Controls.InheritedControls.XPDataView();
             this.layoutControlItemPayType = new DevExpress.XtraLayout.LayoutControlItem();
             this.calcEditSalary = new DevExpress.XtraEditors.CalcEdit();
             this.layoutControlItemSalary = new DevExpress.XtraLayout.LayoutControlItem();
             this.textEditSalaryGrade = new DevExpress.XtraEditors.TextEdit();
             this.layoutControlItemSalaryGrade = new DevExpress.XtraLayout.LayoutControlItem();
             this.lookUpEditBankCode = new DevExpress.XtraEditors.LookUpEdit();
-            this.xpDataViewBankCode = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewBankCode = new McREAD.Controls.InheritedControls.XPDataView();
             this.layoutControlItemBankCode = new DevExpress.XtraLayout.LayoutControlItem();
             this.textEditBankAcctNo = new DevExpress.XtraEditors.TextEdit();
             this.layoutControlItemBankAccountNumber = new DevExpress.XtraLayout.LayoutControlItem();
             this.lookUpEditTaxExemptCode = new DevExpress.XtraEditors.LookUpEdit();
-            this.xpDataViewTaxExemptCode = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewTaxExemptCode = new McREAD.Controls.InheritedControls.XPDataView();
             this.layoutControlItemTaxExemptCode = new DevExpress.XtraLayout.LayoutControlItem();
             this.lookUpEditEmploymentStatus = new DevExpress.XtraEditors.LookUpEdit();
-            this.xpDataViewEmploymentStatus = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewEmploymentStatus = new McREAD.Controls.InheritedControls.XPDataView();
             this.layoutControlItemEmploymentStatus = new DevExpress.XtraLayout.LayoutControlItem();
             this.calcEditNetPayLimit = new DevExpress.XtraEditors.CalcEdit();
             this.layoutControlItemNetPayLimit = new DevExpress.XtraLayout.LayoutControlItem();
@@ -878,8 +878,8 @@
             // 
             this.iNew.Caption = "New";
             this.iNew.Id = 1;
-            this.iNew.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.bocustomer_16x16;
-            this.iNew.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.bocustomer_32x32;
+            this.iNew.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.bocustomer_16x16;
+            this.iNew.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.bocustomer_32x32;
             this.iNew.Name = "iNew";
             this.iNew.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             // 
@@ -887,8 +887,8 @@
             // 
             this.iEdit.Caption = "Edit";
             this.iEdit.Id = 2;
-            this.iEdit.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.boresume_16x16;
-            this.iEdit.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.boresume_32x32;
+            this.iEdit.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.boresume_16x16;
+            this.iEdit.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.boresume_32x32;
             this.iEdit.Name = "iEdit";
             this.iEdit.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             // 
@@ -897,8 +897,8 @@
             this.iSave.Caption = "Save";
             this.iSave.Enabled = false;
             this.iSave.Id = 4;
-            this.iSave.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.save_16x16;
-            this.iSave.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.save_32x32;
+            this.iSave.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.save_16x16;
+            this.iSave.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.save_32x32;
             this.iSave.Name = "iSave";
             this.iSave.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             this.iSave.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iSave_ItemClick);
@@ -907,8 +907,8 @@
             // 
             this.iSuspend.Caption = "Stop/Resume";
             this.iSuspend.Id = 3;
-            this.iSuspend.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.borules_16x16;
-            this.iSuspend.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.borules_32x32;
+            this.iSuspend.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.borules_16x16;
+            this.iSuspend.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.borules_32x32;
             this.iSuspend.Name = "iSuspend";
             this.iSuspend.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             // 

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xfrmAP_Invoices
     {
@@ -30,31 +30,31 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xfrmAP_Invoices));
-            this.gridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
-            this.xpDataViewAPRegister1 = new Enterprise.Controls.InheritedControls.xpDataViewAPRegister();
-            this.gridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colAccountsPayableId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTransactionDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDueDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colAmount = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colAmountPaid = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colBalance = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDateLastPaid = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colReference = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIsCancelled = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.gridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
+            this.xpDataViewAPRegister1 = new McREAD.Controls.InheritedControls.xpDataViewAPRegister();
+            this.gridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colAccountsPayableId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocNo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTransactionDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDueDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colAmount = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colAmountPaid = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colBalance = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDateLastPaid = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colReference = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIsCancelled = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.repositoryItemCheckEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
-            this.colContactId = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.colContactId = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.repositoryItemLookUpEdit2 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.ContactBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.colName = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.colName = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.repositoryItemLookUpEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.repositoryItemLookUpEdit3 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.providerBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.gridView2 = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.gridView2 = new McREAD.Controls.DerivedClasses.McGridView();
             this.accountsPayableBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.splitContainerControl1 = new DevExpress.XtraEditors.SplitContainerControl();
-            this.xctlAPEntry1 = new Enterprise.Controls.xctlAPEntry();
+            this.xctlAPEntry1 = new McREAD.Controls.xctlAPEntry();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.printingSystem0)).BeginInit();
@@ -711,12 +711,12 @@
             0,
             0});
             this.xctlAPEntry1.TransactionId = 0;
-            this.xctlAPEntry1.OnCustomerSelectedEvent += new Enterprise.Controls.xctlAPEntry.OnCustomerSelectedEventHandler(this.xctlAPEntry1_OnCustomerSelectedEvent);
-            this.xctlAPEntry1.OnContactSelectedEvent += new Enterprise.Controls.xctlAPEntry.OnContactSelectedEventHandler(this.xctlAPEntry1_OnContactSelectedEvent);
-            this.xctlAPEntry1.OnPersonnelSelectedEvent += new Enterprise.Controls.xctlAPEntry.OnPersonnelSelectedEventHandler(this.xctlAPEntry1_OnPersonnelSelectedEvent);
-            this.xctlAPEntry1.OnProviderSelectedEvent += new Enterprise.Controls.xctlAPEntry.OnProviderSelectedEventHandler(this.xctlAPEntry1_OnProviderSelectedEvent);
-            this.xctlAPEntry1.OnMemberSelectedEvent += new Enterprise.Controls.xctlAPEntry.OnMemberSelectedEventHandler(this.xctlAPEntry1_OnMemberSelectedEvent);
-            this.xctlAPEntry1.OnBranchSelectedEvent += new Enterprise.Controls.xctlAPEntry.OnBranchSelectedEventHandler(this.xctlAPEntry1_OnBranchSelectedEvent);
+            this.xctlAPEntry1.OnCustomerSelectedEvent += new McREAD.Controls.xctlAPEntry.OnCustomerSelectedEventHandler(this.xctlAPEntry1_OnCustomerSelectedEvent);
+            this.xctlAPEntry1.OnContactSelectedEvent += new McREAD.Controls.xctlAPEntry.OnContactSelectedEventHandler(this.xctlAPEntry1_OnContactSelectedEvent);
+            this.xctlAPEntry1.OnPersonnelSelectedEvent += new McREAD.Controls.xctlAPEntry.OnPersonnelSelectedEventHandler(this.xctlAPEntry1_OnPersonnelSelectedEvent);
+            this.xctlAPEntry1.OnProviderSelectedEvent += new McREAD.Controls.xctlAPEntry.OnProviderSelectedEventHandler(this.xctlAPEntry1_OnProviderSelectedEvent);
+            this.xctlAPEntry1.OnMemberSelectedEvent += new McREAD.Controls.xctlAPEntry.OnMemberSelectedEventHandler(this.xctlAPEntry1_OnMemberSelectedEvent);
+            this.xctlAPEntry1.OnBranchSelectedEvent += new McREAD.Controls.xctlAPEntry.OnBranchSelectedEventHandler(this.xctlAPEntry1_OnBranchSelectedEvent);
             // 
             // xfrmAP_Invoices
             // 
@@ -760,30 +760,30 @@
 
         #endregion
 
-        private Enterprise.Controls.DerivedClasses.McGridControl gridControl1;
-        private Enterprise.Controls.DerivedClasses.McGridView gridView1;
-        private Enterprise.Controls.DerivedClasses.McGridView gridView2;
+        private McREAD.Controls.DerivedClasses.McGridControl gridControl1;
+        private McREAD.Controls.DerivedClasses.McGridView gridView1;
+        private McREAD.Controls.DerivedClasses.McGridView gridView2;
        // private EnterpriseDataset enterpriseDataset;
         private System.Windows.Forms.BindingSource accountsPayableBindingSource;
        // private Enterprise.UI.EnterpriseDatasetTableAdapters.AccountsPayableTableAdapter accountsPayableTableAdapter;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colAccountsPayableId;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colTransactionDate;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colDueDate;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colAmount;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colReference;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colAmountPaid;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colBalance;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colDateLastPaid;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colIsCancelled;
+        private McREAD.Controls.DerivedClasses.McGridColumn colAccountsPayableId;
+        private McREAD.Controls.DerivedClasses.McGridColumn colTransactionDate;
+        private McREAD.Controls.DerivedClasses.McGridColumn colDueDate;
+        private McREAD.Controls.DerivedClasses.McGridColumn colAmount;
+        private McREAD.Controls.DerivedClasses.McGridColumn colReference;
+        private McREAD.Controls.DerivedClasses.McGridColumn colAmountPaid;
+        private McREAD.Controls.DerivedClasses.McGridColumn colBalance;
+        private McREAD.Controls.DerivedClasses.McGridColumn colDateLastPaid;
+        private McREAD.Controls.DerivedClasses.McGridColumn colIsCancelled;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositoryItemLookUpEdit1;
         private System.Windows.Forms.BindingSource ContactBindingSource;
        // private Enterprise.UI.EnterpriseDatasetTableAdapters.ProviderTableAdapter providerTableAdapter;
         private DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit repositoryItemCheckEdit1;
        // private EnterpriseDatasetTableAdapters.APRegisterViewTableAdapter aPRegisterViewTableAdapter;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colDocNo;
+        private McREAD.Controls.DerivedClasses.McGridColumn colDocNo;
       //  private EnterpriseDatasetTableAdapters.ContactTableAdapter contactTableAdapter;
       //  private EnterpriseDatasetTableAdapters.APNonTradeRegisterViewTableAdapter aPNonTradeRegisterViewTableAdapter;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colContactId;
+        private McREAD.Controls.DerivedClasses.McGridColumn colContactId;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositoryItemLookUpEdit2;
         private DevExpress.XtraEditors.SplitContainerControl splitContainerControl1;
         private Controls.xctlAPEntry xctlAPEntry1;
@@ -791,6 +791,6 @@
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositoryItemLookUpEdit3;
         private System.Windows.Forms.BindingSource providerBindingSource;
         private Controls.InheritedControls.xpDataViewAPRegister xpDataViewAPRegister1;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colName;
+        private McREAD.Controls.DerivedClasses.McGridColumn colName;
     }
 }

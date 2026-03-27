@@ -8,7 +8,7 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 
-namespace Enterprise.ControlsV171
+namespace McREAD.ControlsV171
 {
     public partial class xctlGridBiometricDevices : DevExpress.XtraEditors.XtraUserControl
     {
@@ -43,17 +43,17 @@ namespace Enterprise.ControlsV171
             //BiometricDevicessRequest = new Enterprise.Controls.ServiceReferenceBiometricDevices.BiometricDevicessRequest();
             //BiometricDevicessRequest.Sorted =true;
             //BiometricDevicessResponse = BiometricDevicesService.GetAllBiometricDevices(BiometricDevicessRequest);
-            var machines  = Enterprise.Types.Generated.XPO.Timekeeping.Machine.GetMachines();
+            var machines  = McREAD.Types.Generated.XPO.Timekeeping.Machine.GetMachines();
             this.gridControl1.DataSource = machines;
             if (machines.Count == 1)
             {
-                BiometricDevicesSelected = machines[0] as Enterprise.Types.Generated.XPO.Timekeeping.Machine;             
+                BiometricDevicesSelected = machines[0] as McREAD.Types.Generated.XPO.Timekeeping.Machine;             
                 RaiseOnBiometricDeviceSelectedEvent();
                 
             }
         }
 
-        public Enterprise.Types.Generated.XPO.Timekeeping.Machine BiometricDevicesSelected
+        public McREAD.Types.Generated.XPO.Timekeeping.Machine BiometricDevicesSelected
         {
             get;
             set;
@@ -61,7 +61,7 @@ namespace Enterprise.ControlsV171
 
         private void gridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
-            BiometricDevicesSelected = this.gridView1.GetFocusedRow() as Enterprise.Types.Generated.XPO.Timekeeping.Machine;
+            BiometricDevicesSelected = this.gridView1.GetFocusedRow() as McREAD.Types.Generated.XPO.Timekeeping.Machine;
             RaiseOnBiometricDeviceSelectedEvent();
         }
 

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xdlgContacts
     {
@@ -33,8 +33,8 @@
             DevExpress.Utils.SuperToolTip superToolTip1 = new DevExpress.Utils.SuperToolTip();
             DevExpress.Utils.ToolTipItem toolTipItem1 = new DevExpress.Utils.ToolTipItem();
             this.contactViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
-            this.contactViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ContactViewTableAdapter();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
+            this.contactViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ContactViewTableAdapter();
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colContactName = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -271,7 +271,7 @@
             // 
             this.iClose.Caption = "Close";
             this.iClose.Id = 1;
-            this.iClose.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._075b_UpFolder_32x32_72;
+            this.iClose.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._075b_UpFolder_32x32_72;
             this.iClose.Name = "iClose";
             this.iClose.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iClose_ItemClick);
             // 
@@ -280,7 +280,7 @@
             this.iSelect.Caption = "Select";
             this.iSelect.Enabled = false;
             this.iSelect.Id = 2;
-            this.iSelect.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_721;
+            this.iSelect.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_721;
             this.iSelect.Name = "iSelect";
             this.iSelect.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iSelect_ItemClick);
             // 

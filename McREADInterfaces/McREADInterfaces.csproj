@@ -40,12 +40,6 @@
     <Reference Include="DevExpress.Xpo.v24.2.Extensions, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraEditors.v24.2, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraGrid.v24.2, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
-    <Reference Include="Enterprise.XPO.v24.2">
-      <HintPath>..\..\Enterprise\Enterprise.XPO\bin\Debug\Enterprise.XPO.v24.2.dll</HintPath>
-    </Reference>
-    <Reference Include="McREADCSharpLib.v24.2">
-      <HintPath>..\McREADCSharpLIb\bin\Debug\McREADCSharpLib.v24.2.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
@@ -189,6 +183,14 @@
     <Compile Include="xdlg\IxdlgLogin.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\McREADCSharpLib\McREADCSharpLib.csproj">
+      <Project>{b052f6e4-c757-41e6-b6bb-399d713c2ca2}</Project>
+      <Name>McREADCSharpLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADXpo\McREADXpo.csproj">
+      <Project>{662a951f-70ac-45fb-b9ab-1c300805b136}</Project>
+      <Name>McREADXpo</Name>
+    </ProjectReference>
     <ProjectReference Include="D:\McREAD\Projects\Payroll\Source\Service Interface\Payroll.ServiceContracts\Payroll.ServiceContracts.csproj">
       <Project>{66aa1052-3c16-411a-9633-1ba28a8c2da9}</Project>
       <Name>Payroll.ServiceContracts</Name>

@@ -6,13 +6,13 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo ;
 using DevExpress.Data.Filtering ;
 using System.Configuration;
 using System.Net;
 
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
     public partial class xdlgLogin : McREAD.Utilities.xtraForm, McREAD.Interfaces.IxdlgLogin
     {
@@ -193,7 +193,7 @@ namespace Enterprise.Controls.Forms
         public void DoLogin(bool IsLogin = true, string userName = null, bool IsSystemlogin = false)
         {
             XPCollection persList;// List<Personnel> persList;
-            Enterprise.Controls.Globals.IsPrintEpsonOnly = Convert.ToBoolean(Enterprise.Controls.Globals.IsPrintEpsonOnly);
+            McREAD.Controls.Globals.IsPrintEpsonOnly = Convert.ToBoolean(McREAD.Controls.Globals.IsPrintEpsonOnly);
           
             if (userName == null)
                 Personnel = Personnel.GetByUsername(this.textEditUsername.EditValue.ToString().Trim());
@@ -204,27 +204,27 @@ namespace Enterprise.Controls.Forms
             if (Personnel != null)
             {
                 //Enterprise.Controls.Globals.IsPrintEpsonOnly = Convert.ToBoolean(global::Enterprise.UI.Properties.Settings.Default.IsPrintEpsonOnly);
-                Enterprise.Controls.Globals.DefaultBranch = Enterprise.Types.GeneratedTypes.XPO.Branch.GetByBranchId(Convert.ToInt32(Personnel.BranchId));
-                if (Enterprise.Controls.Globals.DefaultBranch != null)
+                McREAD.Controls.Globals.DefaultBranch = McREAD.Types.GeneratedTypes.XPO.Branch.GetByBranchId(Convert.ToInt32(Personnel.BranchId));
+                if (McREAD.Controls.Globals.DefaultBranch != null)
                 {
-                    Enterprise.Controls.Globals.DefaultCompany = Enterprise.Types.GeneratedTypes.XPO.Company.GetByCompanyId(Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.CompanyId));
+                    McREAD.Controls.Globals.DefaultCompany = McREAD.Types.GeneratedTypes.XPO.Company.GetByCompanyId(Convert.ToInt32(McREAD.Controls.Globals.DefaultBranch.CompanyId));
 
-                    if (Enterprise.Controls.Globals.DefaultBranch.BranchContactInfoId > 0)
-                        Enterprise.Controls.Globals.BranchContactInfo = ContactInfo.GetByContactInfoId(Enterprise.Controls.Globals.DefaultBranch.BranchContactInfoId);
+                    if (McREAD.Controls.Globals.DefaultBranch.BranchContactInfoId > 0)
+                        McREAD.Controls.Globals.BranchContactInfo = ContactInfo.GetByContactInfoId(McREAD.Controls.Globals.DefaultBranch.BranchContactInfoId);
                  
-                    Enterprise.Controls.Globals.CompanyAccountSetup = Types.GeneratedTypes.XPO.CompanyAccountingSetup.GetByCompanyId(Convert.ToInt32(Enterprise.Controls.Globals.DefaultCompany.CompanyId), Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                    McREAD.Controls.Globals.CompanyAccountSetup = Types.GeneratedTypes.XPO.CompanyAccountingSetup.GetByCompanyId(Convert.ToInt32(McREAD.Controls.Globals.DefaultCompany.CompanyId), McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
                 }
 
-                Enterprise.Controls.Globals.System_MAC_Address = McREAD.Utilities.NetUtils.GetMACAddress();
-                Enterprise.Controls.Globals.VoucherHeaderParticularsLength = (int)McREAD.Utilities.Database.CFunctions.GetMaxColumnLength("VoucherHeader", "Particulars", sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection) / 2;
+                McREAD.Controls.Globals.System_MAC_Address = McREAD.Utilities.NetUtils.GetMACAddress();
+                McREAD.Controls.Globals.VoucherHeaderParticularsLength = (int)McREAD.Utilities.Database.CFunctions.GetMaxColumnLength("VoucherHeader", "Particulars", sqlConn: McREAD.Controls.Globals.DefaultSqlConnection) / 2;
 
                 //Enterprise.Controls.Globals.System_IP_Address = McREAD.Utilities.NetUtils.GetInternetIP();
                 IPAddress ipAddress = McREAD.Utilities.NetUtils.GetActiveVPNIpAddress();
                 if (ipAddress != null)
                 {
-                    Enterprise.Controls.Globals.System_IP_Address = ipAddress.ToString();
+                    McREAD.Controls.Globals.System_IP_Address = ipAddress.ToString();
 
                 }
 
@@ -260,7 +260,7 @@ namespace Enterprise.Controls.Forms
                     if (this.textEditPassword.EditValue.ToString() == "McREAD")
                     {
                         Personnel.PersonnelType = 'M';
-                        Enterprise.Controls.Globals.IsConfigure = true;
+                        McREAD.Controls.Globals.IsConfigure = true;
                     }
                     if (this.textEditPassword.EditValue.ToString() == "McREADKidz")
                     {
@@ -269,39 +269,39 @@ namespace Enterprise.Controls.Forms
                     if (!IsChangeSecurityLevel)
                     {
                         this.Personnel = Personnel;
-                        Enterprise.Controls.Globals.LoggedPersonnel = Personnel;
-                        Enterprise.Controls.Globals.UserPermission = Personnel.GetUserPermission(Personnel.PersonnelId);
-                        Enterprise.Controls.Globals.LoggedCashier = Cashier.GetByPersonnelId(Personnel.PersonnelId);
+                        McREAD.Controls.Globals.LoggedPersonnel = Personnel;
+                        McREAD.Controls.Globals.UserPermission = Personnel.GetUserPermission(Personnel.PersonnelId);
+                        McREAD.Controls.Globals.LoggedCashier = Cashier.GetByPersonnelId(Personnel.PersonnelId);
 
                         if (!Personnel.AccountIsRoaming)
                             if (Personnel.BranchId != null)
                                 if (Personnel.BranchId > 0)
                                 {
-                                    Enterprise.Controls.Globals.DefaultBranch = Enterprise.Types.GeneratedTypes.XPO.Branch.GetByBranchId(Convert.ToInt32(Personnel.BranchId)) as Branch;
-                                    Enterprise.Controls.Globals.CompanyAccountSetup = CompanyAccountingSetup.GetByCompanyId(CompanyId: (int)Enterprise.Controls.Globals.DefaultBranch.CompanyId, branchId: Convert.ToInt32(Personnel.BranchId));
+                                    McREAD.Controls.Globals.DefaultBranch = McREAD.Types.GeneratedTypes.XPO.Branch.GetByBranchId(Convert.ToInt32(Personnel.BranchId)) as Branch;
+                                    McREAD.Controls.Globals.CompanyAccountSetup = CompanyAccountingSetup.GetByCompanyId(CompanyId: (int)McREAD.Controls.Globals.DefaultBranch.CompanyId, branchId: Convert.ToInt32(Personnel.BranchId));
                                 }
 
                         if (System.Configuration.ConfigurationManager.AppSettings["StockNamingConventionPrefix"] != null)
                         {
-                            Enterprise.Controls.Globals.StockNamingConventionPrefix = Convert.ToString(System.Configuration.ConfigurationManager.AppSettings["StockNamingConventionPrefix"]);
+                            McREAD.Controls.Globals.StockNamingConventionPrefix = Convert.ToString(System.Configuration.ConfigurationManager.AppSettings["StockNamingConventionPrefix"]);
                         }
 
-                        Enterprise.Controls.Globals.RecordLogin(Personnel);
+                        McREAD.Controls.Globals.RecordLogin(Personnel);
                         if (checkEditMemorizedPassword.Checked)
                         {
-                            Enterprise.Controls.Globals.DefaultUserName = this.textEditUsername.EditValue.ToString();
-                            Enterprise.Controls.Globals.DefaultPassword = McREAD.Utilities.Security.StringCipher.Encrypt(this.textEditPassword.EditValue.ToString());
-                            global::Enterprise.Controls.Properties.Settings.Default.DefaultUserName = this.textEditUsername.EditValue.ToString();
-                            global::Enterprise.Controls.Properties.Settings.Default.DefaultPassword = McREAD.Utilities.Security.StringCipher.Encrypt(this.textEditPassword.EditValue.ToString());
+                            McREAD.Controls.Globals.DefaultUserName = this.textEditUsername.EditValue.ToString();
+                            McREAD.Controls.Globals.DefaultPassword = McREAD.Utilities.Security.StringCipher.Encrypt(this.textEditPassword.EditValue.ToString());
+                            global::McREAD.Controls.Properties.Settings.Default.DefaultUserName = this.textEditUsername.EditValue.ToString();
+                            global::McREAD.Controls.Properties.Settings.Default.DefaultPassword = McREAD.Utilities.Security.StringCipher.Encrypt(this.textEditPassword.EditValue.ToString());
                         }
                         else
                         {
-                            global::Enterprise.Controls.Properties.Settings.Default.DefaultUserName = "";
-                            global::Enterprise.Controls.Properties.Settings.Default.DefaultPassword = "";
-                            Enterprise.Controls.Globals.DefaultUserName = "";
-                            Enterprise.Controls.Globals.DefaultPassword = "";
+                            global::McREAD.Controls.Properties.Settings.Default.DefaultUserName = "";
+                            global::McREAD.Controls.Properties.Settings.Default.DefaultPassword = "";
+                            McREAD.Controls.Globals.DefaultUserName = "";
+                            McREAD.Controls.Globals.DefaultPassword = "";
                         }
-                        global::Enterprise.Controls.Properties.Settings.Default.Save();
+                        global::McREAD.Controls.Properties.Settings.Default.Save();
                         /// Enterprise.Controls.Globals.DefaultBranch = Enterprise.Types.GeneratedTypes.XPO.Branch.GetByBranchId(Convert.ToInt32(pers.BranchId)) as Branch;
                         //Enterprise.Controls.Globals.DefaultCompany = Enterprise.Types.GeneratedTypes.XPO.Company.GetByCompanyId(Convert.ToInt32(Globals.DefaultBranch.CompanyId)) as Company;
 
@@ -337,8 +337,8 @@ namespace Enterprise.Controls.Forms
                         pers.UserAccountIsRoaming = true;
                         pers.AccountIsRoaming = true;
                         pers.Save();
-                        Enterprise.Controls.Globals.LoggedPersonnel = pers;
-                        Enterprise.Controls.Globals.UserPermission = Personnel.GetUserPermission(pers.PersonnelId);
+                        McREAD.Controls.Globals.LoggedPersonnel = pers;
+                        McREAD.Controls.Globals.UserPermission = Personnel.GetUserPermission(pers.PersonnelId);
 
 
                         this.DialogResult = System.Windows.Forms.DialogResult.OK;
@@ -359,11 +359,11 @@ namespace Enterprise.Controls.Forms
 
             if (ConfigurationManager.AppSettings["DefaultCashRegisterId"] != null)
             {
-                Enterprise.Controls.Globals.DefaultBranch.CashRegisterId = Convert.ToInt32(ConfigurationManager.AppSettings["DefaultCashRegisterId"]);
+                McREAD.Controls.Globals.DefaultBranch.CashRegisterId = Convert.ToInt32(ConfigurationManager.AppSettings["DefaultCashRegisterId"]);
             }
 
             //SettingsFolder to Branch if more than 1 branch
-            Enterprise.Controls.Globals.SetSettingsFolder();
+            McREAD.Controls.Globals.SetSettingsFolder();
 
         }
 
@@ -386,8 +386,8 @@ namespace Enterprise.Controls.Forms
         }
         public virtual void xdlgLogin_Load(object sender, EventArgs e)
         {
-            this.textEditUsername.EditValue = global::Enterprise.Controls.Properties.Settings.Default.DefaultUserName;
-            this.textEditPassword.EditValue = McREAD.Utilities.Security.StringCipher.Decrypt(global::Enterprise.Controls.Properties.Settings.Default.DefaultPassword);
+            this.textEditUsername.EditValue = global::McREAD.Controls.Properties.Settings.Default.DefaultUserName;
+            this.textEditPassword.EditValue = McREAD.Utilities.Security.StringCipher.Decrypt(global::McREAD.Controls.Properties.Settings.Default.DefaultPassword);
         }
 
         private void checkEditMemorizedPassword_CheckStateChanged(object sender, EventArgs e)

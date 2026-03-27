@@ -7,13 +7,13 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlChargeToAccount : DevExpress.XtraEditors.XtraUserControl
     {
@@ -35,7 +35,7 @@ namespace Enterprise.Controls
 
         private void xctlChargeToAccount_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 // this.RestoreLayout(this.Name);
                 lookUpEditAccount.Properties.DataSource = Globals.ChartOfAccountLookUp;
@@ -221,12 +221,12 @@ namespace Enterprise.Controls
 
         public void SaveLayout(string parentName, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(parentName, this.layoutControlChargeToAccount, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(parentName, this.layoutControlChargeToAccount, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         public void RestoreLayout(string parentName, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentName, ref this.layoutControlChargeToAccount, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentName, ref this.layoutControlChargeToAccount, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
 
         public void ClearEntries()

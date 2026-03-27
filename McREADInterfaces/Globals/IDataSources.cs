@@ -1,16 +1,16 @@
 using System;
 using System.Data;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.Coop;
 using System.Drawing;
 
 namespace McREAD.Interfaces.Globals
 {
     public interface IDataSources
     {
-        Session SetDefaultSession(Enterprise.Types.GeneratedTypes.XPO.DataSource dataSource);
+        Session SetDefaultSession(McREAD.Types.GeneratedTypes.XPO.DataSource dataSource);
         System.Collections.ArrayList DataSourceList { get; set; }
         DataSource MainDataSource { get; set; }
         DevExpress.Xpo.Session SessionHRIS { get; set; }

@@ -1,6 +1,6 @@
 ﻿using DevExpress.XtraEditors;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     partial class xctlVoucherHeader2
     {

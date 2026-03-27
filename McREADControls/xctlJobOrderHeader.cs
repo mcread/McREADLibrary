@@ -7,15 +7,15 @@ using System.Text;
 using DevExpress.Data;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
-using Enterprise.Controls.Helpers;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
-using Enterprise.Controls.Dialogs;
+using McREAD.Controls.Dialogs;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlJobOrderHeader : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlJobOrderHeader : McREAD.Controls.DerivedClasses.McControl
     {
         public delegate void OnJobOrderHeaderSelectedEventHandler(object sender, EventArgs e);
 
@@ -53,7 +53,7 @@ namespace Enterprise.Controls
         Contact contact;
         Personnel personnel;
         Branch branch;
-        Enterprise.Types.Generated.XPO.Coop.Member member;
+        McREAD.Types.Generated.XPO.Coop.Member member;
         Provider supplier;
         SubsidiaryAccount subsidiaryAccount;
         private Nullable<int> _ProviderId;
@@ -349,7 +349,7 @@ namespace Enterprise.Controls
 
         public int BranchId { get; private set; }
 
-        public Enterprise.Types.Generated.XPO.Coop.Member Member
+        public McREAD.Types.Generated.XPO.Coop.Member Member
         {
             get { return member; }
             set
@@ -547,7 +547,7 @@ namespace Enterprise.Controls
             //this.Personnel = personnel1;
             //JobOrderHeader.TransactionId = transLog.TransactionId;
 
-            JobOrderHeader.TransactedBy = Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId);
+            JobOrderHeader.TransactedBy = Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId);
             JobOrderHeader.TransactionDate = Convert.ToDateTime(this.dateEditTransactionDate.EditValue);
 
             JobOrderHeader.CustomerId = Convert.ToInt32(this.lookUpEditCustomer.EditValue);
@@ -601,14 +601,14 @@ namespace Enterprise.Controls
                 entityName = this.Branch.BranchName;
             }
 
-            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(entityName) + " Amount: " + Convert.ToString(this.TotalPrice), "Job Order-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: JobOrderHeader.DocumentId);
+            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(entityName) + " Amount: " + Convert.ToString(this.TotalPrice), "Job Order-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: JobOrderHeader.DocumentId);
             JobOrderHeader.Reload();
             this.TransactionId = transLog.TransactionId;
             if (this.mcSearchLookUpEditCostCenter.EditValue != null)
                 if (!string.IsNullOrEmpty(this.mcSearchLookUpEditCostCenter.EditValue.ToString()))
                     JobOrderHeader.CostCenterId = Convert.ToInt32(this.mcSearchLookUpEditCostCenter.EditValue);
             JobOrderHeader.NameOfBuyer = entityName;
-            JobOrderHeader.Status = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+            JobOrderHeader.Status = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
 
             JobOrderHeader.Save();
             JobOrderHeader.Reload();
@@ -657,7 +657,7 @@ namespace Enterprise.Controls
                 entityName = this.Branch.BranchName;
             }
 
-            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(entityName) + " Amount: " + Convert.ToString(this.TotalPrice), "Job Order-Edit", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(entityName) + " Amount: " + Convert.ToString(this.TotalPrice), "Job Order-Edit", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
 
             //transLog.GetTransactionLogId(Convert.ToInt32(this.lookUpEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToString(customer.CustomerName) + " Amount: " + Convert.ToString(this.TotalPrice), "Edit JobOrder-Entry", hostBranch: Globals.DefaultBranch);
             this.TransactionId = transLog.TransactionId;
@@ -880,7 +880,7 @@ namespace Enterprise.Controls
             //FormHelper.RestoreChildControlSettings(this);
             RegistryTools.LoadChildSettings(Application.CompanyName + "\\" + Application.ProductName, this);
             var layout = this.layoutControl1 as DevExpress.XtraLayout.LayoutControl;
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name.ToString() + "-" + this.Name.ToString(), ref layout, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name.ToString() + "-" + this.Name.ToString(), ref layout, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlEntityType1.RestoreLayout(name);
         }
         public void SaveLayout(string name, bool IsSaveToCommon = false)
@@ -888,7 +888,7 @@ namespace Enterprise.Controls
             //FormHelper.SaveChildControlSettings(this);
             RegistryTools.SaveChildSettings(Application.CompanyName + "\\" + Application.ProductName, this);
             var layout = this.layoutControl1 as DevExpress.XtraLayout.LayoutControl;
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(name.ToString() + "-" + this.Name.ToString(), layout, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);   
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(name.ToString() + "-" + this.Name.ToString(), layout, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);   
             this.xctlEntityType1.SaveLayout(name, IsSaveToCommon: IsSaveToCommon);
         }
 

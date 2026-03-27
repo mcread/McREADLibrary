@@ -9,14 +9,14 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.XtraCharts.Native;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Enterprise.Payroll;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Enterprise.Payroll;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Utilities;
 
-namespace Enterprise.Controls.Payroll
+namespace McREAD.Controls.Payroll
 {
-    public partial class xctlDeductions : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlDeductions : McREAD.Controls.DerivedClasses.McControl
     {
 
 

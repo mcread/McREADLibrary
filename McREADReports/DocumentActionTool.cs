@@ -1,8 +1,8 @@
 ﻿using DevExpress.ReportServer.ServiceModel.DataContracts;
 using DevExpress.Xpo;
 using DevExpress.XtraReports.ReportGeneration.Wizard.Views;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Interfaces;
 using System;
 using System.Collections;
@@ -12,7 +12,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class DocumentActionTool : McREAD.Interfaces.IDocumentService
     {
@@ -30,44 +30,44 @@ namespace Enterprise.Reports
                     }
                     else
                     {
-                        if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
+                        if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
                         {
                             // PrintChargeInvoice(documentData.Parameters);
                         }
-                        else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
+                        else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
                         {
                             //PrintSalesOrder(documentData.Parameters);
                         }
-                        else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
+                        else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
                         {
                             //PrintStockReceipt(documentData.Parameters);
                         }
-                        else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
+                        else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
                         {
                             //PrintDeliveryReceipt(documentData.Parameters);
                         }
-                        else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
+                        else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
                         {
                             // PrintCommercialDeliveryReceipt(documentData.Parameters);
                         }
-                        else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
+                        else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
                         {
 
                             ApprovePO(documentData);
                         }
-                        else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
+                        else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
                         {
                             //PrintPurchaseRequest(documentData.Parameters);
                         }
-                        else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
+                        else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
                         {
                             //PrintSalesReturn(documentData.Parameters);
                         }
-                        else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
+                        else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
                         {
                             //PrintCashSalesInvoice(documentData.Parameters);
                         }
-                        else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
+                        else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
                         {
                             //PrintStockIssuance(documentData.Parameters);
                         }
@@ -103,7 +103,7 @@ namespace Enterprise.Reports
 
             DocumentType docType = documentData.DocumentType;
 
-            int actionTakenId = Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+            int actionTakenId = Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
 
             if (docType == null)
             {
@@ -128,12 +128,12 @@ namespace Enterprise.Reports
                         foreach (var poId in PurchaseOrderIds)
                         {
                             PurchaseOrder po = PurchaseOrder.GetByPurchaseOrderId(Convert.ToInt32(poId), session);
-                            returnValue = po.Approve(Personnel.GetByPersonnelId(documentData.ActionTakenByPersonnelId), DateTime.Now, Enterprise.Controls.Globals.IsDoNotChangeTransactionDate);
+                            returnValue = po.Approve(Personnel.GetByPersonnelId(documentData.ActionTakenByPersonnelId), DateTime.Now, McREAD.Controls.Globals.IsDoNotChangeTransactionDate);
 
                             // DocumentLog docLogPO = new DocumentLog(session);
 
                             DocumentLog docLogCV = new DocumentLog(session);
-                            Personnel pers = Enterprise.Controls.Globals.LoggedPersonnel;
+                            Personnel pers = McREAD.Controls.Globals.LoggedPersonnel;
                             TransactionLog transLog = new TransactionLog(session);
                             Provider provider = new Provider(session);
                             provider = Provider.GetByProviderId(Convert.ToInt32(po.ProviderId));
@@ -141,54 +141,54 @@ namespace Enterprise.Reports
                             DocumentInfoView docLogPO = DocumentInfoView.GetByDocumentId(po.DocumentId, session: session);
 
                             string po_no = docLogPO.DocNo;
-                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, String.Format("{0}  {1}", Convert.ToString(docLogPO.DocNo) + "-" + docLogPO.DocNo, Convert.ToString(provider.ProviderName)), "Approved PO", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLogPO.DocumentId);
+                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, String.Format("{0}  {1}", Convert.ToString(docLogPO.DocNo) + "-" + docLogPO.DocNo, Convert.ToString(provider.ProviderName)), "Approved PO", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLogPO.DocumentId);
 
                             Nullable<int> createdBy = docLogPO.CreatedBy;
 
 
                             DocumentLog doc = DocumentLog.GetByDocumentId(DocumentId);
-                            var docTakenLog = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(approvingPersonnel.PersonnelId, DocumentId, actionTakenId, session: session);
+                            var docTakenLog = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(approvingPersonnel.PersonnelId, DocumentId, actionTakenId, session: session);
                             if (docTakenLog == null)
                             {
                                 if (docType.NumberOfApprovingPersonnel == 1 || docType.NumberOfApprovingPersonnel == 0)
                                 {
-                                    if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
+                                    if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
                                     {
                                         //PrintChargeInvoice(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
                                     {
                                         //PrintSalesOrder(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
                                     {
                                         //PrintStockReceipt(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
                                     {
                                         //PrintDeliveryReceipt(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
                                     {
                                         //PrintCommercialDeliveryReceipt(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
                                     {
                                         //PrintPurchaseOrder(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
                                     {
                                         //PrintPurchaseRequest(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
                                     {
                                         //PrintSalesReturn(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
                                     {
                                         //PrintCashSalesInvoice(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
                                     {
                                         //PrintStockIssuance(documentData.Parameters);
                                     }
@@ -231,17 +231,17 @@ namespace Enterprise.Reports
                                     }
                                 }
 
-                                Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, DocumentId, actionTakenId, approvalDate);
+                                McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, DocumentId, actionTakenId, approvalDate);
 
                                 int numberOfApprovers = docType.NumberOfApprovingPersonnel;
-                                int numberOfApproved = DocumentActionLog.CountNumberOfActionTakenByDocumentIdAndActionTaken((int)DocumentId, (byte)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                                int numberOfApproved = DocumentActionLog.CountNumberOfActionTakenByDocumentIdAndActionTaken((int)DocumentId, (byte)McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
 
-                                po.IsApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
+                                po.IsApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
 
                                 if (!po.IsApproved)
                                 {
                                     if (numberOfApproved < numberOfApprovers && numberOfApprovers > 0 && numberOfApproved > 0)
-                                        po.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.PartiallyApproved);
+                                        po.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.PartiallyApproved);
 
                                 }
 
@@ -258,7 +258,7 @@ namespace Enterprise.Reports
 
 
                                 if (po.IsApproved)
-                                    po.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                                    po.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
                                 po.Save();
                                 po.Reload();
 
@@ -299,82 +299,82 @@ namespace Enterprise.Reports
             string actionDescription = string.Empty;
             string action = string.Empty;
 
-            if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved))
+            if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Approved))
             {
                 actionDescription = "Approved";
                 action = "Approve";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.DisApproved))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.DisApproved))
             {
                 actionDescription = "Disapproved";
                 action = "Disapprove";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Checked))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Checked))
             {
                 actionDescription = "Checked";
                 action = "Check";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Audited))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Audited))
             {
                 actionDescription = "Audited";
                 action = "Audit";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Held))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Held))
             {
                 actionDescription = "Held";
                 action = "Hold";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Cancelled))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Cancelled))
             {
                 actionDescription = "Cancelled";
                 action = "Cancel";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Paid))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Paid))
             {
                 actionDescription = "Paid"; 
                 action = "Pay";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Released))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Released))
             {
                 actionDescription = "Released";
                 action = "Release";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served))
             {
                 actionDescription = "Served";
                 action = "Serve";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending))
             {
                 actionDescription = "Pending";  
                 action = "Set to Pending";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Closed))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Closed))
             {
                 actionDescription = "Closed";
                 action = "Close";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Validated))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Validated))
             {
                 actionDescription = "Validated";
                 action = "Validate";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.PartiallyApproved))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.PartiallyApproved))
             {
                 actionDescription = "Partially Approved";
                 action = "Partially Approve";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial))
             {
                 actionDescription = "Partial";
                 action = "Set to Partial";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Received))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Received))
             {
                 actionDescription = "Received";
                 action = "Receive";
             }
-            else if (actionTakenId == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Released))
+            else if (actionTakenId == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Released))
             {
                 actionDescription = "Released";
                 action = "Release";
@@ -400,102 +400,102 @@ namespace Enterprise.Reports
 
                             XPCustomObject document = null;
 
-                            if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
+                            if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
                             {
                                 document = SalesHeader.GetByDocumentId(documentId, session);
                             }
-                            else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
+                            else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
                             {
                                 document = SalesOrder.GetByDocumentId(documentId, session);
                             }
-                            else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
+                            else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
                             {
                                 document = StockReceipt.GetByDocumentId(documentId, session);
                             }
-                            else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
+                            else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
                             {
                                 document = Delivery.GetByDocumentId(documentId, session);
                             }
-                            else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
+                            else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
                             {
                                 document = Delivery.GetByDocumentId(documentId, session);
                             }
-                            else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
+                            else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
                             {
                                 document = PurchaseOrder.GetByDocumentId(documentId, session);
                             }
-                            else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
+                            else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
                             {
                                 document = PurchaseRequest.GetByDocumentId(documentId, session);
                             }
-                            else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
+                            else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
                             {
                                 document = SalesReturn.GetByDocumentId(documentId, session);
                             }
-                            else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
+                            else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
                             {
                                 document = SalesHeader.GetByDocumentId(documentId, session);
                             }
-                            else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
+                            else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
                             {
                                 document = StockIssuance.GetByDocumentId(documentId, session);
                             }
 
                             DocumentLog docLogCV = new DocumentLog(session);
-                            Personnel pers = Enterprise.Controls.Globals.LoggedPersonnel;
+                            Personnel pers = McREAD.Controls.Globals.LoggedPersonnel;
                             TransactionLog transLog = new TransactionLog(session);
 
                             DocumentInfoView docInfo = DocumentInfoView.GetByDocumentId(documentId, session: session);
 
                             Branch hostBranch = Branch.GetByBranchId(docInfo.HostBranchId, session);
 
-                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: String.Format("{0}  {1}", Convert.ToString(docInfo.DocNo) + "-" + docInfo.DocNo, GetEntityName(document)), actionDescription, hostBranch: hostBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docInfo.DocumentId);
+                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: String.Format("{0}  {1}", Convert.ToString(docInfo.DocNo) + "-" + docInfo.DocNo, GetEntityName(document)), actionDescription, hostBranch: hostBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docInfo.DocumentId);
 
                             Nullable<int> createdBy = docInfo.CreatedBy;
 
                             //DocumentLog doc = DocumentLog.GetByDocumentId(DocumentId);
-                            var docTakenLog = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(actionTakenByPersonnel.PersonnelId, DocumentId, actionTakenId, session: session);
+                            var docTakenLog = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(actionTakenByPersonnel.PersonnelId, DocumentId, actionTakenId, session: session);
                             if (docTakenLog == null)
                             {
                                 if (docType.NumberOfApprovingPersonnel == 1 || docType.NumberOfApprovingPersonnel == 0)
                                 {
-                                    if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
+                                    if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
                                     {
                                         //PrintChargeInvoice(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
                                     {
                                         //PrintSalesOrder(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
                                     {
                                         //PrintStockReceipt(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
                                     {
                                         //PrintDeliveryReceipt(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
                                     {
                                         //PrintCommercialDeliveryReceipt(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
                                     {
                                         //PrintPurchaseOrder(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
                                     {
                                         //PrintPurchaseRequest(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
                                     {
                                         //PrintSalesReturn(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
                                     {
                                         //PrintCashSalesInvoice(documentData.Parameters);
                                     }
-                                    else if (documentData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
+                                    else if (documentData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
                                     {
                                         //PrintStockIssuance(documentData.Parameters);
                                     }
@@ -529,14 +529,14 @@ namespace Enterprise.Reports
                                     }
                                 }
 
-                                Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(documentData.ActionTakenByPersonnelId, DocumentId, actionTakenId, actionDate);
+                                McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(documentData.ActionTakenByPersonnelId, DocumentId, actionTakenId, actionDate);
                                 Byte DocStatus = 0;
                                 int numberOfApprovers = docType.NumberOfApprovingPersonnel;
                                 int numberOfApproved = 0;
-                                if (actionTakenId == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved))
+                                if (actionTakenId == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved))
                                     numberOfApproved = DocumentActionLog.CountNumberOfActionTakenByDocumentIdAndActionTaken((int)DocumentId, (byte)actionTakenId);
 
-                                bool isActionTaken =  Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
+                                bool isActionTaken =  McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
 
                                 if (isActionTaken)
                                 {
@@ -544,11 +544,11 @@ namespace Enterprise.Reports
                                     SetDocumentStatus(document, DocStatus);
                                 }
 
-                                if (actionTakenId == Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved))
+                                if (actionTakenId == Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved))
                                 {
                                     if (numberOfApproved < numberOfApprovers && numberOfApprovers > 0 && numberOfApproved > 0)
                                     {
-                                        DocStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.PartiallyApproved);
+                                        DocStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.PartiallyApproved);
                                         SetDocumentStatus(document, DocStatus);
                                     }
                                 }
@@ -640,7 +640,7 @@ namespace Enterprise.Reports
                 }
                 else if (((StockIssuance)(object)xpoObject).MemberId != null)
                 {
-                    Enterprise.Types.Generated.XPO.Coop.Member Member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((StockIssuance)(object)xpoObject).MemberId));
+                    McREAD.Types.Generated.XPO.Coop.Member Member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((StockIssuance)(object)xpoObject).MemberId));
                     return Member.MemberName;
                 }
                 else if (((StockIssuance)(object)xpoObject).SubsidiaryAccountId != null)
@@ -689,7 +689,7 @@ namespace Enterprise.Reports
                 }
                 else if (((PurchaseOrder)(object)xpoObject).MemberId != null)
                 {
-                    Enterprise.Types.Generated.XPO.Coop.Member Member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((PurchaseOrder)(object)xpoObject).MemberId));
+                    McREAD.Types.Generated.XPO.Coop.Member Member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((PurchaseOrder)(object)xpoObject).MemberId));
                     return Member.MemberName;
                 }
                 else if (((PurchaseOrder)(object)xpoObject).SubsidiaryAccountId != null)
@@ -736,7 +736,7 @@ namespace Enterprise.Reports
                 }
                 else if (((SalesOrder)(object)xpoObject).MemberId != null)
                 {
-                    Enterprise.Types.Generated.XPO.Coop.Member Member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((SalesOrder)(object)xpoObject).MemberId));
+                    McREAD.Types.Generated.XPO.Coop.Member Member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((SalesOrder)(object)xpoObject).MemberId));
                     return Member.MemberName;
                 }
                 else if (((SalesOrder)(object)xpoObject).SubsidiaryAccountId != null)
@@ -783,7 +783,7 @@ namespace Enterprise.Reports
                 }
                 else if (((Delivery)(object)xpoObject).MemberId != null)
                 {
-                    Enterprise.Types.Generated.XPO.Coop.Member Member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((Delivery)(object)xpoObject).MemberId));
+                    McREAD.Types.Generated.XPO.Coop.Member Member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((Delivery)(object)xpoObject).MemberId));
                     return Member.MemberName;
                 }
                 else if (((Delivery)(object)xpoObject).SubsidiaryAccountId != null)
@@ -830,7 +830,7 @@ namespace Enterprise.Reports
                 }
                 else if (((StockReceipt)(object)xpoObject).MemberId != null)
                 {
-                    Enterprise.Types.Generated.XPO.Coop.Member Member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((StockReceipt)(object)xpoObject).MemberId));
+                    McREAD.Types.Generated.XPO.Coop.Member Member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((StockReceipt)(object)xpoObject).MemberId));
                     return Member.MemberName;
                 }
                 else if (((StockReceipt)(object)xpoObject).SubsidiaryAccountId != null)
@@ -877,7 +877,7 @@ namespace Enterprise.Reports
                 }
                 else if (((SalesHeader)(object)xpoObject).MemberId != null)
                 {
-                    Enterprise.Types.Generated.XPO.Coop.Member Member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((SalesHeader)(object)xpoObject).MemberId));
+                    McREAD.Types.Generated.XPO.Coop.Member Member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((SalesHeader)(object)xpoObject).MemberId));
                     return Member.MemberName;
                 }
                 else if (((SalesHeader)(object)xpoObject).SubsidiaryAccountId != null)
@@ -924,7 +924,7 @@ namespace Enterprise.Reports
                 }
                 else if (((PurchaseRequest)(object)xpoObject).MemberId != null)
                 {
-                    Enterprise.Types.Generated.XPO.Coop.Member Member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((PurchaseRequest)(object)xpoObject).MemberId));
+                    McREAD.Types.Generated.XPO.Coop.Member Member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((PurchaseRequest)(object)xpoObject).MemberId));
                     return Member.MemberName;
                 }
                 else if (((PurchaseRequest)(object)xpoObject).SubsidiaryAccountId != null)
@@ -971,7 +971,7 @@ namespace Enterprise.Reports
                 }
                 else if (((SalesReturn)(object)xpoObject).MemberId != null)
                 {
-                    Enterprise.Types.Generated.XPO.Coop.Member Member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((SalesReturn)(object)xpoObject).MemberId));
+                    McREAD.Types.Generated.XPO.Coop.Member Member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((SalesReturn)(object)xpoObject).MemberId));
                     return Member.MemberName;
                 }
                 else if (((SalesReturn)(object)xpoObject).SubsidiaryAccountId != null)
@@ -1018,7 +1018,7 @@ namespace Enterprise.Reports
                 }
                 else if (((VoucherHeader)(object)xpoObject).MemberId != null)
                 {
-                    Enterprise.Types.Generated.XPO.Coop.Member Member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((VoucherHeader)(object)xpoObject).MemberId));
+                    McREAD.Types.Generated.XPO.Coop.Member Member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(((VoucherHeader)(object)xpoObject).MemberId));
                     return Member.MemberName;
                 }
                 else if (((VoucherHeader)(object)xpoObject).SubsidiaryAccountId != null)

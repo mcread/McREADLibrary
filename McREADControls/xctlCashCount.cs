@@ -8,10 +8,10 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraLayout;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Controls.Helpers;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlCashCount : UserControl
     {
@@ -25,7 +25,7 @@ namespace Enterprise.Controls
         // to enable derived classes to raise the event.
         protected virtual void RaiseOnAmountUpdatedEvent()
         {
-            CashAmountUpdatedEventArgs arg = new Enterprise.Controls.CashAmountUpdatedEventArgs();
+            CashAmountUpdatedEventArgs arg = new McREAD.Controls.CashAmountUpdatedEventArgs();
             arg.AmountTendered = Convert.ToDecimal(this.TotalAmount);
             // Raise the event by using the () operator.
             if (OnAmountUpdatedEvent != null)
@@ -113,14 +113,14 @@ namespace Enterprise.Controls
         { get; set; }
         public void RestoreLayout(string name, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "." + this.Name, ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name + "." + this.Name, this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "." + this.Name, ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name + "." + this.Name, this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
 
         public void SaveLayout(string name)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "." + this.Name, this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name + "." + this.Name, this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "." + this.Name, this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name + "." + this.Name, this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
         private decimal TotalBill1000 = 0;
         private decimal TotalBill500 = 0;
@@ -277,7 +277,7 @@ namespace Enterprise.Controls
 
         public void Save(CashRegister cashRegister)
         {
-            Enterprise.Types.GeneratedTypes.XPO.CashCount count = new Types.GeneratedTypes.XPO.CashCount();
+            McREAD.Types.GeneratedTypes.XPO.CashCount count = new Types.GeneratedTypes.XPO.CashCount();
             count.Bill1000 = Convert.ToInt32(this.spinEditbill1000.EditValue);
             count.Bill500 = Convert.ToInt32(this.spinEditbill500.EditValue);
             count.Bill200 = Convert.ToInt32(this.spinEditbill200.EditValue);

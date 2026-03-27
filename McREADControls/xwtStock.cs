@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xwtStock : McREAD.Utilities.rfrmGridBaseForm 
     {
@@ -18,7 +18,7 @@ namespace Enterprise.Controls
            
         }
 
-        public Enterprise.Types.GeneratedTypes.XPO.StockGenericDescription stock;
+        public McREAD.Types.GeneratedTypes.XPO.StockGenericDescription stock;
         private void xwtStock_Load(object sender, EventArgs e)
         {
             // TODO: This line of code loads data into the 'enterpriseDataset.StockCategory' table. You can move, or remove it, as needed.
@@ -32,7 +32,7 @@ namespace Enterprise.Controls
 
         private void xwtStock_OnSaveActivatedEvent(object sender, EventArgs e)
         {
-            Enterprise.Types.GeneratedTypes.XPO.StockGenericDescription stock = new Types.GeneratedTypes.XPO.StockGenericDescription();
+            McREAD.Types.GeneratedTypes.XPO.StockGenericDescription stock = new Types.GeneratedTypes.XPO.StockGenericDescription();
             stock.StockClassId = Convert.ToInt32(lookUpEditStockClass.EditValue);
 
             stock.StockCategoryId = Convert.ToInt32(lookUpEditStockCategory.EditValue);

@@ -3,8 +3,8 @@ using DevExpress.Web;
 using DevExpress.Web.Internal.XmlProcessor;
 using DevExpress.Xpo;
 using DevExpress.XtraEditors;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Utilities.Helpers;
 using System;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using static DevExpress.XtraTests.SendInputHelper;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xfrmSerialNumbers : McREAD.Utilities.xfrmBaseForm
     {
@@ -451,7 +451,7 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
 
         }
@@ -459,7 +459,7 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -505,8 +505,8 @@ namespace Enterprise.Controls.Dialogs
                     {
 
                         var transLog = new TransactionLog(item.Session);
-                        transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: $"Change Item Status: {item.ItemDescription.Trim()} /w (ItemTracking#{item.ItemTrackingId.ToString()})",
-                        action: "Change Item Status", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+                        transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: $"Change Item Status: {item.ItemDescription.Trim()} /w (ItemTracking#{item.ItemTrackingId.ToString()})",
+                        action: "Change Item Status", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
                         //item.ItemTrackingStustusId
                         item.Save();
                         item.Reload();

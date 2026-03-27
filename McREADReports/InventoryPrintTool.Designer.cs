@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Reports
+﻿namespace McREAD.Reports
 {
     partial class InventoryPrintTool
     {
@@ -29,37 +29,37 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.accountingDataset1 = new Enterprise.Reports.AccountingDataset();
-            this.voucherHeaderViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.VoucherHeaderViewTableAdapter();
-            this.documentInfoViewTableAdapter1 = new Enterprise.Reports.AccountingDatasetTableAdapters.DocumentInfoViewTableAdapter();
-            this.voucherDetailViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.VoucherDetailViewTableAdapter();
+            this.accountingDataset1 = new McREAD.Reports.AccountingDataset();
+            this.voucherHeaderViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.VoucherHeaderViewTableAdapter();
+            this.documentInfoViewTableAdapter1 = new McREAD.Reports.AccountingDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.voucherDetailViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.VoucherDetailViewTableAdapter();
             this.bindingSource1 = new System.Windows.Forms.BindingSource(this.components);
-            this.inventoryDataset1 = new Enterprise.Reports.InventoryDataset();
-            this.documentInfoViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();
-            this.stockIssuanceDetailViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.StockIssuanceDetailViewTableAdapter();
-            this.stockIssuanceTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.StockIssuanceTableAdapter();
-            this.stockIssuanceHeaderViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.StockIssuanceHeaderViewTableAdapter();
-            this.stockReceiptViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptViewTableAdapter();
-            this.stockReceiptHeaderViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter();
-            this.stockReceiptDetailViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter();
-            this.sOAHeaderViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.SOAHeaderViewTableAdapter();
-            this.sOADetailViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.SOADetailViewTableAdapter();
-            this.pOHeaderViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.POHeaderViewTableAdapter();
-            this.purchaseOrderDetailforStockViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.PurchaseOrderDetailforStockViewTableAdapter();
-            this.dRHeaderEntityViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.DRHeaderEntityViewTableAdapter();
-            this.deliveryDetailViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.DeliveryDetailViewTableAdapter();
+            this.inventoryDataset1 = new McREAD.Reports.InventoryDataset();
+            this.documentInfoViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.stockIssuanceDetailViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.StockIssuanceDetailViewTableAdapter();
+            this.stockIssuanceTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.StockIssuanceTableAdapter();
+            this.stockIssuanceHeaderViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.StockIssuanceHeaderViewTableAdapter();
+            this.stockReceiptViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptViewTableAdapter();
+            this.stockReceiptHeaderViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter();
+            this.stockReceiptDetailViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter();
+            this.sOAHeaderViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.SOAHeaderViewTableAdapter();
+            this.sOADetailViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.SOADetailViewTableAdapter();
+            this.pOHeaderViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.POHeaderViewTableAdapter();
+            this.purchaseOrderDetailforStockViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.PurchaseOrderDetailforStockViewTableAdapter();
+            this.dRHeaderEntityViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.DRHeaderEntityViewTableAdapter();
+            this.deliveryDetailViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.DeliveryDetailViewTableAdapter();
             this.bindingSource2 = new System.Windows.Forms.BindingSource(this.components);
-            this.salesHeaderViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.SalesHeaderViewTableAdapter();
-            this.salesViewByStockItemTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.SalesViewByStockItemTableAdapter();
-            this.salesReturnHeaderViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.SalesReturnHeaderViewTableAdapter();
-            this.salesReturnDetailViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.SalesReturnDetailViewTableAdapter();
-            this.pRStockDetailsViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.PRStockDetailsViewTableAdapter();
-            this.pRHeaderViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.PRHeaderViewTableAdapter();
-            this.salesOrderDetailViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.SalesOrderDetailViewTableAdapter();
-            this.salesOrderHeaderViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.SalesOrderHeaderViewTableAdapter();
-            this.xpDataViewDocumentInfoView = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.xpDataViewPOHeaderView = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.xpDataViewPurchaseOrderDetailforStockView = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.salesHeaderViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.SalesHeaderViewTableAdapter();
+            this.salesViewByStockItemTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.SalesViewByStockItemTableAdapter();
+            this.salesReturnHeaderViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.SalesReturnHeaderViewTableAdapter();
+            this.salesReturnDetailViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.SalesReturnDetailViewTableAdapter();
+            this.pRStockDetailsViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.PRStockDetailsViewTableAdapter();
+            this.pRHeaderViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.PRHeaderViewTableAdapter();
+            this.salesOrderDetailViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.SalesOrderDetailViewTableAdapter();
+            this.salesOrderHeaderViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.SalesOrderHeaderViewTableAdapter();
+            this.xpDataViewDocumentInfoView = new McREAD.Controls.InheritedControls.XPDataView();
+            this.xpDataViewPOHeaderView = new McREAD.Controls.InheritedControls.XPDataView();
+            this.xpDataViewPurchaseOrderDetailforStockView = new McREAD.Controls.InheritedControls.XPDataView();
             ((System.ComponentModel.ISupportInitialize)(this.accountingDataset1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.inventoryDataset1)).BeginInit();
@@ -344,10 +344,10 @@
         private InventoryDatasetTableAdapters.SOADetailViewTableAdapter sOADetailViewTableAdapter;
         private InventoryDatasetTableAdapters.POHeaderViewTableAdapter pOHeaderViewTableAdapter;
         private InventoryDatasetTableAdapters.PurchaseOrderDetailforStockViewTableAdapter purchaseOrderDetailforStockViewTableAdapter;
-        private Enterprise.Reports.AccountingDataset accountingDataset1;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.VoucherHeaderViewTableAdapter voucherHeaderViewTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter1;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.VoucherDetailViewTableAdapter voucherDetailViewTableAdapter;
+        private McREAD.Reports.AccountingDataset accountingDataset1;
+        private McREAD.Reports.AccountingDatasetTableAdapters.VoucherHeaderViewTableAdapter voucherHeaderViewTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter1;
+        private McREAD.Reports.AccountingDatasetTableAdapters.VoucherDetailViewTableAdapter voucherDetailViewTableAdapter;
         private InventoryDatasetTableAdapters.DRHeaderEntityViewTableAdapter dRHeaderEntityViewTableAdapter;
         private InventoryDatasetTableAdapters.DeliveryDetailViewTableAdapter deliveryDetailViewTableAdapter;
         private System.Windows.Forms.BindingSource bindingSource2;
@@ -359,8 +359,8 @@
         private InventoryDatasetTableAdapters.PRHeaderViewTableAdapter pRHeaderViewTableAdapter;
         private InventoryDatasetTableAdapters.SalesOrderDetailViewTableAdapter salesOrderDetailViewTableAdapter;
         private InventoryDatasetTableAdapters.SalesOrderHeaderViewTableAdapter salesOrderHeaderViewTableAdapter;
-        private Enterprise.Controls.InheritedControls.XPDataView xpDataViewDocumentInfoView;
-        private Enterprise.Controls.InheritedControls.XPDataView xpDataViewPOHeaderView;
-        private Enterprise.Controls.InheritedControls.XPDataView xpDataViewPurchaseOrderDetailforStockView;
+        private McREAD.Controls.InheritedControls.XPDataView xpDataViewDocumentInfoView;
+        private McREAD.Controls.InheritedControls.XPDataView xpDataViewPOHeaderView;
+        private McREAD.Controls.InheritedControls.XPDataView xpDataViewPurchaseOrderDetailforStockView;
     }
 }

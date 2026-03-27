@@ -1,4 +1,4 @@
-﻿namespace Enterprise.UI.Inventory
+﻿namespace McREAD.UI.Inventory
 {
     partial class xrptARTradeRegister
     {
@@ -212,10 +212,10 @@
             this.GrandTotalData3 = new DevExpress.XtraReports.UI.XRControlStyle();
             this.GrandTotalBackground3 = new DevExpress.XtraReports.UI.XRControlStyle();
             this.PageInfo = new DevExpress.XtraReports.UI.XRControlStyle();
-            this.inventoryDataset2 = new  Enterprise.Reports.InventoryDataset();
-            this.documentInfoViewTableAdapter1 = new  Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();
-            this.accountingDataset1 = new Enterprise.Reports.AccountingDataset();
-            this.aRTradeRegisterViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter();
+            this.inventoryDataset2 = new  McREAD.Reports.InventoryDataset();
+            this.documentInfoViewTableAdapter1 = new  McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.accountingDataset1 = new McREAD.Reports.AccountingDataset();
+            this.aRTradeRegisterViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter();
             this.GroupHeader1 = new DevExpress.XtraReports.UI.GroupHeaderBand();
             ((System.ComponentModel.ISupportInitialize)(this.inventoryDataset2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.accountingDataset1)).BeginInit();
@@ -1073,10 +1073,10 @@
         private DevExpress.XtraReports.UI.XRLabel xrLabel7;
         private DevExpress.XtraReports.UI.XRLabel xrLabel12;
         private DevExpress.XtraReports.UI.XRLabel xrLabel16;
-        private Enterprise.Reports.InventoryDataset inventoryDataset2;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter1;
-        private Enterprise.Reports.AccountingDataset accountingDataset1;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter aRTradeRegisterViewTableAdapter;
+        private McREAD.Reports.InventoryDataset inventoryDataset2;
+        private McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter1;
+        private McREAD.Reports.AccountingDataset accountingDataset1;
+        private McREAD.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter aRTradeRegisterViewTableAdapter;
         private DevExpress.XtraReports.UI.GroupHeaderBand GroupHeader1;
     }
 }

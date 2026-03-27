@@ -1,6 +1,6 @@
 ﻿using DevExpress.Xpo;
-using Enterprise.Types.Generated.XPO.HelperClasses;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.GeneratedTypes.XPO;
 using Microsoft.Office.Interop.Outlook;
 using System;
 using System.Collections.Generic;
@@ -8,10 +8,10 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Enterprise.Controls.Liquidation;
+using McREAD.Controls.Liquidation;
 using DevExpress.Charts.Designer.Native;
 
-namespace Enterprise.Controls.Liquidation
+namespace McREAD.Controls.Liquidation
 {
     public static class StockReceivingCostingExtensions
     {

@@ -5,7 +5,7 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-namespace Enterprise.Types.Generated.XPO.Views
+namespace McREAD.Types.Generated.XPO.Views
 {
 
     public partial class SalesPersonsView

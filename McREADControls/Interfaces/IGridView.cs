@@ -2,7 +2,7 @@
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using DevExpress.XtraEditors;
 
-namespace Enterprise.Controls.Interfaces
+namespace McREAD.Controls.Interfaces
 {
     public interface IGridView
     {

@@ -11,11 +11,11 @@ using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraSplashScreen;
 //using xdb= Enterprise.DB;
-using Enterprise.Controls.DerivedClasses;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.HelperClasses;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.DerivedClasses;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Utilities;
 using Microsoft.VisualBasic.FileIO;
 using System;
@@ -34,7 +34,7 @@ using Color = System.Drawing.Color;
 using MouseEventArgs = System.Windows.Forms.MouseEventArgs;
 using xcl=Microsoft.Office.Interop.Excel;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class zctlStockTransactionDetails : DevExpress.XtraEditors.XtraUserControl
     {
@@ -534,9 +534,9 @@ namespace Enterprise.Controls
                                 }
                             case "DeliveryDetail":
                                 {
-                                    Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
+                                    McREAD.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
                                     if (!Convert.IsDBNull(item))
-                                        fd = Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
+                                        fd = McREAD.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
                                     if (fd != null)
                                         fd.Delete();
                                     break;
@@ -729,9 +729,9 @@ namespace Enterprise.Controls
                                 }
                             case "DeliveryDetail":
                                 {
-                                    Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
+                                    McREAD.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
                                     if (!Convert.IsDBNull(item))
-                                        fd = Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
+                                        fd = McREAD.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
                                     if (fd != null)
                                         fd.Delete();
                                     break;
@@ -1107,7 +1107,7 @@ namespace Enterprise.Controls
                         else
                         {
                             stockInventory = new StockInventory(session);
-                            stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                            stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
 
                         }
                     }
@@ -1129,7 +1129,7 @@ namespace Enterprise.Controls
                                 var ret = stockInventory.Change(differenceStockReceiptDetailEntry, stock, stockReceipt, stockReceiptDetail);
                                 if (ret == null)
                                 {
-                                    stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                                    stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
                                 }
 
 
@@ -1171,7 +1171,7 @@ namespace Enterprise.Controls
                                     // stockReceiptDetail.InventoryId = stockInventory.ReverseEntry(stockReceiptDetail, stock, stockReceipt, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider);
                                     stockReceiptDetail.StockMovementId = null;
                                     if (stockInventory != null)
-                                        stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, Stock.GetByStockId((int)stockReceiptDetail.StockId), stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                                        stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, Stock.GetByStockId((int)stockReceiptDetail.StockId), stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
 
                                 }
                             }
@@ -1197,10 +1197,10 @@ namespace Enterprise.Controls
                                                         {
                                                             poStock.QuantityServed -= originalStockReceiptDetailEntry.Quantity;
                                                             if (poStock.Quantity == poStock.QuantityServed || poStock.PackedQty == poStock.PackedQtyServed)
-                                                                poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                                                poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
 
                                                             else
-                                                                poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                                                poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                                             poStock.Save();
                                                             poStock.Reload();
@@ -1252,10 +1252,10 @@ namespace Enterprise.Controls
                                                     {
                                                         poStock.QuantityServed -= originalStockReceiptDetailEntry.Quantity;
                                                         if (poStock.Quantity == poStock.QuantityServed || poStock.PackedQty == poStock.PackedQtyServed)
-                                                            poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                                            poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
 
                                                         else
-                                                            poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                                            poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                                         poStock.Save();
                                                         poStock.Reload();
@@ -1286,10 +1286,10 @@ namespace Enterprise.Controls
                                                 //{
                                                 poStock.QuantityServed += differenceStockReceiptDetailEntry.QuantityIn;
                                                 if (poStock.Quantity == poStock.QuantityServed || poStock.PackedQty == poStock.PackedQtyServed)
-                                                    poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                                    poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
 
                                                 else
-                                                    poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                                    poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                                 poStock.Save();
                                                 poStock.Reload();
@@ -1308,7 +1308,7 @@ namespace Enterprise.Controls
                             if (stockInventory != null)
                             {
                                 stockInventory.Reload();
-                                int invStockId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                                int invStockId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
                                 if (stockReceiptDetail.InventoryId == 0 && (int)invStockId > 0)
                                     stockReceiptDetail.InventoryId = Convert.ToInt32(invStockId);
                             }
@@ -1362,9 +1362,9 @@ namespace Enterprise.Controls
 
                                 }
                                 if (poStockItem.Quantity == poStockItem.QuantityServed || poStockItem.PackedQty == poStockItem.PackedQtyServed)
-                                    poStockItem.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                    poStockItem.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
                                 else
-                                    poStockItem.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                    poStockItem.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                 poStockItem.Save();
                                 poStockItem.Reload();
@@ -1375,7 +1375,7 @@ namespace Enterprise.Controls
                     }
 
                     if (stock.IsItemTracked && !IsBypassUpdateOfItemTrackingItems)
-                        Enterprise.Controls.Globals.SaveToItemTracking(stock, stockInventory, serialNumbers, stockReceipt, stockReceiptDetail, session: session, IsEdit: IsEdit);
+                        McREAD.Controls.Globals.SaveToItemTracking(stock, stockInventory, serialNumbers, stockReceipt, stockReceiptDetail, session: session, IsEdit: IsEdit);
 
                     if (!stock.IsActive)
                     {
@@ -1863,7 +1863,7 @@ namespace Enterprise.Controls
                         else
                         {
                             stockInventory = new StockInventory(session);
-                            salesReturnDetail.InventoryId = stockInventory.Update(salesReturnDetail, stock, salesReturn, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                            salesReturnDetail.InventoryId = stockInventory.Update(salesReturnDetail, stock, salesReturn, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
 
                         }
                     }
@@ -1885,7 +1885,7 @@ namespace Enterprise.Controls
                                 var ret = stockInventory.Change(differenceSalesReturnDetailEntry, stock, salesReturn, salesReturnDetail);
                                 if (ret == null)
                                 {
-                                    salesReturnDetail.InventoryId = stockInventory.Update(salesReturnDetail, stock, salesReturn, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                                    salesReturnDetail.InventoryId = stockInventory.Update(salesReturnDetail, stock, salesReturn, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
                                 }
 
 
@@ -1927,7 +1927,7 @@ namespace Enterprise.Controls
                                     // salesReturnDetail.InventoryId = stockInventory.ReverseEntry(salesReturnDetail, stock, salesReturn, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider);
                                     salesReturnDetail.StockMovementId = null;
                                     if (stockInventory != null)
-                                        salesReturnDetail.InventoryId = stockInventory.Update(salesReturnDetail, Stock.GetByStockId((int)salesReturnDetail.StockId), salesReturn, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                                        salesReturnDetail.InventoryId = stockInventory.Update(salesReturnDetail, Stock.GetByStockId((int)salesReturnDetail.StockId), salesReturn, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
 
                                 }
                             }
@@ -1953,10 +1953,10 @@ namespace Enterprise.Controls
                                                         {
                                                             poStock.QuantityServed -= originalSalesReturnDetailEntry.Quantity;
                                                             if (poStock.Quantity == poStock.QuantityServed || poStock.PackedQty == poStock.PackedQtyServed)
-                                                                poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                                                poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
 
                                                             else
-                                                                poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                                                poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                                             poStock.Save();
                                                             poStock.Reload();
@@ -2008,10 +2008,10 @@ namespace Enterprise.Controls
                                                     {
                                                         poStock.QuantityServed -= originalSalesReturnDetailEntry.Quantity;
                                                         if (poStock.Quantity == poStock.QuantityServed || poStock.PackedQty == poStock.PackedQtyServed)
-                                                            poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                                            poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
 
                                                         else
-                                                            poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                                            poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                                         poStock.Save();
                                                         poStock.Reload();
@@ -2042,10 +2042,10 @@ namespace Enterprise.Controls
                                                 //{
                                                 poStock.QuantityServed += differenceSalesReturnDetailEntry.QuantityIn;
                                                 if (poStock.Quantity == poStock.QuantityServed || poStock.PackedQty == poStock.PackedQtyServed)
-                                                    poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                                    poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
 
                                                 else
-                                                    poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                                    poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                                 poStock.Save();
                                                 poStock.Reload();
@@ -2064,7 +2064,7 @@ namespace Enterprise.Controls
                             if (stockInventory != null)
                             {
                                 stockInventory.Reload();
-                                int invStockId = stockInventory.Update(salesReturnDetail, stock, salesReturn, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                                int invStockId = stockInventory.Update(salesReturnDetail, stock, salesReturn, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
                                 if (salesReturnDetail.InventoryId == 0 && (int)invStockId > 0)
                                     salesReturnDetail.InventoryId = Convert.ToInt32(invStockId);
                             }
@@ -2110,9 +2110,9 @@ namespace Enterprise.Controls
 
                                 }
                                 if (poStockItem.Quantity == poStockItem.QuantityServed || poStockItem.PackedQty == poStockItem.PackedQtyServed)
-                                    poStockItem.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                    poStockItem.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
                                 else
-                                    poStockItem.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                    poStockItem.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                 poStockItem.Save();
                                 poStockItem.Reload();
@@ -2124,10 +2124,10 @@ namespace Enterprise.Controls
 
                     if (stock.IsItemTracked && !IsBypassUpdateOfItemTrackingItems)
                     {
-                        Enterprise.Controls.Globals.ItemStatus itemStatus = Enterprise.Controls.Globals.ItemStatus.ReturnedByBuyer;
+                        McREAD.Controls.Globals.ItemStatus itemStatus = McREAD.Controls.Globals.ItemStatus.ReturnedByBuyer;
                         //Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), issueHeader, DRStock, itemStatus: itemStatus);
 
-                        Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: salesReturnDetail.SerialNumbers, stockHeader: salesReturn, stockDetail: salesReturnDetail, itemStatus: itemStatus,  session: session, IsEdit: IsEdit);
+                        McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: salesReturnDetail.SerialNumbers, stockHeader: salesReturn, stockDetail: salesReturnDetail, itemStatus: itemStatus,  session: session, IsEdit: IsEdit);
                     }
                     if (!stock.IsActive)
                     {
@@ -2365,9 +2365,9 @@ namespace Enterprise.Controls
                                 }
                             case "DeliveryDetail":
                                 {
-                                    Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
+                                    McREAD.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
                                     if (!Convert.IsDBNull(item))
-                                        fd = Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
+                                        fd = McREAD.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
                                     if (fd != null)
                                         fd.Delete();
                                     break;
@@ -2742,7 +2742,7 @@ namespace Enterprise.Controls
                         else
                         {
                             stockInventory = new StockInventory(session);
-                            stockConversionInDetail.InventoryId = stockInventory.Update(stockConversionInDetail, stock, stockConversion, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                            stockConversionInDetail.InventoryId = stockInventory.Update(stockConversionInDetail, stock, stockConversion, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
 
                         }
                     }
@@ -2764,7 +2764,7 @@ namespace Enterprise.Controls
                                 var ret = stockInventory.Change(differenceStockConversionInDetailEntry, stock, stockConversion, stockConversionInDetail);
                                 if (ret == null)
                                 {
-                                    stockConversionInDetail.InventoryId = stockInventory.Update(stockConversionInDetail, stock, stockConversion, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                                    stockConversionInDetail.InventoryId = stockInventory.Update(stockConversionInDetail, stock, stockConversion, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
                                 }
 
 
@@ -2806,7 +2806,7 @@ namespace Enterprise.Controls
                                     // stockConversionInDetail.InventoryId = stockInventory.ReverseEntry(stockConversionInDetail, stock, stockConversion, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider);
                                     stockConversionInDetail.StockMovementId = null;
                                     if (stockInventory != null)
-                                        stockConversionInDetail.InventoryId = stockInventory.Update(stockConversionInDetail, Stock.GetByStockId((int)stockConversionInDetail.StockId), stockConversion, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                                        stockConversionInDetail.InventoryId = stockInventory.Update(stockConversionInDetail, Stock.GetByStockId((int)stockConversionInDetail.StockId), stockConversion, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
 
                                 }
                             }
@@ -2832,10 +2832,10 @@ namespace Enterprise.Controls
                                                         {
                                                             poStock.QuantityServed -= originalStockConversionInDetailEntry.Quantity;
                                                             if (poStock.Quantity == poStock.QuantityServed || poStock.PackedQty == poStock.PackedQtyServed)
-                                                                poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                                                poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
 
                                                             else
-                                                                poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                                                poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                                             poStock.Save();
                                                             poStock.Reload();
@@ -2887,10 +2887,10 @@ namespace Enterprise.Controls
                                                     {
                                                         poStock.QuantityServed -= originalStockConversionInDetailEntry.Quantity;
                                                         if (poStock.Quantity == poStock.QuantityServed || poStock.PackedQty == poStock.PackedQtyServed)
-                                                            poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                                            poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
 
                                                         else
-                                                            poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                                            poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                                         poStock.Save();
                                                         poStock.Reload();
@@ -2921,10 +2921,10 @@ namespace Enterprise.Controls
                                                 //{
                                                 poStock.QuantityServed += differenceStockConversionInDetailEntry.QuantityIn;
                                                 if (poStock.Quantity == poStock.QuantityServed || poStock.PackedQty == poStock.PackedQtyServed)
-                                                    poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                                    poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
 
                                                 else
-                                                    poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                                    poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                                 poStock.Save();
                                                 poStock.Reload();
@@ -2943,7 +2943,7 @@ namespace Enterprise.Controls
                             if (stockInventory != null)
                             {
                                 stockInventory.Reload();
-                                int invStockId = stockInventory.Update(stockConversionInDetail, stock, stockConversion, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                                int invStockId = stockInventory.Update(stockConversionInDetail, stock, stockConversion, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
                                 if (stockConversionInDetail.InventoryId == 0 && (int)invStockId > 0)
                                     stockConversionInDetail.InventoryId = Convert.ToInt32(invStockId);
                             }
@@ -2989,9 +2989,9 @@ namespace Enterprise.Controls
 
                                 }
                                 if (poStockItem.Quantity == poStockItem.QuantityServed || poStockItem.PackedQty == poStockItem.PackedQtyServed)
-                                    poStockItem.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                    poStockItem.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
                                 else
-                                    poStockItem.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                    poStockItem.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                 poStockItem.Save();
                                 poStockItem.Reload();
@@ -3002,7 +3002,7 @@ namespace Enterprise.Controls
                     }
 
                     if (stock.IsItemTracked && !IsBypassUpdateOfItemTrackingItems)
-                        Enterprise.Controls.Globals.SaveToItemTracking(stock: stock, stockInventory: stockInventory, serialNumbers: serialNumbers, stockHeader: stockConversion, stockDetail: stockConversionInDetail, session: session, IsEdit: this.IsEditMode);
+                        McREAD.Controls.Globals.SaveToItemTracking(stock: stock, stockInventory: stockInventory, serialNumbers: serialNumbers, stockHeader: stockConversion, stockDetail: stockConversionInDetail, session: session, IsEdit: this.IsEditMode);
 
                     if (!stock.IsActive)
                     {
@@ -3362,7 +3362,7 @@ namespace Enterprise.Controls
                             else
                             {
                                 stockInventory = new StockInventory(session);
-                                stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
                             }
                         }
@@ -3384,7 +3384,7 @@ namespace Enterprise.Controls
                                     var ret = stockInventory.Change(differenceStockReceiptDetailEntry, stock, stockReceipt, stockReceiptDetail);
                                     if (ret == null)
                                     {
-                                        stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                        stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                                     }
 
 
@@ -3423,7 +3423,7 @@ namespace Enterprise.Controls
                                             // stockReceiptDetail.InventoryId = stockInventory.ReverseEntry(stockReceiptDetail, stock, stockReceipt, Convert.ToInt32(this.TransactionId), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider);
                                             stockReceiptDetail.StockMovementId = null;
                                             if (stockInventory != null)
-                                                stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, Stock.GetByStockId((int)stockReceiptDetail.StockId), stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                                stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, Stock.GetByStockId((int)stockReceiptDetail.StockId), stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
                                         }
                                 }
@@ -3447,7 +3447,7 @@ namespace Enterprise.Controls
                             else
                             {
                                 if (stockInventory != null)
-                                    stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                    stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, this.TransactionId > 0 ? Convert.ToInt32(this.TransactionId) : Convert.ToInt32(this.TransactionIdEdit), stockInventoryList, drStock["RetailPrice"], drStock["WholesalePrice"], drStock["PackageId"], drStock["TagName"], Convert.ToInt32(WarehouseID), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), MergeConsignmentsOfTheSameProvider: Globals.IsMergeConsignmentsOfTheSameProvider, session: session, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                             }
                         }
 
@@ -3465,9 +3465,9 @@ namespace Enterprise.Controls
                                 else
                                     poStock.QuantityServed += Convert.ToDecimal(stockReceiptDetail.QuantityIn);
                                 if (poStock.Quantity == poStock.QuantityServed || poStock.PackedQty == poStock.PackedQtyServed)
-                                    poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                                    poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
                                 else
-                                    poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                    poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
 
                                 poStock.Save();
                                 poStock.Reload();
@@ -3477,7 +3477,7 @@ namespace Enterprise.Controls
                             }
                         }
                         if (stock.IsItemTracked && !IsBypassUpdateOfItemTrackingItems)
-                            Enterprise.Controls.Globals.SaveToItemTracking(stock, stockInventory, serialNumbers, stockReceipt, stockReceiptDetail, session: session, this.IsEditMode);
+                            McREAD.Controls.Globals.SaveToItemTracking(stock, stockInventory, serialNumbers, stockReceipt, stockReceiptDetail, session: session, this.IsEditMode);
 
                         if (!stock.IsActive)
                         {
@@ -3593,9 +3593,9 @@ namespace Enterprise.Controls
                                 }
                             case "DeliveryDetail":
                                 {
-                                    Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
+                                    McREAD.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
                                     if (!Convert.IsDBNull(item))
-                                        fd = Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
+                                        fd = McREAD.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
                                     if (fd != null)
                                         fd.Delete();
                                     break;
@@ -4190,8 +4190,8 @@ namespace Enterprise.Controls
             try
             {
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing Data ...");
                 SplashScreenManager.Default.SetWaitFormDescription("Processing ...");
 
@@ -4287,7 +4287,7 @@ namespace Enterprise.Controls
             if (IsNewEntry)
                 this.enterpriseDataset.StockTransactionDetail.Rows.Clear();
 
-            this.purchaseOrderDetailforStockViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.purchaseOrderDetailforStockViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
             this.purchaseOrderDetailforStockViewTableAdapter.FillByPOId(this.enterpriseDataset.PurchaseOrderDetailforStockView, purchaseOrderId);
 
@@ -6658,7 +6658,7 @@ namespace Enterprise.Controls
                 stockBegBal.Reload();
                 //stockReceiptDetail.Save();
                 if (stock.IsItemTracked)
-                    Enterprise.Controls.Globals.SaveToItemTracking(stock, StockInventory.GetByInventoryId((int)stockBegBal.InventoryId, session), serialNumbers, stockReceipt, stockBegBal, session: session, this.IsEditMode);
+                    McREAD.Controls.Globals.SaveToItemTracking(stock, StockInventory.GetByInventoryId((int)stockBegBal.InventoryId, session), serialNumbers, stockReceipt, stockBegBal, session: session, this.IsEditMode);
 
                 if (!stock.IsActive)
                 {
@@ -7298,7 +7298,7 @@ namespace Enterprise.Controls
         }
         private string GetSerialNumbers(Stock stock, string serialNumbers, out int itemCount, out string[]toBeSeparateSerialNumbers, bool IsEdit = true, int itemQty = 1, int QuantityLimit=0)
         {
-            return Enterprise.Controls.Globals.GetSerialNumbers(stock, serialNumbers, itemQty, out itemCount, toBeSeparateSerialNumbers: out toBeSeparateSerialNumbers, IsEdit: IsEdit,QuantityLimit: QuantityLimit);
+            return McREAD.Controls.Globals.GetSerialNumbers(stock, serialNumbers, itemQty, out itemCount, toBeSeparateSerialNumbers: out toBeSeparateSerialNumbers, IsEdit: IsEdit,QuantityLimit: QuantityLimit);
         }
 
         private void repositoryItemLookUpEditPackage_ProcessNewValue(object sender, DevExpress.XtraEditors.Controls.ProcessNewValueEventArgs e)
@@ -7552,9 +7552,9 @@ namespace Enterprise.Controls
             if (focusedView == null)
                 focusedView = this.gridControl1.FocusedView;
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name: formName + focusedView.LevelName, grd: (GridView)focusedView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(formName + focusedView.LevelName, (GridView)focusedView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(formName + focusedView.LevelName, (GridView)focusedView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name: formName + focusedView.LevelName, grd: (GridView)focusedView, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(formName + focusedView.LevelName, (GridView)focusedView, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(formName + focusedView.LevelName, (GridView)focusedView, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
         public void SaveGridLayout(string formName, bool IsSaveToCommon = false, GridView focusedView = null)
         {
@@ -7562,9 +7562,9 @@ namespace Enterprise.Controls
             if (focusedView == null)
                 focusedView = (GridView)this.gridControl1.FocusedView;
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(name: formName + focusedView.LevelName, focusedView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(formName + focusedView.LevelName, focusedView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(formName + focusedView.LevelName, focusedView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(name: formName + focusedView.LevelName, focusedView, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(formName + focusedView.LevelName, focusedView, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(formName + focusedView.LevelName, focusedView, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
 
@@ -7682,7 +7682,7 @@ namespace Enterprise.Controls
 
                                     // serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stockInItem.stock, stockInItem.stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, IsEdit: true, salesDetailId: stockInItem.SalesDetailId);
 
-                                    serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(FocusedStock, StockInventoryId: Convert.ToInt32(inventoryId), serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, IsEdit: true, salesDetailId: Convert.ToInt32(salesDetailId));
+                                    serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(FocusedStock, StockInventoryId: Convert.ToInt32(inventoryId), serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, IsEdit: true, salesDetailId: Convert.ToInt32(salesDetailId));
 
                                     //gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"], serialNumbers);
                                     //gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["Quantity"], itemCount);
@@ -8027,8 +8027,8 @@ namespace Enterprise.Controls
 
                 // 1️⃣ Fix original row to PO quantity
                 //originalRow["Quantity"] = (decimal)originalRow["Quantity"] - excessQty;
-                Enterprise.Controls.Globals.ComputeCost(ref originalRow);
-                Enterprise.Controls.Globals.ComputePrice(ref originalRow);
+                McREAD.Controls.Globals.ComputeCost(ref originalRow);
+                McREAD.Controls.Globals.ComputePrice(ref originalRow);
 
                 bool exists = table.AsEnumerable().Any(r =>
                     r != originalRow &&
@@ -8092,8 +8092,8 @@ namespace Enterprise.Controls
                         if (Convert.ToDecimal(qty) > 0)
                             view.SetRowCellValue(newHandle, view.Columns["UnitCost"], Convert.ToDecimal(view.GetRowCellValue(newHandle, view.Columns["TotalCost"])) / Convert.ToDecimal(Convert.ToDecimal(qty)));
                     var row = (DataRow)view.GetFocusedDataRow();
-                    Enterprise.Controls.Globals.ComputeCost(ref row );
-                    Enterprise.Controls.Globals.ComputePrice(ref row);
+                    McREAD.Controls.Globals.ComputeCost(ref row );
+                    McREAD.Controls.Globals.ComputePrice(ref row);
 
                 }
             }
@@ -8217,7 +8217,7 @@ namespace Enterprise.Controls
 
 
             if (IsEditMode)
-                if (!Enterprise.Controls.Globals.IsIgnoreCosting && !this.IsIgnoreCosting)
+                if (!McREAD.Controls.Globals.IsIgnoreCosting && !this.IsIgnoreCosting)
                 {
                     if (!Convert.IsDBNull(dView.Columns["PackedUnitCost"]))
                         packUnitCost = Convert.ToDecimal(dView.GetRowCellValue(e.RowHandle, dView.Columns["PackUnitCost"]));
@@ -8359,7 +8359,7 @@ namespace Enterprise.Controls
                 string serialNumbers = "";
                 serialNumbers = gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
 
-                serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stockInItem.stock, stockInItem.stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, IsEdit: true, salesDetailId: stockInItem.SalesDetailId);
+                serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stockInItem.stock, stockInItem.stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, IsEdit: true, salesDetailId: stockInItem.SalesDetailId);
 
                 //var serialnumbers = GetSerialNumbers(stockInItem.stock, serialNumbers, out itemCount, IsEdit: true);
 
@@ -8412,7 +8412,7 @@ namespace Enterprise.Controls
 
         private void repositoryItemSearchLookUpEditStock_CloseUp(object sender, DevExpress.XtraEditors.Controls.CloseUpEventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 GridView view = (sender as SearchLookUpEdit).Properties.View;
                 view.FindFilterText = null;
@@ -8429,7 +8429,7 @@ namespace Enterprise.Controls
         private void repositoryItemSearchLookUpEditInventory_CloseUp(object sender, DevExpress.XtraEditors.Controls.CloseUpEventArgs e)
         {
             GridView view = (sender as SearchLookUpEdit).Properties.View;
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 view.FindFilterText = null;
                 McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.repositoryItemSearchLookUpEditInventoryView.Name, view);
@@ -8445,7 +8445,7 @@ namespace Enterprise.Controls
 
         private void repositoryItemLookUpEditStock_CloseUp(object sender, DevExpress.XtraEditors.Controls.CloseUpEventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 GridView view = (sender as SearchLookUpEdit).Properties.View;
                 view.FindFilterText = null;
@@ -8463,7 +8463,7 @@ namespace Enterprise.Controls
 
         private void repositoryItemLookUpEditStockInventory_CloseUp(object sender, DevExpress.XtraEditors.Controls.CloseUpEventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 GridView view = (sender as SearchLookUpEdit).Properties.View;
                 view.FindFilterText = null;
@@ -8540,9 +8540,9 @@ namespace Enterprise.Controls
                             if (stock.IsItemTracked)
                             {
                                 if (isUndoOperation)
-                                    Enterprise.Controls.Globals.UndoItemTracking(fd);
+                                    McREAD.Controls.Globals.UndoItemTracking(fd);
                                 else
-                                    Enterprise.Controls.Globals.SaveToItemTracking(stock: stock, stockInventory: stockInventory, serialNumbers: "", session: null, stockHeader: StockReceipt.GetByStockReceiptId((int)fd.StockReceiptId), stockDetail: fd, IsEdit: this.IsEditMode);
+                                    McREAD.Controls.Globals.SaveToItemTracking(stock: stock, stockInventory: stockInventory, serialNumbers: "", session: null, stockHeader: StockReceipt.GetByStockReceiptId((int)fd.StockReceiptId), stockDetail: fd, IsEdit: this.IsEditMode);
                             }
                         }
 
@@ -8555,11 +8555,11 @@ namespace Enterprise.Controls
                                 {
                                     poStock.QuantityServed -= fd.QuantityIn;
                                     if (poStock.QuantityServed == 0)
-                                        poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+                                        poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
                                     else
                                     {
                                         if (poStock.QuantityServed < poStock.Quantity)
-                                            poStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                                            poStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
                                     }
                                     poStock.Save();
                                     poStock.Reload();
@@ -9033,7 +9033,7 @@ namespace Enterprise.Controls
             if (file != null)
             {
                 GridView dView = this.gridView1.GetDetailView(this.gridView1.FocusedRowHandle, this.gridView1.GetVisibleDetailRelationIndex(this.gridView1.FocusedRowHandle)) as GridView;
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(file, dView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(file, dView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             }
             // bool isRestored = McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_rtD", dView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
             //if (!isRestored)
@@ -9051,9 +9051,9 @@ namespace Enterprise.Controls
         private void BundleMode(bool IsBundleMode)
         {
             if (IsBundleMode)
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_ws", this.gridControl1.FocusedView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_ws", this.gridControl1.FocusedView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             else
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_rt", this.gridControl1.FocusedView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_rt", this.gridControl1.FocusedView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         private void refreshReferenceStockItemsListToolStripMenuItem_Click(object sender, EventArgs e)
@@ -9591,7 +9591,7 @@ namespace Enterprise.Controls
         {
             GridView dView = this.gridView1.GetDetailView(e.RowHandle, (sender as GridView).GetVisibleDetailRelationIndex(e.RowHandle)) as GridView;
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName + "_rtD", dView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName + "_rtD", dView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -9604,13 +9604,13 @@ namespace Enterprise.Controls
         {
             GridView dView = this.gridView1.GetDetailView(e.RowHandle, (sender as GridView).GetVisibleDetailRelationIndex(e.RowHandle)) as GridView;
 
-            bool isRestored = McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_rtD", dView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            bool isRestored = McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_rtD", dView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             dView.RefreshData();
             if (!isRestored)
             {
                 string file = LoadGridLayout();
                 if (file != null)
-                    McREAD.Utilities.CFunctions.RestoreLayoutFromXML(file, dView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreLayoutFromXML(file, dView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             }
             GridView view = (sender as GridView);
             int dataSourceRowIndex = view.GetDataSourceRowIndex(e.RowHandle);

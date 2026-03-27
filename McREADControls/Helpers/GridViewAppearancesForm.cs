@@ -8,11 +8,11 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraPivotGrid;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls.Forms.Helpers
+namespace McREAD.Controls.Forms.Helpers
 {
-    public partial class GridViewApperancesForm : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class GridViewApperancesForm : McREAD.Controls.Forms.xfrmBaseForm
     {
 
         string gridViewName;

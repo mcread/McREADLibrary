@@ -7,7 +7,7 @@ using System.ComponentModel;
 using System.Reflection;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Types.Generated.XPO.Timekeeping
+namespace McREAD.Types.Generated.XPO.Timekeeping
 {
 
     public partial class ShiftScheduleDetail

@@ -1,5 +1,5 @@
 ﻿
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
     partial class xfrmPivotGrid
     {
@@ -32,12 +32,12 @@ namespace Enterprise.Controls.Forms
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xfrmPivotGrid));
             DevExpress.XtraCharts.XYDiagram xyDiagram1 = new DevExpress.XtraCharts.XYDiagram();
             this.splitContainerControl1 = new DevExpress.XtraEditors.SplitContainerControl();
-            this.pivotGridControl1 = new Enterprise.Controls.DerivedClasses.McPivotGridControl();
+            this.pivotGridControl1 = new McREAD.Controls.DerivedClasses.McPivotGridControl();
             this.chartControl1 = new DevExpress.XtraCharts.ChartControl();
             this.iDataSource = new DevExpress.XtraBars.BarEditItem();
             this.repositoryItemComboBox1 = new DevExpress.XtraEditors.Repository.RepositoryItemComboBox();
-            this.xpDataViewDataSource = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.xpDataViewDatabaseObjects = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewDataSource = new McREAD.Controls.InheritedControls.XPDataView();
+            this.xpDataViewDatabaseObjects = new McREAD.Controls.InheritedControls.XPDataView();
             this.iViewNames = new DevExpress.XtraBars.BarEditItem();
             this.repositoryItemSearchLookUpEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit();
             this.repositoryItemSearchLookUpEdit1View = new DevExpress.XtraGrid.Views.Grid.GridView();
@@ -329,8 +329,8 @@ namespace Enterprise.Controls.Forms
             this.ClientSize = new System.Drawing.Size(1358, 717);
             this.Name = "xfrmPivotGrid";
             this.Text = "xfrmPivotGrid";
-            this.OnSaveLayoutToCommonEvent += new Enterprise.Controls.Forms.xfrmBaseForm.OnSaveLayoutToCommonEventHandler(this.xfrmPivotGrid_OnSaveLayoutToCommonEvent);
-            this.OnRestoreLayoutFromCommonEvent += new Enterprise.Controls.Forms.xfrmBaseForm.OnRestoreLayoutFromCommonEventHandler(this.xfrmPivotGrid_OnRestoreLayoutFromCommonEvent);
+            this.OnSaveLayoutToCommonEvent += new McREAD.Controls.Forms.xfrmBaseForm.OnSaveLayoutToCommonEventHandler(this.xfrmPivotGrid_OnSaveLayoutToCommonEvent);
+            this.OnRestoreLayoutFromCommonEvent += new McREAD.Controls.Forms.xfrmBaseForm.OnRestoreLayoutFromCommonEventHandler(this.xfrmPivotGrid_OnRestoreLayoutFromCommonEvent);
             this.OnRestoreLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnRestoreLayoutActivatedEventHandler(this.xfrmPivotGrid_OnRestoreLayoutActivatedEvent);
             this.OnRefreshDataActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnRefreshDataActivatedEventHandler(this.xfrmPivotGrid_OnRefreshDataActivatedEvent);
             this.OnSaveLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnSaveLayoutActivatedEventHandler(this.xfrmPivotGrid_OnSaveLayoutActivatedEvent);
@@ -365,7 +365,7 @@ namespace Enterprise.Controls.Forms
 
         #endregion
         public DevExpress.XtraEditors.SplitContainerControl splitContainerControl1;
-        public Enterprise.Controls.DerivedClasses.McPivotGridControl pivotGridControl1;
+        public McREAD.Controls.DerivedClasses.McPivotGridControl pivotGridControl1;
         public DevExpress.XtraCharts.ChartControl chartControl1;
         private DevExpress.XtraBars.BarEditItem iDataSource;
         private DevExpress.XtraEditors.Repository.RepositoryItemComboBox repositoryItemComboBox1;

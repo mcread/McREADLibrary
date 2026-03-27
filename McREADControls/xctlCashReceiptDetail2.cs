@@ -4,16 +4,16 @@ using System.Collections;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 using System.Drawing;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.Utils.Menu;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlCashReceiptDetails : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlCashReceiptDetails : McREAD.Controls.DerivedClasses.McControl
     {
         // Declare the delegate (if using non-generic pattern).
         public delegate void OnAccountUpdatedEventHandler(object sender, AccountUpdatedEventArgs e);
@@ -76,7 +76,7 @@ namespace Enterprise.Controls
         private bool IsCheckIssuanceActivated = false;
         private Bank xBank;
         private bool hasSubsidiary;
-        private Enterprise.Controls.xctlAccountDetails xctlAccDtls = new xctlAccountDetails();
+        private McREAD.Controls.xctlAccountDetails xctlAccDtls = new xctlAccountDetails();
         private bool Flipflop = false;
 
         public Bank bank
@@ -160,7 +160,7 @@ namespace Enterprise.Controls
 
         private void xctlAccountDetails_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.xpDataViewChartOfAccount1.LoadData();
               //  chartOfAccountTableAdapter.FillByCashReceiptItemOnly(enterpriseDataset.ChartOfAccount);
@@ -1653,8 +1653,8 @@ namespace Enterprise.Controls
                             dr["MemberId"] = vdtl.MemberId;
                             if (account.HasSubsidiary)
                             {
-                                Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                 string remarks = string.Empty;
@@ -1702,8 +1702,8 @@ namespace Enterprise.Controls
                             dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                             if (account.HasSubsidiary)
                             {
-                                Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                 string remarks = string.Empty;
@@ -2205,11 +2205,11 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(string parentForm, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentForm + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentForm + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
         public void SaveLayout(string parentForm, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(parentForm + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(parentForm + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
 
@@ -2301,9 +2301,9 @@ namespace Enterprise.Controls
                                 reportData.Parameters.Add("VoucherId", Convert.ToInt32(CurrentRowSelected["VoucherId"]));
                                 reportData.Parameters.Add("IsSuppressedCheckInfo", true);
                                 reportData.Parameters.Add("IsPrint", false);
-                                reportData.Parameters.Add("ReportName", Enterprise.Controls.Globals.CV_Filename);
+                                reportData.Parameters.Add("ReportName", McREAD.Controls.Globals.CV_Filename);
                                 reportData.Parameters.Add("IsPrintSignature", false);
-                                Enterprise.Controls.Tools.ReportService.GenerateAccountingReportsAsync(reportData);
+                                McREAD.Controls.Tools.ReportService.GenerateAccountingReportsAsync(reportData);
                             }
                         }
                     }

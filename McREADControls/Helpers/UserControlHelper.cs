@@ -8,10 +8,10 @@ using DevExpress.XtraEditors;
 using System.IO;
 using DevExpress.Utils;
 using DevExpress.CodeParser;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 using DevExpress.XtraDataLayout;
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
     public static class UserControlHelper
     {

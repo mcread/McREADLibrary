@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Tools
+﻿namespace McREAD.Controls.Tools
 {
     partial class ReportTool
     {
@@ -30,17 +30,17 @@
         {
             this.components = new System.ComponentModel.Container();
             this.bindingSource1 = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
-            this.documentInfoViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
-            this.voucherHeaderViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.VoucherHeaderViewTableAdapter();
-            this.voucherDetailViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.VoucherDetailViewTableAdapter();
-            this.managersViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ManagersViewTableAdapter();
-            this.cashReceiptViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CashReceiptViewTableAdapter();
-            this.cashReceiptTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CashReceiptTableAdapter();
-            this.cashReceiptDetailTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CashReceiptDetailTableAdapter();
-            this.pOHeaderViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.POHeaderViewTableAdapter();
-            this.purchaseOrderDetailForStockTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PurchaseOrderDetailForStockTableAdapter();
-            this.purchaseOrderDetailforStockViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PurchaseOrderDetailforStockViewTableAdapter();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
+            this.documentInfoViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.voucherHeaderViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.VoucherHeaderViewTableAdapter();
+            this.voucherDetailViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.VoucherDetailViewTableAdapter();
+            this.managersViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ManagersViewTableAdapter();
+            this.cashReceiptViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.CashReceiptViewTableAdapter();
+            this.cashReceiptTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.CashReceiptTableAdapter();
+            this.cashReceiptDetailTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.CashReceiptDetailTableAdapter();
+            this.pOHeaderViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.POHeaderViewTableAdapter();
+            this.purchaseOrderDetailForStockTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PurchaseOrderDetailForStockTableAdapter();
+            this.purchaseOrderDetailforStockViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PurchaseOrderDetailforStockViewTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).BeginInit();

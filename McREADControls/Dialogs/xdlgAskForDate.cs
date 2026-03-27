@@ -7,7 +7,7 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xdlgAskForDate : McREAD.Utilities.xtraForm
     {

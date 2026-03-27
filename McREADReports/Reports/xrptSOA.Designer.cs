@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Reports
+﻿namespace McREAD.Reports
 {
     partial class xrptSOA
     {

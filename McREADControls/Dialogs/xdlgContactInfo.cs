@@ -1,4 +1,4 @@
-﻿using Enterprise.Types.GeneratedTypes.XPO;
+﻿using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,9 +9,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xdlgContactInfo : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgContactInfo : McREAD.Controls.Forms.xfrmBaseForm
     {
 
         public    ContactInfo contactInfo
@@ -77,7 +77,7 @@ namespace Enterprise.Controls.Dialogs
 
         public void RestoreLayout(bool IsRestoreFromCommon = false)
         {
-            if (!Enterprise.Controls.Globals.IsDoNotLoadLayout)
+            if (!McREAD.Controls.Globals.IsDoNotLoadLayout)
             {
                 McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
                 this.xctlContactInfo1.RestoreLayout(this.Name.ToString(),IsRestoreFromCommon:IsRestoreFromCommon );

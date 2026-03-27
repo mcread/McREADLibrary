@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Reports
+﻿namespace McREAD.Reports
 {
     partial class xrptSalesReturn2
     {
@@ -457,7 +457,7 @@
             this.detailReportBand2 = new DevExpress.XtraReports.UI.DetailReportBand();
             this.detailBand2 = new DevExpress.XtraReports.UI.DetailBand();
             this.xrTable3 = new DevExpress.XtraReports.UI.XRTable();
-            this.inventoryDataset1 = new Enterprise.Reports.InventoryDataset();
+            this.inventoryDataset1 = new McREAD.Reports.InventoryDataset();
             this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
             this.xrLabel7 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel6 = new DevExpress.XtraReports.UI.XRLabel();
@@ -499,8 +499,8 @@
             this.GrandTotalBackground1 = new DevExpress.XtraReports.UI.XRControlStyle();
             this.PageInfo = new DevExpress.XtraReports.UI.XRControlStyle();
             this.sqlDataSource1 = new DevExpress.DataAccess.Sql.SqlDataSource(this.components);
-            this.documentInfoViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();
-            this.salesReturnViewTableAdapter1 = new Enterprise.Reports.InventoryDatasetTableAdapters.SalesReturnViewTableAdapter();
+            this.documentInfoViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.salesReturnViewTableAdapter1 = new McREAD.Reports.InventoryDatasetTableAdapters.SalesReturnViewTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable3)).BeginInit();
@@ -2541,8 +2541,8 @@
         private DevExpress.XtraReports.UI.XRControlStyle GrandTotalBackground1;
         private DevExpress.XtraReports.UI.XRControlStyle PageInfo;
         private DevExpress.DataAccess.Sql.SqlDataSource sqlDataSource1;
-        private Enterprise.Reports.InventoryDataset inventoryDataset1;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.SalesReturnViewTableAdapter salesReturnViewTableAdapter1;
+        private McREAD.Reports.InventoryDataset inventoryDataset1;
+        private McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.SalesReturnViewTableAdapter salesReturnViewTableAdapter1;
     }
 }

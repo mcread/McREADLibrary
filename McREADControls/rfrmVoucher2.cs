@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class rfrmVoucher : McREAD.Utilities.rfrmGridBaseForm
     {
@@ -144,10 +144,10 @@ namespace Enterprise.Controls
 
         private void xctlVoucherHeader1_OnContactSelectedEvent(object sender, EventArgs e)
         {
-            if (Enterprise.Controls.Globals.CompanyAccountSetup.AccountsPayableNonTradeId > 0)
+            if (McREAD.Controls.Globals.CompanyAccountSetup.AccountsPayableNonTradeId > 0)
             {
                 var ARNonTrade = new AccountsPayableNonTrade();
-                XPCollection pendingARNTs = AccountsPayableNonTrade.GetUnPaidContactIdAndAccountId(Convert.ToInt32(xctlVoucherHeader1.ContactId),Convert.ToInt32(Enterprise.Controls.Globals.CompanyAccountSetup.AccountsPayableNonTradeId));
+                XPCollection pendingARNTs = AccountsPayableNonTrade.GetUnPaidContactIdAndAccountId(Convert.ToInt32(xctlVoucherHeader1.ContactId),Convert.ToInt32(McREAD.Controls.Globals.CompanyAccountSetup.AccountsPayableNonTradeId));
                 if (pendingARNTs.Count > 0)
                 {
                     var cust = new Contact();
@@ -230,10 +230,10 @@ namespace Enterprise.Controls
 
         private void xctlVoucherHeader1_OnProviderSelectedEvent(object sender, EventArgs e)
         {
-            if (Enterprise.Controls.Globals.CompanyAccountSetup.AccountsPayableId > 0)
+            if (McREAD.Controls.Globals.CompanyAccountSetup.AccountsPayableId > 0)
             {
                 var ARTrade = new AccountsPayableTrade();
-                var pendingAPs = AccountsPayableTrade.GetUnPaidAccountsPayablesTradeByProviderIdAndAccountId(Convert.ToInt32(xctlVoucherHeader1.ProviderId), Convert.ToInt32(Enterprise.Controls.Globals.CompanyAccountSetup.AccountsPayableId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                var pendingAPs = AccountsPayableTrade.GetUnPaidAccountsPayablesTradeByProviderIdAndAccountId(Convert.ToInt32(xctlVoucherHeader1.ProviderId), Convert.ToInt32(McREAD.Controls.Globals.CompanyAccountSetup.AccountsPayableId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                 if (pendingAPs.Count > 0)
                 {
                     var cust = new Provider();
@@ -261,7 +261,7 @@ namespace Enterprise.Controls
                 session = new Session();
 
             AccountsPayableTrade APTrade = new AccountsPayableTrade(session);
-            XPCollection pendingAPs = APTrade.GetAllUnPaidPayables(hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId,session);
+            XPCollection pendingAPs = APTrade.GetAllUnPaidPayables(hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId,session);
             if (pendingAPs.Count > 0)
             {
                 Provider provider = null;

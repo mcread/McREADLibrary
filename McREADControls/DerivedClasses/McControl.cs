@@ -8,14 +8,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.XtraLayout;
 using DevExpress.Xpo;
 using System.IO;
 using System.Xml;
 using DevExpress.Utils.Menu;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
 using System.Windows.Forms.Design;
 using DevExpress.XtraRichEdit.Import.Html;
@@ -27,7 +27,7 @@ using DevExpress.CodeParser;
 //using System.Web.UI.Design;
 //using ControlDesigner = System.Windows.Forms.Design.ControlDesigner;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     [ToolboxItem(true)]
     [Designer(typeof(ControlDesigner))]
@@ -281,7 +281,7 @@ namespace Enterprise.Controls.DerivedClasses
 
      
 
-        public void LoadViewData(ref Enterprise.Controls.InheritedControls.XPDataView dataView, string strSQL)
+        public void LoadViewData(ref McREAD.Controls.InheritedControls.XPDataView dataView, string strSQL)
         {
             if (strSQL.Contains(DateColumn == null ? "TransactionDate" : DateColumn))
             {
@@ -363,7 +363,7 @@ namespace Enterprise.Controls.DerivedClasses
                 e.Menu.Items.Add(new DXMenuItem("Reset Layout", ResetLayout));
                 //e.Menu.Items.Add(new DXMenuItem("Set Edit Font", changeEditFontToolStripMenuItem_Click));
                 if (Globals.LoggedPersonnel != null)
-                    if (Enterprise.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)))
+                    if (McREAD.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)))
                     {
                         if (ParentFormName != null)
                         {
@@ -484,7 +484,7 @@ namespace Enterprise.Controls.DerivedClasses
 
         private void RestoreCommonLayout(object sender, EventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)))
+            if (McREAD.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)))
             {
 
             }
@@ -569,15 +569,15 @@ namespace Enterprise.Controls.DerivedClasses
 
             foreach (var childControl in this.Controls)
             {
-                if (!Enterprise.Controls.Globals.IsDoNotLoadLayout)
+                if (!McREAD.Controls.Globals.IsDoNotLoadLayout)
                 {
                     if (childControl is LayoutControl)
                     {
                         if (childControl != null)
                         {
                             var layout = childControl as LayoutControl;                          
-                            layout.SaveLayoutToXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-                            layout.SaveAppearanceLayoutToXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                            layout.SaveLayoutToXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                            layout.SaveAppearanceLayoutToXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
                             //McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name + this.Name + layout.Name, layout, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
                             foreach (var item in layoutControl.Items)
                             {
@@ -597,8 +597,8 @@ namespace Enterprise.Controls.DerivedClasses
                                                     if (itx.Control is DevExpress.XtraLayout.LayoutControl)
                                                     {
                                                         var layout1 = itx.Control as LayoutControl;
-                                                        layout1.SaveLayoutToXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-                                                        layout1.SaveAppearanceLayoutToXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                                                        layout1.SaveLayoutToXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                                                        layout1.SaveAppearanceLayoutToXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
                                                     }
                                                     else if (itx.Control is McControl)
                                                     {                                                        
@@ -650,15 +650,15 @@ namespace Enterprise.Controls.DerivedClasses
             {
                 foreach (var childControl in control.Controls)
                 {
-                    if (!Enterprise.Controls.Globals.IsDoNotLoadLayout)
+                    if (!McREAD.Controls.Globals.IsDoNotLoadLayout)
                     {
                         if (childControl is LayoutControl)
                         {
                             if (childControl != null)
                             {
                                 var layout = childControl as LayoutControl;
-                                layout.SaveLayoutToXML(ParentFormName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-                                McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(ParentFormName + this.Name + layout.Name, layout, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                                layout.SaveLayoutToXML(ParentFormName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                                McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(ParentFormName + this.Name + layout.Name, layout, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
                             }
                         }
 
@@ -737,8 +737,8 @@ namespace Enterprise.Controls.DerivedClasses
                     if (childControl != null)
                     {
                         var layout = childControl as LayoutControl;                      
-                        layout.RestoreLayoutFromXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-                        layout.RestoreAppearanceLayoutFromXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                        layout.RestoreLayoutFromXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                        layout.RestoreAppearanceLayoutFromXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
                         foreach (var item in layoutControl.Items)
                         {
                             if (item.GetType() == typeof(LayoutControlGroup))
@@ -757,8 +757,8 @@ namespace Enterprise.Controls.DerivedClasses
                                                 if (itx.Control is DevExpress.XtraLayout.LayoutControl)
                                                 {
                                                     var layout1 = itx.Control as LayoutControl;
-                                                    layout1.RestoreLayoutFromXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-                                                    layout1.RestoreAppearanceLayoutFromXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                                                    layout1.RestoreLayoutFromXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                                                    layout1.RestoreAppearanceLayoutFromXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
                                                 }
                                                 else if (itx.Control is McControl)
                                                 {
@@ -805,8 +805,8 @@ namespace Enterprise.Controls.DerivedClasses
                         if (childControl != null)
                         {
                             var layout = childControl as LayoutControl;
-                            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(ParentFormName + this.Name, layout, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-                            layout.RestoreLayoutFromXML(ParentFormName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(ParentFormName + this.Name, layout, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                            layout.RestoreLayoutFromXML(ParentFormName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
                         }
                         if (childControl is McControl)
                         {
@@ -868,7 +868,7 @@ namespace Enterprise.Controls.DerivedClasses
                 {
                     if (ctrl is LayoutControl)
                         if (this.ParentFormName != null)
-                            ((LayoutControl)ctrl).RestoreAppearanceLayoutFromXML(this.ParentFormName + this.Name + ((Control)ctrl).Name, IsResetDefaults: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            ((LayoutControl)ctrl).RestoreAppearanceLayoutFromXML(this.ParentFormName + this.Name + ((Control)ctrl).Name, IsResetDefaults: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
             }
         }
@@ -1124,7 +1124,7 @@ namespace Enterprise.Controls.DerivedClasses
                 //if (this.iBranchSelection.EditValue != null)
                 //    strWhere = " " + (BranchIdColumn == null ? "HostBranchId" : BranchIdColumn) + " IN (" + this.iBranchSelection.EditValue.ToString() + ")";
                 //else
-                    strWhere = " " + (BranchIdColumn == null ? "HostBranchId" : BranchIdColumn) + "=" + Enterprise.Controls.Globals.DefaultBranch.BranchId.ToString();
+                    strWhere = " " + (BranchIdColumn == null ? "HostBranchId" : BranchIdColumn) + "=" + McREAD.Controls.Globals.DefaultBranch.BranchId.ToString();
             }
 
             if (!string.IsNullOrEmpty(strAND))

@@ -7,9 +7,9 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlStockConversionHeader : DerivedClasses.McControl
     {
@@ -221,13 +221,13 @@ namespace Enterprise.Controls
             stockConversion.TransactionDate = this.TransactionDate;
             stockConversion.TransactedBy = this.LoggedUser.PersonnelId;
             stockConversion.DocumentId = this.Document.GetNextDocNo(this.DocumentCode, Globals.LoggedPersonnel.PersonnelId, this.TransactionDate, Globals.DefaultBranch.BranchId);
-            this.TransactionLog.GetTransactionLogId(Convert.ToInt32(this.LoggedUser.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.LoggedUser.PersonName), "Stock Coversion-Entry", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address,documentId:stockConversion.DocumentId);
+            this.TransactionLog.GetTransactionLogId(Convert.ToInt32(this.LoggedUser.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.LoggedUser.PersonName), "Stock Coversion-Entry", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address,documentId:stockConversion.DocumentId);
             stockConversion.TransactionId = this.TransactionLog.TransactionId;
             if (this.textEditRemarks.EditValue != null)
                 stockConversion.Remarks = this.textEditRemarks.EditValue.ToString();
             if (this.checkEditDoNotUpdateInventory.EditValue != null)
                 stockConversion.IsDoNotUpdateInventory = Convert.ToBoolean(this.checkEditDoNotUpdateInventory.EditValue);
-            stockConversion.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            stockConversion.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             stockConversion.Save();
             stockConversion.Reload();
 

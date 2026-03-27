@@ -1,9 +1,9 @@
 using System;
 using System.Data;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.Coop;
 using System.Drawing;
 
 namespace McREAD.Interfaces
@@ -47,9 +47,9 @@ namespace McREAD.Interfaces
         void ChangeCaptionRqstdQty(string caption);
         void ChangeCaptionQtyPerItem(string caption);
         void AddItemIssued(int stockInvId, decimal Qty = 0, DataViewRecord xpdvRow = null, string serialNumber = null);
-        void AddItemIssued(Enterprise.Types.GeneratedTypes.XPO.StockOutItem stockOutItem);
+        void AddItemIssued(McREAD.Types.GeneratedTypes.XPO.StockOutItem stockOutItem);
         void AddSaleItem(StockInventory stockInv, decimal unitPrice, decimal qty, string uom, string TransDate = "", string TransTime = "", string ip_address = "", string machineName = "", bool IsTakeOUT = false, bool IsNotVATable = true, decimal discount = 0, decimal unitPriceDiscount = 0, decimal unitCost = 0, bool IsIgnoreCost = false, string serialNumbers = null);
-        void AddSaleItem(Enterprise.Types.GeneratedTypes.XPO.StockOutItem stockOutItem, string TransDate = "", string TransTime = "", string ip_address = "", string machineName = "", bool IsTakeOUT = false, bool IsNotVATable = true, decimal discount = 0, decimal unitPriceDiscount = 0);
+        void AddSaleItem(McREAD.Types.GeneratedTypes.XPO.StockOutItem stockOutItem, string TransDate = "", string TransTime = "", string ip_address = "", string machineName = "", bool IsTakeOUT = false, bool IsNotVATable = true, decimal discount = 0, decimal unitPriceDiscount = 0);
         void AddSaleItem2(int orderNumber, StockInventory stockInv, decimal unitPrice, decimal qty, string uom, string TransDate = "", string TransTime = "", string ip_address = "", string machineName = "", bool IsTakeOUT = false, bool IsNotVATable = false);
         bool CancelWithdrawalEntries(int transactionId);
         bool CancelDeliveryEntries(int transactionId, Delivery deliveryHeader);

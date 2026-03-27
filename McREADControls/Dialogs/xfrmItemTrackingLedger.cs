@@ -8,14 +8,14 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.LookAndFeel;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xfrmItemTrackingLedger : McREAD.Utilities.xfrmBaseForm
     {
-        public Enterprise.Types.GeneratedTypes.XPO.ItemTracking ItemTracked
+        public McREAD.Types.GeneratedTypes.XPO.ItemTracking ItemTracked
         {
             get;
             set;
@@ -127,7 +127,7 @@ namespace Enterprise.Controls.Dialogs
         }
         public void LoadItemTrackingStatus()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 string strSQL = "SELECT " +
 McREAD.Utilities.MoreFunctions.GetFields(this.xpDataView1) + " FROM ItemTrackingLedgerView ";
@@ -168,13 +168,13 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataView1) + " FROM ItemTracking
         public void SaveLayout()
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         public void RestoreLayout()
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

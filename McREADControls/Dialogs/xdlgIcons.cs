@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.Utils.Svg;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xdlgIcons : McREAD.Utilities.xfrmBaseForm
     {

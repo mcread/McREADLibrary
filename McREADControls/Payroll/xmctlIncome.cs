@@ -9,11 +9,11 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.Enterprise.Payroll;
+using McREAD.Types.Generated.XPO.Enterprise.Payroll;
 
-namespace Enterprise.Controls.Payroll
+namespace McREAD.Controls.Payroll
 {
-    public partial class xMctlIncome : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xMctlIncome : McREAD.Controls.DerivedClasses.McControl
     {
         public IncomeJournalView CurrentIncomeJournal
         {

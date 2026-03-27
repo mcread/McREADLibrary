@@ -10,7 +10,7 @@ using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using DevExpress.XtraEditors;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlProviderLookUp : DevExpress.XtraEditors.XtraUserControl
     {

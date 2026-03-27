@@ -1,11 +1,11 @@
 ﻿using DevExpress.Charts.Native;
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo;
-using Enterprise.Controls.Liquidation;
-using Enterprise.Types;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.HelperClasses;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Liquidation;
+using McREAD.Types;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Utilities;
 using McREAD.Utilities.GlobalClasses;
 using McREAD.Classes;
@@ -16,7 +16,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Controls.Liquidation
+namespace McREAD.Controls.Liquidation
 {
     public class PrepaymentState //holds prepayment info including the list of liquidations
     {
@@ -317,212 +317,212 @@ namespace Enterprise.Controls.Liquidation
             if (ConfigurationManager.AppSettings["ChargeSalesInvoiceDocumentCode"] != null)
             {
                 string ChargeSalesInvoiceDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["ChargeSalesInvoiceDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode = ChargeSalesInvoiceDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode = ChargeSalesInvoiceDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode = "ChI";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode = "ChI";
 
             if (ConfigurationManager.AppSettings["AcknowledgementReceiptDocumentCode"] != null)
             {
                 string AcknowledgementReceiptDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["AcknowledgementReceiptDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AcknowledgementReceiptDocumentCode = AcknowledgementReceiptDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AcknowledgementReceiptDocumentCode = AcknowledgementReceiptDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AcknowledgementReceiptDocumentCode = "CR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AcknowledgementReceiptDocumentCode = "CR";
 
             if (ConfigurationManager.AppSettings["CashSalesInvoiceDocumentCode"] != null)
             {
                 string CashSalesInvoiceDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CashSalesInvoiceDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CashSalesInvoiceDocumentCode = CashSalesInvoiceDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CashSalesInvoiceDocumentCode = CashSalesInvoiceDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CashSalesInvoiceDocumentCode = "CI";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CashSalesInvoiceDocumentCode = "CI";
 
             if (ConfigurationManager.AppSettings["DeliveryReceiptDocumentCode"] != null)
             {
                 string DeliveryReceiptDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["DeliveryReceiptDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DeliveryReceiptDocumentCode = DeliveryReceiptDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DeliveryReceiptDocumentCode = DeliveryReceiptDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DeliveryReceiptDocumentCode = "DR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DeliveryReceiptDocumentCode = "DR";
 
 
             if (ConfigurationManager.AppSettings["SalesOrderDocumentCode"] != null)
             {
                 string SalesOrderDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["SalesOrderDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.SalesOrderDocumentCode = SalesOrderDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.SalesOrderDocumentCode = SalesOrderDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.SalesOrderDocumentCode = "SO";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.SalesOrderDocumentCode = "SO";
 
 
 
             if (ConfigurationManager.AppSettings["PurchaseOrderDocumentCode"] != null)
             {
                 string PurchaseOrderDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["PurchaseOrderDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseOrderDocumentCode = PurchaseOrderDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseOrderDocumentCode = PurchaseOrderDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseOrderDocumentCode = "PO";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseOrderDocumentCode = "PO";
 
 
 
             if (ConfigurationManager.AppSettings["PurchaseReturnDocumentCode"] != null)
             {
                 string PurchaseReturnDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["PurchaseReturnDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseReturnDocumentCode = PurchaseReturnDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseReturnDocumentCode = PurchaseReturnDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseReturnDocumentCode = "SPR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseReturnDocumentCode = "SPR";
 
             if (ConfigurationManager.AppSettings["SalesReturnDocumentCode"] != null)
             {
                 string SalesReturnDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["SalesReturnDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.SalesReturnDocumentCode = SalesReturnDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.SalesReturnDocumentCode = SalesReturnDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.SalesReturnDocumentCode = "SSR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.SalesReturnDocumentCode = "SSR";
 
 
             if (ConfigurationManager.AppSettings["StockReturnDocumentCode"] != null)
             {
                 string StockReturnDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["StockReturnDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.StockReturnDocumentCode = StockReturnDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.StockReturnDocumentCode = StockReturnDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.StockReturnDocumentCode = "ISR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.StockReturnDocumentCode = "ISR";
 
 
             if (ConfigurationManager.AppSettings["PurchaseRequestDocumentCode"] != null)
             {
                 string PurchaseRequestDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["PurchaseRequestDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseRequestDocumentCode = PurchaseRequestDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseRequestDocumentCode = PurchaseRequestDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseRequestDocumentCode = "PR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PurchaseRequestDocumentCode = "PR";
 
 
             if (ConfigurationManager.AppSettings["CheckVoucherDocumentCode"] != null)
             {
                 string CheckVoucherDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CheckVoucherDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CheckVoucherDocumentCode = CheckVoucherDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CheckVoucherDocumentCode = CheckVoucherDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CheckVoucherDocumentCode = "CV";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CheckVoucherDocumentCode = "CV";
 
             if (ConfigurationManager.AppSettings["DailyCashPositionDocumentCode"] != null)
             {
                 string DailyCashPositionDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["DailyCashPositionDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DailyCashPositionDocumentCode = DailyCashPositionDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DailyCashPositionDocumentCode = DailyCashPositionDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DailyCashPositionDocumentCode = "DCPR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DailyCashPositionDocumentCode = "DCPR";
 
             if (ConfigurationManager.AppSettings["PettyCashVoucherDocumentCode"] != null)
             {
                 string PettyCashVoucherDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["PettyCashVoucherDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PettyCashVoucherDocumentCode = PettyCashVoucherDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PettyCashVoucherDocumentCode = PettyCashVoucherDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PettyCashVoucherDocumentCode = "PCV";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.PettyCashVoucherDocumentCode = "PCV";
 
             if (ConfigurationManager.AppSettings["CashVoucherDocumentCode"] != null)
             {
                 string CashVoucherDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CashVoucherDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CashVoucherDocumentCode = CashVoucherDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CashVoucherDocumentCode = CashVoucherDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CashVoucherDocumentCode = "CAV";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CashVoucherDocumentCode = "CAV";
 
             if (ConfigurationManager.AppSettings["WithdrawalSlipDocumentCode"] != null)
             {
                 string WithdrawalSlipDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["WithdrawalSlipDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.WithdrawalSlipDocumentCode = WithdrawalSlipDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.WithdrawalSlipDocumentCode = WithdrawalSlipDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.WithdrawalSlipDocumentCode = "WS";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.WithdrawalSlipDocumentCode = "WS";
 
 
             if (ConfigurationManager.AppSettings["FundTransferDocumentCode"] != null)
             {
                 string FundTransferDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["FundTransferDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.FundTransferDocumentCode = FundTransferDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.FundTransferDocumentCode = FundTransferDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.FundTransferDocumentCode = "FT";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.FundTransferDocumentCode = "FT";
 
             if (ConfigurationManager.AppSettings["AccountsPayableDocumentCode"] != null)
             {
                 string AccountsPayableDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["AccountsPayableDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode = AccountsPayableDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode = AccountsPayableDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode = "APV";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode = "APV";
 
             if (ConfigurationManager.AppSettings["AccountsReceivableDocumentCode"] != null)
             {
                 string AccountsReceivableDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["AccountsReceivableDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsReceivableDocumentCode = AccountsReceivableDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsReceivableDocumentCode = AccountsReceivableDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsReceivableDocumentCode = "ARV";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsReceivableDocumentCode = "ARV";
 
             if (ConfigurationManager.AppSettings["DebitMemoDocumentCode"] != null)
             {
                 string DebitMemoDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["DebitMemoDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DebitMemoDocumentCode = DebitMemoDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DebitMemoDocumentCode = DebitMemoDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DebitMemoDocumentCode = "DM";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.DebitMemoDocumentCode = "DM";
 
             if (ConfigurationManager.AppSettings["CreditMemoDocumentCode"] != null)
             {
                 string CreditMemoDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CreditMemoDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CreditMemoDocumentCode = CreditMemoDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CreditMemoDocumentCode = CreditMemoDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CreditMemoDocumentCode = "CM";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CreditMemoDocumentCode = "CM";
 
             if (ConfigurationManager.AppSettings["CommercialDeliveryReceiptDocumentCode"] != null)
             {
                 string CommercialDeliveryReceiptDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CommercialDeliveryReceiptDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode = CommercialDeliveryReceiptDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode = CommercialDeliveryReceiptDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode = "CDR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode = "CDR";
 
             if (ConfigurationManager.AppSettings["OfficialReceiptDocumentCode"] != null)
             {
                 string OfficialReceiptDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["OfficialReceiptDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.OfficialReceiptDocumentCode = OfficialReceiptDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.OfficialReceiptDocumentCode = OfficialReceiptDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.OfficialReceiptDocumentCode = "OR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.OfficialReceiptDocumentCode = "OR";
 
 
             if (ConfigurationManager.AppSettings["CollectionReceiptDocumentCode"] != null)
             {
                 string CollectionReceiptDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CollectionReceiptDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CollectionReceiptDocumentCode = CollectionReceiptDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CollectionReceiptDocumentCode = CollectionReceiptDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CollectionReceiptDocumentCode = "CR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.CollectionReceiptDocumentCode = "CR";
 
             if (ConfigurationManager.AppSettings["GeneralJournalDocumentCode"] != null)
             {
                 string GeneralJournalDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["GeneralJournalDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode = GeneralJournalDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode = GeneralJournalDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode = "JV";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode = "JV";
 
             if (ConfigurationManager.AppSettings["StockReceivingDocumentCode"] != null)
             {
                 string StockReceivingDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["StockReceivingDocumentCode"]);
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.StockReceivingDocumentCode = StockReceivingDocumentCode;
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.StockReceivingDocumentCode = StockReceivingDocumentCode;
             }
             else
-                Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.StockReceivingDocumentCode = "RR";
+                McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.StockReceivingDocumentCode = "RR";
 
             #endregion "Init DocCodes"
 
@@ -542,7 +542,7 @@ namespace Enterprise.Controls.Liquidation
 
             var result =
                 (from h in new XPQuery<VoucherHeader>(session)
-                 join d in new XPQuery<Enterprise.Types.GeneratedTypes.XPO.VoucherDetail>(session)
+                 join d in new XPQuery<McREAD.Types.GeneratedTypes.XPO.VoucherDetail>(session)
                      on h.VoucherId equals d.VoucherId
                  where h.VoucherId == voucherId
                  group d by h.TotalAmount into g
@@ -653,7 +653,7 @@ namespace Enterprise.Controls.Liquidation
                             {
                                 LiquidationVoucher = jvHeader,
                                 Amount = jvHeader.TotalAmount,
-                                StockReceiptDetailId = srvcDoc.DocCode == Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode ? JVLiquidation.ReferenceServiceDetailId : 0
+                                StockReceiptDetailId = srvcDoc.DocCode == McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode ? JVLiquidation.ReferenceServiceDetailId : 0
                             });
                             totalLiquidation += jvHeader.TotalAmount;
                         }
@@ -783,7 +783,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                                     addNet: 0,
                                     addVat: 0,
                                     RRLineInfo: rrLine,
-                                    accSetup: Enterprise.Controls.Globals.CompanyAccountSetup,
+                                    accSetup: McREAD.Controls.Globals.CompanyAccountSetup,
                                     session: session);
                                 continue;
                             }
@@ -835,7 +835,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                                 addNet: lamountTaxExcluded,
                                 addVat: lamountVAT,
                                 RRLineInfo: rrLine,
-                                accSetup: Enterprise.Controls.Globals.CompanyAccountSetup,
+                                accSetup: McREAD.Controls.Globals.CompanyAccountSetup,
                                 session: session);
                         }
 
@@ -906,7 +906,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                     Amount = appliedNet,
                     LiquidationDate = DateTime.Now,
                     ReferenceDocumentId = stockReceipt.DocumentId,
-                    DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode
+                    DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode
                 };
 
                 // Check if this liquidation already exists
@@ -932,7 +932,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                         addNet: amountTaxExcluded,
                         addVat: amountVAT,
                         RRLineInfo: rrLine,
-                        accSetup: Enterprise.Controls.Globals.CompanyAccountSetup,
+                        accSetup: McREAD.Controls.Globals.CompanyAccountSetup,
                         session: session);
                 }
 
@@ -954,7 +954,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                     Amount = APVoucher.TotalAmount,
                     LiquidationDate = APVoucher.TransactionDate,
                     ReferenceDocumentId = stockReceipt.DocumentId,
-                    DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode
+                    DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode
                 };
                 apState.InitializeForModification();
                 // liquidationStates.Add(apState);
@@ -992,9 +992,9 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                         LinkedPrepayment = null,
                         LinkedLiquidation = apState,
                         RRLineInfo = rrLine,
-                        NetAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.PurchasesTradeId,
-                        VatAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.VAT_InputId,
-                        DiscountAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.PurchaseDiscountsId,
+                        NetAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.PurchasesTradeId,
+                        VatAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.VAT_InputId,
+                        DiscountAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.PurchaseDiscountsId,
                         PurchaseOrderId = rrLine.PurchaseOrderId,
                         PurchaseOrderStockId = rrLine.PurchaseOrderStockId,
                         RRDocInfo = rrDocInfo,
@@ -1066,9 +1066,9 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                     LinkedPrepayment = null,
                     LinkedLiquidation = apState,
                     RRLineInfo = rrLine,
-                    NetAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.PurchasesTradeId,
-                    VatAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.VAT_InputId,
-                    DiscountAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.PurchaseDiscountsId,
+                    NetAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.PurchasesTradeId,
+                    VatAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.VAT_InputId,
+                    DiscountAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.PurchaseDiscountsId,
                     PurchaseOrderId = rrLine.PurchaseOrderId,
                     PurchaseOrderStockId = rrLine.PurchaseOrderStockId,
                     RRDocInfo = rrDocInfo,
@@ -1112,7 +1112,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                     Amount = remainingNet,
                     LiquidationDate = DateTime.Now,
                     ReferenceDocumentId = stockReceipt.DocumentId,
-                    DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode
+                    DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode
                 };
 
                 // Check if AP liquidation already exists
@@ -1151,9 +1151,9 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                         LinkedPrepayment = null,
                         LinkedLiquidation = apState,
                         RRLineInfo = rrLine,
-                        NetAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.PurchasesTradeId,
-                        VatAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.VAT_InputId,
-                        DiscountAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.PurchaseDiscountsId,
+                        NetAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.PurchasesTradeId,
+                        VatAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.VAT_InputId,
+                        DiscountAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.PurchaseDiscountsId,
                         PurchaseOrderId = rrLine.PurchaseOrderId,
                         PurchaseOrderStockId = rrLine.PurchaseOrderStockId,
                         RRDocInfo = rrDocInfo,
@@ -1317,9 +1317,9 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
             if (totalVat == 0 || totalNet == 0)
                 return 0;
 
-            var unitCostTaxExcluded = ((decimal)liquidatedNet / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+            var unitCostTaxExcluded = ((decimal)liquidatedNet / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-            var unitCostTax = (decimal)liquidatedNet - ((decimal)liquidatedNet / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+            var unitCostTax = (decimal)liquidatedNet - ((decimal)liquidatedNet / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
             var VAT_InputAmount = (decimal)liquidatedNet - unitCostTaxExcluded;
             var unitCostTaxIncluded = (decimal)liquidatedNet;
@@ -1455,7 +1455,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                         Amount = GetLiquidationAmount(jvLiquidation),
                         LiquidationDate = jvHeader.TransactionDate,
                         ReferenceDocumentId = jvLiquidation.ReferenceServiceDocumentId,
-                        DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode
+                        DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode
                     };
                     liqState.InitializeForModification();
                     liquidations.Add(liqState);
@@ -2428,7 +2428,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                             Amount = GetLiquidationAmount(jvLiquidation),
                             LiquidationDate = jvHeader.TransactionDate,
                             ReferenceDocumentId = jvLiquidation.ReferenceServiceDocumentId,
-                            DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode
+                            DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode
                         };
                         liqState.InitializeForModification();
                         liquidations.Add(liqState);
@@ -3262,7 +3262,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
             get
             {
                 // Implement based on your authentication
-                return Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId; // Placeholder
+                return McREAD.Controls.Globals.LoggedPersonnel.PersonnelId; // Placeholder
             }
         }
     }
@@ -3361,7 +3361,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
 
             var context = new VoucherContext(
                 transactionDate: r.RRDoc.TransactionDate,
-                subsidiarySource: (Enterprise.Types.IEntityReadOnly)r.RRDoc,
+                subsidiarySource: (McREAD.Types.IEntityReadOnly)r.RRDoc,
                 particulars: particulars,
                 docReference: docReference
             );
@@ -3377,12 +3377,12 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
                 context.Attach(new EntityRef(entity: "MotherVoucher", id: (int)r.MotherVoucherId));
 
                 context.IsForLiquidation = true;
-                context.DocCode = Enterprise.Controls.DocumentTypeCodes.GeneralJournalDocumentCode;
+                context.DocCode = McREAD.Controls.DocumentTypeCodes.GeneralJournalDocumentCode;
             }
             else
             {
                 context.IsForLiquidation = true;
-                context.DocCode = Enterprise.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
+                context.DocCode = McREAD.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
             }
 
             context.HostBranchId = r.PPHeader != null
@@ -3416,7 +3416,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
             var particulars = BuildParticulars(r.LiquidationRecords);
             var docReference = BuildDocReference(((LiquidationRecord)r.LiquidationRecords[0]));
 
-            Enterprise.Types.IEntityReadOnly sourceEntity = ((LiquidationRecord)r.LiquidationRecords[0]).RRDoc as Enterprise.Types.IEntityReadOnly;
+            McREAD.Types.IEntityReadOnly sourceEntity = ((LiquidationRecord)r.LiquidationRecords[0]).RRDoc as McREAD.Types.IEntityReadOnly;
    
             string voucherDocumentIds = null;
 
@@ -3436,7 +3436,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
 
                 context.IsForLiquidation = true;
 
-                context.DocCode = Enterprise.Controls.DocumentTypeCodes.GeneralJournalDocumentCode;
+                context.DocCode = McREAD.Controls.DocumentTypeCodes.GeneralJournalDocumentCode;
 
                 voucherDocumentIds = null;
 
@@ -3473,7 +3473,7 @@ decimal alreadyLiquidatedAmount = 0)  // Add this parameter for existing liquida
             else
             {
                 context.IsForLiquidation = true;
-                context.DocCode = Enterprise.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
+                context.DocCode = McREAD.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
 
                 foreach (LiquidationRecord liq in r.LiquidationRecords)
                 {

@@ -6,11 +6,11 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.Database;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xdlgStockInventoryViewByPR : McREAD.Utilities.xfrmBaseForm
     {
@@ -59,7 +59,7 @@ namespace Enterprise.Controls.Dialogs
 
         public void LoadData(int branchId = 0)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             { if (branchId > 0)
                
                     this.xpDataViewStockInventoryView1.WhereClause = "RequestingBranchId=" + branchId;
@@ -95,7 +95,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryView1) + "
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
 
         }
@@ -103,7 +103,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryView1) + "
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

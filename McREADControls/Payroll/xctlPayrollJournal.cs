@@ -7,13 +7,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Enterprise.Payroll;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Enterprise.Payroll;
 using McREAD.Utilities;
 
-namespace Enterprise.Controls.Payroll
+namespace McREAD.Controls.Payroll
 {
-    public partial class xctlPayrollJournal : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlPayrollJournal : McREAD.Controls.DerivedClasses.McControl
     {
         public int Payroll_Id { get; set; }
 

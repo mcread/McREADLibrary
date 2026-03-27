@@ -13,9 +13,9 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using Enterprise.Types.Generated.XPO.Enterprise.NonPersistent;
+using McREAD.Types.Generated.XPO.Enterprise.NonPersistent;
 
-namespace Enterprise.Types.Generated.XPO.Database
+namespace McREAD.Types.Generated.XPO.Database
 {
     public static class ConnectionHelper
     {

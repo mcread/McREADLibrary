@@ -7,10 +7,10 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Controls.Helpers;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlAdjustHeader : DevExpress.XtraEditors.XtraUserControl
     {
@@ -361,7 +361,7 @@ namespace Enterprise.Controls
             this.LoggedUser = this.Tag as Personnel;
             this.StockAdjustment.DocumentId = this.Document.GetNextDocNo(this.DocumentCode, Globals.LoggedPersonnel, this.TransactionDate, Globals.DefaultBranch.BranchId, session);
 
-            this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.AdjustToName), "Adjustment-Entry",hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId:StockAdjustment.DocumentId);
+            this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.AdjustToName), "Adjustment-Entry",hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId:StockAdjustment.DocumentId);
 
             this.StockAdjustment.TransactionId = this.TransactionLog.TransactionId;
             if (IsAdjustToContact)
@@ -413,13 +413,13 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(string rootLayoutControlName, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(rootLayoutControlName + "-" + this.Name.ToString(), ref this.layoutControlAdjustHeader, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(rootLayoutControlName + "-" + this.Name.ToString(), ref this.layoutControlAdjustHeader, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
 
         public void SaveLayout(string rootLayoutControlName, bool IsSaveToCommon = false)
         {
-       McREAD.Utilities.CFunctions.SaveLayoutToXML(rootLayoutControlName + "-" + this.Name.ToString(),  this.layoutControlAdjustHeader, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+       McREAD.Utilities.CFunctions.SaveLayoutToXML(rootLayoutControlName + "-" + this.Name.ToString(),  this.layoutControlAdjustHeader, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             
         }
 

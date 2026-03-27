@@ -9,15 +9,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Enterprise.Types.Generated.XPO.Timekeeping;
-using Enterprise.Controls.DerivedClasses;
-using Enterprise.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Timekeeping;
+using McREAD.Controls.DerivedClasses;
+using McREAD.Controls.Helpers;
 using DevExpress.Xpo.DB.Helpers;
 using McREAD.Utilities.Database;
 using DevExpress.Xpo.Metadata;
 using DevExpress.PivotGrid.PivotTable;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlOffice : DerivedClasses.McControl
     {
@@ -143,12 +143,12 @@ namespace Enterprise.Controls
                 CurrentOffice.Save();
                 CurrentOffice.Reload();
 
-                Enterprise.Types.GeneratedTypes.XPO.Branch branch = Enterprise.Types.GeneratedTypes.XPO.Branch.GetByOfficeCode(CurrentOffice.OfficeCode);
+                McREAD.Types.GeneratedTypes.XPO.Branch branch = McREAD.Types.GeneratedTypes.XPO.Branch.GetByOfficeCode(CurrentOffice.OfficeCode);
                 //CurrentOffice.Session.ExecuteNonQuery($"SET IDENTITY_INSERT {tableName} OFF");
                 if (branch == null)
                 {
-                    branch = new Enterprise.Types.GeneratedTypes.XPO.Branch(CurrentOffice.Session);
-                    branch.CompanyId= Enterprise.Controls.Globals.DefaultCompany.CompanyId;
+                    branch = new McREAD.Types.GeneratedTypes.XPO.Branch(CurrentOffice.Session);
+                    branch.CompanyId= McREAD.Controls.Globals.DefaultCompany.CompanyId;
                     branch.OfficeCode = CurrentOffice.OfficeCode;
                     branch.BranchName = CurrentOffice.OfficeName;
                     if (CurrentOffice.Address != null)
@@ -244,24 +244,24 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(XtraForm frm)
         {
-            this.layoutControl.RestoreLayout(frm.Name, settingsFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.layoutControl.RestoreLayout(frm.Name, settingsFolder: McREAD.Controls.Globals.SettingsFolder);
             //McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frm.Name,   this.layoutControlHeader);
 
         }
         public new void RestoreLayout(string frmName, bool IsRestoreFromCommon = false)
         {
-           this.layoutControl.RestoreLayout(frmName, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+           this.layoutControl.RestoreLayout(frmName, settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             //McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName,  this.layoutControlHeader);
 
         }
         public new void SaveLayout(string frmName, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             //McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frmName, this.layoutControlHeader);
         }
         public void SaveLayout(XtraForm frm)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             //McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frm.Name, this.layoutControlHeader);
 
         }
@@ -299,15 +299,15 @@ namespace Enterprise.Controls
             this.textEditOfficeCode = new DevExpress.XtraEditors.TextEdit();
             this.layoutControlItemOfficeCode = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemPreparedByEmpId = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lookUpEditPreparedBy = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.lookUpEditPreparedBy = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
             this.xpDataViewEmployee = new DevExpress.Xpo.XPDataView(this.components);
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
             this.layoutControlItemNotedBy = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lookUpEditNotedByEmployeeID = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.lookUpEditNotedByEmployeeID = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
             this.layoutControlItemApprovedByEmpId = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lookUpEditApprovedBy = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView2 = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.lookUpEditApprovedBy = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView2 = new McREAD.Controls.DerivedClasses.McGridView();
             this.textEditEmailAddress = new DevExpress.XtraEditors.TextEdit();
             this.layoutControlItemOfficeEmailAddress = new DevExpress.XtraLayout.LayoutControlItem();
             this.spinEditDeviceDeptID = new DevExpress.XtraEditors.SpinEdit();

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlCVHeader
     {
@@ -31,7 +31,7 @@
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
             this.lookUpEdit1 = new DevExpress.XtraEditors.LookUpEdit();
             this.documentInfoViewBindingSource = new System.Windows.Forms.BindingSource();
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.dateEdit1 = new DevExpress.XtraEditors.DateEdit();
             this.lookUpEditBank = new DevExpress.XtraEditors.LookUpEdit();
             this.bankBindingSource = new System.Windows.Forms.BindingSource();
@@ -49,8 +49,8 @@
             this.layoutControlItem5 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem6 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem7 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.bankTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.BankTableAdapter();
-            this.documentInfoViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.bankTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.BankTableAdapter();
+            this.documentInfoViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).BeginInit();
             this.layoutControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.lookUpEdit1.Properties)).BeginInit();

@@ -13,7 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms.Design;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 { 
      public class XPDataView : DevExpress.Xpo.XPDataView
     {
@@ -41,7 +41,7 @@ namespace Enterprise.Controls.InheritedControls
                 this.Properties.Clear();
                 // this.PopulateProperties(new Session().GetClassInfo(typeof(CashRegisterTransactionDetail)));
 
-                System.Data.DataTable viewTable = await McREAD.Utilities.Database.CFunctions.GetViewSchemaAsync(ViewName, connectionString: Enterprise.Controls.Globals.DefaultSqlConnectionString);
+                System.Data.DataTable viewTable = await McREAD.Utilities.Database.CFunctions.GetViewSchemaAsync(ViewName, connectionString: McREAD.Controls.Globals.DefaultSqlConnectionString);
                 McREAD.Utilities.Database.CFunctions.PopulateProperties(this, viewTable);
                 if (IsLoadData)
                     LoadData();
@@ -57,7 +57,7 @@ namespace Enterprise.Controls.InheritedControls
                 // Wait for GetViewSchemaAsync to complete before proceeding
                 System.Data.DataTable viewTable = await McREAD.Utilities.Database.CFunctions.GetViewSchemaAsync(
                     ViewName,
-                    connectionString: Enterprise.Controls.Globals.DefaultSqlConnectionString
+                    connectionString: McREAD.Controls.Globals.DefaultSqlConnectionString
                 ).ConfigureAwait(false); // Optional: Prevents deadlocks in UI apps
 
                 await  McREAD.Utilities.Database.CFunctions.PopulatePropertiesAsync(this, viewTable);
@@ -70,7 +70,7 @@ namespace Enterprise.Controls.InheritedControls
 
         public DataViewPropertiesCollection RemoveNonExistentProperties(string viewName)
         {
-          var viewTable = McREAD.Utilities.Database.CFunctions.GetViewSchema(ViewName, sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection);
+          var viewTable = McREAD.Utilities.Database.CFunctions.GetViewSchema(ViewName, sqlConn: McREAD.Controls.Globals.DefaultSqlConnection);
             var newPropertiesCollection = new DataViewPropertiesCollection(this);
             bool IsChangesDetected=false;
             foreach (DataViewProperty property in this.Properties)

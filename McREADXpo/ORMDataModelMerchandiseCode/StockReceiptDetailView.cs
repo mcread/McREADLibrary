@@ -5,9 +5,9 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using Enterprise.Types;
+using McREAD.Types;
 using System.Runtime.Serialization;
-namespace Enterprise.Types.Generated.XPO.Database
+namespace McREAD.Types.Generated.XPO.Database
 {
     [DataContract]
     public partial class StockReceiptDetailView

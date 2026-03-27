@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.Enterprise;
+using McREAD.Types.Generated.XPO.Enterprise;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     [ToolboxItem(true)]
     public partial class xpDataViewProviderLedger : DevExpress.Xpo.XPDataView

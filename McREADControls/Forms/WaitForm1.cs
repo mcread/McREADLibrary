@@ -7,7 +7,7 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraWaitForm;
 
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
     public partial class WaitForm1 : WaitForm
     {

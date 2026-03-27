@@ -9,11 +9,11 @@ using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using DevExpress.XtraPrinting;
-using Enterprise.Controls.DerivedClasses;
-using Enterprise.Controls.Dialogs;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Enterprise;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Controls.DerivedClasses;
+using McREAD.Controls.Dialogs;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Enterprise;
+using McREAD.Types.GeneratedTypes.XPO ;
 using McREAD.Utilities;
 using System;
 using System.Collections.Generic;
@@ -25,9 +25,9 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 using System.Xml;
-using static Enterprise.Controls.Helpers.FormHelper;
+using static McREAD.Controls.Helpers.FormHelper;
 
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
     public partial class xfrmBaseForm : McREAD.Utilities.xfrmBaseForm
     {
@@ -215,7 +215,7 @@ namespace Enterprise.Controls.Forms
         public void SetFormSkin(string formName)
         {
             base.InitLookAndFeel();
-            var skin = Enterprise.Controls.Helpers.FormHelper.GetSkin(formName);
+            var skin = McREAD.Controls.Helpers.FormHelper.GetSkin(formName);
             if (skin != null)
             {
                 
@@ -233,32 +233,32 @@ namespace Enterprise.Controls.Forms
             {
                 if (IsGetPermission)
                 {
-                    if (Enterprise.Controls.Globals.DataSessions != null)
+                    if (McREAD.Controls.Globals.DataSessions != null)
                     {
-                        if (Enterprise.Controls.Globals.DataSessions.SessionCloud == null)
-                            Enterprise.Controls.Globals.DataSessions.SessionCloud = new Session();
+                        if (McREAD.Controls.Globals.DataSessions.SessionCloud == null)
+                            McREAD.Controls.Globals.DataSessions.SessionCloud = new Session();
 
 
-                        this.GetPermission(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId);
+                        this.GetPermission(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId);
                     }
                     else
                     {
-                        if (Enterprise.Controls.Globals.LoggedPersonnel != null)
-                            this.GetPermission(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId);
+                        if (McREAD.Controls.Globals.LoggedPersonnel != null)
+                            this.GetPermission(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId);
                    
                     }
                 }
-                if (Enterprise.Controls.Globals.DefaultCompany != null)
+                if (McREAD.Controls.Globals.DefaultCompany != null)
                 {
-                    if (Enterprise.Controls.Globals.DefaultBranch != null)
+                    if (McREAD.Controls.Globals.DefaultBranch != null)
                     {
-                        this.CompanyBusinessName = Enterprise.Controls.Globals.DefaultCompany.CompanyName;
-                        if (Enterprise.Controls.Globals.DefaultBranch.BranchAddress != null)
-                            this.CompanyAddress = Enterprise.Controls.Globals.DefaultBranch.BranchAddress;
-                        if (Enterprise.Controls.Globals.BranchContactInfo != null)
+                        this.CompanyBusinessName = McREAD.Controls.Globals.DefaultCompany.CompanyName;
+                        if (McREAD.Controls.Globals.DefaultBranch.BranchAddress != null)
+                            this.CompanyAddress = McREAD.Controls.Globals.DefaultBranch.BranchAddress;
+                        if (McREAD.Controls.Globals.BranchContactInfo != null)
                         {
-                            this.CompanyAddress = Enterprise.Controls.Globals.BranchContactInfo.Address1;
-                            this.CompanyAddress2 = Enterprise.Controls.Globals.BranchContactInfo.Address2;
+                            this.CompanyAddress = McREAD.Controls.Globals.BranchContactInfo.Address1;
+                            this.CompanyAddress2 = McREAD.Controls.Globals.BranchContactInfo.Address2;
                         }
                     }
                 }
@@ -268,15 +268,15 @@ namespace Enterprise.Controls.Forms
                     this.CompanyAddress = "Company Address";
                 }
 
-                if (Enterprise.Controls.Globals.DefaultBranch != null)
+                if (McREAD.Controls.Globals.DefaultBranch != null)
                 {
-                    if (Enterprise.Controls.Globals.DefaultBranch.BranchName != null)
+                    if (McREAD.Controls.Globals.DefaultBranch.BranchName != null)
                     {
-                        this.CompanyBusinessName = Enterprise.Controls.Globals.DefaultCompany.CompanyName;
-                        this.BranchName = Enterprise.Controls.Globals.DefaultBranch.BranchName;
+                        this.CompanyBusinessName = McREAD.Controls.Globals.DefaultCompany.CompanyName;
+                        this.BranchName = McREAD.Controls.Globals.DefaultBranch.BranchName;
                     }
-                    if (Enterprise.Controls.Globals.DefaultBranch.BranchAddress != null)
-                        this.CompanyAddress = Enterprise.Controls.Globals.DefaultBranch.BranchAddress;
+                    if (McREAD.Controls.Globals.DefaultBranch.BranchAddress != null)
+                        this.CompanyAddress = McREAD.Controls.Globals.DefaultBranch.BranchAddress;
                 }
                 if (this.ribbonPage0 != null)
                     this.ribbonPage0.Text = this.Text;
@@ -582,7 +582,7 @@ namespace Enterprise.Controls.Forms
 
         private void ribbonControl0_ShowCustomizationMenu(object sender, DevExpress.XtraBars.Ribbon.RibbonCustomizationMenuEventArgs e)
         {
-            Enterprise.Controls.Helpers.FormHelper.SetCustomizationMenu(ref this.barManager0, ref e);
+            McREAD.Controls.Helpers.FormHelper.SetCustomizationMenu(ref this.barManager0, ref e);
 
             //BarButtonItem itemHide = new BarButtonItem(barManager0, "Hide", 0);
             //itemHide.Name = "HideItem";
@@ -679,7 +679,7 @@ namespace Enterprise.Controls.Forms
                 if (this.iBranchSelection.EditValue != null)
                     strWhere = " " + (BranchIdColumn == null ? "HostBranchId" : BranchIdColumn) + " IN (" + this.iBranchSelection.EditValue.ToString() + ")";
                 else
-                    strWhere = " " + (BranchIdColumn== null ? "HostBranchId":BranchIdColumn) +"=" + Enterprise.Controls.Globals.DefaultBranch.BranchId.ToString();
+                    strWhere = " " + (BranchIdColumn== null ? "HostBranchId":BranchIdColumn) +"=" + McREAD.Controls.Globals.DefaultBranch.BranchId.ToString();
             }
 
             if (!string.IsNullOrEmpty(strAND))
@@ -773,7 +773,7 @@ namespace Enterprise.Controls.Forms
 
         private void iRestoreFromCommon_ItemClick(object sender, ItemClickEventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsDoNotLoadLayout)
+            if (!McREAD.Controls.Globals.IsDoNotLoadLayout)
                 RaiseOnRestoreLayoutFromCommonEvent();
         }
 
@@ -781,7 +781,7 @@ namespace Enterprise.Controls.Forms
         {
             if (IsShow)
             {
-                if (Enterprise.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)) || Enterprise.Controls.Globals.IsConfigure)
+                if (McREAD.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)) || McREAD.Controls.Globals.IsConfigure)
                 {
                     this.iSaveLayoutToCommon.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                 }
@@ -808,7 +808,7 @@ namespace Enterprise.Controls.Forms
 
         public void LoadData(ref XPDataView dataView, string strSQL, Session session = null, string whereClause=null)
         {
-            if (!McREAD.Utilities.Database.CFunctions.IsSqlSyntaxValid(sqlQuery:strSQL, sqlConnection:Enterprise.Controls.Globals.DefaultSqlConnection))
+            if (!McREAD.Utilities.Database.CFunctions.IsSqlSyntaxValid(sqlQuery:strSQL, sqlConnection:McREAD.Controls.Globals.DefaultSqlConnection))
             {
                 return;
             }
@@ -828,7 +828,7 @@ namespace Enterprise.Controls.Forms
 
             if (strSQL.Contains(BranchIdColumn == null? "HostBranchId" : BranchIdColumn))
             {
-                this.ribbonPageGroupBranchSelection.Visible = Enterprise.Controls.Globals.LoggedPersonnel.UserAccountIsRoaming;
+                this.ribbonPageGroupBranchSelection.Visible = McREAD.Controls.Globals.LoggedPersonnel.UserAccountIsRoaming;
             }
             // string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(dataView) + " FROM StockReceiptDetailView ";
             if (!string.IsNullOrEmpty(strWhere))
@@ -839,9 +839,9 @@ namespace Enterprise.Controls.Forms
         }
 
 
-        public void LoadData(ref Enterprise.Controls.InheritedControls.XPDataView dataView2, string strSQL, Session session = null, string whereClause = null)
+        public void LoadData(ref McREAD.Controls.InheritedControls.XPDataView dataView2, string strSQL, Session session = null, string whereClause = null)
         {
-            if (!McREAD.Utilities.Database.CFunctions.IsSqlSyntaxValid(sqlQuery: strSQL, sqlConnection: Enterprise.Controls.Globals.DefaultSqlConnection))
+            if (!McREAD.Utilities.Database.CFunctions.IsSqlSyntaxValid(sqlQuery: strSQL, sqlConnection: McREAD.Controls.Globals.DefaultSqlConnection))
             {
                 return;
             }
@@ -863,7 +863,7 @@ namespace Enterprise.Controls.Forms
 
             if (strSQL.Contains(BranchIdColumn == null ? "HostBranchId" : BranchIdColumn))
             {
-                this.ribbonPageGroupBranchSelection.Visible = Enterprise.Controls.Globals.LoggedPersonnel.UserAccountIsRoaming;
+                this.ribbonPageGroupBranchSelection.Visible = McREAD.Controls.Globals.LoggedPersonnel.UserAccountIsRoaming;
             }
             // string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(dataView) + " FROM StockReceiptDetailView ";
             if (!string.IsNullOrEmpty(strWhere) && !strSQL.Contains("WHERE"))
@@ -987,25 +987,25 @@ namespace Enterprise.Controls.Forms
                     foreach (DevExpress.XtraBars.Ribbon.RibbonPageCategory item in CurrentRibbon.PageCategories)
                     {
 
-                        Enterprise.Types.Generated.XPO.Enterprise.AccessPermission access;
+                        McREAD.Types.Generated.XPO.Enterprise.AccessPermission access;
 
 
-                        var key = new Enterprise.Types.Generated.XPO.Enterprise.AccessPermission.CompositeKeyFieldStruct();
+                        var key = new McREAD.Types.Generated.XPO.Enterprise.AccessPermission.CompositeKeyFieldStruct();
                         key.ItemName = item.Name;
                         key.Namespace = form.GetType().Namespace;
 
-                        access = Enterprise.Controls.Globals.AccessPermissions.Lookup(key) as Enterprise.Types.Generated.XPO.Enterprise.AccessPermission;
+                        access = McREAD.Controls.Globals.AccessPermissions.Lookup(key) as McREAD.Types.Generated.XPO.Enterprise.AccessPermission;
 
 
                         // if (Enterprise.Types.Generated.XPO.Enterprise.AccessPermission.IsExists(item.Name, form.GetType().Namespace, out access, session: session))
                         if (access != null)
                         {
-                            var key2 = new Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail.CompositeKeyFieldStruct();
+                            var key2 = new McREAD.Types.Generated.XPO.Enterprise.AccessPermissionDetail.CompositeKeyFieldStruct();
                             key2.ItemName = item.Name;
                             key2.Namespace = form.GetType().Namespace;
-                            key2.PersonnelId = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                            key2.PersonnelId = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
 
-                            var ctrl = Enterprise.Controls.Globals.PermissionDetails.Lookup(key2) as Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail;
+                            var ctrl = McREAD.Controls.Globals.PermissionDetails.Lookup(key2) as McREAD.Types.Generated.XPO.Enterprise.AccessPermissionDetail;
 
                             // var ctrl = Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail.GetByNameAndPersonnelId(item.Name, form.GetType().Namespace, Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId, session: session);
                             if (ctrl != null)
@@ -1025,7 +1025,7 @@ namespace Enterprise.Controls.Forms
                             }
                             else
                             {
-                                if (!Enterprise.Controls.Globals.IsConfigure)
+                                if (!McREAD.Controls.Globals.IsConfigure)
                                 {
                                     if (!access.HasAccess(Globals.LoggedPersonnel))
                                         item.Visible = false;
@@ -1040,29 +1040,29 @@ namespace Enterprise.Controls.Forms
                             access = null;
                             if (page is DevExpress.XtraBars.Ribbon.RibbonPage)
                             {
-                                key = new Enterprise.Types.Generated.XPO.Enterprise.AccessPermission.CompositeKeyFieldStruct();
+                                key = new McREAD.Types.Generated.XPO.Enterprise.AccessPermission.CompositeKeyFieldStruct();
                                 key.ItemName = item.Name;
                                 key.Namespace = form.GetType().Namespace;
 
-                                access = Enterprise.Controls.Globals.AccessPermissions.Lookup(key) as Enterprise.Types.Generated.XPO.Enterprise.AccessPermission;
+                                access = McREAD.Controls.Globals.AccessPermissions.Lookup(key) as McREAD.Types.Generated.XPO.Enterprise.AccessPermission;
 
                                 //if (Enterprise.Types.Generated.XPO.Enterprise.AccessPermission.IsExists(page.Name, form.GetType().Namespace, out access, session: session))
 
                                 if (access != null)
                                 {
-                                    var key2 = new Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail.CompositeKeyFieldStruct();
+                                    var key2 = new McREAD.Types.Generated.XPO.Enterprise.AccessPermissionDetail.CompositeKeyFieldStruct();
                                     key2.ItemName = page.Name;
                                     key2.Namespace = form.GetType().Namespace;
-                                    key2.PersonnelId = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                                    key2.PersonnelId = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
 
-                                    var ctrl = Enterprise.Controls.Globals.PermissionDetails.Lookup(key2) as Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail;
+                                    var ctrl = McREAD.Controls.Globals.PermissionDetails.Lookup(key2) as McREAD.Types.Generated.XPO.Enterprise.AccessPermissionDetail;
 
                                     //var ctrl = Enterprise.Types.Generated.XPO.Enterprise.AccessPermissionDetail.GetByNameAndPersonnelId(page.Name, form.GetType().Namespace, Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId, session: session);
                                     if (ctrl != null)
                                     {
                                         if (ctrl.Enabled != null)
                                         {
-                                            bool isEnabled = HasAccess(page.Name, form.GetType().Namespace, Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId);
+                                            bool isEnabled = HasAccess(page.Name, form.GetType().Namespace, McREAD.Controls.Globals.LoggedPersonnel.PersonnelId);
 
                                             foreach (RibbonPageGroup Group in page.Groups)
                                             {
@@ -1416,7 +1416,7 @@ namespace Enterprise.Controls.Forms
                             if (frm.GetType().Name.Equals(type.Name))
                             {
 
-                                foreach (Thread thread in Enterprise.Controls.Helpers.FormHelper.Threads)
+                                foreach (Thread thread in McREAD.Controls.Helpers.FormHelper.Threads)
                                 {
                                     if (thread.Name.Equals(e.Item.Name))
                                     {
@@ -1470,7 +1470,7 @@ namespace Enterprise.Controls.Forms
 
                     else
                     {
-                        Enterprise.Controls.Helpers.FormHelper.CustomBarItem_ItemClick(sender, e);
+                        McREAD.Controls.Helpers.FormHelper.CustomBarItem_ItemClick(sender, e);
                     }
 
 

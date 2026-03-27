@@ -8,15 +8,15 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo.DB;
 using DevExpress.XtraGrid.Views.Grid;
 using McREAD.Utilities;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlBranches :Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlBranches :McREAD.Controls.DerivedClasses.McControl
     {      
         //private Enterprise.Controls.ServiceReferenceBranch.BranchRequest officesRequest;
         //private Enterprise.Controls.ServiceReferenceBranch.BranchResponse officesResponse;
@@ -72,7 +72,7 @@ namespace Enterprise.Controls
             }
         }
     
-        public Enterprise.Types.GeneratedTypes.XPO.Branch BranchSelected
+        public McREAD.Types.GeneratedTypes.XPO.Branch BranchSelected
         {
             get;
             set;
@@ -227,7 +227,7 @@ namespace Enterprise.Controls
 
         private void xctlGridBranches_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.gridControl1.SetDefaultOptions(this, this.gridView1);
                 FillBranchNames();

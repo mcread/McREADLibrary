@@ -1,5 +1,5 @@
 ﻿
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
     partial class xfrmDataBrowser
     {
@@ -147,12 +147,12 @@ namespace Enterprise.Controls.Forms
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.splitContainerControlRoot = new DevExpress.XtraEditors.SplitContainerControl();
             this.splitContainerControlGrid = new DevExpress.XtraEditors.SplitContainerControl();
-            this.mcGridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
-            this.xpDataViewData = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.vGridControl1 = new Enterprise.Controls.DerivedClasses.McVGridControl();
+            this.mcGridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
+            this.xpDataViewData = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.vGridControl1 = new McREAD.Controls.DerivedClasses.McVGridControl();
             this.splitContainerControlPivot = new DevExpress.XtraEditors.SplitContainerControl();
-            this.pivotGridControl1 = new Enterprise.Controls.DerivedClasses.McPivotGridControl();
+            this.pivotGridControl1 = new McREAD.Controls.DerivedClasses.McPivotGridControl();
             this.chartControl1 = new DevExpress.XtraCharts.ChartControl();
             this.ribbonControlChart = new DevExpress.XtraBars.Ribbon.RibbonControl();
             this.createBarBaseItem1 = new DevExpress.XtraCharts.UI.CreateBarBaseItem();
@@ -204,7 +204,7 @@ namespace Enterprise.Controls.Forms
             this.session1 = new DevExpress.Xpo.Session(this.components);
             this.iSelectType = new DevExpress.XtraBars.BarEditItem();
             this.repositoryItemRadioGroupViewType = new DevExpress.XtraEditors.Repository.RepositoryItemRadioGroup();
-            this.xpDataViewDataSource = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewDataSource = new McREAD.Controls.InheritedControls.XPDataView();
             this.iDatasource = new DevExpress.XtraBars.BarEditItem();
             this.repositoryItemSearchLookUpEditDatasource = new DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit();
             this.repositoryItemSearchLookUpEditDatasourceView = new DevExpress.XtraGrid.Views.Grid.GridView();
@@ -1263,8 +1263,8 @@ namespace Enterprise.Controls.Forms
             this.Controls.Add(this.ribbonControlChart);
             this.Name = "xfrmDataBrowser";
             this.Text = "Data Browser ";
-            this.OnSaveLayoutToCommonEvent += new Enterprise.Controls.Forms.xfrmBaseForm.OnSaveLayoutToCommonEventHandler(this.xfrmDataBrowser_OnSaveLayoutToCommonEvent);
-            this.OnRestoreLayoutFromCommonEvent += new Enterprise.Controls.Forms.xfrmBaseForm.OnRestoreLayoutFromCommonEventHandler(this.xfrmDataBrowser_OnRestoreLayoutFromCommonEvent);
+            this.OnSaveLayoutToCommonEvent += new McREAD.Controls.Forms.xfrmBaseForm.OnSaveLayoutToCommonEventHandler(this.xfrmDataBrowser_OnSaveLayoutToCommonEvent);
+            this.OnRestoreLayoutFromCommonEvent += new McREAD.Controls.Forms.xfrmBaseForm.OnRestoreLayoutFromCommonEventHandler(this.xfrmDataBrowser_OnRestoreLayoutFromCommonEvent);
             this.OnRestoreLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnRestoreLayoutActivatedEventHandler(this.xfrmDataBrowser_OnRestoreLayoutActivatedEvent);
             this.OnRefreshDataActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnRefreshDataActivatedEventHandler(this.xfrmDataBrowser_OnRefreshDataActivatedEvent);
             this.OnSaveLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnSaveLayoutActivatedEventHandler(this.xfrmDataBrowser_OnSaveLayoutActivatedEvent);

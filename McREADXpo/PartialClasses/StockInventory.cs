@@ -5,9 +5,9 @@ using System.Text;
 using DevExpress.Xpo ;
 using DevExpress.Data.Filtering;
 using System.Runtime.InteropServices.WindowsRuntime;
-using Enterprise.Types.Generated.XPO;
+using McREAD.Types.Generated.XPO;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class StockInventory
     {
@@ -1757,7 +1757,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                     {
                         nAverageCost = 0;
                         IsModified = true;
-                        Enterprise.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
+                        McREAD.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
                     }
                     stockMovementLedger = new StockMovementLedger();
                 }
@@ -1840,7 +1840,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                     {
                         nAverageCost = 0;
                         IsModified = true;
-                        Enterprise.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
+                        McREAD.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
                     }
                     stockMovementLedger = new StockMovementLedger();
                 }
@@ -2368,7 +2368,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                     {
                         nAverageCost = 0;
                         IsModified = true;
-                        Enterprise.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
+                        McREAD.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
                     }
                     stockMovementLedger = new StockMovementLedger();
                 }
@@ -3810,7 +3810,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                     {
                         stockInventory.LastStockMovementId = stockMovementLedger.Append(stockReceiptDetail, this as StockInventory, stockReceiptHeader, "ReverseEntry", transId, IsStoreMovementLedgerId: false);
                         if (IsModified)
-                            Enterprise.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
+                            McREAD.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
                         stockInventory.Save();
                         stockInventory.Reload();
 
@@ -3896,7 +3896,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                     {
                         stockInventory.LastStockMovementId = stockMovementLedger.Append(salesReturnDetail: salesReturnDetail, this as StockInventory, salesReturnHeader, "ReverseEntry", transId, IsStoreMovementLedgerId: false);
                         if (IsModified)
-                            Enterprise.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
+                            McREAD.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
                         stockInventory.Save();
                         stockInventory.Reload();
 
@@ -4072,7 +4072,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                     {
                         stockInventory.LastStockMovementId = stockMovementLedger.Append(stockConversionInDetail, this as StockInventory, stockConversion, "ReverseEntry", transId, IsStoreMovementLedgerId: false);
                         if (IsModified)
-                            Enterprise.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
+                            McREAD.Types.GeneratedTypes.XPO.StockInventoryToBeUpdated.AddToBeUpdated(stockInventory.StockInventoryId, (int)stockInventory.LastStockMovementId);
                         stockInventory.Save();
                         stockInventory.Reload();
 

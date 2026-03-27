@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Reports.Accounting
+﻿namespace McREAD.Reports.Accounting
 {
     partial class XtraReportARSummaryAccordingToSOA
     {
@@ -97,8 +97,8 @@
             this.xrLabel11 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel12 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel13 = new DevExpress.XtraReports.UI.XRLabel();
-            this.accountingDataset1 = new Enterprise.Reports.AccountingDataset();
-            this.arTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter1 = new Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter();
+            this.accountingDataset1 = new McREAD.Reports.AccountingDataset();
+            this.arTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter1 = new McREAD.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.accountingDataset1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 

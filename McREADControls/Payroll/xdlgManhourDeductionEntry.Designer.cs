@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Payroll
+﻿namespace McREAD.Controls.Payroll
 {
     partial class xdlgManhourDeductionEntry
     {
@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgManhourDeductionEntry));
-            this.xpDataViewManhourDeductions = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcLayoutControl1 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.xpDataViewManhourDeductions = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcLayoutControl1 = new McREAD.Controls.DerivedClasses.McLayoutControl();
             this.radioGroupManhourDeductionType = new DevExpress.XtraEditors.RadioGroup();
             this.timeSpanEditMahours = new DevExpress.XtraEditors.TimeSpanEdit();
             this.textEditEmployeeName = new DevExpress.XtraEditors.TextEdit();

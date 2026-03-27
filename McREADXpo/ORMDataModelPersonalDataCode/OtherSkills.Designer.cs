@@ -13,7 +13,7 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-namespace Enterprise.Types.Generated.XPO.PersonalData
+namespace McREAD.Types.Generated.XPO.PersonalData
 {
 
     public partial class OtherSkills : XPLiteObject

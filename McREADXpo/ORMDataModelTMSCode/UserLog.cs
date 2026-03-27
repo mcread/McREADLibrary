@@ -8,7 +8,7 @@ using System.Reflection;
 using DevExpress.XtraRichEdit.Model;
 using System.Runtime.InteropServices.ComTypes;
 
-namespace Enterprise.Types.Generated.XPO.Timekeeping
+namespace McREAD.Types.Generated.XPO.Timekeeping
 {
 
     public partial class Timekeeping_UserLog

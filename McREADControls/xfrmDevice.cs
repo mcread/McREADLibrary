@@ -7,7 +7,7 @@ using System.Text;
 using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.Generated.XPO.Timekeeping;
+using McREAD.Types.Generated.XPO.Timekeeping;
 using DevExpress.Xpo;
 
 namespace McREAD.Utilities.BiometricDevice.Forms

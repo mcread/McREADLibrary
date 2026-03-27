@@ -1,5 +1,5 @@
 ﻿
-namespace Enterprise.Controls.Payroll
+namespace McREAD.Controls.Payroll
 {
     partial class xctlPayrollJournal
     {
@@ -29,33 +29,33 @@ namespace Enterprise.Controls.Payroll
         /// </summary>
         private void InitializeComponent()
         {
-            this.mcGridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
-            this.mcGridViewPayrollJournal = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.xpDataViewPayrollJournal = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.mcGridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
+            this.mcGridViewPayrollJournal = new McREAD.Controls.DerivedClasses.McGridView();
+            this.xpDataViewPayrollJournal = new McREAD.Controls.InheritedControls.XPDataView();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.colPayroll_Id = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colEmployee_Id = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colEmployeeName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStartDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colEndDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colGrossSalary = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPERA = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colOtherIncome = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colGrossIncome = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colManhourDeduction = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPersonalDeduction = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colGrossDeduction = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colNetPay = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colNetPay1stHalf = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colNetPay2ndHalf = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIncomeTaxWithHeld = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colGSISSS_EmployerShare = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colGSISSS_EmployeeShare = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colECC = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPHIC_EmployerShare = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPHIC_EmployeeShare = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colHDMF_EmployerShare = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colHDMF_EmployeeShare = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.colPayroll_Id = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colEmployee_Id = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colEmployeeName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStartDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colEndDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colGrossSalary = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPERA = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colOtherIncome = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colGrossIncome = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colManhourDeduction = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPersonalDeduction = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colGrossDeduction = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colNetPay = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colNetPay1stHalf = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colNetPay2ndHalf = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIncomeTaxWithHeld = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colGSISSS_EmployerShare = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colGSISSS_EmployeeShare = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colECC = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPHIC_EmployerShare = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPHIC_EmployeeShare = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colHDMF_EmployerShare = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colHDMF_EmployeeShare = new McREAD.Controls.DerivedClasses.McGridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
             this.layoutControl.SuspendLayout();

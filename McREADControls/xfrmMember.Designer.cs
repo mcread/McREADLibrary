@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xfrmMember
     {
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.xctlMember1 = new Enterprise.Controls.xctlMember();
+            this.xctlMember1 = new McREAD.Controls.xctlMember();
             this.ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
             this.iSaveMember = new DevExpress.XtraBars.BarButtonItem();
             this.iClose = new DevExpress.XtraBars.BarButtonItem();
@@ -71,7 +71,7 @@
             // 
             this.iSaveMember.Caption = "Save";
             this.iSaveMember.Id = 1;
-            this.iSaveMember.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.FloppyDisk;
+            this.iSaveMember.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.FloppyDisk;
             this.iSaveMember.Name = "iSaveMember";
             this.iSaveMember.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iSaveMember_ItemClick);
             // 
@@ -79,7 +79,7 @@
             // 
             this.iClose.Caption = "Close";
             this.iClose.Id = 2;
-            this.iClose.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._075b_UpFolder_32x32_72;
+            this.iClose.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._075b_UpFolder_32x32_72;
             this.iClose.Name = "iClose";
             this.iClose.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iClose_ItemClick);
             // 

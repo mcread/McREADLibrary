@@ -9,7 +9,7 @@ using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xdlgStockInventoryView : McREAD.Utilities.xfrmBaseForm
     {
@@ -107,7 +107,7 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
 
         }
@@ -115,7 +115,7 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

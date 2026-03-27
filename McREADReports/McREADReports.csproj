@@ -159,18 +159,6 @@
     <Reference Include="DevExpress.XtraWizard.v24.2, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
       <HintPath>..\packages\DevExpress.Win.24.2.7\lib\net462\DevExpress.XtraWizard.v24.2.dll</HintPath>
     </Reference>
-    <Reference Include="Enterprise.XPO.v24.2">
-      <HintPath>..\Enterprise\Enterprise.XPO\bin\Debug\Enterprise.XPO.v24.2.dll</HintPath>
-    </Reference>
-    <Reference Include="McREADControls">
-      <HintPath>..\McREAD.NET\McREADControls\bin\Debug\McREADControls.dll</HintPath>
-    </Reference>
-    <Reference Include="McREADCSharpLib.v24.2">
-      <HintPath>..\McREAD.NET\McREADCSharpLIb\bin\Debug\McREADCSharpLib.v24.2.dll</HintPath>
-    </Reference>
-    <Reference Include="McReadInterfaces">
-      <HintPath>..\McREAD.NET\McReadInterfaces\bin\Debug\McReadInterfaces.dll</HintPath>
-    </Reference>
     <Reference Include="McREADMisc.n4.0.v17.1">
       <HintPath>..\McREAD.NET\McREAD\BIN\Debug\McREADMisc.n4.0.v17.1.dll</HintPath>
     </Reference>
@@ -666,6 +654,24 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\add_16x16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\McREADControls\McREADControls.csproj">
+      <Project>{7f836472-99c3-4688-b673-28e6ca647757}</Project>
+      <Name>McREADControls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADCSharpLib\McREADCSharpLib.csproj">
+      <Project>{b052f6e4-c757-41e6-b6bb-399d713c2ca2}</Project>
+      <Name>McREADCSharpLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADInterfaces\McREADInterfaces.csproj">
+      <Project>{fd7109d8-b34e-4e26-9f98-5930da5250aa}</Project>
+      <Name>McREADInterfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADXpo\McREADXpo.csproj">
+      <Project>{662a951f-70ac-45fb-b9ab-1c300805b136}</Project>
+      <Name>McREADXpo</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\DevExpress.Reporting.Core.24.2.7\build\DevExpress.Reporting.Core.targets" Condition="Exists('..\packages\DevExpress.Reporting.Core.24.2.7\build\DevExpress.Reporting.Core.targets')" />

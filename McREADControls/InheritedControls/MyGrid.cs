@@ -18,10 +18,10 @@ using DevExpress.XtraReports.UI;
 using DevExpress.XtraGrid.Columns;
 using System.Windows.Forms;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
-using Enterprise.Controls.Helpers;
-using Enterprise.Controls.Interfaces;
+using McREAD.Controls.Helpers;
+using McREAD.Controls.Interfaces;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     [ToolboxItem(true)]
     public class GridControl : DevExpress.XtraGrid.GridControl
@@ -52,17 +52,17 @@ namespace Enterprise.Controls.InheritedControls
     {
         public override string ViewName => "GridView";
 
-        public override BaseView CreateView(DevExpress.XtraGrid.GridControl grid) { return new Enterprise.Controls.InheritedControls.GridView(grid as GridControl); }
+        public override BaseView CreateView(DevExpress.XtraGrid.GridControl grid) { return new McREAD.Controls.InheritedControls.GridView(grid as GridControl); }
 
 
         public override BaseViewInfo CreateViewInfo(BaseView view)
         {
-            return new Enterprise.Controls.InheritedControls.GridViewInfo(view as GridView);
+            return new McREAD.Controls.InheritedControls.GridViewInfo(view as GridView);
         }
 
         public override BaseViewHandler CreateHandler(BaseView view)
         {
-            return new Enterprise.Controls.InheritedControls.GridViewHandler(view as GridView);
+            return new McREAD.Controls.InheritedControls.GridViewHandler(view as GridView);
         }
 
         public override BaseViewPainter CreatePainter(BaseView view)
@@ -136,13 +136,13 @@ namespace Enterprise.Controls.InheritedControls
         {
             //IEnumerable<Enterprise.Controls.InheritedControls.GridColumn> columns = grid.Columns;// erprise.Controls.InheritedControls.GridView>().SelectMany(view => view.Columns.OfType<Enterprise.Controls.InheritedControls.GridColumn>());
             int gridWidth = 0;
-            foreach (Enterprise.Controls.InheritedControls.GridColumn gridColumn in this.Columns)
+            foreach (McREAD.Controls.InheritedControls.GridColumn gridColumn in this.Columns)
             {
                 if (gridColumn.Visible)
                     gridWidth += gridColumn.Width;
             }
 
-            foreach (Enterprise.Controls.InheritedControls.GridColumn gridColumn in this.Columns)
+            foreach (McREAD.Controls.InheritedControls.GridColumn gridColumn in this.Columns)
             {
                 var rate = (decimal)gridColumn.Width / (decimal)gridWidth;
                 if (gridColumn.Visible)
@@ -298,27 +298,27 @@ namespace Enterprise.Controls.InheritedControls
         }
         public void ResetGridView()
         {
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.Name, this, true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.Name, this, true, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         public string SaveLayout(bool IsSaveToCommon = false)
         {
-          return  McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+          return  McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         public void RestoreLayout(bool IsRestoreFromCommon =false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
 
         public void SaveAppearance(bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         public void SavePrintAppearance(bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         public void PrintPreview()
@@ -328,7 +328,7 @@ namespace Enterprise.Controls.InheritedControls
             report.Landscape = this.IsReportLandscape();
             bool IsSuccess = false;
             if (this.ReportName != null)
-                IsSuccess = ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                IsSuccess = ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             if (!IsSuccess)
                 ReportHelper.InitReport(report);
@@ -351,7 +351,7 @@ namespace Enterprise.Controls.InheritedControls
 
             bool IsSuccess = false;
             if (this.ReportName != null)
-                IsSuccess = ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                IsSuccess = ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             if (!IsSuccess)
                 ReportHelper.InitReport(report);
 
@@ -375,14 +375,14 @@ namespace Enterprise.Controls.InheritedControls
 
             bool IsSuccess = false;
             if (this.ReportName != null)
-                IsSuccess = ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                IsSuccess = ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             if (!IsSuccess)
                 ReportHelper.InitReport(report);            //ReportPrintTool printTool = new ReportPrintTool(report);
             // printTool.ShowPreviewDialog();
             ReportDesignTool designTool = new ReportDesignTool(report);
             designTool.ShowDesignerDialog();
             if (this.ReportName != null)
-                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, report, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, report, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
         public void DesignReport(XtraForm xfrm)
@@ -393,7 +393,7 @@ namespace Enterprise.Controls.InheritedControls
             bool IsSuccess = false;
            
             if (this.ReportName != null)
-                IsSuccess = ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                IsSuccess = ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
           
             if (!IsSuccess)
                 ReportHelper.InitReport(report);
@@ -402,7 +402,7 @@ namespace Enterprise.Controls.InheritedControls
             ReportDesignTool designTool = new ReportDesignTool(report);
             designTool.ShowDesignerDialog();
             if (this.ReportName != null)
-                McREAD.Utilities.CFunctions.SaveReportLayout(this.ReportName, report, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveReportLayout(this.ReportName, report, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
         public void DesignGrid()
         {
@@ -461,17 +461,17 @@ namespace Enterprise.Controls.InheritedControls
 
         public void SaveLayout(bool IsSaveToCommon = false, string name = null)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(name != null ? name : this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(name != null ? name : this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
 
         public void SaveLayout(bool IsSaveToCommon = false, string name = null, string folderPath = "")
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(name != null ? name : this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon, FolderPath: folderPath);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(name != null ? name : this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon, FolderPath: folderPath);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
 

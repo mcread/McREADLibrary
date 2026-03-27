@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 using static DevExpress.XtraTests.SendInputHelper;
 
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
 
 

@@ -6,19 +6,19 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.Generated.XPO.Coop;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types;
+using McREAD.Types.Generated.XPO.Coop;
+using McREAD.Controls.Helpers;
+using McREAD.Types;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
 
 
 
-    public partial class xctlNameInfo : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlNameInfo : McREAD.Controls.DerivedClasses.McControl
     {
 
         #region "Events Definitions"
@@ -60,7 +60,7 @@ namespace Enterprise.Controls
 
             this.FirstName = this.textEditFirstname.Text;
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
 
             this.NameDetails.FirstName = this.FirstName;
             this.NameDetails.LastName = this.LastName;
@@ -100,7 +100,7 @@ namespace Enterprise.Controls
             // Raise the event by using the () operator.
             this.LastName = this.textEditLastname.Text;
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
             this.NameDetails.FirstName = this.FirstName;
             this.NameDetails.LastName = this.LastName;
             this.NameDetails.MiddleName = this.MiddleName;
@@ -122,7 +122,7 @@ namespace Enterprise.Controls
             // Raise the event by using the () operator.
             this.MiddleName = this.textEditMiddleName.Text;
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
 
             this.NameDetails.FirstName = this.FirstName;
             this.NameDetails.LastName = this.LastName;
@@ -146,7 +146,7 @@ namespace Enterprise.Controls
             // Raise the event by using the () operator.
             this.NameSuffix = this.textEditSuffix.Text;
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
 
             this.NameDetails.FirstName = this.FirstName;
             this.NameDetails.LastName = this.LastName;
@@ -170,7 +170,7 @@ namespace Enterprise.Controls
             // Raise the event by using the () operator.
             this.TitleOfCourtesy = this.textEditTitleOfCourtesy.Text;
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
             this.NameDetails.NamePrefix = this.TitleOfCourtesy;
 
             this.NameDetails.FirstName = this.FirstName;
@@ -361,19 +361,19 @@ namespace Enterprise.Controls
         //        return null;
         //    }
         //}
-        public Enterprise.Types.Generated.XPO.Timekeeping.Timekeeping_User SaveAsBiometricUser(int userId)
+        public McREAD.Types.Generated.XPO.Timekeeping.Timekeeping_User SaveAsBiometricUser(int userId)
         {
             try
             {
-                Enterprise.Types.Generated.XPO.Timekeeping.Timekeeping_User biometriceDeviceUser = null;
+                McREAD.Types.Generated.XPO.Timekeeping.Timekeeping_User biometriceDeviceUser = null;
                 // int? personnelId = null;
                 bool hasDuplicate = false;
                 bool hasDuplicateUserId = false;
                 if (IsNotEmpty())
                 {
-                    Enterprise.Types.Generated.XPO.Timekeeping.Timekeeping_User user = null;
-                    hasDuplicate = Enterprise.Types.Generated.XPO.Timekeeping.Timekeeping_User.HasDuplicate(this.textEditFirstname.Text, this.textEditLastname.Text, out user);
-                    hasDuplicateUserId = Enterprise.Types.Generated.XPO.Timekeeping.Timekeeping_User.IsExistUserId(userId);
+                    McREAD.Types.Generated.XPO.Timekeeping.Timekeeping_User user = null;
+                    hasDuplicate = McREAD.Types.Generated.XPO.Timekeeping.Timekeeping_User.HasDuplicate(this.textEditFirstname.Text, this.textEditLastname.Text, out user);
+                    hasDuplicateUserId = McREAD.Types.Generated.XPO.Timekeeping.Timekeeping_User.IsExistUserId(userId);
                     if (hasDuplicate || hasDuplicateUserId)
                     { }
                     //biometriceDeviceUser = Enterprise.Types.Generated.XPO.Timekeeping.User.GetByUserId(Convert.ToInt32(user.User_Id));
@@ -429,7 +429,7 @@ namespace Enterprise.Controls
             }
             catch (Exception err)
             {
-                Enterprise.Controls.Globals.LogError(err);
+                McREAD.Controls.Globals.LogError(err);
                 MessageBox.Show(err.Message);
                 return null;
             }
@@ -968,7 +968,7 @@ namespace Enterprise.Controls
             this.textEditMiddleName.EditValue = null;
             this.textEditSuffix.EditValue = null;
             this.textEditNickName.EditValue = null;
-            this.NameDetails = new Enterprise.Types.NameInfo();
+            this.NameDetails = new McREAD.Types.NameInfo();
 
 
         }
@@ -1008,7 +1008,7 @@ namespace Enterprise.Controls
             this.textEditNickName.EditValue = NickName;
 
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
 
             this.NameDetails.FirstName = FirstName;
             this.NameDetails.MiddleName = MiddleName;
@@ -1056,7 +1056,7 @@ namespace Enterprise.Controls
             this.NickName = contact.NickName;
 
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo(); 
+                this.NameDetails = new McREAD.Types.NameInfo(); 
 
             this.NameDetails.NamePrefix = contact.TitleOfCourtesy;
             this.NameDetails.FirstName = contact.FirstName;
@@ -1102,7 +1102,7 @@ namespace Enterprise.Controls
             this.NickName = person.NickName;
 
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
 
             this.NameDetails.NamePrefix = person.TitleOfCourtesy;
             this.NameDetails.FirstName = person.FirstName;
@@ -1114,7 +1114,7 @@ namespace Enterprise.Controls
             return person;
         }
 
-        Enterprise.Types.Generated.XPO.Timekeeping.Timekeeping_User BiometricDeviceUser;
+        McREAD.Types.Generated.XPO.Timekeeping.Timekeeping_User BiometricDeviceUser;
 
         public void DisplayAsBiometricDeviceUser(Int32 BiometricDeviceUsernelId)
         {
@@ -1152,7 +1152,7 @@ namespace Enterprise.Controls
             //  this.NameDetails.NamePrefix = BiometricDeviceUser.TitleOfCourtesy;
 
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
 
             this.NameDetails.FirstName = BiometricDeviceUser.FirstName;
             this.NameDetails.MiddleName = BiometricDeviceUser.MiddleName;
@@ -1195,7 +1195,7 @@ namespace Enterprise.Controls
             this.NickName = customer.NickName;
 
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
 
             this.NameDetails.NamePrefix = customer.TitleOfCourtesy;
             this.NameDetails.FirstName = customer.FirstName;
@@ -1240,7 +1240,7 @@ namespace Enterprise.Controls
             this.NickName = provider.NickName;
 
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
 
             this.NameDetails.NamePrefix = provider.TitleOfCourtesy;
             this.NameDetails.FirstName = provider.FirstName;
@@ -1277,7 +1277,7 @@ namespace Enterprise.Controls
 
             this.textEditNickName.EditValue = contact.NickName;
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
 
             this.NameDetails.NamePrefix = contact.TitleOfCourtesy;
             this.NameDetails.FirstName = contact.FirstName;
@@ -1325,7 +1325,7 @@ namespace Enterprise.Controls
                     if (this.textEditFirstname.EditValue != null)
                     {
                         if (this.NameDetails == null)
-                            this.NameDetails = new Enterprise.Types.NameInfo();
+                            this.NameDetails = new McREAD.Types.NameInfo();
                         contact.FirstName = Convert.ToString(this.textEditFirstname.EditValue);
                         this.NameDetails.FirstName = Convert.ToString(this.textEditFirstname.EditValue);
                         this.FirstName = this.NameDetails.FirstName;
@@ -1351,7 +1351,7 @@ namespace Enterprise.Controls
                     if (textEditNickName.EditValue != null)
                     {
                         if (this.NameDetails == null)
-                            this.NameDetails = new Enterprise.Types.NameInfo();
+                            this.NameDetails = new McREAD.Types.NameInfo();
                         contact.MiddleName = Convert.ToString(this.textEditMiddleName.EditValue);
                         this.NameDetails.MiddleName = Convert.ToString(this.textEditMiddleName.EditValue);
                         this.MiddleName = this.NameDetails.MiddleName;
@@ -1378,7 +1378,7 @@ namespace Enterprise.Controls
                     if (textEditLastname.EditValue != null)
                     {
                         if (this.NameDetails == null)
-                            this.NameDetails = new Enterprise.Types.NameInfo();
+                            this.NameDetails = new McREAD.Types.NameInfo();
                         contact.LastName = Convert.ToString(this.textEditLastname.EditValue);
                         this.NameDetails.LastName = Convert.ToString(this.textEditLastname.EditValue);
                         this.LastName = this.NameDetails.LastName;
@@ -1405,7 +1405,7 @@ namespace Enterprise.Controls
                     if (textEditSuffix.EditValue != null)
                     {
                         if (this.NameDetails == null)
-                            this.NameDetails = new Enterprise.Types.NameInfo();
+                            this.NameDetails = new McREAD.Types.NameInfo();
                         contact.NameSuffix = Convert.ToString(this.textEditSuffix.EditValue);
                         this.NameDetails.NameSuffix = Convert.ToString(this.textEditSuffix.EditValue);
                         this.NameSuffix = this.NameDetails.NameSuffix;
@@ -1440,7 +1440,7 @@ namespace Enterprise.Controls
         private void xctlNameInfo_Load(object sender, EventArgs e)
         {
             if (this.NameDetails == null)
-                this.NameDetails = new Enterprise.Types.NameInfo();
+                this.NameDetails = new McREAD.Types.NameInfo();
                    
         }
 
@@ -1465,7 +1465,7 @@ namespace Enterprise.Controls
         }
         public void SaveLayout(XtraForm frm, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         private void textEditFirstname_EditValueChanged(object sender, EventArgs e)
@@ -1482,7 +1482,7 @@ namespace Enterprise.Controls
                     if (this.textEditFirstname.EditValue != null)
                     {
                         if (this.NameDetails == null)
-                            this.NameDetails = new Enterprise.Types.NameInfo();
+                            this.NameDetails = new McREAD.Types.NameInfo();
                         contact.FirstName = Convert.ToString(this.textEditFirstname.EditValue);
                         this.NameDetails.FirstName = Convert.ToString(this.textEditFirstname.EditValue);
                         this.FirstName = this.NameDetails.FirstName;
@@ -1507,7 +1507,7 @@ namespace Enterprise.Controls
                     if (textEditNickName.EditValue != null)
                     {
                         if (this.NameDetails == null)
-                            this.NameDetails = new Enterprise.Types.NameInfo();
+                            this.NameDetails = new McREAD.Types.NameInfo();
                         contact.MiddleName = Convert.ToString(this.textEditMiddleName.EditValue);
                         this.NameDetails.MiddleName = Convert.ToString(this.textEditMiddleName.EditValue);
                         this.MiddleName = this.NameDetails.MiddleName;
@@ -1533,7 +1533,7 @@ namespace Enterprise.Controls
                     if (textEditLastname.EditValue != null)
                     {
                         if (this.NameDetails == null)
-                            this.NameDetails = new Enterprise.Types.NameInfo();
+                            this.NameDetails = new McREAD.Types.NameInfo();
                         contact.LastName = Convert.ToString(this.textEditLastname.EditValue);
                         this.NameDetails.LastName = Convert.ToString(this.textEditLastname.EditValue);
                         this.LastName = this.NameDetails.LastName;
@@ -1559,7 +1559,7 @@ namespace Enterprise.Controls
                     if (textEditSuffix.EditValue != null)
                     {
                         if (this.NameDetails == null)
-                            this.NameDetails = new Enterprise.Types.NameInfo();
+                            this.NameDetails = new McREAD.Types.NameInfo();
                         contact.NameSuffix = Convert.ToString(this.textEditSuffix.EditValue);
                         this.NameDetails.NameSuffix = Convert.ToString(this.textEditSuffix.EditValue);
                         this.NameSuffix = this.NameDetails.NameSuffix;

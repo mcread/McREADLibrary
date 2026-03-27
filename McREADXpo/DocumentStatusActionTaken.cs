@@ -1,7 +1,7 @@
 ﻿using System;
 using DevExpress.Xpo;
 
-namespace Enterprise.Types.Enum
+namespace McREAD.Types.Enum
 {
     public enum DocumentStatusActionTaken
     {

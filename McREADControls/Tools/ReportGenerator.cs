@@ -1,5 +1,5 @@
 ﻿using DevExpress.XtraReports.ReportGeneration;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Controls.Tools
+namespace McREAD.Controls.Tools
 {
     public static class ReportGeneratorFactory
     {

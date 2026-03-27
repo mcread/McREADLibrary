@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Reports
+﻿namespace McREAD.Reports
 {
     partial class xrptCommercialStockDelivery
     {
@@ -344,7 +344,7 @@
             this.PageInfo = new DevExpress.XtraReports.UI.XRControlStyle();
             this.calculatedField1 = new DevExpress.XtraReports.UI.CalculatedField();
             this.sqlDataSource1 = new DevExpress.DataAccess.Sql.SqlDataSource(this.components);
-            this.inventoryDataset2 = new Enterprise.Reports.InventoryDataset();
+            this.inventoryDataset2 = new McREAD.Reports.InventoryDataset();
             this.xrLabelDocNo = new DevExpress.XtraReports.UI.XRLabel();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).BeginInit();
@@ -1923,7 +1923,7 @@
         private DevExpress.XtraReports.UI.XRControlStyle PageInfo;
         private DevExpress.XtraReports.UI.CalculatedField calculatedField1;
         private DevExpress.DataAccess.Sql.SqlDataSource sqlDataSource1;
-        private Enterprise.Reports.InventoryDataset inventoryDataset2;
+        private McREAD.Reports.InventoryDataset inventoryDataset2;
         private DevExpress.XtraReports.UI.XRLabel xrLabelDocNo;
     }
 }

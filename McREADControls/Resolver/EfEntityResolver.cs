@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Controls.Resolver
+namespace McREAD.Controls.Resolver
 {
    // public class EfEntityResolver : IEntityResolver
     //{

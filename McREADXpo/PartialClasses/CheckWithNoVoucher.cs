@@ -5,7 +5,7 @@ using System.Text;
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class CheckWithNoVoucher
     {

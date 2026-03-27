@@ -4,10 +4,10 @@ using System.Collections;
 using System.ComponentModel;
 using DevExpress.XtraReports.UI;
 using System.IO;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class xrptSalesOrder2 : McREAD.Utilities.McXtraReport
     {

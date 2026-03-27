@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
     [Serializable]
     public class ApplicationLayoutData

@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using Enterprise.Types.Generated.XPO.HelperClasses;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public class VoucherAdjustDetail
     {

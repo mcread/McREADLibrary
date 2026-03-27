@@ -10,7 +10,7 @@
 
 #pragma warning disable 1591
 
-namespace Enterprise.Reports {
+namespace McREAD.Reports {
     
     
     /// <summary>
@@ -81342,7 +81342,7 @@ namespace Enterprise.Reports {
         }
     }
 }
-namespace Enterprise.Reports.InventoryDatasetTableAdapters {
+namespace McREAD.Reports.InventoryDatasetTableAdapters {
     
     
     /// <summary>
@@ -81525,7 +81525,7 @@ namespace Enterprise.Reports.InventoryDatasetTableAdapters {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -81759,7 +81759,7 @@ FROM     DocumentInfoView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -82108,7 +82108,7 @@ SELECT StockIssuanceId, DocumentId, ProviderId, ContactId, CustomerId, Personnel
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -82859,7 +82859,7 @@ WHERE        (DocumentId = @documentId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -83096,7 +83096,7 @@ FROM            StockIssuanceHeaderView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -83310,7 +83310,7 @@ FROM            StockReceiptView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -83612,7 +83612,7 @@ WHERE        (DocumentId = @documentId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -83631,12 +83631,12 @@ FROM        StockReceiptDetailView
 WHERE     (QuantityIn > 0)";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
-            this._commandCollection[1].Connection = new global::System.Data.SqlClient.SqlConnection(global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString);
+            this._commandCollection[1].Connection = new global::System.Data.SqlClient.SqlConnection(global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString);
             this._commandCollection[1].CommandText = @"SELECT APDocId, APDocNo, APLedgerPosted, APVoucherId, AP_VoucherId, AverageCost, BranchCode, BranchId, CategoryName, ClassName, ContactId, CostCenterId, CostCenterName, CustomerId, DeliveryDetailId, DeliveryPlace, Description, Discount, DocNo, DocumentId, ExDescription, ExpiryDate, FAPLedgerPosted, FamilyName, FormulationId, FreightCharge, FreightDocId, FreightDocNo, Freight_VoucherId, GenericName, HostBranchId, InvUnitCost, InventoryId, IsCancelled, IsConsignment, IsUnitCostTaxIncluded, LiquidationVoucherId, Location, MainDocNO, MemberId, PODocId, PONo, PRDocId, PRNo, PackageId, PackedTotalCostTaxExcluded, PackedTotalCostTaxIncluded, PackedUnitCostTaxExcluded, PackedUnitCostTaxIncluded, PartNumber, PersonnelId, PpDocNo, PpLedgerPosted, PpVoucherId, PrepaymentVoucherId, ProviderId, ProviderName, PurchaseOrderId, PurchaseOrderStockId, PurchaseRequestBranchId, PurchaseRequestDetailId, PurchaseRequestId, QuantityIn, ReferenceDoc, ReferenceDoc2, Remarks, SerialNumbers, ShortDescription, StockId, StockInventoryId, StockMovementId, StockReceiptDetailId, StockReceiptId, SubsidiaryAccountId, Tag, TotalCost, TotalCostTaxExcluded, TotalCostTaxIncluded, TransactionDate, UnitCost, UnitCostTax, UnitCostTaxExcluded, UnitCostTaxIncluded, UnitOfMeasure, VATAmount, exDescription2 FROM StockReceiptDetailView WHERE (DocumentId = @documentId) AND (QuantityIn > 0)";
             this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@documentId", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "DocumentId", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
-            this._commandCollection[2].Connection = new global::System.Data.SqlClient.SqlConnection(global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString);
+            this._commandCollection[2].Connection = new global::System.Data.SqlClient.SqlConnection(global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString);
             this._commandCollection[2].CommandText = @"SELECT APDocId, APDocNo, APLedgerPosted, APVoucherId, AP_VoucherId, AverageCost, BranchCode, BranchId, CategoryName, ClassName, ContactId, CostCenterId, CostCenterName, CustomerId, DeliveryDetailId, DeliveryPlace, Description, Discount, DocNo, DocumentId, ExDescription, ExpiryDate, FAPLedgerPosted, FamilyName, FormulationId, FreightCharge, FreightDocId, FreightDocNo, Freight_VoucherId, GenericName, HostBranchId, InvUnitCost, InventoryId, IsCancelled, IsConsignment, IsUnitCostTaxIncluded, LiquidationVoucherId, Location, MainDocNO, MemberId, PODocId, PONo, PRDocId, PRNo, PackageId, PackedTotalCostTaxExcluded, PackedTotalCostTaxIncluded, PackedUnitCostTaxExcluded, PackedUnitCostTaxIncluded, PartNumber, PersonnelId, PpDocNo, PpLedgerPosted, PpVoucherId, PrepaymentVoucherId, ProviderId, ProviderName, PurchaseOrderId, PurchaseOrderStockId, PurchaseRequestBranchId, PurchaseRequestDetailId, PurchaseRequestId, QuantityIn, ReferenceDoc, ReferenceDoc2, Remarks, SerialNumbers, ShortDescription, StockId, StockInventoryId, StockMovementId, StockReceiptDetailId, StockReceiptId, SubsidiaryAccountId, Tag, TotalCost, TotalCostTaxExcluded, TotalCostTaxIncluded, TransactionDate, UnitCost, UnitCostTax, UnitCostTaxExcluded, UnitCostTaxIncluded, UnitOfMeasure, VATAmount, exDescription2 FROM StockReceiptDetailView WHERE (StockReceiptDetailId = @stockReceiptDetailId) AND (QuantityIn > 0)";
             this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@stockReceiptDetailId", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "StockReceiptDetailId", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -83883,7 +83883,7 @@ WHERE     (QuantityIn > 0)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -84475,7 +84475,7 @@ WHERE     (QuantityIn > 0)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -86188,7 +86188,7 @@ SELECT StockAdjustmentId, DocumentId, ProviderId, ContactId, CustomerId, Personn
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -87011,7 +87011,7 @@ SELECT StockAdjustmentDetailId, StockAdjustmentId, InventoryId, StockId, Quantit
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -87857,7 +87857,7 @@ SELECT StockBeginningBalanceDetailId, StockBeginningBalanceHeaderId, PackageId, 
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -88654,7 +88654,7 @@ SELECT StockBeginningBalanceHeaderId, DocumentId, ReferenceDoc, TransactionDate,
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -89292,7 +89292,7 @@ SELECT StockCategoryId, CategoryName, OptimisticLockField, GCRecord, IsActive FR
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -89714,7 +89714,7 @@ SELECT StockClassId, ClassName, OptimisticLockField, GCRecord, IsActive FROM Sto
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -90118,7 +90118,7 @@ SELECT StockClassId, ClassName, OptimisticLockField, GCRecord, IsActive FROM Sto
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -90453,7 +90453,7 @@ SELECT StockBrandId, BrandId, StockClassId, OptimisticLockField, GCRecord FROM S
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -90882,7 +90882,7 @@ SELECT StockGenericDescriptionId, StockClassId, StockCategoryId, Specs, Optimist
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -91357,7 +91357,7 @@ SELECT StockGenericId, GenericName FROM StockGenericName WHERE (StockGenericId =
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -91926,7 +91926,7 @@ SELECT StockMovementId, StockInventoryId, LocationId, PackageId, StockId, Transa
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -92903,7 +92903,7 @@ SELECT StockMovementId, StockInventoryId, LocationId, PackageId, StockId, Transa
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -93231,7 +93231,7 @@ SELECT BrandId, BrandName, OptimisticLockField, GCRecord FROM Brand WHERE (Brand
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -93634,7 +93634,7 @@ SELECT UnitOfMeasure, Abbrevation, OptimisticLockField, GCRecord, PackageId, IsU
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -94087,7 +94087,7 @@ SELECT UnitOfMeasure, Abbrevation, OptimisticLockField, GCRecord, PackageId, IsU
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -94510,7 +94510,7 @@ SELECT PackageId, StockGenericDescriptionId, StockId, UnitOfMeasure, StockPackag
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -95374,7 +95374,7 @@ SELECT ProviderId, ProviderType, ProviderName, ShortName, ContactPerson, Contact
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -96184,7 +96184,7 @@ SELECT StockClassUOMId, StockClassId, UnitOfMeasure, OptimisticLockField, GCReco
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -96576,7 +96576,7 @@ SELECT StockClassUOMId, StockClassId, UnitOfMeasure, OptimisticLockField, GCReco
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -96808,7 +96808,7 @@ SELECT StockClassUOMId, StockClassId, UnitOfMeasure, OptimisticLockField, GCReco
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -97036,7 +97036,7 @@ FROM            StockQuotationDetailedByPRView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -97288,7 +97288,7 @@ WHERE        (PriceQuotationId = @priceQuotationId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -97553,7 +97553,7 @@ FROM     POHeaderView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -97852,7 +97852,7 @@ FROM            PurchaseOrderDetailforStockView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -98152,7 +98152,7 @@ WHERE     (PurchaseRequestId = @purchaseRequestId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -98352,7 +98352,7 @@ FROM            PRStockDetailsByGenericDescriptionView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -98568,7 +98568,7 @@ WHERE     (DocumentId = @documentId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -98825,7 +98825,7 @@ WHERE     (DocumentId = @documentId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -99178,7 +99178,7 @@ FROM            SalesViewByStockItem";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -99473,7 +99473,7 @@ WHERE        (SalesHeaderId = @salesHeaderId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -99740,7 +99740,7 @@ WHERE        (DeliveryId = @deliveryId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -99762,7 +99762,7 @@ FROM            DeliveryDetailView";
             this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@deliveryId", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "DeliveryId", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
-            this._commandCollection[2].Connection = new global::System.Data.SqlClient.SqlConnection(global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString);
+            this._commandCollection[2].Connection = new global::System.Data.SqlClient.SqlConnection(global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString);
             this._commandCollection[2].CommandText = @"SELECT BranchCode, CategoryName, ClassName, DRNo, DRType, DeliveryDate, DeliveryDetailId, DeliveryId, Description, Discount, DocumentId, EntityName, ExDescription, ExpiryDate, FamilyName, FreightTotalCost, FreightUnitCost, GenericName, HostBranchId, InventoryId, IsFreightCostEstimated, IsItemCancelled, NumberOfContents, OnHand, PODocId, PONo, PRDocId, PRNo, PackageId, PartNumber, QtyRqstd, Quantity, RRNo, RRRefDoc1, RRRefDoc2, ReferenceDoc, ReferenceDoc2, RetailPrice, SerialNumbers, ShortDescription, Specs, StockId, StockInventoryId, StockMovementId, StockPackageType, StockReceiptDetailId, Tag, TotalAmount, TotalCost, TotalCostTaxExcluded, TotalCostTaxIncluded, TotalPriceTaxExcluded, TotalPriceTaxIncluded, UnitCost, UnitCostTaxExcluded, UnitCostTaxIncluded, UnitOfMeasure, UnitPrice, UnitPriceDiscount, UnitPriceTaxExcluded, UnitPriceTaxIncluded, WarehouseInventoryId, exDescription2 FROM DeliveryDetailView WHERE (DocumentId = @documentId)";
             this._commandCollection[2].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[2].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@documentId", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "DocumentId", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -99998,7 +99998,7 @@ FROM            DeliveryDetailView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -100221,7 +100221,7 @@ FROM            DeliveryDetailView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -100444,7 +100444,7 @@ FROM            SOAHeaderView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -100693,7 +100693,7 @@ FROM            SOAHeaderView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -100991,7 +100991,7 @@ WHERE        (DocumentId = @documentId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -101188,7 +101188,7 @@ FROM            StockInventoryView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -101404,7 +101404,7 @@ FROM            SalesReturnView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -101419,7 +101419,7 @@ FROM            SalesReturnView";
 FROM        SalesReturnHeaderView";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
-            this._commandCollection[1].Connection = new global::System.Data.SqlClient.SqlConnection(global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString);
+            this._commandCollection[1].Connection = new global::System.Data.SqlClient.SqlConnection(global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString);
             this._commandCollection[1].CommandText = @"SELECT APDocId, APDocNo, AP_VoucherId, Address1, Address2, BranchId, ClientId, ContactId, ContactPerson, ContactTitle, CustomerId, DeliveryId, DepartmentId, Discount, DivisionId, DocumentId, DueDate, Email, EntityName, FreightCharge, FreightDocId, FreightDocNo, FreightDocRef, Freight_VoucherId, HostBranchId, IsCancelled, IsConsignment, IsFreightPartial, MemberId, NickName, PersonName, PersonnelId, Phone, ProviderId, PurchaseOrderId, RRNo, ReferenceDoc, ReferenceDoc1, ReferenceDoc2, Remarks, ReturnType, SalesReturnId, SectionId, StockReceivedBy, SubsidiaryAccountId, TotalCost, TransactionDate, TransactionId FROM SalesReturnHeaderView WHERE (DocumentId = @documentId)";
             this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@documentId", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "DocumentId", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
@@ -101702,7 +101702,7 @@ FROM        SalesReturnHeaderView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -101720,7 +101720,7 @@ FROM        SalesReturnHeaderView";
 FROM        SalesReturnDetailView";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1] = new global::System.Data.SqlClient.SqlCommand();
-            this._commandCollection[1].Connection = new global::System.Data.SqlClient.SqlConnection(global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString);
+            this._commandCollection[1].Connection = new global::System.Data.SqlClient.SqlConnection(global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString);
             this._commandCollection[1].CommandText = "SELECT     QuantityIn, UnitCost, TotalCost, ReferenceDoc, DocumentId, Transaction" +
                 "Date, SalesReturnId, SalesReturnDetailId, DocNo, InventoryId, StockId, StockInve" +
                 "ntoryId, ClassName, GenericName, FamilyName, CategoryName, Location, Tag, Branch" +
@@ -101744,7 +101744,7 @@ FROM        SalesReturnDetailView";
             this._commandCollection[1].CommandType = global::System.Data.CommandType.Text;
             this._commandCollection[1].Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@documentId", global::System.Data.SqlDbType.Int, 4, global::System.Data.ParameterDirection.Input, 0, 0, "DocumentId", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
             this._commandCollection[2] = new global::System.Data.SqlClient.SqlCommand();
-            this._commandCollection[2].Connection = new global::System.Data.SqlClient.SqlConnection(global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString);
+            this._commandCollection[2].Connection = new global::System.Data.SqlClient.SqlConnection(global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString);
             this._commandCollection[2].CommandText = "SELECT     QuantityIn, UnitCost, TotalCost, ReferenceDoc, DocumentId, Transaction" +
                 "Date, SalesReturnId, SalesReturnDetailId, DocNo, InventoryId, StockId, StockInve" +
                 "ntoryId, ClassName, GenericName, FamilyName, CategoryName, Location, Tag, Branch" +
@@ -102021,7 +102021,7 @@ FROM        SalesReturnDetailView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -102257,7 +102257,7 @@ WHERE     (DocumentId = @documentId)";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -102472,7 +102472,7 @@ FROM        SRHeaderView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -102716,7 +102716,7 @@ FROM        StockRequestDetailView";
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = global::Enterprise.Reports.Properties.Settings.Default.EnterpriseConnectionString;
+            this._connection.ConnectionString = global::McREAD.Reports.Properties.Settings.Default.EnterpriseConnectionString;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class rfrmVoucher
     {
@@ -33,11 +33,11 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(rfrmVoucher));
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
             this.splitContainerControl1 = new DevExpress.XtraEditors.SplitContainerControl();
-            this.xctlVoucherHeader1 = new Enterprise.Controls.xctlVoucherHeader();
+            this.xctlVoucherHeader1 = new McREAD.Controls.xctlVoucherHeader();
             this.splitContainerControl2 = new DevExpress.XtraEditors.SplitContainerControl();
-            this.xctlAccountDetails1 = new Enterprise.Controls.xctlAccountDetails();
+            this.xctlAccountDetails1 = new McREAD.Controls.xctlAccountDetails();
             this.layoutControl2 = new DevExpress.XtraLayout.LayoutControl();
-            this.xctlCVFooter1 = new Enterprise.Controls.xctlCheckInfo();
+            this.xctlCVFooter1 = new McREAD.Controls.xctlCheckInfo();
             this.layoutControlGroupCheckInfo = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
@@ -215,11 +215,11 @@
             this.xctlVoucherHeader1.VoucherHeaderName = null;
             this.xctlVoucherHeader1.VoucherId = null;
             this.xctlVoucherHeader1.XML_LayoutPath = null;
-            this.xctlVoucherHeader1.OnCustomerSelectedEvent += new Enterprise.Controls.xctlVoucherHeader.OnCustomerSelectedEventHandler(this.xctlVoucherHeader1_OnCustomerSelectedEvent);
-            this.xctlVoucherHeader1.OnContactSelectedEvent += new Enterprise.Controls.xctlVoucherHeader.OnContactSelectedEventHandler(this.xctlVoucherHeader1_OnContactSelectedEvent);
-            this.xctlVoucherHeader1.OnPersonnelSelectedEvent += new Enterprise.Controls.xctlVoucherHeader.OnPersonnelSelectedEventHandler(this.xctlVoucherHeader1_OnPersonnelSelectedEvent);
-            this.xctlVoucherHeader1.OnProviderSelectedEvent += new Enterprise.Controls.xctlVoucherHeader.OnProviderSelectedEventHandler(this.xctlVoucherHeader1_OnProviderSelectedEvent);
-            this.xctlVoucherHeader1.OnVoucherIdSelectedEvent += new Enterprise.Controls.xctlVoucherHeader.OnVoucherIdSelectedEventHandler(this.xctlVoucherHeader1_OnVoucherIdSelectedEvent);
+            this.xctlVoucherHeader1.OnCustomerSelectedEvent += new McREAD.Controls.xctlVoucherHeader.OnCustomerSelectedEventHandler(this.xctlVoucherHeader1_OnCustomerSelectedEvent);
+            this.xctlVoucherHeader1.OnContactSelectedEvent += new McREAD.Controls.xctlVoucherHeader.OnContactSelectedEventHandler(this.xctlVoucherHeader1_OnContactSelectedEvent);
+            this.xctlVoucherHeader1.OnPersonnelSelectedEvent += new McREAD.Controls.xctlVoucherHeader.OnPersonnelSelectedEventHandler(this.xctlVoucherHeader1_OnPersonnelSelectedEvent);
+            this.xctlVoucherHeader1.OnProviderSelectedEvent += new McREAD.Controls.xctlVoucherHeader.OnProviderSelectedEventHandler(this.xctlVoucherHeader1_OnProviderSelectedEvent);
+            this.xctlVoucherHeader1.OnVoucherIdSelectedEvent += new McREAD.Controls.xctlVoucherHeader.OnVoucherIdSelectedEventHandler(this.xctlVoucherHeader1_OnVoucherIdSelectedEvent);
             this.xctlVoucherHeader1.Load += new System.EventHandler(this.xctlVoucherHeader1_Load);
             // 
             // splitContainerControl2
@@ -273,11 +273,11 @@
             this.xctlAccountDetails1.Size = new System.Drawing.Size(1360, 147);
             this.xctlAccountDetails1.TabIndex = 5;
             this.xctlAccountDetails1.TotalAmount = 0D;
-            this.xctlAccountDetails1.OnVoucherDetailSavedEvent += new Enterprise.Controls.xctlAccountDetails.OnVoucherDetailSavedEventHandler(this.xctlAccountDetails21_OnVoucherDetailSavedEvent);
-            this.xctlAccountDetails1.OnCheckIssuanceDisabledEvent += new Enterprise.Controls.xctlAccountDetails.OnCheckIssuanceDisabledEventHandler(this.xctlAccountDetails21_OnCheckIssuanceDisabledEvent);
-            this.xctlAccountDetails1.OnCheckIssuanceEnabledEvent += new Enterprise.Controls.xctlAccountDetails.OnCheckIssuanceEnabledEventHandler(this.xctlAccountDetails21_OnCheckIssuanceEnabledEvent);
-            this.xctlAccountDetails1.OnBothSidesBalancedUpdatedEvent += new Enterprise.Controls.xctlAccountDetails.OnBothSidesBalancedUpdatedEventHandler(this.xctlAccountDetails21_OnBothSidesBalancedUpdatedEvent);
-            this.xctlAccountDetails1.OnBothSidesNotBalancedUpdatedEvent += new Enterprise.Controls.xctlAccountDetails.OnBothSidesNotBalancedUpdatedEventHandler(this.xctlAccountDetails21_OnBothSidesNotBalancedUpdatedEvent);
+            this.xctlAccountDetails1.OnVoucherDetailSavedEvent += new McREAD.Controls.xctlAccountDetails.OnVoucherDetailSavedEventHandler(this.xctlAccountDetails21_OnVoucherDetailSavedEvent);
+            this.xctlAccountDetails1.OnCheckIssuanceDisabledEvent += new McREAD.Controls.xctlAccountDetails.OnCheckIssuanceDisabledEventHandler(this.xctlAccountDetails21_OnCheckIssuanceDisabledEvent);
+            this.xctlAccountDetails1.OnCheckIssuanceEnabledEvent += new McREAD.Controls.xctlAccountDetails.OnCheckIssuanceEnabledEventHandler(this.xctlAccountDetails21_OnCheckIssuanceEnabledEvent);
+            this.xctlAccountDetails1.OnBothSidesBalancedUpdatedEvent += new McREAD.Controls.xctlAccountDetails.OnBothSidesBalancedUpdatedEventHandler(this.xctlAccountDetails21_OnBothSidesBalancedUpdatedEvent);
+            this.xctlAccountDetails1.OnBothSidesNotBalancedUpdatedEvent += new McREAD.Controls.xctlAccountDetails.OnBothSidesNotBalancedUpdatedEventHandler(this.xctlAccountDetails21_OnBothSidesNotBalancedUpdatedEvent);
             // 
             // layoutControl2
             // 
@@ -326,7 +326,7 @@
             this.xctlCVFooter1.VoucherDetailId = 0;
             this.xctlCVFooter1.VoucherHeaderName = null;
             this.xctlCVFooter1.VoucherId = 0;
-            this.xctlCVFooter1.OnCheckSavedEvent += new Enterprise.Controls.xctlCheckInfo.OnCheckSavedEventHandler(this.xctlCVFooter1_OnCheckSavedEvent);
+            this.xctlCVFooter1.OnCheckSavedEvent += new McREAD.Controls.xctlCheckInfo.OnCheckSavedEventHandler(this.xctlCVFooter1_OnCheckSavedEvent);
             // 
             // layoutControlGroupCheckInfo
             // 

@@ -6,10 +6,10 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xdlgPayment : McREAD.Utilities.rfrmGridBaseForm
     {

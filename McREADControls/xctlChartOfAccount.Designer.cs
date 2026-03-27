@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlChartOfAccount
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.enterpriseDatasetBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.checkButtonIsCashReceiptItem = new DevExpress.XtraEditors.CheckButton();
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
@@ -37,7 +37,7 @@
             this.checkEditIsCashAccount = new DevExpress.XtraEditors.CheckEdit();
             this.checkComboBoxEditSubsidiaryType = new DevExpress.XtraEditors.CheckedComboBoxEdit();
             this.chartOfAccountBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.xpDataViewChartOfAccount1 = new Enterprise.Controls.InheritedControls.xpDataViewChartOfAccount();
+            this.xpDataViewChartOfAccount1 = new McREAD.Controls.InheritedControls.xpDataViewChartOfAccount();
             this.checkedComboBoxEditBranches = new DevExpress.XtraEditors.CheckedComboBoxEdit();
             this.xpDataViewBranches = new DevExpress.Xpo.XPDataView(this.components);
             this.textEditAccountShortName = new DevExpress.XtraEditors.TextEdit();
@@ -46,11 +46,11 @@
             this.textEditAccountName = new DevExpress.XtraEditors.TextEdit();
             this.lookUpEditAccountFamily = new DevExpress.XtraEditors.LookUpEdit();
             this.accountFamilyBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.xpDataViewAccountFamily1 = new Enterprise.Controls.InheritedControls.xpDataViewAccountFamily();
+            this.xpDataViewAccountFamily1 = new McREAD.Controls.InheritedControls.xpDataViewAccountFamily();
             this.textEditAccountCode = new DevExpress.XtraEditors.TextEdit();
             this.lookUpEditReportPart = new DevExpress.XtraEditors.LookUpEdit();
             this.cReportPartBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.xpDataViewCReportPart1 = new Enterprise.Controls.InheritedControls.xpDataViewCReportPart();
+            this.xpDataViewCReportPart1 = new McREAD.Controls.InheritedControls.xpDataViewCReportPart();
             this.checkButtonIsGL = new DevExpress.XtraEditors.CheckButton();
             this.checkEditIsActive = new DevExpress.XtraEditors.CheckEdit();
             this.checkEditHasSL = new DevExpress.XtraEditors.CheckEdit();
@@ -77,8 +77,8 @@
             this.colIsVisible = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colReportCode = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colAccountShortName = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.lookUpEditAccountClass = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.lookUpEditAccountClass = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem6 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem5 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -99,7 +99,7 @@
             this.layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem9 = new DevExpress.XtraLayout.LayoutControlItem();
             this.accountClassBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.xpDataViewAccountClass1 = new Enterprise.Controls.InheritedControls.xpDataViewAccountClass();
+            this.xpDataViewAccountClass1 = new McREAD.Controls.InheritedControls.xpDataViewAccountClass();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
             this.layoutControl.SuspendLayout();
@@ -237,7 +237,7 @@
             // 
             // simpleButtonAllowedSubsidiaryList
             // 
-            this.simpleButtonAllowedSubsidiaryList.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.checkbuttons_32x32;
+            this.simpleButtonAllowedSubsidiaryList.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.checkbuttons_32x32;
             this.simpleButtonAllowedSubsidiaryList.Location = new System.Drawing.Point(1012, 93);
             this.simpleButtonAllowedSubsidiaryList.Name = "simpleButtonAllowedSubsidiaryList";
             this.simpleButtonAllowedSubsidiaryList.Size = new System.Drawing.Size(138, 36);

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlFormulationHeader
     {
@@ -68,8 +68,8 @@
             this.layoutControlItemStock = new DevExpress.XtraLayout.LayoutControlItem();
             this.xpCollectionPersonnel = new DevExpress.Xpo.XPCollection(this.components);
             this.xpCollectionAdjustType = new DevExpress.Xpo.XPCollection(this.components);
-            this.xpDataViewStockInventory1 = new Enterprise.Controls.InheritedControls.xpDataViewStockInventory();
-            this.xpDataViewWarehouse1 = new Enterprise.Controls.InheritedControls.xpDataViewWarehouse();
+            this.xpDataViewStockInventory1 = new McREAD.Controls.InheritedControls.xpDataViewStockInventory();
+            this.xpDataViewWarehouse1 = new McREAD.Controls.InheritedControls.xpDataViewWarehouse();
             this.checkEditIsActive = new DevExpress.XtraEditors.CheckEdit();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).BeginInit();
@@ -327,12 +327,12 @@
             // 
             // xpCollectionPersonnel
             // 
-            this.xpCollectionPersonnel.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.Personnel);
+            this.xpCollectionPersonnel.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.Personnel);
             // 
             // xpCollectionAdjustType
             // 
             this.xpCollectionAdjustType.BindingBehavior = DevExpress.Xpo.CollectionBindingBehavior.AllowNone;
-            this.xpCollectionAdjustType.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.StockIssuanceType);
+            this.xpCollectionAdjustType.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.StockIssuanceType);
             // 
             // xpDataViewStockInventory1
             // 

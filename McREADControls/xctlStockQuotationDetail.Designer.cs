@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlStockQuotationDetail
     {
@@ -34,7 +34,7 @@
             this.colUnitOfMeasure = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemLookUpEditUoM = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.measurementUnitBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.repositoryItemCalcEditQty = new DevExpress.XtraEditors.Repository.RepositoryItemCalcEdit();
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -86,21 +86,21 @@
             this.stockClassBrandViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.pRStockDetailsViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.stockInventoryView1BindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.stockInventoryView1TableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockInventoryView1TableAdapter();
-            this.stockInventoryLookUpTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockInventoryLookUpTableAdapter();
-            this.packageTypeTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTypeTableAdapter();
-            this.packageTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter();
-            this.pRStockDetailsViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PRStockDetailsViewTableAdapter();
+            this.stockInventoryView1TableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockInventoryView1TableAdapter();
+            this.stockInventoryLookUpTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockInventoryLookUpTableAdapter();
+            this.packageTypeTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTypeTableAdapter();
+            this.packageTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter();
+            this.pRStockDetailsViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PRStockDetailsViewTableAdapter();
             this.stockQuotationBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.stockQuotationTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockQuotationTableAdapter();
-            this.stockQuotationViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockQuotationViewTableAdapter();
-            this.stockClassBrandTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockClassBrandTableAdapter();
-            this.stockClassBrandViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockClassBrandViewTableAdapter();
-            this.stockGenericDescriptionViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockGenericDescriptionViewTableAdapter();
-            this.pRStockDetailsByGenericDescriptionViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PRStockDetailsByGenericDescriptionViewTableAdapter();
+            this.stockQuotationTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockQuotationTableAdapter();
+            this.stockQuotationViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockQuotationViewTableAdapter();
+            this.stockClassBrandTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockClassBrandTableAdapter();
+            this.stockClassBrandViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockClassBrandViewTableAdapter();
+            this.stockGenericDescriptionViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockGenericDescriptionViewTableAdapter();
+            this.pRStockDetailsByGenericDescriptionViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PRStockDetailsByGenericDescriptionViewTableAdapter();
             this.pRStockGenericDescriptionBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.brandTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.BrandTableAdapter();
-            this.measurementUnitTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.MeasurementUnitTableAdapter();
+            this.brandTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.BrandTableAdapter();
+            this.measurementUnitTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.MeasurementUnitTableAdapter();
             this.packageTypeBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemLookUpEditUoM)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.measurementUnitBindingSource)).BeginInit();
@@ -1134,13 +1134,13 @@
         private DevExpress.XtraGrid.Columns.GridColumn colOrderNumber;
         private DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit repositoryItemCheckEdit1;
         private System.Windows.Forms.BindingSource stockInventoryView1BindingSource;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.StockInventoryView1TableAdapter stockInventoryView1TableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.StockInventoryView1TableAdapter stockInventoryView1TableAdapter;
         private System.Windows.Forms.BindingSource stockInventoryLookUpBindingSource;
         private System.Windows.Forms.BindingSource packageTypeBindingSource;
         private System.Windows.Forms.BindingSource packageBindingSource;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.StockInventoryLookUpTableAdapter stockInventoryLookUpTableAdapter;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTypeTableAdapter packageTypeTableAdapter;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter packageTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.StockInventoryLookUpTableAdapter stockInventoryLookUpTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTypeTableAdapter packageTypeTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter packageTableAdapter;
         private System.Windows.Forms.BindingSource stockTransactionDetailBindingSource;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositoryItemLookUpEditPRStockDetails;
         private System.Windows.Forms.BindingSource pRStockDetailsViewBindingSource;

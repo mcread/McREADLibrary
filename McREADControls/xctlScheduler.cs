@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public class xctlScheduler : Enterprise.Controls.DerivedClasses.McControl
+    public class xctlScheduler : McREAD.Controls.DerivedClasses.McControl
     {
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem1;
         private DevExpress.XtraScheduler.SchedulerControl schedulerControl1;

@@ -8,10 +8,10 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using McREAD.Utilities;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xDlgCount : Form
     {
@@ -98,7 +98,7 @@ namespace Enterprise.Controls
             InitializeComponent();
             var layoutCtrl = this.layoutControl1 as DevExpress.XtraLayout.LayoutControl;
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref layoutCtrl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: false);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref layoutCtrl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: false);
             RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName, this);
 
             this.QtyOrWeight = 0;
@@ -116,7 +116,7 @@ namespace Enterprise.Controls
             //this.layoutControl1.AllowCustomization = false;
             if (IsGetUnitPrice)
                 this.layoutControlItemUnitPrice.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always;
-            if (Enterprise.Controls.Globals.IsFrontEndForFood)
+            if (McREAD.Controls.Globals.IsFrontEndForFood)
                 this.layoutControlItemOrderMode.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always;
             else
                 this.layoutControlItemOrderMode.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
@@ -241,7 +241,7 @@ namespace Enterprise.Controls
             {
                 var layoutCtrl = this.layoutControl1 as DevExpress.XtraLayout.LayoutControl;
 
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name, layoutCtrl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name, layoutCtrl, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName, this);
             }
         }

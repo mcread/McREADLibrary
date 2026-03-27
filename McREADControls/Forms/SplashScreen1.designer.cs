@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Forms
+﻿namespace McREAD.Controls.Forms
 {
     partial class SplashScreen1 {
         /// <summary>

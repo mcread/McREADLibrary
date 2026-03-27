@@ -13,8 +13,8 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using Enterprise.Types.Generated.XPO.SMSMessaging;
-namespace Enterprise.Types.Generated.XPO.SMSMessaging
+using McREAD.Types.Generated.XPO.SMSMessaging;
+namespace McREAD.Types.Generated.XPO.SMSMessaging
 {
     public class ORMDataModelMSMessagingJsonSerializationContractResolver : Newtonsoft.Json.Serialization.DefaultContractResolver
     {

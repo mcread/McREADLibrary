@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
 
 
@@ -22,7 +22,7 @@
     }
 }
 
-namespace Enterprise.Controls.EnterpriseDatasetTableAdapters
+namespace McREAD.Controls.EnterpriseDatasetTableAdapters
 {
     partial class PurchaseOrderDetailforStockViewTableAdapter
     {

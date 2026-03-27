@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 using DevExpress.XtraEditors;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xdlgBranches : Form
     {
@@ -62,7 +62,7 @@ namespace Enterprise.Controls
                 this.gridControl1.DataSource = Globals.BranchLookUp;
             else
             {
-                this.gridControl1.DataSource = Branch.GetBranchLookupByBranchIdList((int)Enterprise.Controls.Globals.DefaultBranch.BranchId, this.BranchIdList);
+                this.gridControl1.DataSource = Branch.GetBranchLookupByBranchIdList((int)McREAD.Controls.Globals.DefaultBranch.BranchId, this.BranchIdList);
 
             }
             if (IsSetup)
@@ -164,7 +164,7 @@ namespace Enterprise.Controls
 
         private void iSaveLayout_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
     }

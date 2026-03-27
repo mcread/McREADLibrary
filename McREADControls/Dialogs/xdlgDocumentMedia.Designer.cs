@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgDocumentMedia
     {
@@ -37,9 +37,9 @@
             DevExpress.Data.UnboundSourceProperty unboundSourceProperty3 = new DevExpress.Data.UnboundSourceProperty();
             DevExpress.Data.UnboundSourceProperty unboundSourceProperty4 = new DevExpress.Data.UnboundSourceProperty();
             DevExpress.Data.UnboundSourceProperty unboundSourceProperty5 = new DevExpress.Data.UnboundSourceProperty();
-            this.mcLayoutControl1 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.mcLayoutControl1 = new McREAD.Controls.DerivedClasses.McLayoutControl();
             this.gridSplitContainer1 = new DevExpress.XtraGrid.GridSplitContainer();
-            this.mcGridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
+            this.mcGridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
             this.winExplorerView1 = new DevExpress.XtraGrid.Views.WinExplorer.WinExplorerView();
             this.colIsEnabled = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colFileName = new DevExpress.XtraGrid.Columns.GridColumn();

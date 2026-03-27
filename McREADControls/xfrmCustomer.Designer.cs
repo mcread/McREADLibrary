@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xfrmCustomer
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xfrmCustomer));
-            this.xctlCustomer1 = new Enterprise.Controls.xctlCustomer();
+            this.xctlCustomer1 = new McREAD.Controls.xctlCustomer();
             this.iSave = new DevExpress.XtraBars.BarButtonItem();
             this.iClose = new DevExpress.XtraBars.BarButtonItem();
             this.iSaveCustomer = new DevExpress.XtraBars.BarButtonItem();
@@ -100,7 +100,7 @@
             this.xctlCustomer1.Name = "xctlCustomer1";
             this.xctlCustomer1.Size = new System.Drawing.Size(1182, 524);
             this.xctlCustomer1.TabIndex = 0;
-            this.xctlCustomer1.OnCustomerNameUpdatedEvent += new Enterprise.Controls.xctlCustomer.OnCustomerNameUpdatedEventHandler(this.xctlCustomer1_OnCustomerNameUpdatedEvent);
+            this.xctlCustomer1.OnCustomerNameUpdatedEvent += new McREAD.Controls.xctlCustomer.OnCustomerNameUpdatedEventHandler(this.xctlCustomer1_OnCustomerNameUpdatedEvent);
             // 
             // iSave
             // 
@@ -114,8 +114,8 @@
             // 
             this.iSaveCustomer.Caption = "Save Customer";
             this.iSaveCustomer.Id = 20;
-            this.iSaveCustomer.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.FloppyDisk;
-            this.iSaveCustomer.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.FloppyDisk;
+            this.iSaveCustomer.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.FloppyDisk;
+            this.iSaveCustomer.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.FloppyDisk;
             this.iSaveCustomer.Name = "iSaveCustomer";
             this.iSaveCustomer.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iSaveCustomer_ItemClick);
             // 

@@ -6,23 +6,23 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors.Controls ;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.Xpo;
 using McREAD.Utilities;
 using System.Linq;
 using DevExpress.Utils.Extensions;
 using DevExpress.CodeParser.Diagnostics;
-using Enterprise.Types.Generated.XPO.SMSMessaging;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.SMSMessaging;
+using McREAD.Types.Generated.XPO.Database;
 using System.Collections;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlPOHeader : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlPOHeader : McREAD.Controls.DerivedClasses.McControl
     {
 
         private bool _IsEditMode = false;
@@ -274,7 +274,7 @@ namespace Enterprise.Controls
         public xctlPOHeader()
         {
             InitializeComponent();
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.layoutControl.SetLayoutControlDefaultOptions();
                 //this.layoutControl1.SetLayoutControlDefaultOptions();
@@ -315,9 +315,9 @@ namespace Enterprise.Controls
                 this.purchaseOrder.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToInt32(Globals.DefaultBranch.BranchId), null, currentSeries);
                 docLogInfoView = DocumentInfoView.GetByDocumentId(this.purchaseOrder.DocumentId);
                 docLog = docLog.Load(this.purchaseOrder.DocumentId);
-               transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), docLogInfoView.DocNo +" - "+ Convert.ToString(this.provider.ProviderName) + " Amount: " + Convert.ToString(this.TotalCost), "PO-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
+               transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), docLogInfoView.DocNo +" - "+ Convert.ToString(this.provider.ProviderName) + " Amount: " + Convert.ToString(this.TotalCost), "PO-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
                 //this.lookUpEditPONumber.Properties.NullText = docLog.DocNo;
-                this.purchaseOrder.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                this.purchaseOrder.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                 //this.lookUpEditPONumber.Text = docLog.DocNo;
                 this.purchaseOrder.ProviderId = this.provider.ProviderId;
                 transLog.DocumentId = this.purchaseOrder.DocumentId;
@@ -330,7 +330,7 @@ namespace Enterprise.Controls
                 docLog = docLog.Load(this.purchaseOrder.DocumentId);
                 docLogInfoView = DocumentInfoView.GetByDocumentId(this.purchaseOrder.DocumentId);
 
-                transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), docLogInfoView.DocNo + " - " + Convert.ToString(this.provider.ProviderName) + " Amount: " + Convert.ToString(this.TotalCost), "PO-Edit", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+                transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), docLogInfoView.DocNo + " - " + Convert.ToString(this.provider.ProviderName) + " Amount: " + Convert.ToString(this.TotalCost), "PO-Edit", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
             }
             this.TransactionId = transLog.TransactionId;
             this.purchaseOrder.TransactionId = transLog.TransactionId;
@@ -356,7 +356,7 @@ namespace Enterprise.Controls
 
 
             this.purchaseOrder.IsCancelled = false;
-            this.purchaseOrder.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+            this.purchaseOrder.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
             if (this.textEditRemarks.EditValue != null)
                 this.purchaseOrder.Remarks = textEditRemarks.EditValue.ToString();
 /*
@@ -550,18 +550,18 @@ namespace Enterprise.Controls
             this.TotalCost = Convert.ToDecimal(record["TotalCostTaxIncluded"]);
             string PONo = Convert.ToString(record["PONo"]);
             currentSeries = Convert.ToInt32(PONo.Substring(2));
-            transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(record["TransactionDate"]), Convert.ToString(this.provider.ProviderName) + " Amount: " + Convert.ToString(this.TotalCost), "PO-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+            transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(record["TransactionDate"]), Convert.ToString(this.provider.ProviderName) + " Amount: " + Convert.ToString(this.TotalCost), "PO-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
             this.purchaseOrder.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(record["TransactionDate"]), Convert.ToInt32(Globals.DefaultBranch.BranchId), session, currentSeries, ForcedDocNo: record["PONo"].ToString(), IsSaveSeries: IsSaveSeries);
             //this.purchaseOrder.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.BranchId), session, currentSeries, ForcedDocNo: this.textEditDocNo.Properties.NullText);
 
             docLog = docLog.Load(this.purchaseOrder.DocumentId);
             //this.lookUpEditPONumber.Properties.NullText = docLog.DocNo;
-            this.purchaseOrder.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            this.purchaseOrder.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             //this.lookUpEditPONumber.Text = docLog.DocNo;
             this.purchaseOrder.ProviderId = this.provider.ProviderId;
             this.purchaseOrder.TransactionId = transLog.TransactionId;
 
-            this.purchaseOrder.OrderedBy = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+            this.purchaseOrder.OrderedBy = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
             this.purchaseOrder.TransactionDate = Convert.ToDateTime(record["TransactionDate"]);
             this.purchaseOrder.PaymentTerm = Convert.ToInt32(record["Term"]);
             this.purchaseOrder.IsCancelled = false;
@@ -570,7 +570,7 @@ namespace Enterprise.Controls
             this.purchaseOrder.TotalAmountTaxIncluded = this.TotalCost;
             this.purchaseOrder.IsCancelled = false;
             this.purchaseOrder.TransactionStatus = Convert.ToInt32(record["Status"]);
-            this.purchaseOrder.POStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+            this.purchaseOrder.POStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
 
             if (!Convert.IsDBNull(record["Remarks"]))
                 this.purchaseOrder.Remarks = Convert.ToString(record["Remarks"]);
@@ -626,7 +626,7 @@ namespace Enterprise.Controls
 
             shippers = Globals.ProviderLookUpRefresh("S");
             this.searchLookUpEditShipper.Properties.DataSource = shippers;
-            Enterprise.Controls.Globals.ProviderClass = "G";
+            McREAD.Controls.Globals.ProviderClass = "G";
             //  this.providerBindingSource.DataSource = Globals.ProviderLookUp;
             this.providerBindingSource.DataSource = Globals.ProviderLookUp;
 
@@ -635,11 +635,11 @@ namespace Enterprise.Controls
            // this.pQHeaderViewTableAdapter.Fill(this.enterpriseDataset.PQHeaderView);
            // this.pRHeaderViewTableAdapter.Fill(this.enterpriseDataset.PRHeaderView);
             //this.pOHeaderViewTableAdapter.Fill(this.enterpriseDataset.POHeaderView);
-            this.xpDataViewPOHeader1.WhereClause = " HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            this.xpDataViewPOHeader1.WhereClause = " HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId;
             this.xpDataViewPOHeader1.LoadData();
             // docType = new DocumentType();
             this.DocCode = "PO";
-            this.personnel = Enterprise.Controls.Globals.LoggedPersonnel;
+            this.personnel = McREAD.Controls.Globals.LoggedPersonnel;
             this.radioGroupPaymentTerm.EditValue = 0;
             if (!this.IsEditMode)
                 this.dateEditTransactionDate.EditValue = DateTime.Now;
@@ -654,7 +654,7 @@ namespace Enterprise.Controls
             McSearchLookUpEdit look = sender as McSearchLookUpEdit;
             if (look.EditValue != null)
             {
-                this.pQHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.pQHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
                 this.pQHeaderViewTableAdapter.FillByProviderId(this.enterpriseDataset.PQHeaderView, Convert.ToInt32(look.EditValue));
                 this.provider = new Provider();
                 this.provider = this.provider.Load(Convert.ToInt32(look.EditValue));
@@ -732,7 +732,7 @@ namespace Enterprise.Controls
                                 }
                         }
 
-                        if (purchaseOrder.POStatus == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served)) ;
+                        if (purchaseOrder.POStatus == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served)) ;
                         {
 
                         }
@@ -756,7 +756,7 @@ namespace Enterprise.Controls
                     if (PurchaseRequest != null)
                     {
                         this.PurchaseRequestId = PurchaseRequest.PurchaseRequestId;
-                        this.pQHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                        this.pQHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
                         this.pQHeaderViewTableAdapter.FillByPurchaseRequestId(this.enterpriseDataset.PQHeaderView, PurchaseRequest.PurchaseRequestId);
 
                         if (PurchaseRequest.RequestedBy > 0)
@@ -795,14 +795,14 @@ namespace Enterprise.Controls
         private void xctlPOHeader_Load(object sender, EventArgs e)
         {
 
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
-                this.pQHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.pRHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.providerTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                purchaseRequestTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                pOHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.personnelViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.pQHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.pRHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.providerTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                purchaseRequestTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                pOHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.personnelViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                 LoadRef();
             }
@@ -998,8 +998,8 @@ namespace Enterprise.Controls
             {
                 if (xfrm.Provider != null)
                 {
-                    Enterprise.Controls.Globals.ProviderLookUpRefresh();
-                    this.lookUpEditProvider.Properties.DataSource = Enterprise.Controls.Globals.ProviderLookUp;
+                    McREAD.Controls.Globals.ProviderLookUpRefresh();
+                    this.lookUpEditProvider.Properties.DataSource = McREAD.Controls.Globals.ProviderLookUp;
                     //this.xpDataViewProviders1.LoadData();
                     //this.lookUpEditProvider.Properties.DataSource = this.xpDataViewProviders1;
                     this.lookUpEditProvider.EditValue = Convert.ToInt32(xfrm.Provider.ProviderId);
@@ -1061,7 +1061,7 @@ namespace Enterprise.Controls
 
         private void lookUpEditProviderContact_DoubleClick(object sender, EventArgs e)
         {
-            Enterprise.UI.Dialogs.xfrmContact xfrm = new UI.Dialogs.xfrmContact();
+            McREAD.UI.Dialogs.xfrmContact xfrm = new UI.Dialogs.xfrmContact();
             xfrm.Tag = this.Tag;
             xfrm.HomeProviderId = this.ProviderId;
             xfrm.ShowDialog();
@@ -1069,8 +1069,8 @@ namespace Enterprise.Controls
             {
                 if (xfrm.Contact != null)
                 {
-                    Enterprise.Controls.Globals.ContactLookUpRefresh();
-                    this.lookUpEditProviderContact.Properties.DataSource = Enterprise.Controls.Globals.ContactLookUp;
+                    McREAD.Controls.Globals.ContactLookUpRefresh();
+                    this.lookUpEditProviderContact.Properties.DataSource = McREAD.Controls.Globals.ContactLookUp;
                     //this.xpDataViewProviderContactId1.LoadData();
                     //this.lookUpEditProviderContactId.Properties.DataSource = this.xpDataViewProviderContactId1;
                     this.lookUpEditProviderContact.EditValue = xfrm.Contact.ContactId;
@@ -1128,7 +1128,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewContacts) + " FROM Conta
         {
             this.components = new System.ComponentModel.Container();
             this.providerBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.calcEditPrePaymentAmount = new DevExpress.XtraEditors.CalcEdit();
             this.textEditRemarks = new DevExpress.XtraEditors.TextEdit();
             this.dateEditTransactionDate = new DevExpress.XtraEditors.DateEdit();
@@ -1138,60 +1138,60 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewContacts) + " FROM Conta
             this.radioGroupPaymentTerm = new DevExpress.XtraEditors.RadioGroup();
             this.lookUpEditProviderContact = new DevExpress.XtraEditors.CheckedComboBoxEdit();
             this.xpDataViewContacts = new DevExpress.Xpo.XPDataView(this.components);
-            this.lookUpEditPRNumber = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.lookUpEditPRNumber = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
             this.pRHeaderViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colTransactionDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPurchaseRequestId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocumentId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPRNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.searchLookUpEditShipper = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.mcGridColumn1 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn2 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn3 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn4 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn5 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn6 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn7 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn8 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn9 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn10 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.lookUpEditProvider = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView2 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.mcGridColumn11 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn12 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn13 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn14 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn15 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn16 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn17 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn18 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn19 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn20 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.lookUpEditPONumber = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView3 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.lookUpEditPQNumber = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colTransactionDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPurchaseRequestId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocumentId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPRNo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.searchLookUpEditShipper = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.mcGridColumn1 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn2 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn3 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn4 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn5 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn6 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn7 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn8 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn9 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn10 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.lookUpEditProvider = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView2 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.mcGridColumn11 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn12 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn13 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn14 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn15 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn16 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn17 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn18 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn19 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn20 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.lookUpEditPONumber = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView3 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.lookUpEditPQNumber = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
             this.pQHeaderViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.mcGridView4 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.mcGridColumn21 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn22 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colProviderId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPriceQuotationId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn23 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTransactionId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPQNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.mcGridView4 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.mcGridColumn21 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn22 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colProviderId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPriceQuotationId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn23 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTransactionId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPQNo = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.pOHeaderViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.xpDataViewPOHeader1 = new Enterprise.Controls.InheritedControls.xpDataViewPOHeader();
+            this.xpDataViewPOHeader1 = new McREAD.Controls.InheritedControls.xpDataViewPOHeader();
             this.personnelBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.personnelTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter();
-            this.providerTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ProviderTableAdapter();
+            this.personnelTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter();
+            this.providerTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ProviderTableAdapter();
             this.purchaseRequestBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.purchaseRequestTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PurchaseRequestTableAdapter();
-            this.pRHeaderViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PRHeaderViewTableAdapter();
-            this.pOHeaderViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.POHeaderViewTableAdapter();
-            this.pQHeaderViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PQHeaderViewTableAdapter();
-            this.personnelViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PersonnelViewTableAdapter();
+            this.purchaseRequestTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PurchaseRequestTableAdapter();
+            this.pRHeaderViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PRHeaderViewTableAdapter();
+            this.pOHeaderViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.POHeaderViewTableAdapter();
+            this.pQHeaderViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PQHeaderViewTableAdapter();
+            this.personnelViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PersonnelViewTableAdapter();
             this.bindingSourceShipper = new System.Windows.Forms.BindingSource(this.components);
             this.layoutControlItemPrePaymentAmount = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemRemarks = new DevExpress.XtraLayout.LayoutControlItem();

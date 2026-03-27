@@ -6,12 +6,12 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlCVHeader : DevExpress.XtraEditors.XtraUserControl
     {
@@ -115,7 +115,7 @@ namespace Enterprise.Controls
         private void xctlCVHeader_Load(object sender, EventArgs e)
         {
             this.bankTableAdapter.FillByCheckingOnly(this.enterpriseDataset.Bank);
-            this.DocCode = Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
+            this.DocCode = McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
             this.documentInfoViewTableAdapter.FillByDocCode(this.enterpriseDataset.DocumentInfoView, this.DocCode);
             DocumentType docTyp = new DocumentType();
             this.lookUpEdit1.Properties.NullText = docTyp.GetNextDocNo(this.DocCode);

@@ -4,12 +4,12 @@ using DevExpress.Utils.Menu;
 using DevExpress.Xpo;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.DerivedClasses;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Controls.DerivedClasses;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Coop;
 //using xdb= Enterprise.DB;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -19,7 +19,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlIssueDetail : DevExpress.XtraEditors.XtraUserControl
     {
@@ -646,7 +646,7 @@ namespace Enterprise.Controls
         private string fname;
         public void LoadRef()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 // fname = this.Parent.Name + this.Name + this.repositoryItemSearchLookUpEdit1View.Name.ToString();
 
@@ -658,10 +658,10 @@ namespace Enterprise.Controls
                 if (!Globals.IsAllowNegativeInventory)
                     strWhere = " AND OnHand > 0";
 
-                this.xpDataViewStockInventory1.WhereClause = "WarehouseId=" + Enterprise.Controls.Globals.DefaultBranch.WarehouseId + strWhere;
+                this.xpDataViewStockInventory1.WhereClause = "WarehouseId=" + McREAD.Controls.Globals.DefaultBranch.WarehouseId + strWhere;
 
                 this.xpDataViewStockInventory1.LoadData();
-                this.xpDataViewStockInventory2.WhereClause = "WarehouseId=" + Enterprise.Controls.Globals.DefaultBranch.WarehouseId + strWhere;
+                this.xpDataViewStockInventory2.WhereClause = "WarehouseId=" + McREAD.Controls.Globals.DefaultBranch.WarehouseId + strWhere;
                 this.xpDataViewStockInventory2.LoadData2();
 
                 // this.packageTableAdapter.Fill(this.enterpriseDataset.Package);
@@ -750,9 +750,9 @@ namespace Enterprise.Controls
         {
             formName = name;
             if (IsBundleMode)
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "_ws", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "_ws", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             else
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "_rt", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "_rt", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
             // McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name, this.repositoryItemSearchLookUpEditInventoryView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
             //McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name, this.repositoryItemSearchLookUpEditStockView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
@@ -764,9 +764,9 @@ namespace Enterprise.Controls
         {
             formName = name;
             if (IsBundleMode)
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "_ws", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "_ws", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             else
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "_rt", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "_rt", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
             // McREAD.Utilities.CFunctions.SaveLayoutToXML(name, this.repositoryItemSearchLookUpEditInventoryView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
             // McREAD.Utilities.CFunctions.SaveLayoutToXML(name, this.repositoryItemSearchLookUpEditStockView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
@@ -958,7 +958,7 @@ namespace Enterprise.Controls
             }
 
             var currentRow = gridView1.GetFocusedDataRow();
-            Enterprise.Controls.Globals.ComputePrice(currentRow);
+            McREAD.Controls.Globals.ComputePrice(currentRow);
 
         }
 
@@ -1054,7 +1054,7 @@ namespace Enterprise.Controls
                         voucherHeader.PreparedBy = seller.Fullname;
                         voucherHeader.Save();
 
-                        CompanyAccountingSetup accSetup = Enterprise.Controls.Globals.CompanyAccountSetup;
+                        CompanyAccountingSetup accSetup = McREAD.Controls.Globals.CompanyAccountSetup;
                         //accSetup = accSetup.Load(Convert.ToInt32(CompanyId));
 
                         VoucherDetail voucherDetail = new VoucherDetail();
@@ -1280,25 +1280,25 @@ namespace Enterprise.Controls
 
                         if (stock.IsItemTracked)
                         {
-                            Enterprise.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
-                            if (issueHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CashSale || issueHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CreditSale)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
-                            if (issueHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.WarehouseTransfer)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.ForSale;
-                            if (issueHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.PurchaseReturn)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.ReturnedToSupplier;
-                            if (issueHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Donate)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.Donated;
-                            if (issueHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Accountability)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.IssuedToPersonnel;
-                            if (issueHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.BadOrder)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.Liquidated;
-                            if (issueHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Adjustment)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.Liquidated;
-                            if (issueHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.InterBranchSales)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
+                            McREAD.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
+                            if (issueHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CashSale || issueHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CreditSale)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.Sold;
+                            if (issueHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.WarehouseTransfer)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.ForSale;
+                            if (issueHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.PurchaseReturn)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.ReturnedToSupplier;
+                            if (issueHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Donate)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.Donated;
+                            if (issueHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Accountability)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.IssuedToPersonnel;
+                            if (issueHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.BadOrder)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.Liquidated;
+                            if (issueHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Adjustment)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.Liquidated;
+                            if (issueHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.InterBranchSales)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.Sold;
 
-                            Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), issueHeader, issue, itemStatus);
+                            McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), issueHeader, issue, itemStatus);
                         }
                     }
                     stockInventory = null;
@@ -1787,23 +1787,23 @@ namespace Enterprise.Controls
 
                                     if (stock.IsItemTracked)
                                     {
-                                        Enterprise.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
-                                        if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CashSale || deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CreditSale)
-                                            itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
-                                        if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.WarehouseTransfer)
-                                            itemStatus = Enterprise.Controls.Globals.ItemStatus.ForSale;
-                                        if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.PurchaseReturn)
-                                            itemStatus = Enterprise.Controls.Globals.ItemStatus.ReturnedToSupplier;
-                                        if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Donate)
-                                            itemStatus = Enterprise.Controls.Globals.ItemStatus.Donated;
-                                        if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Accountability)
-                                            itemStatus = Enterprise.Controls.Globals.ItemStatus.IssuedToPersonnel;
-                                        if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.BadOrder)
-                                            itemStatus = Enterprise.Controls.Globals.ItemStatus.Liquidated;
-                                        if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.StockReturn)
-                                            itemStatus = Enterprise.Controls.Globals.ItemStatus.Returned;
+                                        McREAD.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
+                                        if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CashSale || deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CreditSale)
+                                            itemStatus = McREAD.Controls.Globals.ItemStatus.Sold;
+                                        if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.WarehouseTransfer)
+                                            itemStatus = McREAD.Controls.Globals.ItemStatus.ForSale;
+                                        if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.PurchaseReturn)
+                                            itemStatus = McREAD.Controls.Globals.ItemStatus.ReturnedToSupplier;
+                                        if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Donate)
+                                            itemStatus = McREAD.Controls.Globals.ItemStatus.Donated;
+                                        if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Accountability)
+                                            itemStatus = McREAD.Controls.Globals.ItemStatus.IssuedToPersonnel;
+                                        if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.BadOrder)
+                                            itemStatus = McREAD.Controls.Globals.ItemStatus.Liquidated;
+                                        if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.StockReturn)
+                                            itemStatus = McREAD.Controls.Globals.ItemStatus.Returned;
 
-                                        Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), deliveryHeader, DRStock, itemStatus: itemStatus);
+                                        McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), deliveryHeader, DRStock, itemStatus: itemStatus);
                                     }
 
 
@@ -1994,7 +1994,7 @@ namespace Enterprise.Controls
 
                                     if (stock.IsItemTracked)
                                     {
-                                        Enterprise.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
+                                        McREAD.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
                                         //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CashSale || purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CreditSale)
                                         //    itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
                                         //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.WarehouseTransfer)
@@ -2006,9 +2006,9 @@ namespace Enterprise.Controls
                                         //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Accountability)
                                         //    itemStatus = Enterprise.Controls.Globals.ItemStatus.IssuedToPersonnel;
                                         //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.BadOrder)
-                                            itemStatus = Enterprise.Controls.Globals.ItemStatus.ReturnedToSupplier;
+                                            itemStatus = McREAD.Controls.Globals.ItemStatus.ReturnedToSupplier;
 
-                                        Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), purchaseReturnHeader, purchaseReturnDetail, itemStatus: itemStatus);
+                                        McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), purchaseReturnHeader, purchaseReturnDetail, itemStatus: itemStatus);
                                     }
 
 
@@ -2351,8 +2351,8 @@ namespace Enterprise.Controls
                     //dr["PackedUnitCost"] = drSource["PackedUnitCost"];
                     //dr["PackedTotalCost"] = drSource["PackedTotalCost"];
                     //dr["PurchaseOrderStockId"] = drSource["PurchaseOrderStockId"];
-                    Enterprise.Controls.Globals.ComputeCost(ref dr);
-                    Enterprise.Controls.Globals.ComputePrice(dr);
+                    McREAD.Controls.Globals.ComputeCost(ref dr);
+                    McREAD.Controls.Globals.ComputePrice(dr);
                     this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
 
 
@@ -2501,8 +2501,8 @@ namespace Enterprise.Controls
                     //dr["PackedUnitCost"] = drSource["PackedUnitCost"];
                     //dr["PackedTotalCost"] = drSource["PackedTotalCost"];
                     //dr["PurchaseOrderStockId"] = drSource["PurchaseOrderStockId"];
-                    Enterprise.Controls.Globals.ComputeCost(ref dr);
-                    Enterprise.Controls.Globals.ComputePrice(dr);
+                    McREAD.Controls.Globals.ComputeCost(ref dr);
+                    McREAD.Controls.Globals.ComputePrice(dr);
                     this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
 
                     stockInv = null;
@@ -2641,8 +2641,8 @@ namespace Enterprise.Controls
             //dr["PackedUnitCost"] = drSource["PackedUnitCost"];
             //dr["PackedTotalCost"] = drSource["PackedTotalCost"];
             //dr["PurchaseOrderStockId"] = drSource["PurchaseOrderStockId"];
-            Enterprise.Controls.Globals.ComputeCost(ref dr);
-            Enterprise.Controls.Globals.ComputePrice(dr);
+            McREAD.Controls.Globals.ComputeCost(ref dr);
+            McREAD.Controls.Globals.ComputePrice(dr);
             this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
 
             stockInv = null;
@@ -2785,7 +2785,7 @@ namespace Enterprise.Controls
                             //dr["PackedUnitCost"] = drSource["PackedUnitCost"];
                             //dr["PackedTotalCost"] = drSource["PackedTotalCost"];
                             //dr["PurchaseOrderStockId"] = drSource["PurchaseOrderStockId"];
-                            Enterprise.Controls.Globals.ComputeCost(ref dr);
+                            McREAD.Controls.Globals.ComputeCost(ref dr);
 
                             this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
 
@@ -2932,7 +2932,7 @@ namespace Enterprise.Controls
                             //dr["PackedUnitCost"] = drSource["PackedUnitCost"];
                             //dr["PackedTotalCost"] = drSource["PackedTotalCost"];
                             //dr["PurchaseOrderStockId"] = drSource["PurchaseOrderStockId"];
-                            Enterprise.Controls.Globals.ComputeCost(ref dr);
+                            McREAD.Controls.Globals.ComputeCost(ref dr);
 
                             this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
 
@@ -3122,7 +3122,7 @@ namespace Enterprise.Controls
                                             //dr["PackedUnitCost"] = drSource["PackedUnitCost"];
                                             //dr["PackedTotalCost"] = drSource["PackedTotalCost"];
                                             //dr["PurchaseOrderStockId"] = drSource["PurchaseOrderStockId"];
-                                            Enterprise.Controls.Globals.ComputeCost(ref dataRowDiscreteItem);
+                                            McREAD.Controls.Globals.ComputeCost(ref dataRowDiscreteItem);
 
                                             this.enterpriseDataset.StockTransactionDetail.Rows.Add(dataRowDiscreteItem);
 
@@ -3243,7 +3243,7 @@ namespace Enterprise.Controls
                                 //dr["PackedUnitCost"] = drSource["PackedUnitCost"];
                                 //dr["PackedTotalCost"] = drSource["PackedTotalCost"];
                                 //dr["PurchaseOrderStockId"] = drSource["PurchaseOrderStockId"];
-                                Enterprise.Controls.Globals.ComputeCost(ref dr);
+                                McREAD.Controls.Globals.ComputeCost(ref dr);
 
                                 this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
 
@@ -3514,7 +3514,7 @@ namespace Enterprise.Controls
         private void gridView1_ValidateRow(object sender, DevExpress.XtraGrid.Views.Base.ValidateRowEventArgs e)
         {
 
-            if (Enterprise.Controls.Globals.IsEnableInventory)
+            if (McREAD.Controls.Globals.IsEnableInventory)
             {
                 if (!IsIgnoreCost)
                 {
@@ -3535,7 +3535,7 @@ namespace Enterprise.Controls
                             }
                         }
 
-                    if (!Enterprise.Controls.Globals.IsIgnoreCosting)
+                    if (!McREAD.Controls.Globals.IsIgnoreCosting)
                     {
                         Decimal unitCost = 0;
                         Decimal packUnitCost = 0;
@@ -3588,7 +3588,7 @@ namespace Enterprise.Controls
 
                 }
 
-                if (!Enterprise.Controls.Globals.IsAllowNegativeInventory)
+                if (!McREAD.Controls.Globals.IsAllowNegativeInventory)
                 {
                     decimal qty = 0;
                     int orderNumber = Convert.ToInt32(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["OrderNumber"]));
@@ -3969,21 +3969,21 @@ namespace Enterprise.Controls
                             if (stock.IsItemTracked)
                             {
 
-                                Enterprise.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
-                                if (issuanceHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CashSale || issuanceHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CreditSale)
-                                    itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
-                                if (issuanceHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.WarehouseTransfer)
-                                    itemStatus = Enterprise.Controls.Globals.ItemStatus.ForSale;
-                                if (issuanceHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.PurchaseReturn)
-                                    itemStatus = Enterprise.Controls.Globals.ItemStatus.ReturnedToSupplier;
-                                if (issuanceHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Donate)
-                                    itemStatus = Enterprise.Controls.Globals.ItemStatus.Donated;
-                                if (issuanceHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Accountability)
-                                    itemStatus = Enterprise.Controls.Globals.ItemStatus.IssuedToPersonnel;
-                                if (issuanceHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.BadOrder)
-                                    itemStatus = Enterprise.Controls.Globals.ItemStatus.Liquidated;
+                                McREAD.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
+                                if (issuanceHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CashSale || issuanceHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CreditSale)
+                                    itemStatus = McREAD.Controls.Globals.ItemStatus.Sold;
+                                if (issuanceHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.WarehouseTransfer)
+                                    itemStatus = McREAD.Controls.Globals.ItemStatus.ForSale;
+                                if (issuanceHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.PurchaseReturn)
+                                    itemStatus = McREAD.Controls.Globals.ItemStatus.ReturnedToSupplier;
+                                if (issuanceHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Donate)
+                                    itemStatus = McREAD.Controls.Globals.ItemStatus.Donated;
+                                if (issuanceHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Accountability)
+                                    itemStatus = McREAD.Controls.Globals.ItemStatus.IssuedToPersonnel;
+                                if (issuanceHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.BadOrder)
+                                    itemStatus = McREAD.Controls.Globals.ItemStatus.Liquidated;
 
-                                Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: Convert.ToString(drStock["SerialNumbers"]), stockHeader: issuanceHeader, stockDetail: stockIssuanceDetail, itemStatus: itemStatus, IsEdit: true);
+                                McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: Convert.ToString(drStock["SerialNumbers"]), stockHeader: issuanceHeader, stockDetail: stockIssuanceDetail, itemStatus: itemStatus, IsEdit: true);
 
                             }
 
@@ -4244,25 +4244,25 @@ namespace Enterprise.Controls
 
                                 if (stock.IsItemTracked)
                                 {
-                                    Enterprise.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CashSale || deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CreditSale)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.WarehouseTransfer)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.ForSale;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.PurchaseReturn)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.ReturnedToSupplier;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Donate)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Donated;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Accountability)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.IssuedToPersonnel;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.BadOrder)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Liquidated;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Adjustment)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Liquidated;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.InterBranchSales)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
+                                    McREAD.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CashSale || deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CreditSale)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Sold;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.WarehouseTransfer)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.ForSale;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.PurchaseReturn)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.ReturnedToSupplier;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Donate)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Donated;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Accountability)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.IssuedToPersonnel;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.BadOrder)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Liquidated;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Adjustment)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Liquidated;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.InterBranchSales)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Sold;
 
-                                    Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), deliveryHeader, stockDeliveryDetail, itemStatus: itemStatus, session: session, IsEdit: true);
+                                    McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), deliveryHeader, stockDeliveryDetail, itemStatus: itemStatus, session: session, IsEdit: true);
 
                                 }
 
@@ -4296,29 +4296,29 @@ namespace Enterprise.Controls
                                 stock = Stock.GetByStockId(stockInventory.StockId);
                                 if (stock.IsItemTracked)
                                 {
-                                    Enterprise.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CashSale || deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CreditSale)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.WarehouseTransfer)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.ForSale;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.PurchaseReturn)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.ReturnedToSupplier;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Donate)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Donated;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Accountability)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.IssuedToPersonnel;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.BadOrder)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Liquidated;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Adjustment)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Liquidated;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.InterBranchSales)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
-                                    if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.StockReturn)
-                                        itemStatus = Enterprise.Controls.Globals.ItemStatus.Returned;
+                                    McREAD.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CashSale || deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CreditSale)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Sold;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.WarehouseTransfer)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.ForSale;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.PurchaseReturn)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.ReturnedToSupplier;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Donate)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Donated;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Accountability)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.IssuedToPersonnel;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.BadOrder)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Liquidated;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Adjustment)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Liquidated;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.InterBranchSales)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Sold;
+                                    if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.StockReturn)
+                                        itemStatus = McREAD.Controls.Globals.ItemStatus.Returned;
 
                                     // Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), deliveryHeader, stockDeliveryDetail, itemStatus: itemStatus, session: session);
 
-                                    Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: string.Empty, stockHeader: deliveryHeader, stockDetail: fd, itemStatus: itemStatus, session: session);
+                                    McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: string.Empty, stockHeader: deliveryHeader, stockDetail: fd, itemStatus: itemStatus, session: session);
                                 }
 
                                 stockInventory.ReverseEntry(fd, Stock.GetByStockId((int)fd.StockId), Delivery.GetByDeliveryId((int)fd.DeliveryId));
@@ -4606,7 +4606,7 @@ namespace Enterprise.Controls
                                 stock = Stock.GetByStockId(stockInventory.StockId);
                                 if (stock.IsItemTracked)
                                 {
-                                    Enterprise.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
+                                    McREAD.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
                                     //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CashSale || purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CreditSale)
                                     //    itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
                                     //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.WarehouseTransfer)
@@ -4618,11 +4618,11 @@ namespace Enterprise.Controls
                                     //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Accountability)
                                     //    itemStatus = Enterprise.Controls.Globals.ItemStatus.IssuedToPersonnel;
                                     //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.BadOrder)
-                                    itemStatus = Enterprise.Controls.Globals.ItemStatus.ReturnedToSupplier;
+                                    itemStatus = McREAD.Controls.Globals.ItemStatus.ReturnedToSupplier;
 
                                     // Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), purchaseReturnHeader, purchaseReturnDetail, itemStatus: itemStatus, session: session);
 
-                                    Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: string.Empty, stockHeader: purchaseReturnHeader, stockDetail: fd, itemStatus: itemStatus, session: session);
+                                    McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: string.Empty, stockHeader: purchaseReturnHeader, stockDetail: fd, itemStatus: itemStatus, session: session);
                                 }
 
                                 stockInventory.ReverseEntry(fd, Stock.GetByStockId((int)fd.StockId), PurchaseReturn.GetByPurchaseReturnId((int)fd.PurchaseReturnId));
@@ -4796,7 +4796,7 @@ namespace Enterprise.Controls
                                 // gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["TotalPrice"], qty * (decimal)stockInvDr["UnitPrice"]);
 
                                 if (!stock.IsItemTracked)
-                                    if (this.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.StockReturn))
+                                    if (this.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.StockReturn))
                                     {
                                         StockReceipt stockReceipt = StockReceipt.GetByStockReceiptId((int)stockReceiptDetail.StockReceiptId);
 
@@ -4953,7 +4953,7 @@ namespace Enterprise.Controls
                     //     if (stock.PrimaryBuyerId == this.CurrentProvider.ProviderId)
                     if (this.CurrentCustomer != null)
                     {
-                        var BuyerDiscountList = BuyerDiscount.GetByCustomerIdAndBranchId(this.CurrentCustomer.CustomerId, Enterprise.Controls.Globals.DefaultBranch.BranchId, session: session);
+                        var BuyerDiscountList = BuyerDiscount.GetByCustomerIdAndBranchId(this.CurrentCustomer.CustomerId, McREAD.Controls.Globals.DefaultBranch.BranchId, session: session);
                         if (BuyerDiscountList != null)
                         {
                             bool IsMatchStock = true;
@@ -5006,7 +5006,7 @@ namespace Enterprise.Controls
                         else
                         {
 
-                            var buyerDiscount = BuyerDiscount.GetByBuyerIsDealerAndBranchId(this.CurrentCustomer.IsDealer, Enterprise.Controls.Globals.DefaultBranch.BranchId, session: session);
+                            var buyerDiscount = BuyerDiscount.GetByBuyerIsDealerAndBranchId(this.CurrentCustomer.IsDealer, McREAD.Controls.Globals.DefaultBranch.BranchId, session: session);
                             if (buyerDiscount != null)
                             {
                                 var unitPriceDiscount = (Convert.ToDecimal(retailPrice) * buyerDiscount.DiscountRate);
@@ -5076,7 +5076,7 @@ namespace Enterprise.Controls
 
                     gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["Description"], stock.Description);
 
-                    serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock: stock, StockInventoryId: stockInventory.StockInventoryId, serialNumbers: serialNumbers, itemCount: out itemCount, unitPrice: out unitPrice, unitCost: out unitCost, freightCost: out freightCost, purchaseReturnDetailId: purchaseReturnDetailId, stockIssuanceDetailId: StockIssuanceDetailId, stockReceiptDetailId: StockReceiptDetailId, IsBegBal: isBegBal, stockBeginningBalanceDetailId: StockBeginningBalanceDetailId, IsEdit: this.IsEditMode);
+                    serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock: stock, StockInventoryId: stockInventory.StockInventoryId, serialNumbers: serialNumbers, itemCount: out itemCount, unitPrice: out unitPrice, unitCost: out unitCost, freightCost: out freightCost, purchaseReturnDetailId: purchaseReturnDetailId, stockIssuanceDetailId: StockIssuanceDetailId, stockReceiptDetailId: StockReceiptDetailId, IsBegBal: isBegBal, stockBeginningBalanceDetailId: StockBeginningBalanceDetailId, IsEdit: this.IsEditMode);
 
                     string insideComponentsDescription = "";
                     int arVoucherId = 0;
@@ -5094,10 +5094,10 @@ namespace Enterprise.Controls
                             foreach (string sn in serials)
                             {
                   
-                                insideComponentsDescription += Enterprise.Controls.Globals.GetInsideComponents(stockId: stock.StockId, serialNumber: sn, session: session);
+                                insideComponentsDescription += McREAD.Controls.Globals.GetInsideComponents(stockId: stock.StockId, serialNumber: sn, session: session);
 
-                                if (this.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.StockReturn) ||
-                                    this.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.PurchaseReturn))
+                                if (this.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.StockReturn) ||
+                                    this.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.PurchaseReturn))
                                 {
                                     arVoucherId = 0;
                                     unitPrice = 0;
@@ -5109,7 +5109,7 @@ namespace Enterprise.Controls
 
                                     string localRemarks = string.Empty;
 
-                                    Enterprise.Controls.Globals.GetAccountsByStockAndSerialNumber(stockId: stock.StockId, serialNumber: sn, voucherId: out arVoucherId, unitCost: out unitCost, unitPrice: out unitPrice, isSold: out isSold, unitCostTax: out unitTaxAmount, referenceDocumentId: out referenceDocumentId, sourceDocumentId: out sourceDocumentId);
+                                    McREAD.Controls.Globals.GetAccountsByStockAndSerialNumber(stockId: stock.StockId, serialNumber: sn, voucherId: out arVoucherId, unitCost: out unitCost, unitPrice: out unitPrice, isSold: out isSold, unitCostTax: out unitTaxAmount, referenceDocumentId: out referenceDocumentId, sourceDocumentId: out sourceDocumentId);
 
                                     if (arVoucherId != null)
                                     {
@@ -5519,7 +5519,7 @@ namespace Enterprise.Controls
         }
 
 
-        public void AddItemIssued(Enterprise.Types.GeneratedTypes.XPO.StockOutItem stockOutItem)
+        public void AddItemIssued(McREAD.Types.GeneratedTypes.XPO.StockOutItem stockOutItem)
         {
             DataRow row = this.enterpriseDataset.StockTransactionDetail.NewRow();
 
@@ -5585,8 +5585,8 @@ namespace Enterprise.Controls
 
                 row["FreightIn"] = Math.Round(stockOutItem.stockInventory.AddedCost * stockOutItem.Quantity, 2);
 
-                if (Enterprise.Controls.Globals.IsUseVAT)
-                    row["UnitPriceIsTaxIncluded"] = Enterprise.Controls.Globals.IsUseVAT;
+                if (McREAD.Controls.Globals.IsUseVAT)
+                    row["UnitPriceIsTaxIncluded"] = McREAD.Controls.Globals.IsUseVAT;
                 else
                     row["UnitPriceIsTaxIncluded"] = !stockOutItem.stockInventory.IsRetailPriceVATExclusive;
 
@@ -5646,8 +5646,8 @@ namespace Enterprise.Controls
                 }
 
 
-                Enterprise.Controls.Globals.ComputeCost(ref row);
-                Enterprise.Controls.Globals.ComputePrice(row);
+                McREAD.Controls.Globals.ComputeCost(ref row);
+                McREAD.Controls.Globals.ComputePrice(row);
 
 
 
@@ -5694,8 +5694,8 @@ namespace Enterprise.Controls
 
             dr["FreightIn"] = Math.Round(stockInv.AddedCost * qty, 2);
 
-            if (Enterprise.Controls.Globals.IsUseVAT)
-                dr["UnitPriceIsTaxIncluded"] = Enterprise.Controls.Globals.IsUseVAT;
+            if (McREAD.Controls.Globals.IsUseVAT)
+                dr["UnitPriceIsTaxIncluded"] = McREAD.Controls.Globals.IsUseVAT;
             else
                 dr["UnitPriceIsTaxIncluded"] = !stockInv.IsRetailPriceVATExclusive;
 
@@ -5753,8 +5753,8 @@ namespace Enterprise.Controls
 
             }
 
-            Enterprise.Controls.Globals.ComputeCost(ref dr);
-            Enterprise.Controls.Globals.ComputePrice(dr);
+            McREAD.Controls.Globals.ComputeCost(ref dr);
+            McREAD.Controls.Globals.ComputePrice(dr);
 
             this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
 
@@ -5765,7 +5765,7 @@ namespace Enterprise.Controls
 
         }
 
-        public void AddSaleItem(Enterprise.Types.GeneratedTypes.XPO.StockOutItem stockOutItem, string TransDate = "", string TransTime = "", string ip_address = "", string machineName = "", bool IsTakeOUT = false, bool IsNotVATable = true, decimal discount = 0, decimal unitPriceDiscount = 0)
+        public void AddSaleItem(McREAD.Types.GeneratedTypes.XPO.StockOutItem stockOutItem, string TransDate = "", string TransTime = "", string ip_address = "", string machineName = "", bool IsTakeOUT = false, bool IsNotVATable = true, decimal discount = 0, decimal unitPriceDiscount = 0)
         {
             // string strDate=TransDate.ToString();
             // string strTime=TransTime.ToString();
@@ -5789,8 +5789,8 @@ namespace Enterprise.Controls
 
             dr["TotalCost"] = stockOutItem.Quantity * stockOutItem.UnitCost;
             dr["FreightIn"] = Math.Round(stockOutItem.stockInventory.AddedCost * stockOutItem.Quantity, 2);
-            if (Enterprise.Controls.Globals.IsUseVAT)
-                dr["UnitPriceIsTaxIncluded"] = Enterprise.Controls.Globals.IsUseVAT;
+            if (McREAD.Controls.Globals.IsUseVAT)
+                dr["UnitPriceIsTaxIncluded"] = McREAD.Controls.Globals.IsUseVAT;
             else
                 dr["UnitPriceIsTaxIncluded"] = !stockOutItem.stockInventory.IsRetailPriceVATExclusive;
 
@@ -5848,8 +5848,8 @@ namespace Enterprise.Controls
 
             }
 
-            Enterprise.Controls.Globals.ComputeCost(ref dr);
-            Enterprise.Controls.Globals.ComputePrice(dr);
+            McREAD.Controls.Globals.ComputeCost(ref dr);
+            McREAD.Controls.Globals.ComputePrice(dr);
 
             this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
 
@@ -5887,7 +5887,7 @@ namespace Enterprise.Controls
             decimal vatAmount = 0;
             if (!IsNotVATable)
             {
-                vatAmount = Math.Round(unitPrice * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                vatAmount = Math.Round(unitPrice * McREAD.Controls.Globals.VAT_OutputRate, 2);
                 dr["UnitPrice"] = Math.Round(unitPrice - vatAmount, 2);
                 dr["VAT_OutputAmount"] = vatAmount;
             }
@@ -5932,8 +5932,8 @@ namespace Enterprise.Controls
 
             }
 
-            Enterprise.Controls.Globals.ComputeCost(ref dr);
-            Enterprise.Controls.Globals.ComputePrice(dr);
+            McREAD.Controls.Globals.ComputeCost(ref dr);
+            McREAD.Controls.Globals.ComputePrice(dr);
 
             this.enterpriseDataset.StockTransactionDetail1.Rows.Add(dr);
 
@@ -5986,21 +5986,21 @@ namespace Enterprise.Controls
                             var origDeliveryDetail = DeliveryDetail.GetByDeliveryDetailId(fd.DeliveryDetailId);
                             stockInventory.ReverseEntry(origDeliveryDetail, Stock.GetByStockId((int)fd.StockId), deliveryHeader);
 
-                            Enterprise.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
-                            if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CashSale || deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CreditSale)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
-                            if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.WarehouseTransfer)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.ForSale;
-                            if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.PurchaseReturn)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.ReturnedToSupplier;
-                            if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Donate)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.Donated;
-                            if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Accountability)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.IssuedToPersonnel;
-                            if (deliveryHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.BadOrder)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.Liquidated;
+                            McREAD.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
+                            if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CashSale || deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.CreditSale)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.Sold;
+                            if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.WarehouseTransfer)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.ForSale;
+                            if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.PurchaseReturn)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.ReturnedToSupplier;
+                            if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Donate)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.Donated;
+                            if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.Accountability)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.IssuedToPersonnel;
+                            if (deliveryHeader.IssuanceTypeId == (int)McREAD.Controls.Globals.StockIssuanceType.BadOrder)
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.Liquidated;
 
-                            Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: string.Empty, stockHeader: deliveryHeader, stockDetail: fd, itemStatus: itemStatus, session: stock.Session);
+                            McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: string.Empty, stockHeader: deliveryHeader, stockDetail: fd, itemStatus: itemStatus, session: stock.Session);
 
                         }
                     }
@@ -6030,7 +6030,7 @@ namespace Enterprise.Controls
                             var origPurchaseReturnDetail = PurchaseReturnDetail.GetByPurchaseReturnDetailId(fd.PurchaseReturnDetailId);
                             stockInventory.ReverseEntry(origPurchaseReturnDetail, Stock.GetByStockId((int)fd.StockId), purchaseReturnHeader);
 
-                            Enterprise.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
+                            McREAD.Controls.Globals.ItemStatus itemStatus = new Globals.ItemStatus();
                             //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CashSale || purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.CreditSale)
                             //    itemStatus = Enterprise.Controls.Globals.ItemStatus.Sold;
                             //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.WarehouseTransfer)
@@ -6042,9 +6042,9 @@ namespace Enterprise.Controls
                             //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.Accountability)
                             //    itemStatus = Enterprise.Controls.Globals.ItemStatus.IssuedToPersonnel;
                             //if (purchaseReturnHeader.IssuanceTypeId == (int)Enterprise.Controls.Globals.StockIssuanceType.BadOrder)
-                                itemStatus = Enterprise.Controls.Globals.ItemStatus.ReturnedToSupplier;
+                                itemStatus = McREAD.Controls.Globals.ItemStatus.ReturnedToSupplier;
 
-                            Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: string.Empty, stockHeader: purchaseReturnHeader, stockDetail: fd, itemStatus: itemStatus, session: stock.Session);
+                            McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, serialNumbers: string.Empty, stockHeader: purchaseReturnHeader, stockDetail: fd, itemStatus: itemStatus, session: stock.Session);
 
                         }
                     }
@@ -6086,9 +6086,9 @@ namespace Enterprise.Controls
         {
             IsBundleMode = !IsBundleMode;
             if (IsBundleMode)
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_ws", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_ws", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             else
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_rt", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_rt", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -6178,10 +6178,10 @@ namespace Enterprise.Controls
                                             if (!string.IsNullOrEmpty(serialNumbers.Trim()))
                                             {
                                                 string[] toBeSeparateSerialNumbers = null;
-                                                serialNumbers = Enterprise.Controls.Globals.GetSerialNumbers(FocusedStock, serialNumbers, itemQty: 1, out itemCount, toBeSeparateSerialNumbers: out toBeSeparateSerialNumbers, IsEdit: this.IsEditMode); //GetSerialNumbers(stock, serialNumbers, out itemCount, IsEdit: Convert.IsDBNull(purchaseReturnDetailId) ? true : !(Convert.ToInt32(quantity) == itemCount));
+                                                serialNumbers = McREAD.Controls.Globals.GetSerialNumbers(FocusedStock, serialNumbers, itemQty: 1, out itemCount, toBeSeparateSerialNumbers: out toBeSeparateSerialNumbers, IsEdit: this.IsEditMode); //GetSerialNumbers(stock, serialNumbers, out itemCount, IsEdit: Convert.IsDBNull(purchaseReturnDetailId) ? true : !(Convert.ToInt32(quantity) == itemCount));
                                             }
                                             else
-                                                serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock: FocusedStock, StockInventoryId: stockInventory.StockInventoryId, serialNumbers: serialNumbers, itemCount: out itemCount, unitPrice: out unitPrice, unitCost: out unitCost, freightCost: out freightCost, purchaseReturnDetailId: string.IsNullOrEmpty(serialNumbers.Trim()) ? null : purchaseReturnDetailId, stockIssuanceDetailId: StockIssuanceDetailId, stockReceiptDetailId: StockReceiptDetailId, IsEdit: this.IsEditMode);
+                                                serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock: FocusedStock, StockInventoryId: stockInventory.StockInventoryId, serialNumbers: serialNumbers, itemCount: out itemCount, unitPrice: out unitPrice, unitCost: out unitCost, freightCost: out freightCost, purchaseReturnDetailId: string.IsNullOrEmpty(serialNumbers.Trim()) ? null : purchaseReturnDetailId, stockIssuanceDetailId: StockIssuanceDetailId, stockReceiptDetailId: StockReceiptDetailId, IsEdit: this.IsEditMode);
 
                                         }
                                         else
@@ -6189,11 +6189,11 @@ namespace Enterprise.Controls
                                             if (this.CurrentProvider != null)
                                             {
                                                // serialNumbers = Enterprise.Controls.Globals.GetSerialNumbers(FocusedStock, serialNumbers, out itemCount, IsEdit: this.IsEditMode); //GetSerialNumbers(stock, serialNumbers, out itemCount, IsEdit: Convert.IsDBNull(purchaseReturnDetailId) ? true : !(Convert.ToInt32(quantity) == itemCount));
-                                                serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(FocusedStock,stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, IsEdit: true, purchaseOrderDetailId: purchaseOrderStockId);
+                                                serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(FocusedStock,stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, IsEdit: true, purchaseOrderDetailId: purchaseOrderStockId);
 
                                             }
                                             else
-                                                serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(FocusedStock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, purchaseReturnDetailId: purchaseReturnDetailId, stockIssuanceDetailId: StockIssuanceDetailId, stockReceiptDetailId: StockReceiptDetailId, IsEdit: this.IsEditMode);
+                                                serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(FocusedStock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, purchaseReturnDetailId: purchaseReturnDetailId, stockIssuanceDetailId: StockIssuanceDetailId, stockReceiptDetailId: StockReceiptDetailId, IsEdit: this.IsEditMode);
                                         }
                                         // serialNumbers = GetSerialNumbers(stock, serialNumbers, out itemCount);
                                         // serialNumbers =  Enterprise.Controls.Globals.GetSerialNumbers(stock, serialNumbers, itemQty, out itemCount, IsEdit);
@@ -6249,7 +6249,7 @@ namespace Enterprise.Controls
                                 // if (!Convert.IsDBNull(row["StockIssuanceDetailId"]))
                                 //     issuanceDetailId = Convert.ToInt32(row["StockIssuanceDetailId"]);
 
-                                serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(FocusedStock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, purchaseReturnDetailId: purchaseReturnDetailId, stockIssuanceDetailId: issuanceDetailId, IsEdit: this.IsEditMode);
+                                serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(FocusedStock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, purchaseReturnDetailId: purchaseReturnDetailId, stockIssuanceDetailId: issuanceDetailId, IsEdit: this.IsEditMode);
 
                                 //serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
 
@@ -6291,7 +6291,7 @@ namespace Enterprise.Controls
                                     //     if (!Convert.IsDBNull(row["StockIssuanceDetailId"]))
                                     //         issuanceDetailId = Convert.ToInt32(row["StockIssuanceDetailId"]);
 
-                                    serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(FocusedStock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, purchaseReturnDetailId: purchaseReturnDetailId, stockIssuanceDetailId: issuanceDetailId, IsEdit: this.IsEditMode);
+                                    serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(FocusedStock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, purchaseReturnDetailId: purchaseReturnDetailId, stockIssuanceDetailId: issuanceDetailId, IsEdit: this.IsEditMode);
 
                                     //serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
 
@@ -6318,7 +6318,7 @@ namespace Enterprise.Controls
             if (Convert.ToDecimal(calc.EditValue) == 0)
             {
                 DataRow currentRow = gridView1.GetFocusedDataRow() as DataRow;
-                Enterprise.Controls.Globals.ComputePrice(currentRow);
+                McREAD.Controls.Globals.ComputePrice(currentRow);
 
 
             }
@@ -6350,7 +6350,7 @@ namespace Enterprise.Controls
                         int itemCount = 0;
                         var serialNumbers = gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
                         decimal freightCost = 0;
-                        serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, IsEdit: this.IsEditMode);
+                        serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, IsEdit: this.IsEditMode);
 
                         gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"], serialNumbers);
                         gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["Quantity"], itemCount);
@@ -6500,7 +6500,7 @@ namespace Enterprise.Controls
                     var serialNumbers = gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
                     decimal freightCost = 0;
 
-                    serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
+                    serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
 
                     gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"], serialNumbers);
                     gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["Quantity"], itemCount);
@@ -6672,7 +6672,7 @@ namespace Enterprise.Controls
                 string serialNumbers = "";
                 serialNumbers = stockOutItem.SerialNumbers;// gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
 
-                serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stockOutItem.stock, stockOutItem.stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitCost, out unitCost, out freightCost, IsEdit: true, purchaseOrderDetailId: stockOutItem.PurchaseOrderStockId, salesReturnDetailId: stockOutItem.SalesReturnDetailId);
+                serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stockOutItem.stock, stockOutItem.stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitCost, out unitCost, out freightCost, IsEdit: true, purchaseOrderDetailId: stockOutItem.PurchaseOrderStockId, salesReturnDetailId: stockOutItem.SalesReturnDetailId);
 
                 //var serialnumbers = GetSerialNumbers(stockInItem.stock, serialNumbers, out itemCount, IsEdit: true);
 

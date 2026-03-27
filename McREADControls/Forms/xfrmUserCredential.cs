@@ -6,15 +6,15 @@ using System.Drawing;
 using System.Text;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using System.Windows.Forms;
 using DevExpress.XtraGrid.Views.Grid;
 using McREAD.Utilities;
 using System.DirectoryServices;
 
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
-    public partial class xfrmUserCredential : Enterprise.Controls.Forms.xdlgLogin
+    public partial class xfrmUserCredential : McREAD.Controls.Forms.xdlgLogin
     {
         public string formName
         {
@@ -51,7 +51,7 @@ namespace Enterprise.Controls.Forms
                     this.Personnel.AccessRoleId = Convert.ToString(this.lookUpEditAccessRole.EditValue);
                     this.Personnel.Save();
                     this.Personnel.Reload();
-                    if (this.Personnel.AccessRoleId.Contains(Convert.ToInt32(Enterprise.Controls.AccessRole.Admin).ToString()))
+                    if (this.Personnel.AccessRoleId.Contains(Convert.ToInt32(McREAD.Controls.AccessRole.Admin).ToString()))
                     {
                         List<DirectoryEntry> userList = McREAD.Utilities.CFunctions.GetActiveMachineUsers();
                         foreach (DirectoryEntry user in userList)
@@ -91,7 +91,7 @@ namespace Enterprise.Controls.Forms
             // GetAccessRoles();
             this.lookUpEditAccessRole.EditValue = this.Personnel.AccessRoleId;
             //this.lookUpEditAccessRole.Text = GetAccessRoles();
-            if (Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)) || Enterprise.Controls.Globals.IsConfigure)
+            if (Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)) || McREAD.Controls.Globals.IsConfigure)
                 this.layoutControlItemAccessRole.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always;
             else
                 this.layoutControlItemAccessRole.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
@@ -118,7 +118,7 @@ namespace Enterprise.Controls.Forms
         }
         private void xfrmUserCredential_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
                 this.SaveLayout();
         }
 
@@ -139,17 +139,17 @@ namespace Enterprise.Controls.Forms
         public void RestoreLayout(bool IsRestoreFromCommon = false)
         {
             if (formName == string.Empty)
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             else
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.formName, ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.formName, ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
 
         public void SaveLayout()
         {
             if (formName == string.Empty)
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name, this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name, this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             else
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(this.formName, this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(this.formName, this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         private void lookUpEditAccessRole_EditValueChanged(object sender, EventArgs e)

@@ -7,11 +7,11 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.Data.Svg;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlCustomer : DevExpress.XtraEditors.XtraUserControl
     {
@@ -360,7 +360,7 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(string frmName, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControlCustomer, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControlCustomer, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlContactInfo1.RestoreLayout(frmName, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlContactInfo2.RestoreLayout(frmName, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlNameInfo1.RestoreLayout(frmName, IsRestoreFromCommon: IsRestoreFromCommon);
@@ -368,7 +368,7 @@ namespace Enterprise.Controls
         }
         public void SaveLayout(string frmName, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControlCustomer, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControlCustomer, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             this.xctlContactInfo1.SaveLayout(frmName,  IsSaveToCommon: IsSaveToCommon);
             this.xctlContactInfo2.SaveLayout(frmName, IsSaveToCommon: IsSaveToCommon);
             this.xctlNameInfo1.SaveLayout(frmName, IsSaveToCommon: IsSaveToCommon);

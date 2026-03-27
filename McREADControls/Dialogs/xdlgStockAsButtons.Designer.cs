@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgStockAsButtons
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
-            this.tscrnStockDialog1 = new Enterprise.Controls.tscrnStockDialog();
+            this.tscrnStockDialog1 = new McREAD.Controls.tscrnStockDialog();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController1.Controller)).BeginInit();
@@ -94,7 +94,7 @@
             this.tscrnStockDialog1.TabIndex = 4;
             this.tscrnStockDialog1.TransactionId = 0;
             this.tscrnStockDialog1.WarehouseId = 0;
-            this.tscrnStockDialog1.OnStockConfirmedUpdatedEvent += new Enterprise.Controls.tscrnStockDialog.OnStockConfirmedUpdatedEventHandler(this.tscrnStockDialog1_OnStockConfirmedUpdatedEvent);
+            this.tscrnStockDialog1.OnStockConfirmedUpdatedEvent += new McREAD.Controls.tscrnStockDialog.OnStockConfirmedUpdatedEventHandler(this.tscrnStockDialog1_OnStockConfirmedUpdatedEvent);
             // 
             // layoutControlGroup1
             // 

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlAPNonTradeEntry
     {
@@ -30,15 +30,15 @@
         {
             this.components = new System.ComponentModel.Container();
             this.contactViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.layoutControlAPNTEntry = new DevExpress.XtraLayout.LayoutControl();
-            this.xctlEntityType1 = new Enterprise.Controls.xctlEntityType();
+            this.xctlEntityType1 = new McREAD.Controls.xctlEntityType();
             this.textEditParticulars = new DevExpress.XtraEditors.TextEdit();
             this.textEditReferenceDoc = new DevExpress.XtraEditors.TextEdit();
             this.textEditAddress = new DevExpress.XtraEditors.TextEdit();
             this.dateEditTransactionDate = new DevExpress.XtraEditors.DateEdit();
             this.lookUpEditAPAccountId = new DevExpress.XtraEditors.LookUpEdit();
-            this.xpDataViewAPConfig1 = new Enterprise.Controls.InheritedControls.xpDataViewAPConfig();
+            this.xpDataViewAPConfig1 = new McREAD.Controls.InheritedControls.xpDataViewAPConfig();
             this.dateEditDueDate = new DevExpress.XtraEditors.DateEdit();
             this.textEditAmount = new DevExpress.XtraEditors.CalcEdit();
             this.lookUpEditContact = new DevExpress.XtraEditors.SearchLookUpEdit();
@@ -55,12 +55,12 @@
             this.layoutControlItemDueDate = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
             this.accountsPayableConfigBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset1 = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset1 = new McREAD.Controls.EnterpriseDataset();
             this.chartOfAccountBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.chartOfAccountTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ChartOfAccountTableAdapter();
-            this.providerTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ProviderTableAdapter();
-            this.accountsPayableConfigTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.AccountsPayableConfigTableAdapter();
-            this.contactViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ContactViewTableAdapter();
+            this.chartOfAccountTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ChartOfAccountTableAdapter();
+            this.providerTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ProviderTableAdapter();
+            this.accountsPayableConfigTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.AccountsPayableConfigTableAdapter();
+            this.contactViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ContactViewTableAdapter();
             this.providerBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.personnelBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.xpCollectionAPConfig = new DevExpress.Xpo.XPCollection(this.components);
@@ -151,12 +151,12 @@
             this.xctlEntityType1.SubsidiaryAccountId = null;
             this.xctlEntityType1.TabIndex = 17;
             this.xctlEntityType1.VoucherHeaderName = null;
-            this.xctlEntityType1.OnCustomerSelectedEvent += new Enterprise.Controls.xctlEntityType.OnCustomerSelectedEventHandler(this.xctlEntityType1_OnCustomerSelectedEvent);
-            this.xctlEntityType1.OnContactSelectedEvent += new Enterprise.Controls.xctlEntityType.OnContactSelectedEventHandler(this.xctlEntityType1_OnContactSelectedEvent);
-            this.xctlEntityType1.OnPersonnelSelectedEvent += new Enterprise.Controls.xctlEntityType.OnPersonnelSelectedEventHandler(this.xctlEntityType1_OnPersonnelSelectedEvent);
-            this.xctlEntityType1.OnProviderSelectedEvent += new Enterprise.Controls.xctlEntityType.OnProviderSelectedEventHandler(this.xctlEntityType1_OnProviderSelectedEvent);
-            this.xctlEntityType1.OnMemberSelectedEvent += new Enterprise.Controls.xctlEntityType.OnMemberSelectedEventHandler(this.xctlEntityType1_OnMemberSelectedEvent);
-            this.xctlEntityType1.OnBranchSelectedEvent += new Enterprise.Controls.xctlEntityType.OnBranchSelectedEventHandler(this.xctlEntityType1_OnBranchSelectedEvent);
+            this.xctlEntityType1.OnCustomerSelectedEvent += new McREAD.Controls.xctlEntityType.OnCustomerSelectedEventHandler(this.xctlEntityType1_OnCustomerSelectedEvent);
+            this.xctlEntityType1.OnContactSelectedEvent += new McREAD.Controls.xctlEntityType.OnContactSelectedEventHandler(this.xctlEntityType1_OnContactSelectedEvent);
+            this.xctlEntityType1.OnPersonnelSelectedEvent += new McREAD.Controls.xctlEntityType.OnPersonnelSelectedEventHandler(this.xctlEntityType1_OnPersonnelSelectedEvent);
+            this.xctlEntityType1.OnProviderSelectedEvent += new McREAD.Controls.xctlEntityType.OnProviderSelectedEventHandler(this.xctlEntityType1_OnProviderSelectedEvent);
+            this.xctlEntityType1.OnMemberSelectedEvent += new McREAD.Controls.xctlEntityType.OnMemberSelectedEventHandler(this.xctlEntityType1_OnMemberSelectedEvent);
+            this.xctlEntityType1.OnBranchSelectedEvent += new McREAD.Controls.xctlEntityType.OnBranchSelectedEventHandler(this.xctlEntityType1_OnBranchSelectedEvent);
             // 
             // textEditParticulars
             // 
@@ -592,11 +592,11 @@
             // 
             // personnelBindingSource
             // 
-            this.personnelBindingSource.DataSource = typeof(Enterprise.Types.GeneratedTypes.XPO.Personnel);
+            this.personnelBindingSource.DataSource = typeof(McREAD.Types.GeneratedTypes.XPO.Personnel);
             // 
             // xpCollectionAPConfig
             // 
-            this.xpCollectionAPConfig.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.AccountsPayableConfig);
+            this.xpCollectionAPConfig.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.AccountsPayableConfig);
             this.xpCollectionAPConfig.Session = this.session1;
             // 
             // xctlAPNonTradeEntry

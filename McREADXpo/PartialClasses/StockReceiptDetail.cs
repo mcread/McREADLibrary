@@ -1,14 +1,14 @@
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.HelperClasses;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class StockReceiptDetail
     {

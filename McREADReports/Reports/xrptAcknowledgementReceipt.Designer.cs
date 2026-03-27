@@ -1,5 +1,5 @@
 ﻿
-namespace Enterprise.Reports.Accounting
+namespace McREAD.Reports.Accounting
 {
     partial class xrptAcknowledgementReceipt
     {

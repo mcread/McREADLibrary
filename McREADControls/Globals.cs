@@ -14,18 +14,18 @@ using DevExpress.XtraReports.UI;
 using DevExpress.XtraRichEdit.Commands;
 using DevExpress.XtraRichEdit.Commands.Internal;
 using DevExpress.XtraSplashScreen;
-using Enterprise.Controls.Helpers;
-using Enterprise.Controls.Resolver;
+using McREAD.Controls.Helpers;
+using McREAD.Controls.Resolver;
 
 //using System.Security.RightsManagement;
-using Enterprise.Controls.Sales;
-using Enterprise.Types;
-using Enterprise.Types.Generated.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Controls.Sales;
+using McREAD.Types;
+using McREAD.Types.Generated.XPO;
+using McREAD.Types.Generated.XPO.Coop;
+using McREAD.Types.Generated.XPO.Database;
 //using Enterprise.Types.Generated.XPO.Views;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.HelperClasses;
 using McREAD.GlobalClasses;
 
 //using Enterprise.Controls.SMSServiceReference;
@@ -52,17 +52,17 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
-using DocumentInfoView = Enterprise.Types.Generated.XPO.Database.DocumentInfoView;
-using Member = Enterprise.Types.Generated.XPO.Coop.Member;
-using VoucherHeaderView = Enterprise.Types.Generated.XPO.Database.VoucherHeaderView;
-using Enterprise.Types.Generated.XPO.mcread_test_db;
-using VoucherDetail = Enterprise.Types.GeneratedTypes.XPO.VoucherDetail;
+using DocumentInfoView = McREAD.Types.Generated.XPO.Database.DocumentInfoView;
+using Member = McREAD.Types.Generated.XPO.Coop.Member;
+using VoucherHeaderView = McREAD.Types.Generated.XPO.Database.VoucherHeaderView;
+using McREAD.Types.Generated.XPO.mcread_test_db;
+using VoucherDetail = McREAD.Types.GeneratedTypes.XPO.VoucherDetail;
 using IEntityReadOnly = McREAD.GlobalClasses.IEntityReadOnly;
 using IEntity = McREAD.GlobalClasses.IEntity;
-using Enterprise.Controls.Liquidation;
+using McREAD.Controls.Liquidation;
 //using Twilio.Rest.Api.V2010.Account.Usage.Record;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
 
     public class FileDetail
@@ -862,7 +862,7 @@ namespace Enterprise.Controls
         //private static bool _IsCustomerChecked;
 
 
-        static Enterprise.Types.Generated.XPO.Timekeeping.TimekeepingSession activeTimekeepingSession;
+        static McREAD.Types.Generated.XPO.Timekeeping.TimekeepingSession activeTimekeepingSession;
         static bool isAutoUpdateBiometricUserUponTimeDataDownlo;
         static bool isFrontEndForFood;
         static decimal vAT_OutputRate;
@@ -1153,25 +1153,25 @@ namespace Enterprise.Controls
                         // SplashScreenManager.Default.SetWaitFormDescription("Connecting server at " + Enterprise.UI.Properties.Settings.Default.ServerName.Trim() + "... ");
                         var dictionary = new DevExpress.Xpo.Metadata.ReflectionDictionary();
 
-                        var types = Enterprise.Types.GeneratedTypes.XPO.ConnectionHelper.GetPersistentTypes();
-                        var nontypes = Enterprise.Types.Generated.XPO.Enterprise.ConnectionHelper.GetNonPersistentTypes();
+                        var types = McREAD.Types.GeneratedTypes.XPO.ConnectionHelper.GetPersistentTypes();
+                        var nontypes = McREAD.Types.Generated.XPO.Enterprise.ConnectionHelper.GetNonPersistentTypes();
                         //  types = Enterprise.Types.Generated.XPO.Enterprise.ConnectionHelper.AddPersistentTypes(types);
                         //   types = Enterprise.Types.GeneratedTypes.XPO.Billing.ConnectionHelper.AddPersistentTypes(types);
 
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.Enterprise.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.GeneratedTypes.XPO.Billing.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.Enterprise.Payroll.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.PersonalData.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.Timekeeping.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.SMSMessaging.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.EmailMessaging.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.Enterprise.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.GeneratedTypes.XPO.Billing.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.Enterprise.Payroll.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.PersonalData.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.Timekeeping.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.SMSMessaging.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.EmailMessaging.ConnectionHelper.GetPersistentTypes());
                         //types = Enterprise.Types.Generated.XPO.Timekeeping.ConnectionHelper.GetPersistentTypes();
                         // types = Enterprise.Types.GeneratedTypes.XPO.ConnectionHelper.AddPersistentTypes(types);
 
                         // nontypes = Enterprise.Types.Generated.XPO.Database.ConnectionHelper.AddPersistentTypes(nontypes);
 
-                        nontypes = Enterprise.Types.TypesHelper.AddXPOTypes(nontypes, Enterprise.Types.Generated.XPO.Database.ConnectionHelper.GetNonPersistentTypes());
-                        nontypes = Enterprise.Types.TypesHelper.AddXPOTypes(nontypes, Enterprise.Types.Generated.XPO.Enterprise.Payroll.ConnectionHelper.GetNonPersistentTypes());
+                        nontypes = McREAD.Types.TypesHelper.AddXPOTypes(nontypes, McREAD.Types.Generated.XPO.Database.ConnectionHelper.GetNonPersistentTypes());
+                        nontypes = McREAD.Types.TypesHelper.AddXPOTypes(nontypes, McREAD.Types.Generated.XPO.Enterprise.Payroll.ConnectionHelper.GetNonPersistentTypes());
                       
                         dictionary.GetDataStoreSchema(types);
                         dictionary.CollectClassInfos(nontypes);
@@ -1180,7 +1180,7 @@ namespace Enterprise.Controls
 
                         if (DatabaseConnectionProviderDummyObject != null)
                             if (DatabaseConnectionProviderDummyObject is MSSqlConnectionProvider)
-                                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider = DatabaseConnectionProviderDummyObject as MSSqlConnectionProvider;
+                                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider = DatabaseConnectionProviderDummyObject as MSSqlConnectionProvider;
 
                         //Enterprise.Types.Generated.XPO.Enterprise.ItemTrackingLedger itmld = new Types.Generated.XPO.Enterprise.ItemTrackingLedger();
                         //Enterprise.Types.Generated.XPO.Enterprise.ItemTracking itm = new Types.Generated.XPO.Enterprise.ItemTracking();
@@ -1189,19 +1189,19 @@ namespace Enterprise.Controls
 
                         //XpoDefault.DataLayer.UpdateSchema(false,itm.ClassInfo,itmld.ClassInfo);
 
-                        Enterprise.Controls.Globals.DataSessions = new Enterprise.Controls.DataSources();
-                        DevExpress.Xpo.XPCollection dataSources = Enterprise.Types.GeneratedTypes.XPO.DataSource.GetDataSources();
+                        McREAD.Controls.Globals.DataSessions = new McREAD.Controls.DataSources();
+                        DevExpress.Xpo.XPCollection dataSources = McREAD.Types.GeneratedTypes.XPO.DataSource.GetDataSources();
                         // Enterprise.Types.Generated.XPO.Enterprise.DataSource dataSource1 = Enterprise.Types.Generated.XPO.Enterprise.DataSource.GetByDataSourceId(2);
 
 
                         if (dataSources != null)
                             if (dataSources.Count > 0)
                             {
-                                Enterprise.Controls.Globals.DataSessions.DataSourceList = new System.Collections.ArrayList();
+                                McREAD.Controls.Globals.DataSessions.DataSourceList = new System.Collections.ArrayList();
 
                                 for (int i = 0; i < dataSources.Count; i++)
                                 {
-                                    var dataSource = dataSources[i] as Enterprise.Types.GeneratedTypes.XPO.DataSource;
+                                    var dataSource = dataSources[i] as McREAD.Types.GeneratedTypes.XPO.DataSource;
                                     if (dataSource != null)
                                     {
                                         if (dataSource.IsActive)
@@ -1226,7 +1226,7 @@ namespace Enterprise.Controls
                                                         dataSource.DefaultDatabaseConnectionProvider = DatabaseConnectionProviderDummyObject;//as MSSqlConnectionProvider;
 
                                                     if (dataSource.Session != null)
-                                                        Enterprise.Controls.Globals.DataSessions.DataSourceList.Add(dataSource);
+                                                        McREAD.Controls.Globals.DataSessions.DataSourceList.Add(dataSource);
                                                 }
                                             }
                                             else
@@ -1245,7 +1245,7 @@ namespace Enterprise.Controls
                                                                 dataSource.DefaultDatabaseConnectionProvider = DatabaseConnectionProviderDummyObject as MSSqlConnectionProvider;
 
                                                         if (dataSource.Session != null)
-                                                            Enterprise.Controls.Globals.DataSessions.DataSourceList.Add(dataSource);
+                                                            McREAD.Controls.Globals.DataSessions.DataSourceList.Add(dataSource);
 
                                                     }
                                                 }
@@ -1254,9 +1254,9 @@ namespace Enterprise.Controls
                                     }
                                 }
 
-                                if (Enterprise.Controls.Globals.DataSessions != null)
+                                if (McREAD.Controls.Globals.DataSessions != null)
                                 {
-                                    foreach (Enterprise.Types.GeneratedTypes.XPO.DataSource source in Enterprise.Controls.Globals.DataSessions.DataSourceList)
+                                    foreach (McREAD.Types.GeneratedTypes.XPO.DataSource source in McREAD.Controls.Globals.DataSessions.DataSourceList)
                                     {
                                         if (source.Alias.ToUpper().Trim() == "HRIS")
                                         {
@@ -1265,7 +1265,7 @@ namespace Enterprise.Controls
                                                 if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                     source.Session.Connect();
 
-                                                Enterprise.Controls.Globals.DataSessions.SessionHRIS = source.Session;
+                                                McREAD.Controls.Globals.DataSessions.SessionHRIS = source.Session;
 
                                             }
                                         }
@@ -1275,7 +1275,7 @@ namespace Enterprise.Controls
                                                 if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                     source.Session.Connect();
 
-                                            Enterprise.Controls.Globals.DataSessions.SessionAMS = source.Session;
+                                            McREAD.Controls.Globals.DataSessions.SessionAMS = source.Session;
 
                                         }
                                         if (source.Alias.ToUpper().Trim() == "PMS")
@@ -1284,7 +1284,7 @@ namespace Enterprise.Controls
                                                 if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
 
                                                     source.Session.Connect();
-                                            Enterprise.Controls.Globals.DataSessions.SessionPMS = source.Session;
+                                            McREAD.Controls.Globals.DataSessions.SessionPMS = source.Session;
 
                                         }
                                         if (source.Alias.ToLower().Trim() == "local")
@@ -1293,7 +1293,7 @@ namespace Enterprise.Controls
                                                 if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                     source.Session.Connect();
 
-                                            Enterprise.Controls.Globals.DataSessions.SessionLocal = source.Session;
+                                            McREAD.Controls.Globals.DataSessions.SessionLocal = source.Session;
                                         }
                                         if (source.Alias.ToLower().Trim() == "cloud")
                                         {
@@ -1301,7 +1301,7 @@ namespace Enterprise.Controls
                                                 if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                     source.Session.Connect();
 
-                                            Enterprise.Controls.Globals.DataSessions.SessionCloud = source.Session;
+                                            McREAD.Controls.Globals.DataSessions.SessionCloud = source.Session;
 
                                         }
                                         if (source.Alias.ToLower().Trim() == "main")
@@ -1310,7 +1310,7 @@ namespace Enterprise.Controls
                                                 if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                     source.Session.Connect();
 
-                                            Enterprise.Controls.Globals.DataSessions.SessionMain = source.Session;
+                                            McREAD.Controls.Globals.DataSessions.SessionMain = source.Session;
 
                                         }
                                     }
@@ -1320,12 +1320,12 @@ namespace Enterprise.Controls
                                 var dataLayer = McREAD.Utilities.Database.CFunctions.GetDataLayer(serverName: ServerName, dbName: DatabaseName, dbUserName: DBUserName, dbPassword: DBPassword, out DatabaseConnectionProviderDummyObject, Timeout: DatabaseConnectionTimeout, xpDictionary: dictionary);
                                 if (DatabaseConnectionProviderDummyObject != null)
                                     if (DatabaseConnectionProviderDummyObject is MSSqlConnectionProvider)
-                                        Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider = DatabaseConnectionProviderDummyObject as MSSqlConnectionProvider;
+                                        McREAD.Controls.Globals.DefaultDatabaseConnectionProvider = DatabaseConnectionProviderDummyObject as MSSqlConnectionProvider;
 
-                                if (Enterprise.Controls.Globals.DataSessions == null)
-                                    Enterprise.Controls.Globals.DataSessions = new Enterprise.Controls.DataSources();
+                                if (McREAD.Controls.Globals.DataSessions == null)
+                                    McREAD.Controls.Globals.DataSessions = new McREAD.Controls.DataSources();
 
-                                Enterprise.Controls.Globals.DataSessions.SessionSafeThreading = new Session(dataLayer);
+                                McREAD.Controls.Globals.DataSessions.SessionSafeThreading = new Session(dataLayer);
 
                                 //Enterprise.Types.GeneratedTypes.XPO.TransactionLog trLog = new Types.GeneratedTypes.XPO.TransactionLog(Enterprise.Controls.Globals.DataSessions.SessionSafeThreading);
 
@@ -1339,14 +1339,14 @@ namespace Enterprise.Controls
                                     McREAD.Utilities.Database.CFunctions.SetDefaultDataLayer(serverName: ServerName, dbName: DatabaseName, dbUserName: DBUserName, dbPassword: DBPassword, out DatabaseConnectionProviderDummyObject, Timeout: DatabaseConnectionTimeout);
                                     if (DatabaseConnectionProviderDummyObject != null)
                                         if (DatabaseConnectionProviderDummyObject is MSSqlConnectionProvider)
-                                            Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider = DatabaseConnectionProviderDummyObject as MSSqlConnectionProvider;
+                                            McREAD.Controls.Globals.DefaultDatabaseConnectionProvider = DatabaseConnectionProviderDummyObject as MSSqlConnectionProvider;
 
                                 }
                             }
 
                     }
 
-                    Enterprise.Controls.Globals.DefaultSqlConnection = McREAD.Utilities.Database.CFunctions.GetSqlConnection(ServerName, DatabaseName, DBUserName, DBPassword, Timeout: DatabaseConnectionTimeout, IsTrustServerCertificate: IsTrustServerCertificate, IsEncrypt: IsEncryptConnection);
+                    McREAD.Controls.Globals.DefaultSqlConnection = McREAD.Utilities.Database.CFunctions.GetSqlConnection(ServerName, DatabaseName, DBUserName, DBPassword, Timeout: DatabaseConnectionTimeout, IsTrustServerCertificate: IsTrustServerCertificate, IsEncrypt: IsEncryptConnection);
 
 
 
@@ -1358,11 +1358,11 @@ namespace Enterprise.Controls
 
                     // Enterprise.Types.GeneratedTypes.XPO.DocumentLog.InitDocInfoView(Enterprise.Controls.Globals.DefaultSqlConnection);
 
-                    Enterprise.Types.Generated.XPO.Database.DocumentInfoView.InitDocInfoView(new Session());
+                    McREAD.Types.Generated.XPO.Database.DocumentInfoView.InitDocInfoView(new Session());
                     // Enterprise.Types.Generated.XPO.Enterprise.Payroll.Leave test;
 
 
-                    Enterprise.Controls.Globals.DefaultCompany = Enterprise.Types.GeneratedTypes.XPO.Company.GetCompany();
+                    McREAD.Controls.Globals.DefaultCompany = McREAD.Types.GeneratedTypes.XPO.Company.GetCompany();
 
 
                     return true;
@@ -1414,7 +1414,7 @@ namespace Enterprise.Controls
             try
             {
 
-                semaphoreMsg = Enterprise.Types.GeneratedTypes.XPO.Semaphore.AcquireSemaphore(semaphoreID: 1, description: description, username: Enterprise.Controls.Globals.LoggedPersonnel.Username, ip_address: Enterprise.Controls.Globals.System_IP_Address, mac_address: Enterprise.Controls.Globals.System_MAC_Address, session: session);
+                semaphoreMsg = McREAD.Types.GeneratedTypes.XPO.Semaphore.AcquireSemaphore(semaphoreID: 1, description: description, username: McREAD.Controls.Globals.LoggedPersonnel.Username, ip_address: McREAD.Controls.Globals.System_IP_Address, mac_address: McREAD.Controls.Globals.System_MAC_Address, session: session);
 
                // Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
                // Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
@@ -1423,7 +1423,7 @@ namespace Enterprise.Controls
             {
                // Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
                // Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                Enterprise.Controls.Globals.LogError(err);
+                McREAD.Controls.Globals.LogError(err);
 
                 if (err is System.Data.SqlClient.SqlException)
                 {
@@ -1617,7 +1617,7 @@ namespace Enterprise.Controls
             set { _settingsFolder = value; }
         }
 
-        public static Enterprise.Types.Generated.XPO.Enterprise.Payroll.User LoggedUser
+        public static McREAD.Types.Generated.XPO.Enterprise.Payroll.User LoggedUser
         {
             get;
             set;
@@ -2031,7 +2031,7 @@ namespace Enterprise.Controls
         }
 
 
-        public static Enterprise.Types.GeneratedTypes.XPO.CompanyAccountingSetup CompanyAccountSetup
+        public static McREAD.Types.GeneratedTypes.XPO.CompanyAccountingSetup CompanyAccountSetup
         {
             get { return _CompanyAccountSetup; }
             set
@@ -2127,12 +2127,12 @@ namespace Enterprise.Controls
 
             CashRegisterTransactionDetail lastCashTrans = null;
 
-            CashRegister cashReg = CashRegister.GetByCashRegisterId(Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.CashRegisterId));
+            CashRegister cashReg = CashRegister.GetByCashRegisterId(Convert.ToInt32(McREAD.Controls.Globals.DefaultBranch.CashRegisterId));
 
             if (cashReg.IsOpen)
             {
                 if (!isModify)
-                    cashReg.CashIN(Enterprise.Controls.Globals.LoggedCashier.CashRegisterId, cashInAmount: CashInAmount);
+                    cashReg.CashIN(McREAD.Controls.Globals.LoggedCashier.CashRegisterId, cashInAmount: CashInAmount);
 
                 decimal previousCashINentry = 0;
                 CashRegisterTransactionDetail cashTrans = null;
@@ -2173,7 +2173,7 @@ namespace Enterprise.Controls
                                              //cashTrans.NetSalesAmount = Convert.ToDecimal(this.xctlSalesFooter1.NetSales);
                                              //cashTrans.SalesHeaderId = salesHeader.SalesHeaderId;
                 cashTrans.CashRegisterId = cashReg.CashRegisterId;
-                cashTrans.CashierId = Enterprise.Controls.Globals.LoggedCashier.CashierId;
+                cashTrans.CashierId = McREAD.Controls.Globals.LoggedCashier.CashierId;
                 cashTrans.DocumentId = voucherHeader.DocumentId;
                 cashTrans.CashIN = Convert.ToDecimal(CashInAmount);
                 cashTrans.Change = Convert.ToDecimal(changeAmount);
@@ -2210,7 +2210,7 @@ namespace Enterprise.Controls
                 {
                     if (cashReg.TransactionLogId == cashTrans.TransactionLogId) //same cashregister session
                     {
-                        cashReg.CashIN(Enterprise.Controls.Globals.LoggedCashier.CashRegisterId, cashInAmount: CashInAmount - previousCashINentry);
+                        cashReg.CashIN(McREAD.Controls.Globals.LoggedCashier.CashRegisterId, cashInAmount: CashInAmount - previousCashINentry);
                     }
                 }
                 else
@@ -2238,11 +2238,11 @@ namespace Enterprise.Controls
             CashRegisterTransactionDetail lastCashTrans = null;
             bool isNew = true;
 
-            CashRegister cashReg = CashRegister.GetByCashRegisterId(Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.CashRegisterId));
+            CashRegister cashReg = CashRegister.GetByCashRegisterId(Convert.ToInt32(McREAD.Controls.Globals.DefaultBranch.CashRegisterId));
 
             if (cashReg.IsOpen)
             {
-                cashReg.CashOUT(Enterprise.Controls.Globals.LoggedCashier.CashRegisterId, cashOutAmount: CashOutAmount);
+                cashReg.CashOUT(McREAD.Controls.Globals.LoggedCashier.CashRegisterId, cashOutAmount: CashOutAmount);
 
                 if (cashReg.LastCashRegisterTransactionDetailId != null)
                     lastCashTrans = CashRegisterTransactionDetail.GetByCashRegisterTransactionDetailId((int)cashReg.LastCashRegisterTransactionDetailId);
@@ -2266,7 +2266,7 @@ namespace Enterprise.Controls
                                              //cashTrans.NetSalesAmount = Convert.ToDecimal(this.xctlSalesFooter1.NetSales);
                                              //cashTrans.SalesHeaderId = salesHeader.SalesHeaderId;
                 cashTrans.CashRegisterId = cashReg.CashRegisterId;
-                cashTrans.CashierId = Enterprise.Controls.Globals.LoggedCashier.CashierId;
+                cashTrans.CashierId = McREAD.Controls.Globals.LoggedCashier.CashierId;
                 cashTrans.DocumentId = voucherHeader.DocumentId;
                 cashTrans.CashOUT = Convert.ToDecimal(CashOutAmount);
                 //cashTrans.Change = Convert.ToDecimal(this.xctlSalesFooter1.ChangeAmount);
@@ -3913,7 +3913,7 @@ namespace Enterprise.Controls
 
             var result =
                 (from h in new XPQuery<VoucherHeader>(session)
-                 join d in new XPQuery<Enterprise.Types.GeneratedTypes.XPO.VoucherDetail>(session)
+                 join d in new XPQuery<McREAD.Types.GeneratedTypes.XPO.VoucherDetail>(session)
                      on h.VoucherId equals d.VoucherId
                  where h.VoucherId == voucherId
                  group d by h.TotalAmount into g
@@ -3938,7 +3938,7 @@ namespace Enterprise.Controls
             voucherHeader = voucherHeader.Load(VoucherId);
             if ((voucherHeader.IsChecked || voucherHeader.IsValidated || voucherHeader.IsPaid || voucherHeader.IsApproved) && (!voucherHeader.IsCancelled || IsForced))
             {
-                using (Enterprise.Controls.xctlAccountDetails xdtls = new Controls.xctlAccountDetails() { Tag = loggedPersonnel })
+                using (McREAD.Controls.xctlAccountDetails xdtls = new Controls.xctlAccountDetails() { Tag = loggedPersonnel })
                 {
                     if (voucherHeader.IsCancelled)
                     {
@@ -4000,9 +4000,9 @@ namespace Enterprise.Controls
             if (loggedPersonnel == null)
                 loggedPersonnel = LoggedPersonnel;
 
-            if ((voucherHeader.IsApproved && Enterprise.Controls.Globals.IsUpdateSubsidiaryLedgersUponApproval) || (voucherHeader.IsChecked && Enterprise.Controls.Globals.IsUpdateSubsidiaryLedgersUponChecked) || voucherHeader.IsCancelled || voucherHeader.IsPaid || voucherHeader.IsValidated)
+            if ((voucherHeader.IsApproved && McREAD.Controls.Globals.IsUpdateSubsidiaryLedgersUponApproval) || (voucherHeader.IsChecked && McREAD.Controls.Globals.IsUpdateSubsidiaryLedgersUponChecked) || voucherHeader.IsCancelled || voucherHeader.IsPaid || voucherHeader.IsValidated)
             {
-                using (Enterprise.Controls.xctlAccountDetails xdtls = new Controls.xctlAccountDetails() { Tag = loggedPersonnel })
+                using (McREAD.Controls.xctlAccountDetails xdtls = new Controls.xctlAccountDetails() { Tag = loggedPersonnel })
                 {
                     System.Collections.Generic.List<Object> returnObjects = null;
                     if (voucherHeader.IsCancelled)
@@ -4068,7 +4068,7 @@ namespace Enterprise.Controls
         public static decimal FixVoucherDebitSide(int voucherId)
         {
 
-            XPCollection vDetails = Enterprise.Types.GeneratedTypes.XPO.VoucherDetail.GetByVoucherId(voucherId);
+            XPCollection vDetails = McREAD.Types.GeneratedTypes.XPO.VoucherDetail.GetByVoucherId(voucherId);
 
             decimal debitTotal = 0;
             decimal creditTotal = 0;
@@ -4077,7 +4077,7 @@ namespace Enterprise.Controls
             int debitItemCount = 0;
             int creditItemCount = 0;
 
-            foreach (Enterprise.Types.GeneratedTypes.XPO.VoucherDetail vdtl in vDetails)
+            foreach (McREAD.Types.GeneratedTypes.XPO.VoucherDetail vdtl in vDetails)
             {
                 if (vdtl.Debit > 0)
                 {
@@ -4097,7 +4097,7 @@ namespace Enterprise.Controls
 
             if (diff < 0 && debitItemCount == 1)
             {
-                foreach (Enterprise.Types.GeneratedTypes.XPO.VoucherDetail vdtl in vDetails)
+                foreach (McREAD.Types.GeneratedTypes.XPO.VoucherDetail vdtl in vDetails)
                 {
                     if (vdtl.Debit > 0)
                     {
@@ -4189,7 +4189,7 @@ namespace Enterprise.Controls
             VoucherHeader voucherHeader = null;
 
             XPCollection ARTrades = null;
-            if (AccountsReceivableTrade.IsExist(app.ReferenceDoc, out ARTrades, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, session: session, providerId: app.ProviderId, customerId: app.CustomerId, contactId: app.ContactId, personnelId: app.PersonnelId, memberId: app.MemberId, branchId: app.BranchId, subsidiaryAccountId: app.SubsidiaryAccountId))
+            if (AccountsReceivableTrade.IsExist(app.ReferenceDoc, out ARTrades, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, session: session, providerId: app.ProviderId, customerId: app.CustomerId, contactId: app.ContactId, personnelId: app.PersonnelId, memberId: app.MemberId, branchId: app.BranchId, subsidiaryAccountId: app.SubsidiaryAccountId))
             {
                 if (!IsEdit)
                 {
@@ -4237,7 +4237,7 @@ namespace Enterprise.Controls
                             if (app.MemberId != null)
                                 if (app.MemberId > 0)
                                 {
-                                    entityName = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId((int)app.MemberId, session: session).MemberName;
+                                    entityName = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId((int)app.MemberId, session: session).MemberName;
                                 }
 
 
@@ -4487,8 +4487,8 @@ namespace Enterprise.Controls
 
                 if (app.DocumentId != null)
                 {
-                    var voucherDetails = Enterprise.Types.GeneratedTypes.XPO.VoucherDetail.GetByVoucherId(voucherHeader.VoucherId, session: session);
-                    foreach (Enterprise.Types.GeneratedTypes.XPO.VoucherDetail vDetail in voucherDetails)
+                    var voucherDetails = McREAD.Types.GeneratedTypes.XPO.VoucherDetail.GetByVoucherId(voucherHeader.VoucherId, session: session);
+                    foreach (McREAD.Types.GeneratedTypes.XPO.VoucherDetail vDetail in voucherDetails)
                     {
                         if (vDetail.Debit > 0)
                         {
@@ -4519,7 +4519,7 @@ namespace Enterprise.Controls
                                 vDetail.Remarks = app.Remarks;
                             vDetail.Save();
                             vDetail.Reload();
-                            Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
+                            McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
 
                         }
                         if (vDetail.Credit > 0)
@@ -4552,7 +4552,7 @@ namespace Enterprise.Controls
 
                                 vDetail.Save();
                                 vDetail.Reload();
-                                Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
                             }
                             if (vDetail.AccountId == app.ARConfig.CreditAccountId)
                             {
@@ -4580,7 +4580,7 @@ namespace Enterprise.Controls
                                 vDetail.AccountsReceivableId = ARTrade.AccountsReceivableId;
                                 vDetail.Save();
                                 vDetail.Reload();
-                                Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
                             }
 
                         }
@@ -4589,9 +4589,9 @@ namespace Enterprise.Controls
                 }
                 else
                 {
-                    Enterprise.Types.GeneratedTypes.XPO.VoucherDetail voucherDetail = null;
+                    McREAD.Types.GeneratedTypes.XPO.VoucherDetail voucherDetail = null;
 
-                    voucherDetail = new Enterprise.Types.GeneratedTypes.XPO.VoucherDetail();
+                    voucherDetail = new McREAD.Types.GeneratedTypes.XPO.VoucherDetail();
                     if (voucherHeader.ProviderId != null)
                         voucherDetail.ProviderId = voucherHeader.ProviderId;
                     if (voucherHeader.CustomerId != null)
@@ -4621,7 +4621,7 @@ namespace Enterprise.Controls
                     voucherDetail.Save();
                     voucherDetail.Reload();
 
-                    Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                    McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
 
                     if (app.VATOutputAmount > 0)
                     {
@@ -4653,7 +4653,7 @@ namespace Enterprise.Controls
                         voucherDetail.TransactionDate = voucherHeader.TransactionDate;
                         voucherDetail.Save();
                         voucherDetail.Reload();
-                        Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                        McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
 
 
                     }
@@ -4689,7 +4689,7 @@ namespace Enterprise.Controls
 
                         voucherDetail.Save();
                         voucherDetail.Reload();
-                        Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                        McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
 
 
                     }
@@ -4698,7 +4698,7 @@ namespace Enterprise.Controls
                     {
                         voucherDetail = null;
 
-                        voucherDetail = new Enterprise.Types.GeneratedTypes.XPO.VoucherDetail();
+                        voucherDetail = new McREAD.Types.GeneratedTypes.XPO.VoucherDetail();
                         voucherDetail.VoucherId = voucherHeader.VoucherId;
                         voucherDetail.AccountId = app.ARConfig.CreditAccountId;
                         voucherDetail.Credit = Convert.ToDecimal(app.TotalAmount) - Convert.ToDecimal(app.VATOutputAmount);
@@ -4730,7 +4730,7 @@ namespace Enterprise.Controls
 
                         voucherDetail.Save();
                         voucherDetail.Reload();
-                        Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                        McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
 
                     }
 
@@ -4850,9 +4850,9 @@ namespace Enterprise.Controls
 
         public static void CancelSpecialSubsidiary(VoucherHeader voucherHeader)
         {
-            var xpVdtl = Enterprise.Types.GeneratedTypes.XPO.VoucherDetail.GetByVoucherId(voucherHeader.VoucherId);
+            var xpVdtl = McREAD.Types.GeneratedTypes.XPO.VoucherDetail.GetByVoucherId(voucherHeader.VoucherId);
             //bool IsPaymentsMade = false;
-            foreach (Enterprise.Types.GeneratedTypes.XPO.VoucherDetail vdtl in xpVdtl)
+            foreach (McREAD.Types.GeneratedTypes.XPO.VoucherDetail vdtl in xpVdtl)
             {
                 if (vdtl.AccountsReceivableId != null)
                 {
@@ -4916,8 +4916,8 @@ namespace Enterprise.Controls
 
             if (!IsTransactionOpen)
             {
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
             }
             var xxfrm = new McREAD.Utilities.xtraForm();
 
@@ -4931,7 +4931,7 @@ namespace Enterprise.Controls
                 DocumentInfoView voucherDocInfo = DocumentInfoView.GetByDocumentId(voucherHeader.DocumentId, session);
                 voucherHeader.Particulars = "*** CANCELLED: Reason:" + Reason + "..." + voucherHeader.Particulars;
 
-                voucherHeader.CancelEntry(Enterprise.Controls.Globals.LoggedPersonnel);
+                voucherHeader.CancelEntry(McREAD.Controls.Globals.LoggedPersonnel);
 
                 CheckRegister check = CheckRegister.GetByVoucherId(voucherHeader.VoucherId);
 
@@ -4940,7 +4940,7 @@ namespace Enterprise.Controls
                     check.UpdateCheckVoucherIds(voucherHeader.VoucherId, isRemove: true);
                 }
 
-                UpdateSubsidiaryLedgers(voucherHeader.VoucherId, Enterprise.Controls.Globals.LoggedPersonnel, IsForced: true);
+                UpdateSubsidiaryLedgers(voucherHeader.VoucherId, McREAD.Controls.Globals.LoggedPersonnel, IsForced: true);
 
                 CancelSpecialSubsidiary(voucherHeader);
 
@@ -4949,7 +4949,7 @@ namespace Enterprise.Controls
                 //voucherHeader.Save();
                 TransactionLog transLog = new TransactionLog();
 
-                transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(voucherHeader.VoucherNumber)) + "  " + Convert.ToString(voucherHeader.Name), "Cancelled " + voucherDocInfo.DocNo, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: voucherHeader.DocumentId, session:session);
+                transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(voucherHeader.VoucherNumber)) + "  " + Convert.ToString(voucherHeader.Name), "Cancelled " + voucherDocInfo.DocNo, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: voucherHeader.DocumentId, session:session);
 
                 //check if voucher cancelled is prepayment
                 var po = PurchaseOrder.GetByPrepaymentCheckVoucherDocumentId(voucherHeader.DocumentId, session);
@@ -4962,15 +4962,15 @@ namespace Enterprise.Controls
                     po.UpdateCheckVoucherDocumentIds(voucherDocInfo.DocumentId, isRemove: true);
                     po.Save();
                     po.Reload();
-                    transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, "Remove prepayment CV from " + Convert.ToString(poDocInfo.DocNo) + "  Re:" + Convert.ToString(voucherDocInfo.DocNo), "Cancelled " + voucherDocInfo.DocNo, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: po.DocumentId);
+                    transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, "Remove prepayment CV from " + Convert.ToString(poDocInfo.DocNo) + "  Re:" + Convert.ToString(voucherDocInfo.DocNo), "Cancelled " + voucherDocInfo.DocNo, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: po.DocumentId);
                 }
 
                 retVal = true;
 
                 if (!IsTransactionOpen)
                 {
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
                 }
 
                 xxfrm.CloseWaitForm();
@@ -4985,10 +4985,10 @@ namespace Enterprise.Controls
             {
                 if (!IsTransactionOpen)
                 {
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
 
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
 
 
                     MessageBox.Show("TRANSACTION ABORTED:" + err.Message);
@@ -6690,7 +6690,7 @@ namespace Enterprise.Controls
                         //if prepayment voucher is cancelled, cancel the liquidation
                         if (voucherToBeLiquidated.IsCancelled)
                         {
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(jvHeader, $"{voucherToBeLiquidatedDocInfo.DocNo} was cancelled");
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(jvHeader, $"{voucherToBeLiquidatedDocInfo.DocNo} was cancelled");
                             jvHeader.Reload();                           
                         }
                         //get the total liquidation amount 
@@ -6823,7 +6823,7 @@ namespace Enterprise.Controls
             }
             */
    
-            Enterprise.Controls.xctlVoucherHeader2 xctlVoucherHeader1 = new Enterprise.Controls.xctlVoucherHeader2();
+            McREAD.Controls.xctlVoucherHeader2 xctlVoucherHeader1 = new McREAD.Controls.xctlVoucherHeader2();
 
             if (voucherStruct.VoucherId > 0)
             {
@@ -6893,7 +6893,7 @@ namespace Enterprise.Controls
                 {
                     xctlVoucherHeader1.MemberId = voucherStruct.MemberId;
 
-                    var entity = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(voucherStruct.MemberId), session: session);
+                    var entity = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(voucherStruct.MemberId), session: session);
                     xctlVoucherHeader1.VoucherHeaderName = entity.MemberName;
                 }
 
@@ -6957,7 +6957,7 @@ namespace Enterprise.Controls
 
             xctlVoucherHeader1.SetForLiquidation(voucherStruct.IsForLiquidation);
 
-            xctlVoucherHeader1.Tag = Enterprise.Controls.Globals.LoggedPersonnel;
+            xctlVoucherHeader1.Tag = McREAD.Controls.Globals.LoggedPersonnel;
             if (xctlVoucherHeader1.TransactionDate != null)
                 xctlVoucherHeader1.TransactionDate = voucherStruct.TransactionDate;
 
@@ -6977,7 +6977,7 @@ namespace Enterprise.Controls
             voucherHeader.Save();
             voucherHeader.Reload();
 
-            Enterprise.Controls.xctlAccountDetails xctlAccountDetails = new Enterprise.Controls.xctlAccountDetails();
+            McREAD.Controls.xctlAccountDetails xctlAccountDetails = new McREAD.Controls.xctlAccountDetails();
 
             foreach (var dtl in voucherStruct.Detail)
             {
@@ -7074,7 +7074,7 @@ namespace Enterprise.Controls
         }
 
 
-        public static VoucherHeader GenerateVoucher(Enterprise.Controls.cVoucher voucherStruct, Session session = null)
+        public static VoucherHeader GenerateVoucher(McREAD.Controls.cVoucher voucherStruct, Session session = null)
         {
             if (session == null)
                 session = new Session();
@@ -7095,7 +7095,7 @@ namespace Enterprise.Controls
                 throw new Exception($"{voucherStruct.DocCode} Voucher validation failed: {errMsg}");
             }
 
-            voucherStruct.Detail = validationResult.processedVoucherDetails.Cast<Enterprise.Controls.cVoucherDetail>().ToList();
+            voucherStruct.Detail = validationResult.processedVoucherDetails.Cast<McREAD.Controls.cVoucherDetail>().ToList();
 
             var refs = voucherStruct.GetAttachments<EntityRef>();
 
@@ -7122,7 +7122,7 @@ namespace Enterprise.Controls
                         //if prepayment voucher is cancelled, cancel the liquidation
                         if (voucherToBeLiquidated.IsCancelled)
                         {
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(jvHeader, $"{voucherToBeLiquidatedDocInfo.DocNo} was cancelled");
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(jvHeader, $"{voucherToBeLiquidatedDocInfo.DocNo} was cancelled");
                             jvHeader.Reload();
                         }
                         //get the total liquidation amount 
@@ -7255,7 +7255,7 @@ namespace Enterprise.Controls
             }
             */
 
-            Enterprise.Controls.xctlVoucherHeader2 xctlVoucherHeader1 = new Enterprise.Controls.xctlVoucherHeader2();
+            McREAD.Controls.xctlVoucherHeader2 xctlVoucherHeader1 = new McREAD.Controls.xctlVoucherHeader2();
 
             if (voucherStruct.VoucherId > 0)
             {
@@ -7325,7 +7325,7 @@ namespace Enterprise.Controls
                 {
                     xctlVoucherHeader1.MemberId = voucherStruct.MemberId;
 
-                    var entity = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(voucherStruct.MemberId), session: session);
+                    var entity = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(voucherStruct.MemberId), session: session);
                     xctlVoucherHeader1.VoucherHeaderName = entity.MemberName;
                 }
 
@@ -7389,7 +7389,7 @@ namespace Enterprise.Controls
 
             xctlVoucherHeader1.SetForLiquidation(voucherStruct.IsForLiquidation);
 
-            xctlVoucherHeader1.Tag = Enterprise.Controls.Globals.LoggedPersonnel;
+            xctlVoucherHeader1.Tag = McREAD.Controls.Globals.LoggedPersonnel;
             if (xctlVoucherHeader1.TransactionDate != null)
                 xctlVoucherHeader1.TransactionDate = voucherStruct.TransactionDate;
 
@@ -7409,7 +7409,7 @@ namespace Enterprise.Controls
             voucherHeader.Save();
             voucherHeader.Reload();
 
-            Enterprise.Controls.xctlAccountDetails xctlAccountDetails = new Enterprise.Controls.xctlAccountDetails();
+            McREAD.Controls.xctlAccountDetails xctlAccountDetails = new McREAD.Controls.xctlAccountDetails();
 
             foreach (var dtl in voucherStruct.Detail)
             {
@@ -7507,7 +7507,7 @@ namespace Enterprise.Controls
 
 
 
-        public static void SetJournalEntity(this IJournalEntity targetEntity, int accountId, Enterprise.Types.IEntityReadOnly sourceEntity)
+        public static void SetJournalEntity(this IJournalEntity targetEntity, int accountId, McREAD.Types.IEntityReadOnly sourceEntity)
         {
             if (targetEntity == null) return;
 
@@ -7599,7 +7599,7 @@ namespace Enterprise.Controls
 
         }
 
-        public static void SetEntity(this IEntity targetEntity, Enterprise.Types.IEntityReadOnly sourceEntity)
+        public static void SetEntity(this IEntity targetEntity, McREAD.Types.IEntityReadOnly sourceEntity)
         {
             if (targetEntity == null) return;
 
@@ -7734,9 +7734,9 @@ namespace Enterprise.Controls
                     reportData.Parameters.Add("VoucherId", Convert.ToInt32(voucherId));
                     reportData.Parameters.Add("IsSuppressedCheckInfo", true);
                     reportData.Parameters.Add("IsPrint", false);
-                    reportData.Parameters.Add("ReportName", Enterprise.Controls.Globals.CV_Filename);
+                    reportData.Parameters.Add("ReportName", McREAD.Controls.Globals.CV_Filename);
                     reportData.Parameters.Add("IsPrintSignature", false);
-                    await  Enterprise.Controls.Tools.ReportService.GenerateAccountingReportsAsync(reportData);                 
+                    await  McREAD.Controls.Tools.ReportService.GenerateAccountingReportsAsync(reportData);                 
                 }
             }
         }
@@ -7768,9 +7768,9 @@ namespace Enterprise.Controls
                     reportData.Parameters.Add("VoucherId", Convert.ToInt32(voucherHeader.VoucherId));
                     reportData.Parameters.Add("IsSuppressedCheckInfo", true);
                     reportData.Parameters.Add("IsPrint", false);
-                    reportData.Parameters.Add("ReportName", Enterprise.Controls.Globals.CV_Filename);
+                    reportData.Parameters.Add("ReportName", McREAD.Controls.Globals.CV_Filename);
                     reportData.Parameters.Add("IsPrintSignature", false);
-                    await Enterprise.Controls.Tools.ReportService.GenerateAccountingReportsAsync(reportData);
+                    await McREAD.Controls.Tools.ReportService.GenerateAccountingReportsAsync(reportData);
 
                   
                 }
@@ -7801,7 +7801,7 @@ namespace Enterprise.Controls
         #region "Timekeeping"
 
 
-        public static Enterprise.Types.Generated.XPO.Timekeeping.TimekeepingSession ActiveTimekeepingSession
+        public static McREAD.Types.Generated.XPO.Timekeeping.TimekeepingSession ActiveTimekeepingSession
         {
             get { return activeTimekeepingSession; }
             set
@@ -7820,7 +7820,7 @@ namespace Enterprise.Controls
         }
 
 
-        public static Enterprise.Types.Generated.XPO.Timekeeping.ShiftSchedule RegularShift
+        public static McREAD.Types.Generated.XPO.Timekeeping.ShiftSchedule RegularShift
         {
             get;
             set;
@@ -7910,11 +7910,11 @@ namespace Enterprise.Controls
             get
             {
                 if (_ButtonAssignments == null)
-                    _ButtonAssignments = ButtonAssignment.GetAllButtonAssignments(Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                    _ButtonAssignments = ButtonAssignment.GetAllButtonAssignments(McREAD.Controls.Globals.DefaultBranch.BranchId);
                 else
                 {
                     if (_ButtonAssignments.Count == 0)
-                        _ButtonAssignments = ButtonAssignment.GetAllButtonAssignments(Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                        _ButtonAssignments = ButtonAssignment.GetAllButtonAssignments(McREAD.Controls.Globals.DefaultBranch.BranchId);
                 }
                 return _ButtonAssignments;
             }
@@ -7929,7 +7929,7 @@ namespace Enterprise.Controls
             if (session == null)
             { if (XpoDefault.Session == null) session = new Session(); else session = XpoDefault.Session; }
 
-            _ButtonAssignments = ButtonAssignment.GetAllButtonAssignments(Enterprise.Controls.Globals.DefaultBranch.BranchId, session: session);
+            _ButtonAssignments = ButtonAssignment.GetAllButtonAssignments(McREAD.Controls.Globals.DefaultBranch.BranchId, session: session);
         }
 
         public static int CurrentStockClassId;
@@ -8150,16 +8150,16 @@ namespace Enterprise.Controls
                 {
                     if (!unitCostIsTaxIncluded)
                     {
-                        VAT_InputAmount = Math.Round((decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate, 2);
-                        unitCostTax = Math.Round((decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate, 2);
+                        VAT_InputAmount = Math.Round((decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate, 2);
+                        unitCostTax = Math.Round((decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate, 2);
                         unitCostTaxExcluded = (decimal)unitCost;
                         unitCostTaxIncluded = Math.Round((decimal)unitCost + (decimal)VAT_InputAmount, 2);
                     }
                     else
                     {
-                        unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                        unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-                        unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                        unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
                         VAT_InputAmount = Math.Round((decimal)unitCost - unitCostTaxExcluded, 2);
                         unitCostTaxIncluded = Math.Round((decimal)unitCost, 2);
@@ -8207,16 +8207,16 @@ namespace Enterprise.Controls
                 {
                     if (!unitCostIsTaxIncluded)
                     {
-                        VAT_InputAmount = Math.Round((decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate, 2);
+                        VAT_InputAmount = Math.Round((decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate, 2);
                         unitCostTaxExcluded = (decimal)unitCost;
                         unitCostTaxIncluded = Math.Round((decimal)unitCost + (decimal)VAT_InputAmount, 2);
                     }
                     else
                     {
 
-                        unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                        unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-                        unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                        unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
                         VAT_InputAmount = Math.Round((decimal)unitCost - unitCostTaxExcluded, 2);
                     }
@@ -8302,17 +8302,17 @@ namespace Enterprise.Controls
                 {
                     if (!unitCostIsTaxIncluded)
                     {
-                        VAT_InputAmount = Math.Round((decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate, 2);
-                        unitCostTax = Math.Round((decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate, 2);
+                        VAT_InputAmount = Math.Round((decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate, 2);
+                        unitCostTax = Math.Round((decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate, 2);
 
                         unitCostTaxExcluded = (decimal)unitCost;
                         unitCostTaxIncluded = Math.Round((decimal)unitCost + (decimal)VAT_InputAmount, 2);
                     }
                     else
                     {
-                        unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                        unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-                        unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                        unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
                         VAT_InputAmount = Math.Round((decimal)unitCost - unitCostTaxExcluded, 2);
                         unitCostTaxIncluded = Math.Round((decimal)unitCost, 2);
@@ -8360,16 +8360,16 @@ namespace Enterprise.Controls
                 {
                     if (!unitCostIsTaxIncluded)
                     {
-                        VAT_InputAmount = Math.Round((decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate, 2);
+                        VAT_InputAmount = Math.Round((decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate, 2);
                         unitCostTaxExcluded = (decimal)unitCost;
                         unitCostTaxIncluded = Math.Round((decimal)unitCost + (decimal)VAT_InputAmount, 2);
                     }
                     else
                     {
 
-                        unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                        unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-                        unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                        unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
                         VAT_InputAmount = Math.Round((decimal)unitCost - unitCostTaxExcluded, 2);
                     }
@@ -8460,15 +8460,15 @@ namespace Enterprise.Controls
                 {
                     if (!unitPriceIsTaxIncluded)
                     {
-                        VAT_OutputAmount = Math.Round((decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                        VAT_OutputAmount = Math.Round((decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate, 2);
                         unitPriceTaxExcluded = (decimal)unitPrice;
                         unitPriceTaxIncluded = Math.Round((decimal)unitPrice + (decimal)VAT_OutputAmount, 2);
                     }
                     else
                     {
-                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
-                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
                         VAT_OutputAmount = Math.Round((decimal)unitPrice - unitPriceTaxExcluded, 2);
                         unitPriceTaxIncluded = Math.Round((decimal)unitPrice, 2);
@@ -8518,15 +8518,15 @@ namespace Enterprise.Controls
                 {
                     if (!unitPriceIsTaxIncluded)
                     {
-                        VAT_OutputAmount = Math.Round((decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                        VAT_OutputAmount = Math.Round((decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate, 2);
                         unitPriceTaxExcluded = (decimal)unitPrice;
                         unitPriceTaxIncluded = Math.Round((decimal)unitPrice + (decimal)VAT_OutputAmount, 2);
                     }
                     else
                     {
-                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
-                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
                         VAT_OutputAmount = Math.Round((decimal)unitPrice - unitPriceTaxExcluded, 2);
                     }
@@ -8640,17 +8640,17 @@ namespace Enterprise.Controls
                     {
                         if (!unitCostIsTaxIncluded)
                         {
-                            VAT_InputAmount = (decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate;
+                            VAT_InputAmount = (decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate;
 
-                            unitCostTax = (decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate;
+                            unitCostTax = (decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate;
                             unitCostTaxExcluded = (decimal)unitCost;
                             unitCostTaxIncluded = (decimal)unitCost + (decimal)VAT_InputAmount;
                         }
                         else
                         {
-                            unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                            unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-                            unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                            unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
                             VAT_InputAmount = (decimal)unitCost - unitCostTaxExcluded;
                             unitCostTaxIncluded = (decimal)unitCost;
@@ -8741,17 +8741,17 @@ namespace Enterprise.Controls
                     {
                         if (!unitCostIsTaxIncluded)
                         {
-                            VAT_InputAmount = (decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate;
+                            VAT_InputAmount = (decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate;
 
-                            unitCostTax = (decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate;
+                            unitCostTax = (decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate;
                             unitCostTaxExcluded = (decimal)unitCost;
                             unitCostTaxIncluded = (decimal)unitCost + (decimal)VAT_InputAmount;
                         }
                         else
                         {
-                            unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                            unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-                            unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                            unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
                             VAT_InputAmount = (decimal)unitCost - unitCostTaxExcluded;
                             unitCostTaxIncluded = (decimal)unitCost;
@@ -8873,15 +8873,15 @@ namespace Enterprise.Controls
                 {
                     if (!unitPriceIsTaxIncluded && IsTaxIncluded)
                     {
-                        VAT_OutputAmount = (decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate;
+                        VAT_OutputAmount = (decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate;
                         unitPriceTaxExcluded = (decimal)unitPrice;
                         unitPriceTaxIncluded = (decimal)unitPrice + (decimal)VAT_OutputAmount;
                     }
                     else if (unitPriceIsTaxIncluded && IsTaxIncluded)
                     {
-                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
-                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
                         VAT_OutputAmount = (decimal)unitPrice - unitPriceTaxExcluded;
                         unitPriceTaxIncluded = (decimal)unitPrice;
@@ -8944,16 +8944,16 @@ namespace Enterprise.Controls
                     //  {
                     if (!unitPriceIsTaxIncluded && IsTaxIncluded)
                     {
-                        VAT_OutputAmount = (decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate;
+                        VAT_OutputAmount = (decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate;
                         unitPriceTaxExcluded = (decimal)unitPrice;
                         unitPriceTaxIncluded = (decimal)unitPrice + (decimal)VAT_OutputAmount;
                     }
                     else if (unitPriceIsTaxIncluded && IsTaxIncluded)
                     {
 
-                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
-                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
                         VAT_OutputAmount = (decimal)unitPrice - unitPriceTaxExcluded;
                     }
@@ -9054,15 +9054,15 @@ namespace Enterprise.Controls
                 {
                     if (!unitPriceIsTaxIncluded && IsTaxIncluded)
                     {
-                        VAT_OutputAmount = (decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate;
+                        VAT_OutputAmount = (decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate;
                         unitPriceTaxExcluded = (decimal)unitPrice;
                         unitPriceTaxIncluded = (decimal)unitPrice + (decimal)VAT_OutputAmount;
                     }
                     else if (unitPriceIsTaxIncluded && IsTaxIncluded)
                     {
-                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
-                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
                         VAT_OutputAmount = (decimal)unitPrice - unitPriceTaxExcluded;
                         unitPriceTaxIncluded = (decimal)unitPrice;
@@ -9125,16 +9125,16 @@ namespace Enterprise.Controls
                     //  {
                     if (!unitPriceIsTaxIncluded && IsTaxIncluded)
                     {
-                        VAT_OutputAmount = (decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate;
+                        VAT_OutputAmount = (decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate;
                         unitPriceTaxExcluded = (decimal)unitPrice;
                         unitPriceTaxIncluded = (decimal)unitPrice + (decimal)VAT_OutputAmount;
                     }
                     else if (unitPriceIsTaxIncluded && IsTaxIncluded)
                     {
 
-                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
-                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                        unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
                         VAT_OutputAmount = (decimal)unitPrice - unitPriceTaxExcluded;
                     }
@@ -9236,17 +9236,17 @@ namespace Enterprise.Controls
                     {
                         if (!unitCostIsTaxIncluded)
                         {
-                            VAT_InputAmount = (decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate;
-                            unitCostTax = (decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate;
+                            VAT_InputAmount = (decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate;
+                            unitCostTax = (decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate;
 
                             unitCostTaxExcluded = (decimal)unitCost;
                             unitCostTaxIncluded = (decimal)unitCost + (decimal)VAT_InputAmount;
                         }
                         else
                         {
-                            unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                            unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-                            unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                            unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
                             VAT_InputAmount = (decimal)unitCost - unitCostTaxExcluded;
                             unitCostTaxIncluded = (decimal)unitCost;
@@ -9330,16 +9330,16 @@ namespace Enterprise.Controls
                         {
                             if (!unitCostIsTaxIncluded)
                             {
-                                VAT_InputAmount = (decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate;
+                                VAT_InputAmount = (decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate;
                                 unitCostTaxExcluded = (decimal)unitCost;
                                 unitCostTaxIncluded = (decimal)unitCost + (decimal)VAT_InputAmount;
                             }
                             else
                             {
 
-                                unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                                unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-                                unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                                unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
                                 VAT_InputAmount = (decimal)unitCost - unitCostTaxExcluded;
                             }
@@ -9434,17 +9434,17 @@ namespace Enterprise.Controls
                     {
                         if (!unitCostIsTaxIncluded)
                         {
-                            VAT_InputAmount = (decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate;
-                            unitCostTax = (decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate;
+                            VAT_InputAmount = (decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate;
+                            unitCostTax = (decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate;
 
                             unitCostTaxExcluded = (decimal)unitCost;
                             unitCostTaxIncluded = (decimal)unitCost + (decimal)VAT_InputAmount;
                         }
                         else
                         {
-                            unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                            unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-                            unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                            unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
                             VAT_InputAmount = (decimal)unitCost - unitCostTaxExcluded;
                             unitCostTaxIncluded = (decimal)unitCost;
@@ -9528,16 +9528,16 @@ namespace Enterprise.Controls
                         {
                             if (!unitCostIsTaxIncluded)
                             {
-                                VAT_InputAmount = (decimal)unitCost * (decimal)Enterprise.Controls.Globals.VAT_InputRate;
+                                VAT_InputAmount = (decimal)unitCost * (decimal)McREAD.Controls.Globals.VAT_InputRate;
                                 unitCostTaxExcluded = (decimal)unitCost;
                                 unitCostTaxIncluded = (decimal)unitCost + (decimal)VAT_InputAmount;
                             }
                             else
                             {
 
-                                unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                                unitCostTaxExcluded = ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-                                unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+                                unitCostTax = (decimal)unitCost - ((decimal)unitCost / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
                                 VAT_InputAmount = (decimal)unitCost - unitCostTaxExcluded;
                             }
@@ -9638,15 +9638,15 @@ namespace Enterprise.Controls
                         {
                             if (!unitPriceIsTaxIncluded)
                             {
-                                VAT_OutputAmount = (decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate;
+                                VAT_OutputAmount = (decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate;
                                 unitPriceTaxExcluded = (decimal)unitPrice;
                                 unitPriceTaxIncluded = (decimal)unitPrice + (decimal)VAT_OutputAmount;
                             }
                             else
                             {
-                                unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                                unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
-                                unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                                unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
                                 VAT_OutputAmount = (decimal)unitPrice - unitPriceTaxExcluded;
                                 unitPriceTaxIncluded = (decimal)unitPrice;
@@ -9700,16 +9700,16 @@ namespace Enterprise.Controls
                     {
                         if (!unitPriceIsTaxIncluded)
                         {
-                            VAT_OutputAmount = (decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate;
+                            VAT_OutputAmount = (decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate;
                             unitPriceTaxExcluded = (decimal)unitPrice;
                             unitPriceTaxIncluded = (decimal)unitPrice + (decimal)VAT_OutputAmount;
                         }
                         else
                         {
 
-                            unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                            unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
-                            unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                            unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
                             VAT_OutputAmount = (decimal)unitPrice - unitPriceTaxExcluded;
                         }
@@ -9811,15 +9811,15 @@ namespace Enterprise.Controls
                         {
                             if (!unitPriceIsTaxIncluded)
                             {
-                                VAT_OutputAmount = (decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate;
+                                VAT_OutputAmount = (decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate;
                                 unitPriceTaxExcluded = (decimal)unitPrice;
                                 unitPriceTaxIncluded = (decimal)unitPrice + (decimal)VAT_OutputAmount;
                             }
                             else
                             {
-                                unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                                unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
-                                unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                                unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
                                 VAT_OutputAmount = (decimal)unitPrice - unitPriceTaxExcluded;
                                 unitPriceTaxIncluded = (decimal)unitPrice;
@@ -9873,16 +9873,16 @@ namespace Enterprise.Controls
                     {
                         if (!unitPriceIsTaxIncluded)
                         {
-                            VAT_OutputAmount = (decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate;
+                            VAT_OutputAmount = (decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate;
                             unitPriceTaxExcluded = (decimal)unitPrice;
                             unitPriceTaxIncluded = (decimal)unitPrice + (decimal)VAT_OutputAmount;
                         }
                         else
                         {
 
-                            unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                            unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
-                            unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                            unitPriceTax = (decimal)unitPrice - ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
 
                             VAT_OutputAmount = (decimal)unitPrice - unitPriceTaxExcluded;
                         }
@@ -10078,7 +10078,7 @@ namespace Enterprise.Controls
 
                     referenceDocumentId = documentId;
 
-                    if (docInfo.DocCode == Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
+                    if (docInfo.DocCode == McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
                     {
                         StockReceipt stockReceipt = StockReceipt.GetByDocumentId(documentId: docInfo.DocumentId, session: session);
 
@@ -10116,7 +10116,7 @@ namespace Enterprise.Controls
 
                     }
 
-                    if (docInfo.DocCode == Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode)
+                    if (docInfo.DocCode == McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode)
                     {
                         Delivery deliveryReceipt = Delivery.GetByDocumentId(documentId: docInfo.DocumentId, session: session);
 
@@ -10144,7 +10144,7 @@ namespace Enterprise.Controls
                         }
                     }
 
-                    if (docInfo.DocCode == Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode || docInfo.DocCode == Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode)
+                    if (docInfo.DocCode == McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode || docInfo.DocCode == McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode)
                     {
                         SalesHeader salesHeader = SalesHeader.GetByDocumentId(documentId: docInfo.DocumentId, session: session);
 
@@ -10774,7 +10774,7 @@ namespace Enterprise.Controls
 
             if (memberId != null)
             {
-                var entity = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId((int)memberId, session);
+                var entity = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId((int)memberId, session);
                 if (entity != null)
                     sourceName = entity.MemberName;
             }
@@ -10828,13 +10828,13 @@ namespace Enterprise.Controls
                 {
                     for (int i = 0; i < deletedSerialNumber.Length; i++)
                     {
-                        Enterprise.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber(stock.StockId, deletedSerialNumber[i].ToString().Trim(), session);
+                        McREAD.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber(stock.StockId, deletedSerialNumber[i].ToString().Trim(), session);
 
                         //itm.Delete();                   
                         if (itm != null)
                         {
 
-                            Enterprise.Types.GeneratedTypes.XPO.ItemTrackingLedger itmLedger = null;
+                            McREAD.Types.GeneratedTypes.XPO.ItemTrackingLedger itmLedger = null;
 
 
                             if (itm.LastItemTrackingLedgerId > 0)
@@ -10862,7 +10862,7 @@ namespace Enterprise.Controls
 
                             //Save TrackingLedgerId to item track
                             itm.LastItemTrackingLedgerId = itmLedger.ItemTrackingLedgerId;
-                            itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.Removed), session);
+                            itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.Removed), session);
 
                             itm.Save();
                             itm.Reload();
@@ -10887,7 +10887,7 @@ namespace Enterprise.Controls
                         {
                             bool IsNew;
 
-                            Enterprise.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber(stock.StockId, serialNumber[i].ToString().Trim(), session);
+                            McREAD.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber(stock.StockId, serialNumber[i].ToString().Trim(), session);
 
                             if (itm == null)
                             {
@@ -10917,7 +10917,7 @@ namespace Enterprise.Controls
 
                                     itm.StockReceiptDetailId = entityDetailId;
 
-                                    itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.ForSale), session);
+                                    itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.ForSale), session);
 
 
                                 }
@@ -10933,7 +10933,7 @@ namespace Enterprise.Controls
 
                                     itm.SalesReturnDetailId = entityDetailId;
 
-                                    itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.ReturnedByBuyer), session);
+                                    itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.ReturnedByBuyer), session);
 
                                 }
 
@@ -10994,7 +10994,7 @@ namespace Enterprise.Controls
 
 
                                 itm.StockMovementLedgerId = stockInventory.LastStockMovementId;
-                                itm.LoggedPersonnelId = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                                itm.LoggedPersonnelId = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
                                 // itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.ForSale), session);
 
                                 itm.Save();
@@ -11009,7 +11009,7 @@ namespace Enterprise.Controls
                             //if (itm.ProviderId != null)
                             //    provider = Provider.GetByProviderId((int)itm.ProviderId, session);
 
-                            Enterprise.Types.GeneratedTypes.XPO.ItemTrackingLedger itmLedger = null;
+                            McREAD.Types.GeneratedTypes.XPO.ItemTrackingLedger itmLedger = null;
 
                             if (itm.LastItemTrackingLedgerId > 0 && IsEdit)
                                 itmLedger = Types.GeneratedTypes.XPO.ItemTrackingLedger.GetByItemTrackingLedgerId(itm.LastItemTrackingLedgerId, session: session);
@@ -11040,7 +11040,7 @@ namespace Enterprise.Controls
                             itmLedger.Reload();
                             //Save TrackingLedgerId to item track
                             itm.LastItemTrackingLedgerId = itmLedger.ItemTrackingLedgerId;
-                            itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.ForSale), session);
+                            itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.ForSale), session);
 
                             itm.Save();
                             itm.Reload();
@@ -11966,7 +11966,7 @@ namespace Enterprise.Controls
             StockInventory invStock = StockInventory.GetByInventoryId((int)StockInventoryId);
             if (invStock != null)
             {
-                Enterprise.Controls.Dialogs.xfrmItemTracking xdlg = new Enterprise.Controls.Dialogs.xfrmItemTracking();
+                McREAD.Controls.Dialogs.xfrmItemTracking xdlg = new McREAD.Controls.Dialogs.xfrmItemTracking();
                 Stock stock = Stock.GetByStockId(invStock.StockId);
                 xdlg.StockId = invStock.StockId;
 
@@ -11985,7 +11985,7 @@ namespace Enterprise.Controls
             StockInventory invStock = StockInventory.GetByInventoryId((int)StockInventoryId);
             if (invStock != null)
             {
-                Enterprise.Controls.Dialogs.xfrmItemTracking xdlg = new Enterprise.Controls.Dialogs.xfrmItemTracking();
+                McREAD.Controls.Dialogs.xfrmItemTracking xdlg = new McREAD.Controls.Dialogs.xfrmItemTracking();
                 Stock stock = Stock.GetByStockId(invStock.StockId);
                 xdlg.StockId = invStock.StockId;
 
@@ -12002,7 +12002,7 @@ namespace Enterprise.Controls
 
         public static void ShowItemTrackingStatusByStockInventoryId(int? StockInventoryId)
         {
-            Enterprise.Controls.Dialogs.xfrmItemTracking xdlg = new Enterprise.Controls.Dialogs.xfrmItemTracking();
+            McREAD.Controls.Dialogs.xfrmItemTracking xdlg = new McREAD.Controls.Dialogs.xfrmItemTracking();
             StockInventory invStock = StockInventory.GetByInventoryId((int)StockInventoryId);
             Stock stock = Stock.GetByStockId(invStock.StockId);
             xdlg.WhereClause = $"StockInventoryId={StockInventoryId} AND ItemStatusId<>{Convert.ToInt32(Globals.ItemStatus.Removed)}";
@@ -12013,7 +12013,7 @@ namespace Enterprise.Controls
 
         public static void ShowItemTrackingStatusByStockMovementId(int? StockInventoryId, int StockMovementLedgerId, Session session)
         {
-            Enterprise.Controls.Dialogs.xfrmItemTracking xdlg = new Enterprise.Controls.Dialogs.xfrmItemTracking();
+            McREAD.Controls.Dialogs.xfrmItemTracking xdlg = new McREAD.Controls.Dialogs.xfrmItemTracking();
             StockInventory invStock = StockInventory.GetByInventoryId((int)StockInventoryId, session);
             Stock stock = Stock.GetByStockId(invStock.StockId, session);
             xdlg.StockId = stock.StockId;
@@ -12030,11 +12030,11 @@ namespace Enterprise.Controls
             {
                 sn = serialNumbers.Split(',');
 
-                Enterprise.Controls.Dialogs.xfrmItemTracking xfrm = null;
+                McREAD.Controls.Dialogs.xfrmItemTracking xfrm = null;
                 bool isLoaded = false;
                 foreach (Form frm in Application.OpenForms)
                 {
-                    xfrm = frm as Enterprise.Controls.Dialogs.xfrmItemTracking;
+                    xfrm = frm as McREAD.Controls.Dialogs.xfrmItemTracking;
                     if (xfrm != null)
                     {
                         isLoaded = true;
@@ -12050,7 +12050,7 @@ namespace Enterprise.Controls
                     {
                         Thread thread = new Thread(() =>
                         {
-                            xfrm = new Enterprise.Controls.Dialogs.xfrmItemTracking();
+                            xfrm = new McREAD.Controls.Dialogs.xfrmItemTracking();
                             // xfrm.Tag = this.Tag;
 
                             //  xfrm.WindowState = FormWindowState.Maximized;
@@ -12150,7 +12150,7 @@ namespace Enterprise.Controls
             freightCost = 0;
             unitPrice = 0;
 
-            Enterprise.Controls.Dialogs.xfrmItemTracking xdlg = new Enterprise.Controls.Dialogs.xfrmItemTracking(IsShowOKButton: true, IsEditMode: IsEdit);
+            McREAD.Controls.Dialogs.xfrmItemTracking xdlg = new McREAD.Controls.Dialogs.xfrmItemTracking(IsShowOKButton: true, IsEditMode: IsEdit);
             //xdlg.IsEdit = IsEdit;
             StockInventory invStock = StockInventory.GetByInventoryId((int)StockInventoryId);
 
@@ -12208,17 +12208,17 @@ namespace Enterprise.Controls
                                     }
 
                                     if (IsEdit)
-                                        strRRWhere = " HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId.ToString() + " AND SerialNumber IN (" + sns + ")  ";
+                                        strRRWhere = " HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId.ToString() + " AND SerialNumber IN (" + sns + ")  ";
                                     else
-                                        strRRWhere = " HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId.ToString() + " AND SerialNumber IN (" + sns + ")  AND ItemStatusId=" + Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.ForSale);
+                                        strRRWhere = " HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId.ToString() + " AND SerialNumber IN (" + sns + ")  AND ItemStatusId=" + Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.ForSale);
 
                                 }
                                 else
                                 {
                                     if (IsEdit)
-                                        strRRWhere = " HostBranchId = " + Enterprise.Controls.Globals.DefaultBranch.BranchId.ToString() + " AND SerialNumber LIKE '" + sns1 + "%' ";
+                                        strRRWhere = " HostBranchId = " + McREAD.Controls.Globals.DefaultBranch.BranchId.ToString() + " AND SerialNumber LIKE '" + sns1 + "%' ";
                                     else
-                                        strRRWhere = " HostBranchId = " + Enterprise.Controls.Globals.DefaultBranch.BranchId.ToString() + " AND SerialNumber LIKE '" + sns1 + "%' AND ItemStatusId=" + Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.ForSale);
+                                        strRRWhere = " HostBranchId = " + McREAD.Controls.Globals.DefaultBranch.BranchId.ToString() + " AND SerialNumber LIKE '" + sns1 + "%' AND ItemStatusId=" + Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.ForSale);
 
                                 }
 
@@ -12292,7 +12292,7 @@ namespace Enterprise.Controls
             unitCost = 0;
             freightCost = 0;
             unitPrice = 0;
-            Enterprise.Controls.Dialogs.xfrmItemTracking xdlg = new Enterprise.Controls.Dialogs.xfrmItemTracking();
+            McREAD.Controls.Dialogs.xfrmItemTracking xdlg = new McREAD.Controls.Dialogs.xfrmItemTracking();
             StockInventory invStock = StockInventory.GetByInventoryId((int)StockInventoryId);
             if (stock == null)
                 stock = Stock.GetByStockId(invStock.StockId);
@@ -13492,7 +13492,7 @@ namespace Enterprise.Controls
                     for (int i = 0; i < deletedSerialNumber.Length; i++)
                     {
 
-                        Enterprise.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber(stock.StockId, deletedSerialNumber[i].ToString().Trim(), session);
+                        McREAD.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber(stock.StockId, deletedSerialNumber[i].ToString().Trim(), session);
 
                         Branch sourceBranch = null;
                         if (itm.HostBranchId != null)
@@ -13505,7 +13505,7 @@ namespace Enterprise.Controls
                         Warehouse wareHouse = Warehouse.GetByWarehouseId((int)stockInventory.WarehouseId, session);
                         DocumentInfoView doc = DocumentInfoView.GetByDocumentId(deliveryHeader.DocumentId, session);
 
-                        Enterprise.Types.GeneratedTypes.XPO.ItemTrackingLedger itmLedger = null;
+                        McREAD.Types.GeneratedTypes.XPO.ItemTrackingLedger itmLedger = null;
 
 
                         if (itm.LastItemTrackingLedgerId > 0)
@@ -13531,7 +13531,7 @@ namespace Enterprise.Controls
                         itmLedger.Save();
                         //Save TrackingLedgerId to item track
                         itm.LastItemTrackingLedgerId = itmLedger.ItemTrackingLedgerId;
-                        itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.Removed), session);
+                        itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.Removed), session);
 
                         itm.Save();
 
@@ -13772,9 +13772,9 @@ namespace Enterprise.Controls
                 isItemCancelled = entityDetail.IsItemCancelled;
                 // purchaseOrderStockId = entityDetail..PurchaseOrderStockId;
 
-                if (header.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.Globals.StockIssuanceType.SalesReturn))
+                if (header.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.Globals.StockIssuanceType.SalesReturn))
                     isStockReturn = true;
-                if (header.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.Globals.StockIssuanceType.PurchaseReturn))
+                if (header.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.Globals.StockIssuanceType.PurchaseReturn))
                     isPurchaseReturn = true;
 
 
@@ -14050,7 +14050,7 @@ namespace Enterprise.Controls
                 {
                     for (int i = 0; i < deletedSerialNumber.Length; i++)
                     {
-                        Enterprise.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber(stock.StockId, deletedSerialNumber[i].ToString().Trim(), session);
+                        McREAD.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber(stock.StockId, deletedSerialNumber[i].ToString().Trim(), session);
 
                         Branch sourceBranch = null;
                         if (itm.HostBranchId != null)
@@ -14060,7 +14060,7 @@ namespace Enterprise.Controls
                         if (itm.ProviderId != null)
                             provider = Provider.GetByProviderId((int)itm.ProviderId, session);
 
-                        Enterprise.Types.GeneratedTypes.XPO.ItemTrackingLedger itmLedger = null;
+                        McREAD.Types.GeneratedTypes.XPO.ItemTrackingLedger itmLedger = null;
 
                         if (itm.LastItemTrackingLedgerId > 0)
                             itmLedger = Types.GeneratedTypes.XPO.ItemTrackingLedger.GetByItemTrackingLedgerId(itm.LastItemTrackingLedgerId, session: session);
@@ -14135,7 +14135,7 @@ namespace Enterprise.Controls
 
                         //Save TrackingLedgerId to item track
                         itm.LastItemTrackingLedgerId = itmLedger.ItemTrackingLedgerId;
-                        itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.ForSale), session);
+                        itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.ForSale), session);
 
                         itm.Save();
                         itm.Reload();
@@ -14160,7 +14160,7 @@ namespace Enterprise.Controls
                     {
                         for (int i = 0; i < serialNumber.Length; i++)
                         {
-                            Enterprise.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber(stockInventory.StockId, serialNumber[i].ToString().Trim(), session);
+                            McREAD.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber(stockInventory.StockId, serialNumber[i].ToString().Trim(), session);
                             if (itm != null)
                             {
                                 string Desc = "";
@@ -14196,7 +14196,7 @@ namespace Enterprise.Controls
                                     itm.CustomerId = customerId;
                                     itm.ProviderId = providerId;
                                     itm.SubsidiaryAccountId = subsidiaryAccountId;
-                                    itm.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                                    itm.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                                     itm.BranchId = branchId;
                                     itm.ClientId = clientId;
                                     itm.MemberId = memberId;
@@ -14208,7 +14208,7 @@ namespace Enterprise.Controls
 
                                     itm.UnitPrice = Convert.ToDecimal(unitPrice);
                                     itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(id: Convert.ToInt32(itemStatus), itm.Session);
-                                    itm.LoggedPersonnelId = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                                    itm.LoggedPersonnelId = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
 
                                     if (stockMovementLedgerId != null)
                                         itm.StockMovementLedgerId = stockMovementLedgerId;
@@ -14301,11 +14301,11 @@ namespace Enterprise.Controls
                                             itemLocation = itm.EntityName;
                                         }
 
-                                    Enterprise.Types.Generated.XPO.Coop.Member Member;
+                                    McREAD.Types.Generated.XPO.Coop.Member Member;
                                     if (itm.MemberId != null)
                                         if (itm.MemberId > 0)
                                         {
-                                            Member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId((int)itm.MemberId);
+                                            Member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId((int)itm.MemberId);
                                             // itm.ItemStatusId.ItemStatusId = (int)Enterprise.Controls.Globals.ItemStatus.Sold;
                                             Desc = $"{itemAction} " + Member.FullNameWithLastNameFirstFullMiddle().Trim() + ", " + transactionDate.ToLongDateString() + " " + transactionDate.ToShortTimeString() + " by " + docInfo.DocNo;
                                             itm.EntityName = Member.MemberName;
@@ -14337,8 +14337,8 @@ namespace Enterprise.Controls
                                         //if stock return 
                                         else if (isSalesReturn || isStockReturn)
                                         {
-                                            itemLocation = Enterprise.Controls.Globals.DefaultBranch.BranchCode;
-                                            itm.EntityName = Enterprise.Controls.Globals.DefaultBranch.BranchCode;
+                                            itemLocation = McREAD.Controls.Globals.DefaultBranch.BranchCode;
+                                            itm.EntityName = McREAD.Controls.Globals.DefaultBranch.BranchCode;
 
                                         }
 
@@ -14353,7 +14353,7 @@ namespace Enterprise.Controls
                                     itm.DeliveryDetailId = null;
                                     itm.CustomerId = customerId;
                                     itm.ProviderId = providerId;
-                                    itm.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                                    itm.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                                     itm.BranchId = branchId;
                                     itm.ClientId = clientId;
                                     itm.MemberId = memberId;
@@ -14370,7 +14370,7 @@ namespace Enterprise.Controls
                                     else
                                         itm.StockMovementLedgerId = stockInventory.LastStockMovementId;
 
-                                    itm.LoggedPersonnelId = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                                    itm.LoggedPersonnelId = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
                                     Desc = "";
 
                                     //var doc = DocumentInfoView.GetByDocumentId(deliveryHeader.DocumentId);
@@ -14393,7 +14393,7 @@ namespace Enterprise.Controls
                                             //itm.ItemStatusId.ItemStatusId = (int)Enterprise.Controls.Globals.ItemStatus.Sold;
                                             Desc = $"{itemAction}, " + customer.CustomerName.Trim() + ", " + transactionDate.ToLongDateString() + " " + transactionDate.ToShortTimeString() + " by " + docInfo.DocNo;
                                             itm.EntityName = customer.CustomerName;
-                                            itemLocation = Enterprise.Controls.Globals.DefaultBranch.BranchCode;
+                                            itemLocation = McREAD.Controls.Globals.DefaultBranch.BranchCode;
 
                                         }
 
@@ -14403,7 +14403,7 @@ namespace Enterprise.Controls
                                     if (itm.ProviderId != null)
                                         if (itm.ProviderId > 0)
                                         {
-                                            provider = Enterprise.Types.GeneratedTypes.XPO.Provider.GetByProviderId((int)itm.ProviderId, session);
+                                            provider = McREAD.Types.GeneratedTypes.XPO.Provider.GetByProviderId((int)itm.ProviderId, session);
                                             //itm.ItemStatusId.ItemStatusId = (int)Enterprise.Controls.Globals.ItemStatus.Sold;
                                             Desc = $"{itemAction}, " + provider.ProviderName.Trim() + ", " + transactionDate.ToLongDateString() + " " + transactionDate.ToShortTimeString() + " by " + docInfo.DocNo;
                                             itm.EntityName = provider.ProviderName;
@@ -14524,7 +14524,7 @@ namespace Enterprise.Controls
                                             //itemLocation = itm.EntityName;
                                         }
 
-                                    itemLocation = Enterprise.Controls.Globals.DefaultBranch.BranchCode;
+                                    itemLocation = McREAD.Controls.Globals.DefaultBranch.BranchCode;
 
 
                                     itm.Save();
@@ -14535,8 +14535,8 @@ namespace Enterprise.Controls
                                 //Warehouse wareHouse = Warehouse.GetByWarehouseId((int)stockInventory.WarehouseId, session);
 
                                 bool isEditDR = false;
-                                Enterprise.Types.GeneratedTypes.XPO.ItemTrackingLedger itmLedger = null;
-                                itmLedger = Enterprise.Types.GeneratedTypes.XPO.ItemTrackingLedger.GetByItemTrackingIdAndDeliveryDetailId(itm.ItemTrackingId, entityDetailId, session);
+                                McREAD.Types.GeneratedTypes.XPO.ItemTrackingLedger itmLedger = null;
+                                itmLedger = McREAD.Types.GeneratedTypes.XPO.ItemTrackingLedger.GetByItemTrackingIdAndDeliveryDetailId(itm.ItemTrackingId, entityDetailId, session);
                                 if (itmLedger == null)
                                     itmLedger = new Types.GeneratedTypes.XPO.ItemTrackingLedger(session);
                                 else
@@ -15351,7 +15351,7 @@ namespace Enterprise.Controls
             List<int> tobeDeletedItems = new List<int>();
             for (int i = 0; i < deletedSerialNumber.Length; i++)
             {
-                Enterprise.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber((int)stockId, deletedSerialNumber[i].ToString().Trim(), session);
+                McREAD.Types.GeneratedTypes.XPO.ItemTracking itm = Types.GeneratedTypes.XPO.ItemTracking.GetByStockIdAndSerialNumber((int)stockId, deletedSerialNumber[i].ToString().Trim(), session);
 
                 //itm.Delete();                   
                 if (itm != null)
@@ -15371,7 +15371,7 @@ namespace Enterprise.Controls
                                 itm.LastItemTrackingLedgerId = lastItemLedgerId;
 
                                 if (itm.DeliveryDetailId != null)
-                                    itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.InTransit), session);
+                                    itm.ItemStatusId = ItemTrackingStatus.GetByStatusId(Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.InTransit), session);
 
                                 itm.Save();
                                 itm.Reload();
@@ -15488,7 +15488,7 @@ namespace Enterprise.Controls
             if (grantedByPersonnel != null)
                 xtra = " Authorized by " + grantedByPersonnel.FullNameWithMiddleInitial();
 
-            int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo stock Receipt", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+            int transId = transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo stock Receipt", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
             // int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)), "Undo RR", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
@@ -15596,12 +15596,12 @@ namespace Enterprise.Controls
             //update DR
             if (stockReceipt.DeliveryId != null)
             {
-                var sourceDR = Enterprise.Types.GeneratedTypes.XPO.Delivery.GetByDeliveryId((int)stockReceipt.DeliveryId);
+                var sourceDR = McREAD.Types.GeneratedTypes.XPO.Delivery.GetByDeliveryId((int)stockReceipt.DeliveryId);
                 if (sourceDR != null)
                 {
                     sourceDR.IsDelivered = false;
                     sourceDR.IsInTransit = true;
-                    sourceDR.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.InTransit);
+                    sourceDR.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.InTransit);
                     sourceDR.Save();
                     sourceDR.Reload();
                 }
@@ -15609,12 +15609,12 @@ namespace Enterprise.Controls
 
                 if (Globals.DataSessions.SessionMain != null)
                 {
-                    sourceDR = Enterprise.Types.GeneratedTypes.XPO.Delivery.GetByDeliveryId((int)stockReceipt.DeliveryId, session: Globals.DataSessions.SessionMain);
+                    sourceDR = McREAD.Types.GeneratedTypes.XPO.Delivery.GetByDeliveryId((int)stockReceipt.DeliveryId, session: Globals.DataSessions.SessionMain);
                     if (sourceDR != null)
                     {
                         sourceDR.IsDelivered = false;
                         sourceDR.IsInTransit = true;
-                        sourceDR.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.InTransit);
+                        sourceDR.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.InTransit);
                         sourceDR.Save();
                         sourceDR.Reload();
                     }
@@ -15648,7 +15648,7 @@ namespace Enterprise.Controls
             if (grantedByPersonnel != null)
                 xtra = " Authorized by " + grantedByPersonnel.FullNameWithMiddleInitial();
 
-            int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo BegBal", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+            int transId = transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo BegBal", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
             // int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)), "Undo RR", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
@@ -15707,7 +15707,7 @@ namespace Enterprise.Controls
             if (grantedByPersonnel != null)
                 xtra = " Authorized by " + grantedByPersonnel.FullNameWithMiddleInitial();
 
-            int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo Sales Entry", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+            int transId = transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo Sales Entry", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
             //            int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)), "Undo RR", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
@@ -15753,12 +15753,12 @@ namespace Enterprise.Controls
             //update DR
             if (salesHeader.DeliveryId != null)
             {
-                var sourceDR = Enterprise.Types.GeneratedTypes.XPO.SalesHeader.GetBySalesHeaderId((int)salesHeader.SalesHeaderId);
+                var sourceDR = McREAD.Types.GeneratedTypes.XPO.SalesHeader.GetBySalesHeaderId((int)salesHeader.SalesHeaderId);
                 if (sourceDR != null)
                 {
                     // sourceDR.IsDelivered = false;
                     //  sourceDR.IsInTransit = true;
-                    sourceDR.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.InTransit);
+                    sourceDR.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.InTransit);
                     sourceDR.Save();
                     sourceDR.Reload();
                 }
@@ -15793,7 +15793,7 @@ namespace Enterprise.Controls
             string xtra = "";
             if (grantedByPersonnel != null)
                 xtra = " Authorized by " + grantedByPersonnel.FullNameWithMiddleInitial();
-            int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo A/R", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+            int transId = transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo A/R", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
             // Globals.UndoSalesEntries(arTrade, transId, isUndoOperation: true);
 
@@ -15852,7 +15852,7 @@ namespace Enterprise.Controls
             string xtra = "";
             if (grantedByPersonnel != null)
                 xtra = " Authorized by " + grantedByPersonnel.FullNameWithMiddleInitial();
-            int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo A/P", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+            int transId = transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo A/P", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
             // Globals.UndoSalesEntries(arTrade, transId, isUndoOperation: true);
 
@@ -15912,7 +15912,7 @@ namespace Enterprise.Controls
             if (grantedByPersonnel != null)
                 xtra = " Authorized by " + grantedByPersonnel.FullNameWithMiddleInitial();
 
-            int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo Cash Receipt", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+            int transId = transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo Cash Receipt", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
             CheckReceipt.UndoCheckReceipt(cashReceipt.CashReceiptId, session);
             BankDeposit.UndoBankDeposit(cashReceipt.CashReceiptId, session);
@@ -15966,7 +15966,7 @@ namespace Enterprise.Controls
             if (grantedByPersonnel != null)
                 xtra = " Authorized by " + grantedByPersonnel.FullNameWithMiddleInitial();
 
-            int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo Delivery", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+            int transId = transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)) + xtra, "Undo Delivery", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
             //            int transId = transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, Convert.ToString(Convert.ToString(docLog.DocNo)), "Undo RR", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
@@ -16062,12 +16062,12 @@ namespace Enterprise.Controls
             //update DR
             if (deliveryReceipt.DeliveryId > 0)
             {
-                var sourceDR = Enterprise.Types.GeneratedTypes.XPO.Delivery.GetByDeliveryId((int)deliveryReceipt.DeliveryId);
+                var sourceDR = McREAD.Types.GeneratedTypes.XPO.Delivery.GetByDeliveryId((int)deliveryReceipt.DeliveryId);
                 if (sourceDR != null)
                 {
                     sourceDR.IsDelivered = false;
                     sourceDR.IsInTransit = true;
-                    sourceDR.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.InTransit);
+                    sourceDR.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.InTransit);
                     sourceDR.Save();
                     sourceDR.Reload();
                 }
@@ -16139,7 +16139,7 @@ namespace Enterprise.Controls
                     if (stock.IsItemTracked)
                     {
                         if (isUndoOperation)
-                            Enterprise.Controls.Globals.UndoItemTracking(fd);
+                            McREAD.Controls.Globals.UndoItemTracking(fd);
                     }
 
                     if (stockInventory.LastStockMovementId == null || stockInventory.LastStockMovementId == 0)
@@ -16211,7 +16211,7 @@ namespace Enterprise.Controls
                     if (stock.IsItemTracked)
                     {
                         if (isUndoOperation)
-                            Enterprise.Controls.Globals.UndoItemTracking(fd);
+                            McREAD.Controls.Globals.UndoItemTracking(fd);
                     }
 
                     if (stockInventory.LastStockMovementId == null || stockInventory.LastStockMovementId == 0)
@@ -16309,7 +16309,7 @@ namespace Enterprise.Controls
                     if (stock.IsItemTracked)
                     {
                         if (isUndoOperation)
-                            Enterprise.Controls.Globals.UndoItemTracking(stockReceiptItem);
+                            McREAD.Controls.Globals.UndoItemTracking(stockReceiptItem);
                     }
 
 
@@ -16380,7 +16380,7 @@ namespace Enterprise.Controls
                     if (stock.IsItemTracked)
                     {
                         if (isUndoOperation)
-                            Enterprise.Controls.Globals.UndoItemTracking(fd);
+                            McREAD.Controls.Globals.UndoItemTracking(fd);
                     }
 
                     if (stockInventory.LastStockMovementId == null || stockInventory.LastStockMovementId == 0)
@@ -16504,7 +16504,7 @@ namespace Enterprise.Controls
                                     if (customerLedger != null)
                                         customerLedger.Delete();
                                     if (!IsDoNotUpdateLedger)
-                                        CustomerLedger.UpdateCustomerLedgerBalance(customerId: (int)voucherDetailEntry.CustomerId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                        CustomerLedger.UpdateCustomerLedgerBalance(customerId: (int)voucherDetailEntry.CustomerId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
                                     //var subCustomer = CustomerSubsidiaryAccount.GetByCustomerIdAndAccountId((int)voucherDetailEntry.CustomerId, (int)voucherDetailEntry.AccountId);
@@ -16564,7 +16564,7 @@ namespace Enterprise.Controls
                                         contactLedger.Delete();
 
                                     if (!IsDoNotUpdateLedger)
-                                        ContactLedger.UpdateContactLedgerBalance(contactId: (int)voucherDetailEntry.ContactId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                        ContactLedger.UpdateContactLedgerBalance(contactId: (int)voucherDetailEntry.ContactId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
 
@@ -16621,7 +16621,7 @@ namespace Enterprise.Controls
                                         personnelLedger.Delete();
 
                                     if (!IsDoNotUpdateLedger)
-                                        PersonnelLedger.UpdatePersonnelLedgerBalance(personnelId: (int)voucherDetailEntry.PersonnelId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                        PersonnelLedger.UpdatePersonnelLedgerBalance(personnelId: (int)voucherDetailEntry.PersonnelId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
 
@@ -16678,7 +16678,7 @@ namespace Enterprise.Controls
                                         providerLedger.Delete();
 
                                     if (!IsDoNotUpdateLedger)
-                                        ProviderLedger.UpdateProviderLedgerBalance(providerId: (int)voucherDetailEntry.ProviderId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                        ProviderLedger.UpdateProviderLedgerBalance(providerId: (int)voucherDetailEntry.ProviderId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
                                     //var subProvider = ProviderSubsidiaryAccount.GetByProviderIdAndAccountId((int)voucherDetailEntry.ProviderId, (int)voucherDetailEntry.AccountId);
@@ -16733,7 +16733,7 @@ namespace Enterprise.Controls
                                         branchLedger.Delete();
 
                                     if (!IsDoNotUpdateLedger)
-                                        BranchLedger.UpdateBranchLedgerBalance(branchId: (int)voucherDetailEntry.BranchId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                        BranchLedger.UpdateBranchLedgerBalance(branchId: (int)voucherDetailEntry.BranchId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
                                     //var subBranch = BranchSubsidiaryAccount.GetByBranchIdAndAccountId((int)voucherDetailEntry.BranchId, (int)voucherDetailEntry.AccountId);
@@ -16787,7 +16787,7 @@ namespace Enterprise.Controls
                                         memberLedger.Delete();
 
                                     if (!IsDoNotUpdateLedger)
-                                        MemberLedger.UpdateMemberLedgerBalance(memberId: (int)voucherDetailEntry.ProviderId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                        MemberLedger.UpdateMemberLedgerBalance(memberId: (int)voucherDetailEntry.ProviderId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
                                     //var subMember = MemberSubsidiaryAccount.GetByMemberIdAndAccountId((int)voucherDetailEntry.MemberId, (int)voucherDetailEntry.AccountId);
@@ -16843,7 +16843,7 @@ namespace Enterprise.Controls
                                         subsidiaryAccountLedger.Delete();
 
                                     if (!IsDoNotUpdateLedger)
-                                        SubsidiaryAccountLedger.UpdateSubsidiaryAccountLedgerBalance(subsidiaryAccountId: (int)voucherDetailEntry.SubsidiaryAccountId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                        SubsidiaryAccountLedger.UpdateSubsidiaryAccountLedgerBalance(subsidiaryAccountId: (int)voucherDetailEntry.SubsidiaryAccountId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
                                     //// var subSubsidiary = SubsidiaryAccount.GetBySubsidiaryAccountIdAndAccountId((int)voucherDetailEntry.SubsidiaryAccountId, (int)voucherDetailEntry.AccountId);
@@ -16895,7 +16895,7 @@ namespace Enterprise.Controls
                                         clientLedger.Delete();
 
                                     if (!IsDoNotUpdateLedger)
-                                        ClientLedger.UpdateClientLedgerBalance(clientId: (int)voucherDetailEntry.ClientId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                        ClientLedger.UpdateClientLedgerBalance(clientId: (int)voucherDetailEntry.ClientId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
 
@@ -17054,7 +17054,7 @@ namespace Enterprise.Controls
                                 if (customerLedger != null)
                                     customerLedger.Delete();
                                 if (!IsDoNotUpdateLedger)
-                                    CustomerLedger.UpdateCustomerLedgerBalance(customerId: (int)voucherDetailEntry.CustomerId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                    CustomerLedger.UpdateCustomerLedgerBalance(customerId: (int)voucherDetailEntry.CustomerId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                             }
                         }
 
@@ -17069,7 +17069,7 @@ namespace Enterprise.Controls
                                     contactLedger.Delete();
 
                                 if (!IsDoNotUpdateLedger)
-                                    ContactLedger.UpdateContactLedgerBalance(contactId: (int)voucherDetailEntry.ContactId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                    ContactLedger.UpdateContactLedgerBalance(contactId: (int)voucherDetailEntry.ContactId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                             }
                         }
 
@@ -17084,7 +17084,7 @@ namespace Enterprise.Controls
                                     personnelLedger.Delete();
 
                                 if (!IsDoNotUpdateLedger)
-                                    PersonnelLedger.UpdatePersonnelLedgerBalance(personnelId: (int)voucherDetailEntry.PersonnelId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                    PersonnelLedger.UpdatePersonnelLedgerBalance(personnelId: (int)voucherDetailEntry.PersonnelId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
                             }
                         }
@@ -17098,7 +17098,7 @@ namespace Enterprise.Controls
                                     providerLedger.Delete();
 
                                 if (!IsDoNotUpdateLedger)
-                                    ProviderLedger.UpdateProviderLedgerBalance(providerId: (int)voucherDetailEntry.ProviderId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                    ProviderLedger.UpdateProviderLedgerBalance(providerId: (int)voucherDetailEntry.ProviderId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
                             }
                         }
@@ -17112,7 +17112,7 @@ namespace Enterprise.Controls
                                     branchLedger.Delete();
 
                                 if (!IsDoNotUpdateLedger)
-                                    BranchLedger.UpdateBranchLedgerBalance(branchId: (int)voucherDetailEntry.BranchId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                    BranchLedger.UpdateBranchLedgerBalance(branchId: (int)voucherDetailEntry.BranchId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
                             }
@@ -17127,7 +17127,7 @@ namespace Enterprise.Controls
                                     memberLedger.Delete();
 
                                 if (!IsDoNotUpdateLedger)
-                                    MemberLedger.UpdateMemberLedgerBalance(memberId: (int)voucherDetailEntry.ProviderId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                    MemberLedger.UpdateMemberLedgerBalance(memberId: (int)voucherDetailEntry.ProviderId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                             }
                         }
 
@@ -17142,7 +17142,7 @@ namespace Enterprise.Controls
                                     subsidiaryAccountLedger.Delete();
 
                                 if (!IsDoNotUpdateLedger)
-                                    SubsidiaryAccountLedger.UpdateSubsidiaryAccountLedgerBalance(subsidiaryAccountId: (int)voucherDetailEntry.SubsidiaryAccountId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                    SubsidiaryAccountLedger.UpdateSubsidiaryAccountLedgerBalance(subsidiaryAccountId: (int)voucherDetailEntry.SubsidiaryAccountId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
 
                             }
@@ -17159,7 +17159,7 @@ namespace Enterprise.Controls
                                     clientLedger.Delete();
 
                                 if (!IsDoNotUpdateLedger)
-                                    ClientLedger.UpdateClientLedgerBalance(clientId: (int)voucherDetailEntry.ClientId, accountId: voucherDetailEntry.AccountId, hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                    ClientLedger.UpdateClientLedgerBalance(clientId: (int)voucherDetailEntry.ClientId, accountId: voucherDetailEntry.AccountId, hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
 
                             }
                         }
@@ -17209,11 +17209,11 @@ namespace Enterprise.Controls
 
                 BuyerDiscount buyerDiscount = null;
 
-                buyerDiscount = BuyerDiscount.GetByStockClassIdAndBranchId(Convert.ToInt32(stockOutItem.stock.StockClassId), Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                buyerDiscount = BuyerDiscount.GetByStockClassIdAndBranchId(Convert.ToInt32(stockOutItem.stock.StockClassId), McREAD.Controls.Globals.DefaultBranch.BranchId);
 
                 if (buyerDiscount == null)
                 {
-                    buyerDiscount = BuyerDiscount.GetByBuyerIsDealerAndBranchId(Convert.ToBoolean(stockOutItem.IsDealer), Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                    buyerDiscount = BuyerDiscount.GetByBuyerIsDealerAndBranchId(Convert.ToBoolean(stockOutItem.IsDealer), McREAD.Controls.Globals.DefaultBranch.BranchId);
                     if (buyerDiscount != null)
                     {
                         stockOutItem.PercentDiscount = buyerDiscount.DiscountRate;
@@ -17242,7 +17242,7 @@ namespace Enterprise.Controls
                     dlg.SetRetailPrice(stockOutItem.stockInventory.RetailPrice);
                 dlg.SetUnitPrice();
 
-                if ((stockOutItem.stockInventory.RetailPrice == 0 && !stockOutItem.IsDealer) || !Enterprise.Controls.Globals.IsFrontEndForFood)
+                if ((stockOutItem.stockInventory.RetailPrice == 0 && !stockOutItem.IsDealer) || !McREAD.Controls.Globals.IsFrontEndForFood)
                     dlg.IsGetUnitPrice = true;
 
                 if (stockOutItem.stockInventory.StockInventoryId > 0 && !stockOutItem.IsDealer)
@@ -17328,7 +17328,7 @@ namespace Enterprise.Controls
                 dlg.UnitPrice = inv.RetailPrice;
                 dlg.SetUnitPrice();
 
-                if (inv.RetailPrice == 0 || !Enterprise.Controls.Globals.IsFrontEndForFood)
+                if (inv.RetailPrice == 0 || !McREAD.Controls.Globals.IsFrontEndForFood)
                     dlg.IsGetUnitPrice = true;
 
                 if (inv.StockInventoryId > 0)
@@ -17414,7 +17414,7 @@ namespace Enterprise.Controls
 
                         if (poStock != null)
                         {
-                            XPCollection invList = StockInventory.GetByStockIdAndWarehouseIdAndPackageId(poStock.StockId, Enterprise.Controls.Globals.DefaultBranch.WarehouseId, poStock.PackageId);
+                            XPCollection invList = StockInventory.GetByStockIdAndWarehouseIdAndPackageId(poStock.StockId, McREAD.Controls.Globals.DefaultBranch.WarehouseId, poStock.PackageId);
                             if (invList.Count == 1)
                             {
                                 GetQtyOrWeight(invList[0] as StockInventory, ref stockTransactionDetails, ref xctlPOS1);
@@ -17493,7 +17493,7 @@ namespace Enterprise.Controls
                 }
                 else
                 {
-                    stockOut.stockInventory = StockInventory.GetByBarCodeAndWarehouseId(id: keyboardBufferValue.Trim(), Enterprise.Controls.Globals.DefaultBranch.WarehouseId);
+                    stockOut.stockInventory = StockInventory.GetByBarCodeAndWarehouseId(id: keyboardBufferValue.Trim(), McREAD.Controls.Globals.DefaultBranch.WarehouseId);
                     if (stockOut.stockInventory != null)
                     {
                         stockOut.UnitCost = Convert.ToDecimal(stockOut.stockInventory.AverageCost);
@@ -17501,7 +17501,7 @@ namespace Enterprise.Controls
                     }
                     else
                     {
-                        stockOut.stockInventory = StockInventory.GetByItemCode(itemCode: keyboardBufferValue.Trim(), Enterprise.Controls.Globals.DefaultBranch.WarehouseId);
+                        stockOut.stockInventory = StockInventory.GetByItemCode(itemCode: keyboardBufferValue.Trim(), McREAD.Controls.Globals.DefaultBranch.WarehouseId);
                         if (stockOut.stockInventory != null)
                         {
                             stockOut.UnitCost = Convert.ToDecimal(stockOut.stockInventory.AverageCost);
@@ -17512,7 +17512,7 @@ namespace Enterprise.Controls
 
                 if (stockOut.stockInventory != null)
                 {
-                    if (!Enterprise.Controls.Globals.IsAllowNegativeInventory && stockOut.stockInventory.OnHand <= 0)
+                    if (!McREAD.Controls.Globals.IsAllowNegativeInventory && stockOut.stockInventory.OnHand <= 0)
                     {
                         if (MessageBox.Show("Item has zero or negative inventory. Do you want to continue?", "Zero or Negative Inventory", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
                         {
@@ -17528,7 +17528,7 @@ namespace Enterprise.Controls
                     //{
                         stockOut.stock = Stock.GetByStockId(stockOut.stockInventory.StockId);
 
-                        Enterprise.Controls.Globals.GetQtyOrWeight(ref stockOut);
+                        McREAD.Controls.Globals.GetQtyOrWeight(ref stockOut);
                         if (!stockOut.IsAborted)
                         {
                             if (stockTransactionDetails is xctlIssueDetail)
@@ -17571,7 +17571,7 @@ namespace Enterprise.Controls
                 ItemTracking item = ItemTracking.GetBySerialNumber(keyboardBufferValue.Trim());
                 if (item != null)
                 {
-                    if (item.ItemStatusId.ItemStatusId == Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.ForSale))
+                    if (item.ItemStatusId.ItemStatusId == Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.ForSale))
                     {
                         //get stockInventoryId of home branch by getting the assigned inventory Id upon stock receipt
                         ItemTrackingLedger itemTrackingLedger = ItemTrackingLedger.GetByItemTrackingLedgerId(item.LastItemTrackingLedgerId);
@@ -17584,7 +17584,7 @@ namespace Enterprise.Controls
                         stockOut.Quantity = 1;
                         stockOut.UnitCost = Convert.ToDecimal(item.UnitCost);
 
-                        Enterprise.Controls.Globals.GetQtyOrWeight(ref stockOut);
+                        McREAD.Controls.Globals.GetQtyOrWeight(ref stockOut);
                         if (!stockOut.IsAborted)
                         {
                             if (stockTransactionDetails is xctlIssueDetail)
@@ -17621,7 +17621,7 @@ namespace Enterprise.Controls
                     ItemTracking item = ItemTracking.GetBySerialNumber(serialNumber.Trim());
                     if (item != null)
                     {
-                        if (item.ItemStatusId.ItemStatusId == Convert.ToInt32(Enterprise.Controls.Globals.ItemStatus.ForSale))
+                        if (item.ItemStatusId.ItemStatusId == Convert.ToInt32(McREAD.Controls.Globals.ItemStatus.ForSale))
                         {
                             isAvailable = true; break;
                         }
@@ -17631,7 +17631,7 @@ namespace Enterprise.Controls
                 {
 
                     StockInventory inv = StockInventory.GetByInventoryId(Convert.ToInt32(rrStock.InventoryId));
-                    serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock: Stock.GetByStockId(inv.StockId), StockInventoryId: inv.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, deliveryDetailId: deliveryDetailId, stockIssuanceDetailId: StockIssuanceDetailId, stockReceiptDetailId: rrStock.StockReceiptDetailId, IsEdit: IsEditMode);
+                    serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock: Stock.GetByStockId(inv.StockId), StockInventoryId: inv.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost, deliveryDetailId: deliveryDetailId, stockIssuanceDetailId: StockIssuanceDetailId, stockReceiptDetailId: rrStock.StockReceiptDetailId, IsEdit: IsEditMode);
 
                     //get stockInventoryId of home branch by geeting the assigned inventory Id upon stock receipt
                     // ItemTrackingLedger itemTrackingLedger = ItemTrackingLedger.GetByItemTrackingLedgerId(item.LastItemTrackingLedgerId);
@@ -17644,7 +17644,7 @@ namespace Enterprise.Controls
                     stockOut.Quantity = itemCount;
                     stockOut.UnitCost = Convert.ToDecimal(unitCost);
 
-                    Enterprise.Controls.Globals.GetQtyOrWeight(ref stockOut);
+                    McREAD.Controls.Globals.GetQtyOrWeight(ref stockOut);
                     if (!stockOut.IsAborted)
                     {
                         if (stockTransactionDetails is xctlIssueDetail)
@@ -17668,7 +17668,7 @@ namespace Enterprise.Controls
 
         public static void GetStockBySerialNumber<TStockTransactionDetail>(ref TStockTransactionDetail stockTransactionDetails)
         {
-            Enterprise.Controls.Dialogs.xfrmItemTrackingSearch xfrm = new Controls.Dialogs.xfrmItemTrackingSearch();
+            McREAD.Controls.Dialogs.xfrmItemTrackingSearch xfrm = new Controls.Dialogs.xfrmItemTrackingSearch();
 
             //if (StockInventoryId != null)
             //{
@@ -17703,20 +17703,20 @@ namespace Enterprise.Controls
             //strWhere += strWhere != null ? " AND " : " WHERE " + " IsActive=1";            strWhere += strWhere!=null ? " AND  StockClass.IsActive=1": " WHERE StockClass.IsActive=1";
             strWhere += strWhere != null ? " AND  StockClass.IsActive=1" : " WHERE StockClass.IsActive=1";
 
-            Enterprise.Controls.Dialogs.xdlgStockClass dlg = new Controls.Dialogs.xdlgStockClass();
+            McREAD.Controls.Dialogs.xdlgStockClass dlg = new Controls.Dialogs.xdlgStockClass();
             dlg.strInnerJoin = strInnerJoin;
             dlg.strWhere = strWhere;
             dlg.LoadData();
             dlg.ShowDialog();
             if (dlg.DialogResult == DialogResult.OK)
             {
-                Enterprise.Controls.Dialogs.xdlgStockInventoryView xdlg = new Controls.Dialogs.xdlgStockInventoryView();
-                xdlg.WhereClause = " WarehouseId=" + Enterprise.Controls.Globals.DefaultBranch.WarehouseId;
+                McREAD.Controls.Dialogs.xdlgStockInventoryView xdlg = new Controls.Dialogs.xdlgStockInventoryView();
+                xdlg.WhereClause = " WarehouseId=" + McREAD.Controls.Globals.DefaultBranch.WarehouseId;
                 xdlg.LoadData(dlg.StockClassId);
                 xdlg.ShowDialog();
                 if (xdlg.DialogResult == DialogResult.OK)
                 {
-                    Enterprise.Controls.Globals.GetStockOutDetails(Convert.ToInt32(xdlg.StockInventoryIdSelected), ref stockTransactionDetails);
+                    McREAD.Controls.Globals.GetStockOutDetails(Convert.ToInt32(xdlg.StockInventoryIdSelected), ref stockTransactionDetails);
                 }
             }
 
@@ -17724,7 +17724,7 @@ namespace Enterprise.Controls
 
         public static void ShowStockInventory<TStockTransactionDetail>(ref TStockTransactionDetail stockTransactionDetails, int stockClassId = 0, int warehouseId = 0, int hostBranchId = 0)
         {
-            Enterprise.Controls.Dialogs.xdlgStockInventoryView xdlg = new Controls.Dialogs.xdlgStockInventoryView();
+            McREAD.Controls.Dialogs.xdlgStockInventoryView xdlg = new Controls.Dialogs.xdlgStockInventoryView();
 
             xdlg.LoadData(stockClassId: stockClassId, wareHouseId: warehouseId == 0 ? Globals.DefaultBranch.WarehouseId : warehouseId, hostBranchId: hostBranchId == 0 ? Globals.DefaultBranch.BranchId : hostBranchId);
 
@@ -17745,7 +17745,7 @@ namespace Enterprise.Controls
             var stockInv = StockInventory.GetByInventoryId(stockInventoryId);
             // decimal unitCost = 0;
             var stock = Stock.GetByStockId(stockInv.StockId);
-            Enterprise.Types.GeneratedTypes.XPO.StockOutItem stockOut = new StockOutItem()
+            McREAD.Types.GeneratedTypes.XPO.StockOutItem stockOut = new StockOutItem()
             {
                 stock = stock,
                 stockInventory = stockInv
@@ -17758,7 +17758,7 @@ namespace Enterprise.Controls
                     var serialNumbers = ""; // gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
                     decimal freightCost = 0;
 
-                    stockOut.SerialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInv.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
+                    stockOut.SerialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInv.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
 
                     //gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"], serialNumbers);
                     stockOut.Quantity = itemCount;
@@ -17774,7 +17774,7 @@ namespace Enterprise.Controls
                 }
 
             stockOut.OnHand = stockInv.OnHand;
-            Enterprise.Controls.Globals.GetQtyOrWeight(ref stockOut);
+            McREAD.Controls.Globals.GetQtyOrWeight(ref stockOut);
             if (!stockOut.IsAborted)
                 if (stockTransactionDetails is xctlIssueDetail)
                 {
@@ -18237,8 +18237,8 @@ namespace Enterprise.Controls
         public static void StockListRefresh()
         {
             Session session = null;
-            if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                session = Enterprise.Controls.Globals.DataSessions.SessionLocal;
+            if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                session = McREAD.Controls.Globals.DataSessions.SessionLocal;
 
             StockList = Stock.GetByAll(session);
 
@@ -18296,8 +18296,8 @@ namespace Enterprise.Controls
         public static XPDataView CustomerLookUpRefresh()
         {
             Session session = null;
-            if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                session = Enterprise.Controls.Globals.DataSessions.SessionLocal;
+            if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                session = McREAD.Controls.Globals.DataSessions.SessionLocal;
             else
                 session = new Session();
 
@@ -18415,10 +18415,10 @@ namespace Enterprise.Controls
                 {
                     if (_OfficeLookUp == null)
 
-                        _OfficeLookUp = Enterprise.Types.Generated.XPO.Timekeeping.Office_tk.GetOfficesLookup();
+                        _OfficeLookUp = McREAD.Types.Generated.XPO.Timekeeping.Office_tk.GetOfficesLookup();
                     else
                         if (_OfficeLookUp.Count == 0)
-                        _OfficeLookUp = Enterprise.Types.Generated.XPO.Timekeeping.Office_tk.GetOfficesLookup();
+                        _OfficeLookUp = McREAD.Types.Generated.XPO.Timekeeping.Office_tk.GetOfficesLookup();
                 }
                 return _OfficeLookUp;
 
@@ -18546,9 +18546,9 @@ namespace Enterprise.Controls
         public static void MemberLookUpRefresh()
         {
             Session session = null;
-            if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                session = Enterprise.Controls.Globals.DataSessions.SessionLocal;
-            _MemberLookUp = Enterprise.Types.Generated.XPO.Coop.Member.GetMemberLookupByBranchId(DefaultBranch.BranchId, session: session);
+            if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                session = McREAD.Controls.Globals.DataSessions.SessionLocal;
+            _MemberLookUp = McREAD.Types.Generated.XPO.Coop.Member.GetMemberLookupByBranchId(DefaultBranch.BranchId, session: session);
 
         }
 
@@ -18560,11 +18560,11 @@ namespace Enterprise.Controls
                 if (_MemberLookUp != null)
                 {
                     if (_MemberLookUp.Count == 0)
-                        _MemberLookUp = Enterprise.Types.Generated.XPO.Coop.Member.GetMemberLookupByBranchId(DefaultBranch.BranchId);
+                        _MemberLookUp = McREAD.Types.Generated.XPO.Coop.Member.GetMemberLookupByBranchId(DefaultBranch.BranchId);
                 }
                 else
                 {
-                    _MemberLookUp = Enterprise.Types.Generated.XPO.Coop.Member.GetMemberLookupByBranchId(DefaultBranch.BranchId);
+                    _MemberLookUp = McREAD.Types.Generated.XPO.Coop.Member.GetMemberLookupByBranchId(DefaultBranch.BranchId);
                 }
                 return _MemberLookUp;
             }
@@ -18589,8 +18589,8 @@ namespace Enterprise.Controls
         public static XPDataView ProviderLookUpRefresh(string providerClass = "GS")
         {
             Session session = null;
-            if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                session = Enterprise.Controls.Globals.DataSessions.SessionLocal;
+            if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                session = McREAD.Controls.Globals.DataSessions.SessionLocal;
             _ProviderLookUp = Provider.GetProviderLookupByBranchIdAndProviderClass(DefaultBranch.BranchId, providerClass, session: session);
             // _ProviderLookUp = Provider.GetProviderLookupByBranchIdAndProviderClass(DefaultBranch.BranchId, ProviderClass);
             return _ProviderLookUp;
@@ -18656,15 +18656,15 @@ namespace Enterprise.Controls
         public static void SubsidiaryAccountLookUpRefresh()
         {
             Session session = null;
-            if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                session = Enterprise.Controls.Globals.DataSessions.SessionLocal;
+            if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                session = McREAD.Controls.Globals.DataSessions.SessionLocal;
             _SubsidiaryLookUp = new InheritedControls.xpDataViewSubsidiary();
             // _SubsidiaryLookUp.LoadProperties();
             // _SubsidiaryLookUp.LoadData();
         }
       
         private static InheritedControls.xpDataViewSubsidiary _SubsidiaryLookUp;
-        public static Enterprise.Controls.InheritedControls.xpDataViewSubsidiary SubsidiaryLookUp
+        public static McREAD.Controls.InheritedControls.xpDataViewSubsidiary SubsidiaryLookUp
         {
             get
             {
@@ -18707,8 +18707,8 @@ namespace Enterprise.Controls
         public static void ChartOfAccountLookUpRefresh()
         {
             Session session = null;
-            if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                session = Enterprise.Controls.Globals.DataSessions.SessionLocal;
+            if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                session = McREAD.Controls.Globals.DataSessions.SessionLocal;
 
             _ChartOfAccountLookUp = ChartOfAccount.GetChartOfAccountLookup(session: session);
 
@@ -18740,8 +18740,8 @@ namespace Enterprise.Controls
         public static void BankCodeLookUpRefresh()
         {
             Session session = null;
-            if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                session = Enterprise.Controls.Globals.DataSessions.SessionLocal;
+            if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                session = McREAD.Controls.Globals.DataSessions.SessionLocal;
             else
                 session = new Session();
 
@@ -18759,9 +18759,9 @@ namespace Enterprise.Controls
         {
             bool isAllowed = false;
 
-            Enterprise.Controls.Dialogs.xdlgOverRide dlg = new Controls.Dialogs.xdlgOverRide();
+            McREAD.Controls.Dialogs.xdlgOverRide dlg = new Controls.Dialogs.xdlgOverRide();
             dlg.Remarks = action;
-            dlg.askingPersonnel = Enterprise.Controls.Globals.LoggedPersonnel;
+            dlg.askingPersonnel = McREAD.Controls.Globals.LoggedPersonnel;
             //  dlg.AssignUsername(dlg.Personnel.Username);
             //  dlg.AssignPassword(dlg.Personnel.Password);
             dlg.ChangeLoginCaption("Authorize");
@@ -18774,7 +18774,7 @@ namespace Enterprise.Controls
             grantingPersonnel = dlg.Personnel;
             return isAllowed;
         }
-        public static Enterprise.Types.GeneratedTypes.XPO.UserPermission UserPermission
+        public static McREAD.Types.GeneratedTypes.XPO.UserPermission UserPermission
         {
             get;
 
@@ -18784,7 +18784,7 @@ namespace Enterprise.Controls
         public static bool CanApproveCR()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanApproveCR || Enterprise.Controls.Globals.LoggedPersonnel.AccessRoleId.Contains(Convert.ToInt32(Enterprise.Controls.AccessRole.Cashier).ToString()))
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanApproveCR || McREAD.Controls.Globals.LoggedPersonnel.AccessRoleId.Contains(Convert.ToInt32(McREAD.Controls.AccessRole.Cashier).ToString()))
                 retVal = true;
             return retVal;
         }
@@ -18792,14 +18792,14 @@ namespace Enterprise.Controls
         public static bool CanApproveCV()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanApproveCV)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanApproveCV)
                 retVal = true;
             return retVal;
         }
         public static bool CanEnterCR()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterCR)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterCR)
                 retVal = true;
             return retVal;
         }
@@ -18807,7 +18807,7 @@ namespace Enterprise.Controls
         public static bool CanEnterCustomer()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterCustomer)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterCustomer)
                 retVal = true;
             return retVal;
         }
@@ -18815,7 +18815,7 @@ namespace Enterprise.Controls
         public static bool CanEnterCT()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterCT)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterCT)
                 retVal = true;
             return retVal;
         }
@@ -18823,7 +18823,7 @@ namespace Enterprise.Controls
         public static bool CanEnterJV()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterJV)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterJV)
                 retVal = true;
             return retVal;
         }
@@ -18831,7 +18831,7 @@ namespace Enterprise.Controls
         public static bool CanEnterRR()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterRR)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterRR)
                 retVal = true;
             return retVal;
         }
@@ -18839,14 +18839,14 @@ namespace Enterprise.Controls
         public static bool CanEnterPRet()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterPRet)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterPRet)
                 retVal = true;
             return retVal;
         }
         public static bool CanEnterPO()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterPO)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterPO)
                 retVal = true;
             return retVal;
         }
@@ -18854,7 +18854,7 @@ namespace Enterprise.Controls
         public static bool CanEnterPQ()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterPQ)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterPQ)
                 retVal = true;
             return retVal;
         }
@@ -18862,14 +18862,14 @@ namespace Enterprise.Controls
         public static bool CanEnterPR()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterPR)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterPR)
                 retVal = true;
             return retVal;
         }
         public static bool CanEnterCV()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterCV)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterCV)
                 retVal = true;
             return retVal;
         }
@@ -18877,21 +18877,21 @@ namespace Enterprise.Controls
         public static bool CanGenerateSalesContract()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanGenerateSalesContract)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanGenerateSalesContract)
                 retVal = true;
             return retVal;
         }
         public static bool CanGenerateReservationContract()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanGenerateReservationContract)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanGenerateReservationContract)
                 retVal = true;
             return retVal;
         }
         public static bool CanGenerateInfoSheet()
         {
             bool retVal = false;
-            if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || Enterprise.Controls.Globals.UserPermission.CanEnterInfoSheet)
+            if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType == 'M' || McREAD.Controls.Globals.UserPermission.CanEnterInfoSheet)
                 retVal = true;
             return retVal;
         }
@@ -18910,7 +18910,7 @@ namespace Enterprise.Controls
             try
             {
 
-                Enterprise.Types.GeneratedTypes.XPO.ErrorInfo err = new Types.GeneratedTypes.XPO.ErrorInfo(session);
+                McREAD.Types.GeneratedTypes.XPO.ErrorInfo err = new Types.GeneratedTypes.XPO.ErrorInfo(session);
                 err.ErrorMessage = error.Message;
                 err.StackTrace = error.StackTrace;
                 err.Source = error.Source;
@@ -18920,8 +18920,8 @@ namespace Enterprise.Controls
 
                 if (userName == null)
                 {
-                    if (Enterprise.Controls.Globals.LoggedPersonnel != null)
-                        err.UserName = Enterprise.Controls.Globals.LoggedPersonnel.Username;
+                    if (McREAD.Controls.Globals.LoggedPersonnel != null)
+                        err.UserName = McREAD.Controls.Globals.LoggedPersonnel.Username;
                     else
                         err.UserName = "NoName";
                 }
@@ -18952,7 +18952,7 @@ namespace Enterprise.Controls
             {
                 //  Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
                 //  Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                Enterprise.Controls.Globals.LogError(err2);
+                McREAD.Controls.Globals.LogError(err2);
 
                 MessageBox.Show("TRANSACTION ABORTED: " + err2.Message);
             }
@@ -18988,7 +18988,7 @@ namespace Enterprise.Controls
 
 
 
-        public static Enterprise.Controls.DataSources DataSessions
+        public static McREAD.Controls.DataSources DataSessions
         {
             get;
 
@@ -18997,11 +18997,11 @@ namespace Enterprise.Controls
 
         public static void RecordLogin(Personnel pers)
         {
-            Enterprise.Controls.Globals.SecurityLog = new SecurityLog();
-            Enterprise.Controls.Globals.SecurityLog.LoginId = pers.Username;
-            Enterprise.Controls.Globals.SecurityLog.Login = DateTime.Now;
-            Enterprise.Controls.Globals.SecurityLog.Save();
-            Enterprise.Controls.Globals.SecurityLog.Reload();
+            McREAD.Controls.Globals.SecurityLog = new SecurityLog();
+            McREAD.Controls.Globals.SecurityLog.LoginId = pers.Username;
+            McREAD.Controls.Globals.SecurityLog.Login = DateTime.Now;
+            McREAD.Controls.Globals.SecurityLog.Save();
+            McREAD.Controls.Globals.SecurityLog.Reload();
         }
 
         public static void DoLogOff()
@@ -19506,23 +19506,23 @@ namespace Enterprise.Controls
 
             if (ConfigurationManager.AppSettings["GlobalAppSettingsNetworkFolder"] != null)
             {
-                Enterprise.Controls.Globals.NetworkFolder = Convert.ToString(ConfigurationManager.AppSettings["GlobalAppSettingsNetworkFolder"]);
-                McREAD.Utilities.CFunctions.ConnectToNetworkDrive(Enterprise.Controls.Globals.NetworkFolder);
+                McREAD.Controls.Globals.NetworkFolder = Convert.ToString(ConfigurationManager.AppSettings["GlobalAppSettingsNetworkFolder"]);
+                McREAD.Utilities.CFunctions.ConnectToNetworkDrive(McREAD.Controls.Globals.NetworkFolder);
             }
 
             if (ConfigurationManager.AppSettings["SettingsFolder"] != null)
             {
                 string settingsFolder = Convert.ToString(ConfigurationManager.AppSettings["SettingsFolder"]);
 
-                Enterprise.Controls.Globals.SettingsFolder = settingsFolder;
+                McREAD.Controls.Globals.SettingsFolder = settingsFolder;
             }
 
             if (ConfigurationManager.AppSettings["HostBranchId"] != null)
             {
-                Enterprise.Controls.Globals.HostBranchId = Convert.ToInt32(ConfigurationManager.AppSettings["HostBranchId"]);
+                McREAD.Controls.Globals.HostBranchId = Convert.ToInt32(ConfigurationManager.AppSettings["HostBranchId"]);
 
-                if (Enterprise.Controls.Globals.HostBranchId == 0)
-                    Enterprise.Controls.Globals.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                if (McREAD.Controls.Globals.HostBranchId == 0)
+                    McREAD.Controls.Globals.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             }
 
 
@@ -19534,7 +19534,7 @@ namespace Enterprise.Controls
             if (ConfigurationManager.AppSettings["DatabaseName"] != null)
             {
                 DatabaseName = Convert.ToString(ConfigurationManager.AppSettings["DatabaseName"]);
-                Enterprise.Controls.Globals.LocalDatabaseName = DatabaseName;
+                McREAD.Controls.Globals.LocalDatabaseName = DatabaseName;
             }
 
             if (ConfigurationManager.AppSettings["DBUserName"] != null)
@@ -19572,7 +19572,7 @@ namespace Enterprise.Controls
             {
                 PersonnelPhotoURL = Convert.ToString(ConfigurationManager.AppSettings["PersonnelPhotoURL"]);
                 if (System.IO.Directory.Exists(PersonnelPhotoURL))
-                    Enterprise.Controls.Globals.PersonnelPhotoURL = PersonnelPhotoURL;
+                    McREAD.Controls.Globals.PersonnelPhotoURL = PersonnelPhotoURL;
             }
 
             if (ConfigurationManager.AppSettings["ReportOutputFolder"] != null)
@@ -19595,18 +19595,18 @@ namespace Enterprise.Controls
 
             if (ConfigurationManager.AppSettings["IsDoNotChangeTransactionDateWhenApprovingVouchers"] != null)
             {
-                Enterprise.Controls.Globals.IsDoNotChangeTransactionDate = Convert.ToBoolean(ConfigurationManager.AppSettings["IsDoNotChangeTransactionDateWhenApprovingVouchers"]);
+                McREAD.Controls.Globals.IsDoNotChangeTransactionDate = Convert.ToBoolean(ConfigurationManager.AppSettings["IsDoNotChangeTransactionDateWhenApprovingVouchers"]);
             }
             else
-                Enterprise.Controls.Globals.IsDoNotChangeTransactionDate = true;
+                McREAD.Controls.Globals.IsDoNotChangeTransactionDate = true;
 
             if (ConfigurationManager.AppSettings["IsSuppressShowingOfVoucherSignature"] != null)
             {
-                Enterprise.Controls.Globals.IsSuppressShowingOfVoucherSignature = Convert.ToBoolean(ConfigurationManager.AppSettings["IsSuppressShowingOfVoucherSignature"]);
+                McREAD.Controls.Globals.IsSuppressShowingOfVoucherSignature = Convert.ToBoolean(ConfigurationManager.AppSettings["IsSuppressShowingOfVoucherSignature"]);
             }
             if (ConfigurationManager.AppSettings["IsDoNotUpdateSubsidiaryLedgers"] != null)
             {
-                Enterprise.Controls.Globals.IsDoNotUpdateSubsidiaryLedgers = Convert.ToBoolean(ConfigurationManager.AppSettings["IsDoNotUpdateSubsidiaryLedgers"]);
+                McREAD.Controls.Globals.IsDoNotUpdateSubsidiaryLedgers = Convert.ToBoolean(ConfigurationManager.AppSettings["IsDoNotUpdateSubsidiaryLedgers"]);
             }
             if (ConfigurationManager.AppSettings["DefaultStockIssuanceTypeId"] != null)
             {
@@ -19628,342 +19628,342 @@ namespace Enterprise.Controls
             if (ConfigurationManager.AppSettings["CV_Filename"] != null)
             {
                 string CV_Filename = Convert.ToString(ConfigurationManager.AppSettings["CV_Filename"]);
-                Enterprise.Controls.Globals.CV_Filename = CV_Filename;
+                McREAD.Controls.Globals.CV_Filename = CV_Filename;
             }
 
             if (ConfigurationManager.AppSettings["PO_Filename"] != null)
             {
                 string PO_Filename = Convert.ToString(ConfigurationManager.AppSettings["PO_Filename"]);
-                Enterprise.Controls.Globals.PO_Filename = PO_Filename;
+                McREAD.Controls.Globals.PO_Filename = PO_Filename;
             }
 
 
             if (ConfigurationManager.AppSettings["IsUseMember"] != null)
             {
-                Enterprise.Controls.Globals.IsUseMember = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseMember"]);
+                McREAD.Controls.Globals.IsUseMember = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseMember"]);
             }
             if (ConfigurationManager.AppSettings["IsUseClient"] != null)
             {
-                Enterprise.Controls.Globals.IsUseClient = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseClient"]);
+                McREAD.Controls.Globals.IsUseClient = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseClient"]);
             }
             if (ConfigurationManager.AppSettings["IsUseProvider"] != null)
             {
-                Enterprise.Controls.Globals.IsUseProvider = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseProvider"]);
+                McREAD.Controls.Globals.IsUseProvider = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseProvider"]);
             }
             if (ConfigurationManager.AppSettings["IsUseContact"] != null)
             {
-                Enterprise.Controls.Globals.IsUseContact = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseContact"]);
+                McREAD.Controls.Globals.IsUseContact = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseContact"]);
             }
 
             if (ConfigurationManager.AppSettings["IsUsePersonnel"] != null)
             {
-                Enterprise.Controls.Globals.IsUsePersonnel = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUsePersonnel"]);
+                McREAD.Controls.Globals.IsUsePersonnel = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUsePersonnel"]);
             }
             if (ConfigurationManager.AppSettings["IsUseCustomer"] != null)
             {
-                Enterprise.Controls.Globals.IsUseCustomer = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseCustomer"]);
+                McREAD.Controls.Globals.IsUseCustomer = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseCustomer"]);
             }
 
             if (ConfigurationManager.AppSettings["IsUseBranch"] != null)
             {
-                Enterprise.Controls.Globals.IsUseBranch = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseBranch"]);
+                McREAD.Controls.Globals.IsUseBranch = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseBranch"]);
             }
             if (ConfigurationManager.AppSettings["IsUseSubsidiary"] != null)
             {
-                Enterprise.Controls.Globals.IsUseSubsidiary = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseSubsidiary"]);
+                McREAD.Controls.Globals.IsUseSubsidiary = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseSubsidiary"]);
             }
             if (ConfigurationManager.AppSettings["IsUseDepartment"] != null)
             {
-                Enterprise.Controls.Globals.IsUseDepartment = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseDepartment"]);
+                McREAD.Controls.Globals.IsUseDepartment = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseDepartment"]);
             }
 
             if (ConfigurationManager.AppSettings["IsUseDivision"] != null)
             {
-                Enterprise.Controls.Globals.IsUseDivision = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseDivision"]);
+                McREAD.Controls.Globals.IsUseDivision = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseDivision"]);
             }
 
             if (ConfigurationManager.AppSettings["IsUseSection"] != null)
             {
-                Enterprise.Controls.Globals.IsUseSection = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseSection"]);
+                McREAD.Controls.Globals.IsUseSection = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseSection"]);
             }
 
             if (ConfigurationManager.AppSettings["IsUseVAT"] != null)
             {
-                Enterprise.Controls.Globals.IsUseVAT = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseVAT"]);
+                McREAD.Controls.Globals.IsUseVAT = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUseVAT"]);
             }
 
             if (ConfigurationManager.AppSettings["IsDoNotHideNotAllowedItemsT"] != null)
             {
-                Enterprise.Controls.Globals.IsDoNotHideNotAllowedItems = Convert.ToBoolean(ConfigurationManager.AppSettings["IsDoNotHideNotAllowedItems"]);
+                McREAD.Controls.Globals.IsDoNotHideNotAllowedItems = Convert.ToBoolean(ConfigurationManager.AppSettings["IsDoNotHideNotAllowedItems"]);
             }
             if (ConfigurationManager.AppSettings["IsAllowNegativeInventory"] != null)
             {
-                Enterprise.Controls.Globals.IsAllowNegativeInventory = Convert.ToBoolean(ConfigurationManager.AppSettings["IsAllowNegativeInventory"]);
+                McREAD.Controls.Globals.IsAllowNegativeInventory = Convert.ToBoolean(ConfigurationManager.AppSettings["IsAllowNegativeInventory"]);
             }
 
             if (ConfigurationManager.AppSettings["VAT_InputRate"] != null)
             {
-                Enterprise.Controls.Globals.VAT_InputRate = Convert.ToDecimal(ConfigurationManager.AppSettings["VAT_InputRate"]) / 100;
+                McREAD.Controls.Globals.VAT_InputRate = Convert.ToDecimal(ConfigurationManager.AppSettings["VAT_InputRate"]) / 100;
             }
             if (ConfigurationManager.AppSettings["VAT_OutputRate"] != null)
             {
-                Enterprise.Controls.Globals.VAT_OutputRate = Convert.ToDecimal(ConfigurationManager.AppSettings["VAT_OutputRate"]) / 100;
+                McREAD.Controls.Globals.VAT_OutputRate = Convert.ToDecimal(ConfigurationManager.AppSettings["VAT_OutputRate"]) / 100;
             }
 
             if (ConfigurationManager.AppSettings["2307_CreditableTaxWithheld_Percentage"] != null)
             {
-                Enterprise.Controls.Globals.CreditableTaxWithheld_2307_Rate = Convert.ToDecimal(ConfigurationManager.AppSettings["2307_CreditableTaxWithheld_Percentage"]) / 100;
-                Enterprise.Controls.Globals.CreditableTaxWithheld_2307_AccountId = Convert.ToInt32(ConfigurationManager.AppSettings["2307_CreditableTaxWithheld_AccountId"]);
+                McREAD.Controls.Globals.CreditableTaxWithheld_2307_Rate = Convert.ToDecimal(ConfigurationManager.AppSettings["2307_CreditableTaxWithheld_Percentage"]) / 100;
+                McREAD.Controls.Globals.CreditableTaxWithheld_2307_AccountId = Convert.ToInt32(ConfigurationManager.AppSettings["2307_CreditableTaxWithheld_AccountId"]);
             }
 
             if (ConfigurationManager.AppSettings["2306_FinalTaxWithheld_Percentage"] != null)
             {
-                Enterprise.Controls.Globals.FinalTaxWithheld_2306_Rate = Convert.ToDecimal(ConfigurationManager.AppSettings["2306_FinalTaxWithheld_Percentage"]) / 100;
-                Enterprise.Controls.Globals.FinalTaxWithheld_2306_AccountId = Convert.ToInt32(ConfigurationManager.AppSettings["2306_FinalTaxWithheld_AccountId"]);
+                McREAD.Controls.Globals.FinalTaxWithheld_2306_Rate = Convert.ToDecimal(ConfigurationManager.AppSettings["2306_FinalTaxWithheld_Percentage"]) / 100;
+                McREAD.Controls.Globals.FinalTaxWithheld_2306_AccountId = Convert.ToInt32(ConfigurationManager.AppSettings["2306_FinalTaxWithheld_AccountId"]);
             }
 
             if (ConfigurationManager.AppSettings["SeniorCitizenDiscount"] != null)
             {
-                Enterprise.Controls.Globals.IsGiveSeniorCitizenPWDDiscount = Convert.ToBoolean(ConfigurationManager.AppSettings["SeniorCitizenDiscount"]);
+                McREAD.Controls.Globals.IsGiveSeniorCitizenPWDDiscount = Convert.ToBoolean(ConfigurationManager.AppSettings["SeniorCitizenDiscount"]);
             }
 
             if (ConfigurationManager.AppSettings["DiscountRate"] != null)
             {
-                Enterprise.Controls.Globals.DiscountRate = Convert.ToDecimal(ConfigurationManager.AppSettings["DiscountRate"]) / 100;
+                McREAD.Controls.Globals.DiscountRate = Convert.ToDecimal(ConfigurationManager.AppSettings["DiscountRate"]) / 100;
             }
 
             if (ConfigurationManager.AppSettings["IsMenuFood"] != null)
             {
-                Enterprise.Controls.Globals.IsFrontEndForFood = Convert.ToBoolean(ConfigurationManager.AppSettings["IsMenuFood"]);
+                McREAD.Controls.Globals.IsFrontEndForFood = Convert.ToBoolean(ConfigurationManager.AppSettings["IsMenuFood"]);
             }
 
             //false if stock withdrawal will update inventory
             if (ConfigurationManager.AppSettings["IsUpdateInventoryOnSales"] != null)
             {
-                Enterprise.Controls.Globals.IsUpdateInventoryOnSales = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUpdateInventoryOnSales"]);
+                McREAD.Controls.Globals.IsUpdateInventoryOnSales = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUpdateInventoryOnSales"]);
             }
 
 
             if (ConfigurationManager.AppSettings["IsEnableAccounting"] != null)
             {
-                Enterprise.Controls.Globals.IsEnableAccounting = Convert.ToBoolean(ConfigurationManager.AppSettings["IsEnableAccounting"]);
+                McREAD.Controls.Globals.IsEnableAccounting = Convert.ToBoolean(ConfigurationManager.AppSettings["IsEnableAccounting"]);
             }
 
             if (ConfigurationManager.AppSettings["IsAutoUpdateBiometricUserUponTimeDataDownload"] != null)
             {
-                Enterprise.Controls.Globals.IsAutoUpdateBiometricUserUponTimeDataDownload = Convert.ToBoolean(ConfigurationManager.AppSettings["IsAutoUpdateBiometricUserUponTimeDataDownload"]);
+                McREAD.Controls.Globals.IsAutoUpdateBiometricUserUponTimeDataDownload = Convert.ToBoolean(ConfigurationManager.AppSettings["IsAutoUpdateBiometricUserUponTimeDataDownload"]);
             }
 
             #region "Init DocCodes"
             if (ConfigurationManager.AppSettings["ChargeSalesInvoiceDocumentCode"] != null)
             {
                 string ChargeSalesInvoiceDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["ChargeSalesInvoiceDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode = ChargeSalesInvoiceDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode = ChargeSalesInvoiceDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode = "ChI";
+                McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode = "ChI";
 
             if (ConfigurationManager.AppSettings["AcknowledgementReceiptDocumentCode"] != null)
             {
                 string AcknowledgementReceiptDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["AcknowledgementReceiptDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.AcknowledgementReceiptDocumentCode = AcknowledgementReceiptDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.AcknowledgementReceiptDocumentCode = AcknowledgementReceiptDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.AcknowledgementReceiptDocumentCode = "CR";
+                McREAD.Controls.DocumentTypeCodes.AcknowledgementReceiptDocumentCode = "CR";
 
             if (ConfigurationManager.AppSettings["CashSalesInvoiceDocumentCode"] != null)
             {
                 string CashSalesInvoiceDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CashSalesInvoiceDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode = CashSalesInvoiceDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode = CashSalesInvoiceDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode = "CI";
+                McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode = "CI";
 
             if (ConfigurationManager.AppSettings["DeliveryReceiptDocumentCode"] != null)
             {
                 string DeliveryReceiptDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["DeliveryReceiptDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode = DeliveryReceiptDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode = DeliveryReceiptDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode = "DR";
+                McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode = "DR";
 
 
             if (ConfigurationManager.AppSettings["SalesOrderDocumentCode"] != null)
             {
                 string SalesOrderDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["SalesOrderDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.SalesOrderDocumentCode = SalesOrderDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.SalesOrderDocumentCode = SalesOrderDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.SalesOrderDocumentCode = "SO";
+                McREAD.Controls.DocumentTypeCodes.SalesOrderDocumentCode = "SO";
 
 
 
             if (ConfigurationManager.AppSettings["PurchaseOrderDocumentCode"] != null)
             {
                 string PurchaseOrderDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["PurchaseOrderDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode = PurchaseOrderDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode = PurchaseOrderDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode = "PO";
+                McREAD.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode = "PO";
 
 
 
             if (ConfigurationManager.AppSettings["PurchaseReturnDocumentCode"] != null)
             {
                 string PurchaseReturnDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["PurchaseReturnDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.PurchaseReturnDocumentCode = PurchaseReturnDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.PurchaseReturnDocumentCode = PurchaseReturnDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.PurchaseReturnDocumentCode = "SPR";
+                McREAD.Controls.DocumentTypeCodes.PurchaseReturnDocumentCode = "SPR";
 
             if (ConfigurationManager.AppSettings["SalesReturnDocumentCode"] != null)
             {
                 string SalesReturnDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["SalesReturnDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.SalesReturnDocumentCode = SalesReturnDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.SalesReturnDocumentCode = SalesReturnDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.SalesReturnDocumentCode = "SSR";
+                McREAD.Controls.DocumentTypeCodes.SalesReturnDocumentCode = "SSR";
 
 
             if (ConfigurationManager.AppSettings["StockReturnDocumentCode"] != null)
             {
                 string StockReturnDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["StockReturnDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.StockReturnDocumentCode = StockReturnDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.StockReturnDocumentCode = StockReturnDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.StockReturnDocumentCode = "ISR";
+                McREAD.Controls.DocumentTypeCodes.StockReturnDocumentCode = "ISR";
 
 
             if (ConfigurationManager.AppSettings["PurchaseRequestDocumentCode"] != null)
             {
                 string PurchaseRequestDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["PurchaseRequestDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode = PurchaseRequestDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode = PurchaseRequestDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode = "PR";
+                McREAD.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode = "PR";
 
 
             if (ConfigurationManager.AppSettings["CheckVoucherDocumentCode"] != null)
             {
                 string CheckVoucherDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CheckVoucherDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode = CheckVoucherDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode = CheckVoucherDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode = "CV";
+                McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode = "CV";
 
             if (ConfigurationManager.AppSettings["DailyCashPositionDocumentCode"] != null)
             {
                 string DailyCashPositionDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["DailyCashPositionDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.DailyCashPositionDocumentCode = DailyCashPositionDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.DailyCashPositionDocumentCode = DailyCashPositionDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.DailyCashPositionDocumentCode = "DCPR";
+                McREAD.Controls.DocumentTypeCodes.DailyCashPositionDocumentCode = "DCPR";
 
             if (ConfigurationManager.AppSettings["PettyCashVoucherDocumentCode"] != null)
             {
                 string PettyCashVoucherDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["PettyCashVoucherDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode = PettyCashVoucherDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode = PettyCashVoucherDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode = "PCV";
+                McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode = "PCV";
 
             if (ConfigurationManager.AppSettings["CashVoucherDocumentCode"] != null)
             {
                 string CashVoucherDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CashVoucherDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.CashVoucherDocumentCode = CashVoucherDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.CashVoucherDocumentCode = CashVoucherDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.CashVoucherDocumentCode = "CAV";
+                McREAD.Controls.DocumentTypeCodes.CashVoucherDocumentCode = "CAV";
 
             if (ConfigurationManager.AppSettings["WithdrawalSlipDocumentCode"] != null)
             {
                 string WithdrawalSlipDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["WithdrawalSlipDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode = WithdrawalSlipDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode = WithdrawalSlipDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode = "WS";
+                McREAD.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode = "WS";
 
           
             if (ConfigurationManager.AppSettings["FundTransferDocumentCode"] != null)
             {
                 string FundTransferDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["FundTransferDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode = FundTransferDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode = FundTransferDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode = "FT";
+                McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode = "FT";
 
             if (ConfigurationManager.AppSettings["AccountsPayableDocumentCode"] != null)
             {
                 string AccountsPayableDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["AccountsPayableDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.AccountsPayableDocumentCode = AccountsPayableDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.AccountsPayableDocumentCode = AccountsPayableDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.AccountsPayableDocumentCode = "APV";
+                McREAD.Controls.DocumentTypeCodes.AccountsPayableDocumentCode = "APV";
 
             if (ConfigurationManager.AppSettings["AccountsReceivableDocumentCode"] != null)
             {
                 string AccountsReceivableDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["AccountsReceivableDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.AccountsReceivableDocumentCode = AccountsReceivableDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.AccountsReceivableDocumentCode = AccountsReceivableDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.AccountsReceivableDocumentCode = "ARV";
+                McREAD.Controls.DocumentTypeCodes.AccountsReceivableDocumentCode = "ARV";
 
             if (ConfigurationManager.AppSettings["DebitMemoDocumentCode"] != null)
             {
                 string DebitMemoDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["DebitMemoDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.DebitMemoDocumentCode = DebitMemoDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.DebitMemoDocumentCode = DebitMemoDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.DebitMemoDocumentCode = "DM";
+                McREAD.Controls.DocumentTypeCodes.DebitMemoDocumentCode = "DM";
 
             if (ConfigurationManager.AppSettings["CreditMemoDocumentCode"] != null)
             {
                 string CreditMemoDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CreditMemoDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.CreditMemoDocumentCode = CreditMemoDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.CreditMemoDocumentCode = CreditMemoDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.CreditMemoDocumentCode = "CM";
+                McREAD.Controls.DocumentTypeCodes.CreditMemoDocumentCode = "CM";
 
             if (ConfigurationManager.AppSettings["CommercialDeliveryReceiptDocumentCode"] != null)
             {
                 string CommercialDeliveryReceiptDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CommercialDeliveryReceiptDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode = CommercialDeliveryReceiptDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode = CommercialDeliveryReceiptDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode = "CDR";
+                McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode = "CDR";
 
             if (ConfigurationManager.AppSettings["OfficialReceiptDocumentCode"] != null)
             {
                 string OfficialReceiptDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["OfficialReceiptDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.OfficialReceiptDocumentCode = OfficialReceiptDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.OfficialReceiptDocumentCode = OfficialReceiptDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.OfficialReceiptDocumentCode = "OR";
+                McREAD.Controls.DocumentTypeCodes.OfficialReceiptDocumentCode = "OR";
 
 
             if (ConfigurationManager.AppSettings["CollectionReceiptDocumentCode"] != null)
             {
                 string CollectionReceiptDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["CollectionReceiptDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.CollectionReceiptDocumentCode = CollectionReceiptDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.CollectionReceiptDocumentCode = CollectionReceiptDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.CollectionReceiptDocumentCode = "CR";
+                McREAD.Controls.DocumentTypeCodes.CollectionReceiptDocumentCode = "CR";
 
             if (ConfigurationManager.AppSettings["GeneralJournalDocumentCode"] != null)
             {
                 string GeneralJournalDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["GeneralJournalDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.GeneralJournalDocumentCode = GeneralJournalDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.GeneralJournalDocumentCode = GeneralJournalDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.GeneralJournalDocumentCode = "JV";
+                McREAD.Controls.DocumentTypeCodes.GeneralJournalDocumentCode = "JV";
 
             if (ConfigurationManager.AppSettings["StockReceivingDocumentCode"] != null)
             {
                 string StockReceivingDocumentCode = Convert.ToString(ConfigurationManager.AppSettings["StockReceivingDocumentCode"]);
-                Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode = StockReceivingDocumentCode;
+                McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode = StockReceivingDocumentCode;
             }
             else
-                Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode = "RR";
+                McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode = "RR";
 
             #endregion "Init DocCodes"
 
@@ -19971,47 +19971,47 @@ namespace Enterprise.Controls
 
             if (ConfigurationManager.AppSettings["BackTrackDaysAllowedForNonRecordedSerializedItemWithdrawal"] != null)
             {
-                Enterprise.Controls.Globals.BackTrackDaysAllowedForNonRecordedSerializedItemWithdrawal = Convert.ToInt32(ConfigurationManager.AppSettings["BackTrackDaysAllowedForNonRecordedSerializedItemWithdrawal"]);
+                McREAD.Controls.Globals.BackTrackDaysAllowedForNonRecordedSerializedItemWithdrawal = Convert.ToInt32(ConfigurationManager.AppSettings["BackTrackDaysAllowedForNonRecordedSerializedItemWithdrawal"]);
             }
             else
-                Enterprise.Controls.Globals.BackTrackDaysAllowedForNonRecordedSerializedItemWithdrawal = 30;
+                McREAD.Controls.Globals.BackTrackDaysAllowedForNonRecordedSerializedItemWithdrawal = 30;
 
             if (ConfigurationManager.AppSettings["IsUpdateSubsidiaryLedgersUponChecked"] != null)
             {
-                Enterprise.Controls.Globals.IsUpdateSubsidiaryLedgersUponChecked = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUpdateSubsidiaryLedgersUponChecked"]);
+                McREAD.Controls.Globals.IsUpdateSubsidiaryLedgersUponChecked = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUpdateSubsidiaryLedgersUponChecked"]);
             }
 
             if (ConfigurationManager.AppSettings["IsUpdateSubsidiaryLedgersUponApproval"] != null)
             {
-                Enterprise.Controls.Globals.IsUpdateSubsidiaryLedgersUponApproval = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUpdateSubsidiaryLedgersUponApproval"]);
+                McREAD.Controls.Globals.IsUpdateSubsidiaryLedgersUponApproval = Convert.ToBoolean(ConfigurationManager.AppSettings["IsUpdateSubsidiaryLedgersUponApproval"]);
             }
 
             if (ConfigurationManager.AppSettings["IsDoNotUpdateSubsidiaryLedgers"] != null)
             {
-                Enterprise.Controls.Globals.IsDoNotUpdateSubsidiaryLedgers = Convert.ToBoolean(ConfigurationManager.AppSettings["IsDoNotUpdateSubsidiaryLedgers"]);
+                McREAD.Controls.Globals.IsDoNotUpdateSubsidiaryLedgers = Convert.ToBoolean(ConfigurationManager.AppSettings["IsDoNotUpdateSubsidiaryLedgers"]);
             }
 
             if (ConfigurationManager.AppSettings["DefaultLayoutConfigFolder"] != null)
             {
-                Enterprise.Controls.Globals.DefaultLayoutConfigFolder = Convert.ToString(ConfigurationManager.AppSettings["DefaultLayoutConfigFolder"]);
+                McREAD.Controls.Globals.DefaultLayoutConfigFolder = Convert.ToString(ConfigurationManager.AppSettings["DefaultLayoutConfigFolder"]);
             }
 
             if (ConfigurationManager.AppSettings["PMSUpdatesFolder"] != null)
             {
-                Enterprise.Controls.Globals.PMSUpdatesFolder = Convert.ToString(ConfigurationManager.AppSettings["PMSUpdatesFolder"]);
+                McREAD.Controls.Globals.PMSUpdatesFolder = Convert.ToString(ConfigurationManager.AppSettings["PMSUpdatesFolder"]);
             }
             if (ConfigurationManager.AppSettings["EmailSaveFolder"] != null)
             {
-                Enterprise.Controls.Globals.EmailSaveFolder = Convert.ToString(ConfigurationManager.AppSettings["EmailSaveFolder"]);
+                McREAD.Controls.Globals.EmailSaveFolder = Convert.ToString(ConfigurationManager.AppSettings["EmailSaveFolder"]);
             }
             if (ConfigurationManager.AppSettings["PMSInboxEmailAddress"] != null)
             {
-                Enterprise.Controls.Globals.PMSInboxEmailAddress = Convert.ToString(ConfigurationManager.AppSettings["PMSInboxEmailAddress"]);
+                McREAD.Controls.Globals.PMSInboxEmailAddress = Convert.ToString(ConfigurationManager.AppSettings["PMSInboxEmailAddress"]);
             }
 
             if (ConfigurationManager.AppSettings["IsKeepUsernamePassword"] != null)
             {
-                Enterprise.Controls.Globals.IsKeepUsernamePassword = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKeepUsernamePassword"]);
+                McREAD.Controls.Globals.IsKeepUsernamePassword = Convert.ToBoolean(ConfigurationManager.AppSettings["IsKeepUsernamePassword"]);
             }
 
 
@@ -20074,12 +20074,12 @@ namespace Enterprise.Controls
                 }
 
             
-            SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-            SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+            SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+            SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
 
             SplashScreenManager.Default.SetWaitFormCaption("Establishing database connection... ");
 
-            Enterprise.Controls.Globals.IsModemPresent = Enterprise.Controls.Globals.DetectModem();
+            McREAD.Controls.Globals.IsModemPresent = McREAD.Controls.Globals.DetectModem();
 
             ReadConfiguration();
             //McREAD.Classes.GlobalSettings.ReadConfiguration();
@@ -20124,27 +20124,27 @@ namespace Enterprise.Controls
                         // SplashScreenManager.Default.SetWaitFormDescription("Connecting server at " + Enterprise.UI.Properties.Settings.Default.ServerName.Trim() + "... ");
                         var dictionary = new DevExpress.Xpo.Metadata.ReflectionDictionary();
 
-                        var types = Enterprise.Types.GeneratedTypes.XPO.ConnectionHelper.GetPersistentTypes();
-                        var nontypes = Enterprise.Types.Generated.XPO.Enterprise.ConnectionHelper.GetNonPersistentTypes();
+                        var types = McREAD.Types.GeneratedTypes.XPO.ConnectionHelper.GetPersistentTypes();
+                        var nontypes = McREAD.Types.Generated.XPO.Enterprise.ConnectionHelper.GetNonPersistentTypes();
                         //   types = Enterprise.Types.GeneratedTypes.XPO.Billing.ConnectionHelper.AddPersistentTypes(types);
 
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.Enterprise.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.PersonalData.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.GeneratedTypes.XPO.Billing.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.Timekeeping.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.Enterprise.Payroll.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.HotelResort.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.Enterprise.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.PersonalData.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.GeneratedTypes.XPO.Billing.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.Timekeeping.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.Enterprise.Payroll.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.HotelResort.ConnectionHelper.GetPersistentTypes());
 
                         //types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.Payroll.ConnectionHelper.GetPersistentTypes());
-                        types = Enterprise.Types.TypesHelper.AddXPOTypes(types, Enterprise.Types.Generated.XPO.SMSMessaging.ConnectionHelper.GetPersistentTypes());
+                        types = McREAD.Types.TypesHelper.AddXPOTypes(types, McREAD.Types.Generated.XPO.SMSMessaging.ConnectionHelper.GetPersistentTypes());
                         //types = Enterprise.Types.Generated.XPO.Timekeeping.ConnectionHelper.GetPersistentTypes();
                         // types = Enterprise.Types.GeneratedTypes.XPO.ConnectionHelper.AddPersistentTypes(types);
 
                         // nontypes = Enterprise.Types.Generated.XPO.Database.ConnectionHelper.AddPersistentTypes(nontypes);
                         // Enterprise.Types.Generated.XPO.Enterprise.NonPersistent
 
-                        nontypes = Enterprise.Types.TypesHelper.AddXPOTypes(nontypes, Enterprise.Types.Generated.XPO.Database.ConnectionHelper.GetNonPersistentTypes());
-                        nontypes = Enterprise.Types.TypesHelper.AddXPOTypes(nontypes, Enterprise.Types.Generated.XPO.Enterprise.Payroll.ConnectionHelper.GetNonPersistentTypes());
+                        nontypes = McREAD.Types.TypesHelper.AddXPOTypes(nontypes, McREAD.Types.Generated.XPO.Database.ConnectionHelper.GetNonPersistentTypes());
+                        nontypes = McREAD.Types.TypesHelper.AddXPOTypes(nontypes, McREAD.Types.Generated.XPO.Enterprise.Payroll.ConnectionHelper.GetNonPersistentTypes());
 
                         //nontypes.Append(Types.Generated.XPO.Enterprise.NonPersistent.EmployeeNames);
                         //nontypes = Enterprise.Types.TypesHelper.AddXPOType(sourceTypes: nontypes, persistentType: Types.Generated.XPO.Enterprise.NonPersistent.EmployeeNames);
@@ -20165,11 +20165,11 @@ namespace Enterprise.Controls
 
                         //XpoDefault.DataLayer.UpdateSchema(false,itm.ClassInfo,itmld.ClassInfo);
 
-                        Enterprise.Controls.Globals.DataSessions = new Enterprise.Controls.DataSources();
-                        DevExpress.Xpo.XPCollection dataSources = Enterprise.Types.GeneratedTypes.XPO.DataSource.GetDataSources();
+                        McREAD.Controls.Globals.DataSessions = new McREAD.Controls.DataSources();
+                        DevExpress.Xpo.XPCollection dataSources = McREAD.Types.GeneratedTypes.XPO.DataSource.GetDataSources();
                         // Enterprise.Types.Generated.XPO.Enterprise.DataSource dataSource1 = Enterprise.Types.Generated.XPO.Enterprise.DataSource.GetByDataSourceId(2);
-                        Enterprise.Controls.Globals.DefaultSqlConnection = McREAD.Utilities.Database.CFunctions.GetSqlConnection(ServerName, DatabaseName, DBUserName, DBPassword, Timeout: DatabaseConnectionTimeout, IsTrustServerCertificate: IsTrustServerCertificate, IsEncrypt: IsEncryptConnection);
-                        Enterprise.Controls.Globals.DefaultSqlConnectionString = McREAD.Utilities.Database.CFunctions.GetSqlConnectionString(ServerName, DatabaseName, DBUserName, DBPassword, Timeout: DatabaseConnectionTimeout, IsTrustServerCertificate: IsTrustServerCertificate, IsEncrypt: IsEncryptConnection);
+                        McREAD.Controls.Globals.DefaultSqlConnection = McREAD.Utilities.Database.CFunctions.GetSqlConnection(ServerName, DatabaseName, DBUserName, DBPassword, Timeout: DatabaseConnectionTimeout, IsTrustServerCertificate: IsTrustServerCertificate, IsEncrypt: IsEncryptConnection);
+                        McREAD.Controls.Globals.DefaultSqlConnectionString = McREAD.Utilities.Database.CFunctions.GetSqlConnectionString(ServerName, DatabaseName, DBUserName, DBPassword, Timeout: DatabaseConnectionTimeout, IsTrustServerCertificate: IsTrustServerCertificate, IsEncrypt: IsEncryptConnection);
 
                         //McREAD.Classes.GlobalSettings.DataSessions = new  Types.Generated.XPO.HelperClasses.DataSources();
                         //DevExpress.Xpo.XPCollection dataSources = Enterprise.Types.GeneratedTypes.XPO.DataSource.GetDataSources();
@@ -20183,11 +20183,11 @@ namespace Enterprise.Controls
                         if (dataSources != null)
                             if (dataSources.Count > 0)
                             {
-                                Enterprise.Controls.Globals.DataSessions.DataSourceList = new System.Collections.ArrayList();
+                                McREAD.Controls.Globals.DataSessions.DataSourceList = new System.Collections.ArrayList();
 
                                 for (int i = 0; i < dataSources.Count; i++)
                                 {
-                                    var dataSource = dataSources[i] as Enterprise.Types.GeneratedTypes.XPO.DataSource;
+                                    var dataSource = dataSources[i] as McREAD.Types.GeneratedTypes.XPO.DataSource;
                                     if (dataSource != null)
                                     {
                                         if (dataSource.IsActive)
@@ -20233,7 +20233,7 @@ namespace Enterprise.Controls
                                                             dataSource.DefaultDatabaseConnectionProvider = DatabaseConnectionProviderDummyObject as MSSqlConnectionProvider;
 
                                                         if (dataSource.Session != null)
-                                                            Enterprise.Controls.Globals.DataSessions.DataSourceList.Add(dataSource);
+                                                            McREAD.Controls.Globals.DataSessions.DataSourceList.Add(dataSource);
                                                     }
                                                 }
                                             }
@@ -20241,9 +20241,9 @@ namespace Enterprise.Controls
                                     }
                                 }
 
-                                if (Enterprise.Controls.Globals.DataSessions != null)
+                                if (McREAD.Controls.Globals.DataSessions != null)
                                 {
-                                    foreach (Enterprise.Types.GeneratedTypes.XPO.DataSource source in Enterprise.Controls.Globals.DataSessions.DataSourceList)
+                                    foreach (McREAD.Types.GeneratedTypes.XPO.DataSource source in McREAD.Controls.Globals.DataSessions.DataSourceList)
                                     {
                                         switch (source.Alias.ToUpper().Trim())
                                         {
@@ -20254,7 +20254,7 @@ namespace Enterprise.Controls
                                                         if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                             source.Session.Connect();
 
-                                                        Enterprise.Controls.Globals.DataSessions.SessionHRIS = source.Session;
+                                                        McREAD.Controls.Globals.DataSessions.SessionHRIS = source.Session;
 
                                                     }
                                                     break;
@@ -20265,7 +20265,7 @@ namespace Enterprise.Controls
                                                         if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                             source.Session.Connect();
 
-                                                    Enterprise.Controls.Globals.DataSessions.SessionAMS = source.Session;
+                                                    McREAD.Controls.Globals.DataSessions.SessionAMS = source.Session;
 
                                                     break;
                                                 }
@@ -20275,7 +20275,7 @@ namespace Enterprise.Controls
                                                         if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
 
                                                             source.Session.Connect();
-                                                    Enterprise.Controls.Globals.DataSessions.SessionPMS = source.Session;
+                                                    McREAD.Controls.Globals.DataSessions.SessionPMS = source.Session;
 
                                                     break;
                                                 }
@@ -20286,7 +20286,7 @@ namespace Enterprise.Controls
                                                         if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                             source.Session.Connect();
 
-                                                    Enterprise.Controls.Globals.DataSessions.SessionLocal = source.Session;
+                                                    McREAD.Controls.Globals.DataSessions.SessionLocal = source.Session;
 
 
                                                     break;
@@ -20299,13 +20299,13 @@ namespace Enterprise.Controls
                                                         if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                             source.Session.Connect();
 
-                                                    Enterprise.Controls.Globals.DataSessions.SessionCloud = source.Session;
+                                                    McREAD.Controls.Globals.DataSessions.SessionCloud = source.Session;
 
                                                     break;
                                                 }
                                             case "MAIN":
                                                 {
-                                                    if (McREAD.Utilities.Database.CFunctions.IsLinkServer(sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection))
+                                                    if (McREAD.Utilities.Database.CFunctions.IsLinkServer(sqlConn: McREAD.Controls.Globals.DefaultSqlConnection))
                                                     {
                                                         DialogResult res = MessageBox.Show("Connect to MAIN SERVER?", "Run Mode", MessageBoxButtons.YesNo);
                                                         if (res == DialogResult.Yes)
@@ -20318,8 +20318,8 @@ namespace Enterprise.Controls
                                                                     source.Session.Connect();
                                                             }
 
-                                                            Enterprise.Controls.Globals.DataSessions.SessionMain = source.Session;
-                                                            Enterprise.Controls.Globals.DataSessions.MainDataSource = source;
+                                                            McREAD.Controls.Globals.DataSessions.SessionMain = source.Session;
+                                                            McREAD.Controls.Globals.DataSessions.MainDataSource = source;
 
                                                         }
                                                     }
@@ -20332,7 +20332,7 @@ namespace Enterprise.Controls
                                                         if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                             source.Session.Connect();
 
-                                                    Enterprise.Controls.Globals.DataSessions.SessionDocs = source.Session;
+                                                    McREAD.Controls.Globals.DataSessions.SessionDocs = source.Session;
 
                                                     break;
                                                 }
@@ -20342,13 +20342,13 @@ namespace Enterprise.Controls
                                                         if (McREAD.Utilities.NetUtils.PingTest(source.ServerName.ToString(), source.DatabaseIsLocal))
                                                             source.Session.Connect();
 
-                                                    Enterprise.Controls.Globals.DataSessions.SessionState = source.Session;
+                                                    McREAD.Controls.Globals.DataSessions.SessionState = source.Session;
 
                                                     break;
                                                 }
                                             default:
                                                 {
-                                                    if (McREAD.Utilities.Database.CFunctions.IsLinkServer(source.ServerName, sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection))
+                                                    if (McREAD.Utilities.Database.CFunctions.IsLinkServer(source.ServerName, sqlConn: McREAD.Controls.Globals.DefaultSqlConnection))
                                                     {
                                                         DialogResult res = MessageBox.Show($"Connect to {source.ServerName}?", "Run Mode", MessageBoxButtons.YesNo);
                                                         if (res == DialogResult.Yes)
@@ -20360,7 +20360,7 @@ namespace Enterprise.Controls
                                                                     source.Session.Connect();
                                                             }
 
-                                                            Enterprise.Controls.Globals.DataSessions.SessionCloud = source.Session;
+                                                            McREAD.Controls.Globals.DataSessions.SessionCloud = source.Session;
 
                                                         }
 
@@ -20413,17 +20413,17 @@ namespace Enterprise.Controls
                     if (RetValue)
                     {
 
-                        Enterprise.Types.Generated.XPO.Database.DocumentInfoView.InitDocInfoView(new Session());
+                        McREAD.Types.Generated.XPO.Database.DocumentInfoView.InitDocInfoView(new Session());
                         // Enterprise.Types.Generated.XPO.Enterprise.Payroll.Leave test;
 
-                        if (Enterprise.Types.GeneratedTypes.XPO.Company.GetCompany() == null)
+                        if (McREAD.Types.GeneratedTypes.XPO.Company.GetCompany() == null)
                         {
                             SplashScreenManager.CloseForm(false);
-                            Enterprise.Controls.xfrmCompany xfrm = new Controls.xfrmCompany();
+                            McREAD.Controls.xfrmCompany xfrm = new Controls.xfrmCompany();
                             xfrm.ShowDialog();
                         }
 
-                        Enterprise.Controls.Globals.DefaultCompany = Enterprise.Types.GeneratedTypes.XPO.Company.GetCompany();
+                        McREAD.Controls.Globals.DefaultCompany = McREAD.Types.GeneratedTypes.XPO.Company.GetCompany();
                     }
 
                     //return RetValue;
@@ -20754,12 +20754,12 @@ namespace Enterprise.Controls
         {
             if (Branch.GetRowCount() > 1)
             {
-                if (Enterprise.Controls.Globals.DefaultBranch != null)
+                if (McREAD.Controls.Globals.DefaultBranch != null)
                 {
-                    if (Enterprise.Controls.Globals.DefaultBranch.BranchCode != null)
-                        Enterprise.Controls.Globals.SettingsFolder = Enterprise.Controls.Globals.DefaultBranch.BranchCode;
-                    else if (Enterprise.Controls.Globals.DefaultBranch.OfficeCode != null)
-                        Enterprise.Controls.Globals.SettingsFolder = Enterprise.Controls.Globals.DefaultBranch.OfficeCode;
+                    if (McREAD.Controls.Globals.DefaultBranch.BranchCode != null)
+                        McREAD.Controls.Globals.SettingsFolder = McREAD.Controls.Globals.DefaultBranch.BranchCode;
+                    else if (McREAD.Controls.Globals.DefaultBranch.OfficeCode != null)
+                        McREAD.Controls.Globals.SettingsFolder = McREAD.Controls.Globals.DefaultBranch.OfficeCode;
                 }
             }
 
@@ -20801,8 +20801,8 @@ namespace Enterprise.Controls
 
         public static void ChangePassword()
         {
-            Enterprise.Controls.Forms.xfrmUserCredential dlg = new Controls.Forms.xfrmUserCredential("ChangePassword");
-            dlg.Personnel = Enterprise.Controls.Globals.LoggedPersonnel;
+            McREAD.Controls.Forms.xfrmUserCredential dlg = new Controls.Forms.xfrmUserCredential("ChangePassword");
+            dlg.Personnel = McREAD.Controls.Globals.LoggedPersonnel;
             dlg.AssignUsername(dlg.Personnel.Username);
             dlg.AssignPassword(dlg.Personnel.Password);
             dlg.ChangeCaption("Change Password for " + dlg.Personnel.FullNameWithMiddleInitial());
@@ -20894,12 +20894,12 @@ namespace Enterprise.Controls
             return blnfound;
         }
 
-        public static Enterprise.Types.EntityInfo GetEntityInfo<THeader>(THeader stockHeader, Session session = null)
+        public static McREAD.Types.EntityInfo GetEntityInfo<THeader>(THeader stockHeader, Session session = null)
         {          
             if (session == null)
                 session = new Session();
 
-            Enterprise.Types.EntityInfo entityInfo = new Enterprise.Types.EntityInfo();
+            McREAD.Types.EntityInfo entityInfo = new McREAD.Types.EntityInfo();
 
             int documentId = 0;
             int entityId = 0;
@@ -21299,7 +21299,7 @@ namespace Enterprise.Controls
             if (session == null)
                 session = new UnitOfWork();
 
-            Enterprise.Controls.InheritedControls.XPDataView xPDataView = new Enterprise.Controls.InheritedControls.XPDataView();
+            McREAD.Controls.InheritedControls.XPDataView xPDataView = new McREAD.Controls.InheritedControls.XPDataView();
             xPDataView.session = session;
             xPDataView.ViewName = viewName;
             xPDataView.WhereClause = whereClause;
@@ -21315,7 +21315,7 @@ namespace Enterprise.Controls
             if (session == null)
                 session = new UnitOfWork();
 
-            Enterprise.Controls.InheritedControls.XPDataView xPDataView = new Enterprise.Controls.InheritedControls.XPDataView();
+            McREAD.Controls.InheritedControls.XPDataView xPDataView = new McREAD.Controls.InheritedControls.XPDataView();
             xPDataView.session = session;
             xPDataView.ViewName = viewName;
             if (whereClause != null)
@@ -21522,9 +21522,9 @@ namespace Enterprise.Controls
 
             ChartOfAccount creditAccount = new ChartOfAccount(session);
             if (IsTrade)
-                creditAccount = creditAccount.Load(Enterprise.Controls.Globals.CompanyAccountSetup.AccountsPayableId);
+                creditAccount = creditAccount.Load(McREAD.Controls.Globals.CompanyAccountSetup.AccountsPayableId);
             else
-                creditAccount = creditAccount.Load(Enterprise.Controls.Globals.CompanyAccountSetup.AccountsPayableNonTradeId);
+                creditAccount = creditAccount.Load(McREAD.Controls.Globals.CompanyAccountSetup.AccountsPayableNonTradeId);
 
             AccountsPayableConfig apconfig = AccountsPayableConfig.GetByDebitAccountId(debitAccount.AccountId, session);
             if (apconfig == null)
@@ -21548,9 +21548,9 @@ namespace Enterprise.Controls
 
             ChartOfAccount debitAccount = new ChartOfAccount(session);
             if (IsTrade)
-                debitAccount = debitAccount.Load(Convert.ToInt32(Enterprise.Controls.Globals.CompanyAccountSetup.AccountsReceivableTradeId));
+                debitAccount = debitAccount.Load(Convert.ToInt32(McREAD.Controls.Globals.CompanyAccountSetup.AccountsReceivableTradeId));
             else
-                debitAccount = debitAccount.Load(Convert.ToInt32(Enterprise.Controls.Globals.CompanyAccountSetup.AccountsReceivableNonTradeId));
+                debitAccount = debitAccount.Load(Convert.ToInt32(McREAD.Controls.Globals.CompanyAccountSetup.AccountsReceivableNonTradeId));
 
             AccountsReceivableConfig arConfig = AccountsReceivableConfig.GetByCreditAccountId(creditAccount.AccountId, session);
             // arconfig = arconfig.GetByCreditAccountId(AccountId);
@@ -21575,18 +21575,18 @@ namespace Enterprise.Controls
 
             // Create a new attachment and put the PDF report into it.
             mem.Seek(0, System.IO.SeekOrigin.Begin);
-            Attachment att = new Attachment(mem, Enterprise.Controls.Globals.DefaultCompany.CompanyCode.Trim() + DocLog.DocNo.Trim() + ".pdf", "application/pdf");
+            Attachment att = new Attachment(mem, McREAD.Controls.Globals.DefaultCompany.CompanyCode.Trim() + DocLog.DocNo.Trim() + ".pdf", "application/pdf");
 
-            Enterprise.Controls.Dialogs.xfrmMailDialog xfrm = new Controls.Dialogs.xfrmMailDialog();
+            McREAD.Controls.Dialogs.xfrmMailDialog xfrm = new Controls.Dialogs.xfrmMailDialog();
             if (sourceBranch.BranchContactInfoId > 0)
             {
                 ContactInfo branchContactInfo = ContactInfo.GetByContactInfoId(Convert.ToInt32(sourceBranch.BranchContactInfoId));
                 if (branchContactInfo != null)
                     if (branchContactInfo.Email != null)
-                        xfrm.LoadEmailValues(MailFrom: branchContactInfo.Email.Trim(), MailPassword: McREAD.Utilities.Security.StringCipher.Decrypt(branchContactInfo.EmailPassword), MailTo: string.Empty, Subject: Enterprise.Controls.Globals.DefaultCompany.CompanyCode.Trim() + " - " + DocLog.DocNo.ToString().Trim(), (contactName != null ? contactName : string.Empty) + " Please download attached Purchase Order in PDF format", attach: att);
+                        xfrm.LoadEmailValues(MailFrom: branchContactInfo.Email.Trim(), MailPassword: McREAD.Utilities.Security.StringCipher.Decrypt(branchContactInfo.EmailPassword), MailTo: string.Empty, Subject: McREAD.Controls.Globals.DefaultCompany.CompanyCode.Trim() + " - " + DocLog.DocNo.ToString().Trim(), (contactName != null ? contactName : string.Empty) + " Please download attached Purchase Order in PDF format", attach: att);
             }
             else
-                xfrm.LoadEmailValues(MailFrom: string.Empty, MailPassword: string.Empty, MailTo: string.Empty, Subject: Enterprise.Controls.Globals.DefaultCompany.CompanyCode.Trim() + " - " + DocLog.DocNo.ToString().Trim(), (contactName != null ? contactName : string.Empty) + " Please download attached Purchase Order in PDF format", attach: att);
+                xfrm.LoadEmailValues(MailFrom: string.Empty, MailPassword: string.Empty, MailTo: string.Empty, Subject: McREAD.Controls.Globals.DefaultCompany.CompanyCode.Trim() + " - " + DocLog.DocNo.ToString().Trim(), (contactName != null ? contactName : string.Empty) + " Please download attached Purchase Order in PDF format", attach: att);
 
             //xfrm.LoadEmailValues("edmcread@gmail.com", "CyberGene123##", "edmcread@hotmail.com", Enterprise.Controls.Globals.DefaultCompany.CompanyCode.Trim() + poDoc.BranchDocNo.Trim(),( contactName!=null? contactName.Text:string.Empty) + " Please download attached Purchase Order in PDF format", att);
 
@@ -21600,18 +21600,18 @@ namespace Enterprise.Controls
 
             // Create a new attachment and put the PDF report into it.
             mem.Seek(0, System.IO.SeekOrigin.Begin);
-            Attachment att = new Attachment(mem, Enterprise.Controls.Globals.DefaultCompany.CompanyCode.Trim() + DocLog.Trim() + ".pdf", "application/pdf");
+            Attachment att = new Attachment(mem, McREAD.Controls.Globals.DefaultCompany.CompanyCode.Trim() + DocLog.Trim() + ".pdf", "application/pdf");
 
-            Enterprise.Controls.Dialogs.xfrmMailDialog xfrm = new Controls.Dialogs.xfrmMailDialog();
+            McREAD.Controls.Dialogs.xfrmMailDialog xfrm = new Controls.Dialogs.xfrmMailDialog();
             if (sourceBranch.BranchContactInfoId > 0)
             {
                 ContactInfo branchContactInfo = ContactInfo.GetByContactInfoId(Convert.ToInt32(sourceBranch.BranchContactInfoId));
                 if (branchContactInfo != null)
                     if (branchContactInfo.Email != null)
-                        xfrm.LoadEmailValues(MailFrom: branchContactInfo.Email.Trim(), MailPassword: string.Empty, MailTo: string.Empty, Subject: Enterprise.Controls.Globals.DefaultCompany.CompanyCode.Trim() + " - " + DocLog.ToString().Trim(), (contactName != null ? contactName : string.Empty) + " Please download attached Purchase Order in PDF format", attach: att);
+                        xfrm.LoadEmailValues(MailFrom: branchContactInfo.Email.Trim(), MailPassword: string.Empty, MailTo: string.Empty, Subject: McREAD.Controls.Globals.DefaultCompany.CompanyCode.Trim() + " - " + DocLog.ToString().Trim(), (contactName != null ? contactName : string.Empty) + " Please download attached Purchase Order in PDF format", attach: att);
             }
             else
-                xfrm.LoadEmailValues(MailFrom: string.Empty, MailPassword: string.Empty, MailTo: string.Empty, Subject: Enterprise.Controls.Globals.DefaultCompany.CompanyCode.Trim() + " - " + DocLog.ToString().Trim(), (contactName != null ? contactName : string.Empty) + " Please download attached Purchase Order in PDF format", attach: att);
+                xfrm.LoadEmailValues(MailFrom: string.Empty, MailPassword: string.Empty, MailTo: string.Empty, Subject: McREAD.Controls.Globals.DefaultCompany.CompanyCode.Trim() + " - " + DocLog.ToString().Trim(), (contactName != null ? contactName : string.Empty) + " Please download attached Purchase Order in PDF format", attach: att);
 
             //xfrm.LoadEmailValues("edmcread@gmail.com", "CyberGene123##", "edmcread@hotmail.com", Enterprise.Controls.Globals.DefaultCompany.CompanyCode.Trim() + poDoc.BranchDocNo.Trim(),( contactName!=null? contactName.Text:string.Empty) + " Please download attached Purchase Order in PDF format", att);
 
@@ -21642,8 +21642,8 @@ namespace Enterprise.Controls
                 Stock stockItem = null;
                 XPCollection warehouses = Warehouse.GetAllWarehouses();
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing Stock Definition.. ");
 
                 foreach (var item in items)
@@ -21814,7 +21814,7 @@ namespace Enterprise.Controls
                     }
                     catch (Exception err)
                     {
-                        Enterprise.Controls.Globals.LogError(err);
+                        McREAD.Controls.Globals.LogError(err);
                         // MessageBox.Show(err.Message);
                         // SplashScreenManager.CloseForm(false);
                         continue;
@@ -21841,11 +21841,11 @@ namespace Enterprise.Controls
                 Barangay barangay = null;
                 CityTown townCity = null;
                 Province province = null;
-                Enterprise.Types.GeneratedTypes.XPO.PoliticalRegion region = null;
+                McREAD.Types.GeneratedTypes.XPO.PoliticalRegion region = null;
                 //XPCollection warehouses = Warehouse.GetAllWarehouses();
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing Barangay list.. ");
 
                 foreach (var item in items)
@@ -21881,7 +21881,7 @@ namespace Enterprise.Controls
                                 case "region":
                                     if (!Convert.IsDBNull(value))
                                     {
-                                        region = Enterprise.Types.GeneratedTypes.XPO.PoliticalRegion.AddIfNotExist(Convert.ToString(value));
+                                        region = McREAD.Types.GeneratedTypes.XPO.PoliticalRegion.AddIfNotExist(Convert.ToString(value));
                                         if (province != null)
                                         {
                                             province.RegionID = region.RegionID;
@@ -21914,7 +21914,7 @@ namespace Enterprise.Controls
                     }
                     catch (Exception err)
                     {
-                        Enterprise.Controls.Globals.LogError(err);
+                        McREAD.Controls.Globals.LogError(err);
                         // MessageBox.Show(err.Message);
                         // SplashScreenManager.CloseForm(false);
                         continue;
@@ -21939,14 +21939,14 @@ namespace Enterprise.Controls
                 var items = from a in ChartOfAccounts select a;
                 int itemCount = items.ToList().Count;
                 ChartOfAccount ChartOfAccount = null;
-                Enterprise.Types.GeneratedTypes.XPO.AccountFamily family = null;
-                Enterprise.Types.GeneratedTypes.XPO.AccountClass accountClass = null;
+                McREAD.Types.GeneratedTypes.XPO.AccountFamily family = null;
+                McREAD.Types.GeneratedTypes.XPO.AccountClass accountClass = null;
                 //Province province = null;
                 //Enterprise.Types.Generated.XPO.Enterprise.PoliticalRegion region = null;
                 //XPCollection warehouses = Warehouse.GetAllWarehouses();
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing ChartOfAccount list.. ");
 
                 foreach (var item in items)
@@ -21970,7 +21970,7 @@ namespace Enterprise.Controls
                                 case "accountfamilyname":
                                     if (!Convert.IsDBNull(value))
                                     {
-                                        family = Enterprise.Types.GeneratedTypes.XPO.AccountFamily.AddIfNotExist(Convert.ToString(value));
+                                        family = McREAD.Types.GeneratedTypes.XPO.AccountFamily.AddIfNotExist(Convert.ToString(value));
                                         //if (family != null)
                                         //{
                                         //    family..ProvinceID = province.ProvinceID;
@@ -21981,7 +21981,7 @@ namespace Enterprise.Controls
                                 case "accountclassname":
                                     if (!Convert.IsDBNull(value))
                                     {
-                                        accountClass = Enterprise.Types.GeneratedTypes.XPO.AccountClass.AddIfNotExist(Convert.ToString(value));
+                                        accountClass = McREAD.Types.GeneratedTypes.XPO.AccountClass.AddIfNotExist(Convert.ToString(value));
                                         //if (province != null)
                                         //{
                                         //    province.RegionID = region.RegionID;
@@ -22015,7 +22015,7 @@ namespace Enterprise.Controls
                     }
                     catch (Exception err)
                     {
-                        Enterprise.Controls.Globals.LogError(err);
+                        McREAD.Controls.Globals.LogError(err);
                         // MessageBox.Show(err.Message);
                         // SplashScreenManager.CloseForm(false);
                         continue;
@@ -22045,8 +22045,8 @@ namespace Enterprise.Controls
 
                 //this.progressBarControl1.InitProgressBarControl((int)ite
                 //     ms.Count)
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing suppliers... ");
                 //SplashScreenManager.Default.SetWaitFormDescription("Transferring enrollment template ...");
                 foreach (var item in items)
@@ -22206,8 +22206,8 @@ namespace Enterprise.Controls
                 Controls.xctlAREntry xctlAREntry1 = new xctlAREntry();
                 xctlAREntry1.LoadRef();
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing customers... ");
 
                 foreach (var item in items)
@@ -22322,11 +22322,11 @@ namespace Enterprise.Controls
                             {
                                 ARParameter ar = new ARParameter();
                                 ar.CustomerId = customer.CustomerId;
-                                ar.ARAccountId = Convert.ToInt32(Enterprise.Controls.Globals.CompanyAccountSetup.AccountsReceivableTradeId);
+                                ar.ARAccountId = Convert.ToInt32(McREAD.Controls.Globals.CompanyAccountSetup.AccountsReceivableTradeId);
                                 //.DueDate = Convert.ToDateTime(dateEditDueDate.EditValue);
                                 ar.TransactionDate = Convert.ToDateTime(DateTime.Now);
                                 ar.ReferenceDoc = null;
-                                ar.SessionUser = Enterprise.Controls.Globals.LoggedPersonnel;
+                                ar.SessionUser = McREAD.Controls.Globals.LoggedPersonnel;
                                 ar.TotalAmount = Convert.ToDouble(begBal);
                                 ar.IsBeginningBalance = true;
 
@@ -22367,8 +22367,8 @@ namespace Enterprise.Controls
                 Personnel personnel = null;
                 ContactInfo contactInfo = null;
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing Personnel.. ");
 
                 foreach (var item in items)
@@ -22519,11 +22519,11 @@ namespace Enterprise.Controls
 
                 var items = from a in personnelList select a;
 
-                Enterprise.Types.Generated.XPO.Timekeeping.Employee_tk employee = null;
+                McREAD.Types.Generated.XPO.Timekeeping.Employee_tk employee = null;
                 ContactInfo contactInfo = null;
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing Personnel.. ");
 
                 foreach (var item in items)
@@ -22768,7 +22768,7 @@ namespace Enterprise.Controls
             set;
         }
 
-        public static Session SetDefaultSession(Enterprise.Types.GeneratedTypes.XPO.DataSource dataSource)
+        public static Session SetDefaultSession(McREAD.Types.GeneratedTypes.XPO.DataSource dataSource)
         {
             ConnectionProviderSql DatabaseConnectionProviderDummyObject = null;
 

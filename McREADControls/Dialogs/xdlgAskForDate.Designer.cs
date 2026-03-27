@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgAskForDate
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
-            this.mcLayoutControl1 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.mcLayoutControl1 = new McREAD.Controls.DerivedClasses.McLayoutControl();
             this.textEditRefDoc = new DevExpress.XtraEditors.TextEdit();
             this.simpleButtonCancel = new DevExpress.XtraEditors.SimpleButton();
             this.simpleButtonOK = new DevExpress.XtraEditors.SimpleButton();

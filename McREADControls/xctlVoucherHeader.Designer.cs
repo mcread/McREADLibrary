@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlVoucherHeader
     {
@@ -30,32 +30,32 @@
         {
             this.components = new System.ComponentModel.Container();
             this.documentInfoViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.fillByBranchIdToolStrip = new System.Windows.Forms.ToolStrip();
             this.branchIdToolStripLabel = new System.Windows.Forms.ToolStripLabel();
             this.branchIdToolStripTextBox = new System.Windows.Forms.ToolStripTextBox();
             this.fillByBranchIdToolStripButton = new System.Windows.Forms.ToolStripButton();
-            this.documentInfoViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.documentInfoViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
             this.xpViewDivision = new DevExpress.Xpo.XPView(this.components);
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.makeCaptionSmallerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.makeCaptionBiggerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.changeCaptionFontToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.layoutControl00 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
-            this.xctlCashReceiptDocument1 = new Enterprise.Controls.xctlCashReceiptDocument();
-            this.xctlNameType1 = new Enterprise.Controls.xctlEntityType();
+            this.layoutControl00 = new McREAD.Controls.DerivedClasses.McLayoutControl();
+            this.xctlCashReceiptDocument1 = new McREAD.Controls.xctlCashReceiptDocument();
+            this.xctlNameType1 = new McREAD.Controls.xctlEntityType();
             this.lookUpEditBranch = new DevExpress.XtraEditors.LookUpEdit();
-            this.xpDataViewBranch1 = new Enterprise.Controls.InheritedControls.xpDataViewBranch();
+            this.xpDataViewBranch1 = new McREAD.Controls.InheritedControls.xpDataViewBranch();
             this.textEditName = new DevExpress.XtraEditors.TextEdit();
             this.textEditDocReference = new DevExpress.XtraEditors.TextEdit();
             this.lookUpEditCostCenter = new DevExpress.XtraEditors.LookUpEdit();
             this.costCenterBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.xpDataViewCostCenter1 = new Enterprise.Controls.InheritedControls.xpDataViewCostCenter();
+            this.xpDataViewCostCenter1 = new McREAD.Controls.InheritedControls.xpDataViewCostCenter();
             this.textEditParticulars = new DevExpress.XtraEditors.TextEdit();
             this.radioGroupNameType = new DevExpress.XtraEditors.RadioGroup();
             this.dateEditTransactionDate = new DevExpress.XtraEditors.DateEdit();
             this.lookUpEditProvider = new DevExpress.XtraEditors.SearchLookUpEdit();
-            this.xpDataViewProviders1 = new Enterprise.Controls.InheritedControls.xpDataViewProvider();
+            this.xpDataViewProviders1 = new McREAD.Controls.InheritedControls.xpDataViewProvider();
             this.searchLookUpEditProviderView = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colProviderId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colProviderName = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -68,13 +68,13 @@
             this.colShortName = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colContactTitle = new DevExpress.XtraGrid.Columns.GridColumn();
             this.lookUpEditCustomer = new DevExpress.XtraEditors.SearchLookUpEdit();
-            this.xpDataViewCustomer1 = new Enterprise.Controls.InheritedControls.xpDataViewCustomer();
+            this.xpDataViewCustomer1 = new McREAD.Controls.InheritedControls.xpDataViewCustomer();
             this.gridViewCustomer = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colCustomerId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colCustomerName = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colContactPerson1 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.lookUpEditPersonnel = new DevExpress.XtraEditors.SearchLookUpEdit();
-            this.xpDataViewPersonnel1 = new Enterprise.Controls.InheritedControls.xpDataViewPersonnel();
+            this.xpDataViewPersonnel1 = new McREAD.Controls.InheritedControls.xpDataViewPersonnel();
             this.gridViewPersonnel = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colPersonName = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colPersonnelId = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -85,7 +85,7 @@
             this.colEmail2 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colBranchId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.lookUpEditContact = new DevExpress.XtraEditors.SearchLookUpEdit();
-            this.xpDataViewContact1 = new Enterprise.Controls.InheritedControls.xpDataViewContact();
+            this.xpDataViewContact1 = new McREAD.Controls.InheritedControls.xpDataViewContact();
             this.gridViewContact = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colContactName = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colContactId = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -94,12 +94,12 @@
             this.colFax1 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colPhone1 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.lookUpEditMember = new DevExpress.XtraEditors.SearchLookUpEdit();
-            this.xpDataViewMember1 = new Enterprise.Controls.InheritedControls.xpDataViewProvider();
+            this.xpDataViewMember1 = new McREAD.Controls.InheritedControls.xpDataViewProvider();
             this.searchLookUpEdit1View = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.lookUpEditClient = new DevExpress.XtraEditors.SearchLookUpEdit();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
-            this.lookUpEditDocNo = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.lookUpEditDocNo = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
             this.layoutControlItemNameType = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemCustomer = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemContact = new DevExpress.XtraLayout.LayoutControlItem();
@@ -267,7 +267,7 @@
             // 
             // xpViewDivision
             // 
-            this.xpViewDivision.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.Division);
+            this.xpViewDivision.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.Division);
             this.xpViewDivision.Properties.AddRange(new DevExpress.Xpo.ViewProperty[] {
             new DevExpress.Xpo.ViewProperty("DivisionId", DevExpress.Xpo.SortDirection.None, "[DivisionId]", false, true),
             new DevExpress.Xpo.ViewProperty("DivisionName", DevExpress.Xpo.SortDirection.None, "[DivisionName]", false, true),
@@ -385,7 +385,7 @@
             this.xctlCashReceiptDocument1.strWhere = null;
             this.xctlCashReceiptDocument1.TabIndex = 17;
             this.xctlCashReceiptDocument1.XML_LayoutPath = null;
-            this.xctlCashReceiptDocument1.OnDocCodeChangedEvent += new Enterprise.Controls.xctlCashReceiptDocument.OnDocCodeChangedEventHandler(this.xctlCashReceiptDocument1_OnDocCodeChangedEvent);
+            this.xctlCashReceiptDocument1.OnDocCodeChangedEvent += new McREAD.Controls.xctlCashReceiptDocument.OnDocCodeChangedEventHandler(this.xctlCashReceiptDocument1_OnDocCodeChangedEvent);
             // 
             // xctlNameType1
             // 
@@ -430,13 +430,13 @@
             this.xctlNameType1.VoucherHeaderName = null;
             this.xctlNameType1.WhereClause = null;
             this.xctlNameType1.XML_LayoutPath = null;
-            this.xctlNameType1.OnCustomerSelectedEvent += new Enterprise.Controls.xctlEntityType.OnCustomerSelectedEventHandler(this.xctlNameType1_OnCustomerSelectedEvent);
-            this.xctlNameType1.OnContactSelectedEvent += new Enterprise.Controls.xctlEntityType.OnContactSelectedEventHandler(this.xctlNameType1_OnContactSelectedEvent);
-            this.xctlNameType1.OnPersonnelSelectedEvent += new Enterprise.Controls.xctlEntityType.OnPersonnelSelectedEventHandler(this.xctlNameType1_OnPersonnelSelectedEvent);
-            this.xctlNameType1.OnProviderSelectedEvent += new Enterprise.Controls.xctlEntityType.OnProviderSelectedEventHandler(this.xctlNameType1_OnProviderSelectedEvent);
-            this.xctlNameType1.OnMemberSelectedEvent += new Enterprise.Controls.xctlEntityType.OnMemberSelectedEventHandler(this.xctlNameType1_OnMemberSelectedEvent);
-            this.xctlNameType1.OnBranchSelectedEvent += new Enterprise.Controls.xctlEntityType.OnBranchSelectedEventHandler(this.xctlNameType1_OnBranchSelectedEvent);
-            this.xctlNameType1.OnSubsidiaryAccountSelectedEvent += new Enterprise.Controls.xctlEntityType.OnSubsidiaryAccountSelectedEventHandler(this.xctlNameType1_OnSubsidiarySelectedEvent);
+            this.xctlNameType1.OnCustomerSelectedEvent += new McREAD.Controls.xctlEntityType.OnCustomerSelectedEventHandler(this.xctlNameType1_OnCustomerSelectedEvent);
+            this.xctlNameType1.OnContactSelectedEvent += new McREAD.Controls.xctlEntityType.OnContactSelectedEventHandler(this.xctlNameType1_OnContactSelectedEvent);
+            this.xctlNameType1.OnPersonnelSelectedEvent += new McREAD.Controls.xctlEntityType.OnPersonnelSelectedEventHandler(this.xctlNameType1_OnPersonnelSelectedEvent);
+            this.xctlNameType1.OnProviderSelectedEvent += new McREAD.Controls.xctlEntityType.OnProviderSelectedEventHandler(this.xctlNameType1_OnProviderSelectedEvent);
+            this.xctlNameType1.OnMemberSelectedEvent += new McREAD.Controls.xctlEntityType.OnMemberSelectedEventHandler(this.xctlNameType1_OnMemberSelectedEvent);
+            this.xctlNameType1.OnBranchSelectedEvent += new McREAD.Controls.xctlEntityType.OnBranchSelectedEventHandler(this.xctlNameType1_OnBranchSelectedEvent);
+            this.xctlNameType1.OnSubsidiaryAccountSelectedEvent += new McREAD.Controls.xctlEntityType.OnSubsidiaryAccountSelectedEventHandler(this.xctlNameType1_OnSubsidiarySelectedEvent);
             // 
             // lookUpEditBranch
             // 

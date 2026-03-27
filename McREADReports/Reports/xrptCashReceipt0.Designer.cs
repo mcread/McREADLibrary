@@ -1,5 +1,5 @@
 ﻿
-namespace Enterprise.Reports.Accounting
+namespace McREAD.Reports.Accounting
 {
     partial class xrptCashReceipt0
     {
@@ -95,8 +95,8 @@ namespace Enterprise.Reports.Accounting
             this.MiddleInitial = new DevExpress.XtraReports.UI.CalculatedField();
             this.topMarginBand1 = new DevExpress.XtraReports.UI.TopMarginBand();
             this.bottomMarginBand1 = new DevExpress.XtraReports.UI.BottomMarginBand();
-            this.accountingDataset1 = new Enterprise.Reports.AccountingDataset();
-            this.aRTradeRegisterViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter();
+            this.accountingDataset1 = new McREAD.Reports.AccountingDataset();
+            this.aRTradeRegisterViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.accountingDataset1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
@@ -1077,8 +1077,8 @@ namespace Enterprise.Reports.Accounting
         private DevExpress.XtraReports.UI.CalculatedField MiddleInitial;
         private DevExpress.XtraReports.UI.TopMarginBand topMarginBand1;
         private DevExpress.XtraReports.UI.BottomMarginBand bottomMarginBand1;
-        private Enterprise.Reports.AccountingDataset accountingDataset1;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter aRTradeRegisterViewTableAdapter;
+        private McREAD.Reports.AccountingDataset accountingDataset1;
+        private McREAD.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter aRTradeRegisterViewTableAdapter;
         private DevExpress.XtraReports.UI.XRPictureBox xrPictureBox1;
         private DevExpress.XtraReports.UI.XRLine xrLine1;
         private DevExpress.XtraReports.UI.XRLabel xrLabel2;

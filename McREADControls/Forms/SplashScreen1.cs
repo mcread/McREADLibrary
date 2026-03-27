@@ -7,7 +7,7 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraSplashScreen;
 
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
     public partial class SplashScreen1 : SplashScreen {
         public SplashScreen1() {

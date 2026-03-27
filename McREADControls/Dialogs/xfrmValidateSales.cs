@@ -5,19 +5,19 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using System.Windows.Forms;
 using DevExpress.XtraBars;
-using Enterprise.Controls;
+using McREAD.Controls;
 using System.Web.UI.WebControls;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors;
 using DevExpress.XtraLayout;
 using DevExpress.Xpo;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xdlgAmountTendered : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgAmountTendered : McREAD.Controls.Forms.xfrmBaseForm
     {
         public bool IsDoNotRestoreLayout
         {
@@ -194,10 +194,10 @@ namespace Enterprise.Controls.Dialogs
             this.xctlCheckInfo1.SaveLayout(this.Name);
           // this.mcLayoutControl1.SaveLayoutToXML( this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
           //  this.layoutControl1.SaveAppearanceLayoutToXML( this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, mcLayoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(this.Name, mcLayoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-          McREAD.Utilities.CFunctions.SaveLayoutToXML(this, mcLayoutControl2, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(this.Name, mcLayoutControl2, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, mcLayoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(this.Name, mcLayoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+          McREAD.Utilities.CFunctions.SaveLayoutToXML(this, mcLayoutControl2, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(this.Name, mcLayoutControl2, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
         public void RestoreLayout(bool IsRestoreFromCommon = false)
@@ -212,12 +212,12 @@ namespace Enterprise.Controls.Dialogs
             var layoutCtrl2 = this.mcLayoutControl2 as DevExpress.XtraLayout.LayoutControl;
             if (!IsDoNotRestoreLayout)
             {
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref layoutCtrl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref layoutCtrl2, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref layoutCtrl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref layoutCtrl2, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
             }
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.Name, ctl: layoutCtrl1, IsResetDefaults: false, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.Name, ctl: layoutCtrl2, IsResetDefaults: false, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.Name, ctl: layoutCtrl1, IsResetDefaults: false, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.Name, ctl: layoutCtrl2, IsResetDefaults: false, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
 
         }

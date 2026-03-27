@@ -1,5 +1,5 @@
 ﻿using DevExpress.XtraReports.UI;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections;
 using System.ComponentModel;
@@ -7,7 +7,7 @@ using System.Data;
 using System.Drawing;
 using System.Globalization;
 
-namespace Enterprise.Reports.Accounting
+namespace McREAD.Reports.Accounting
 {
     public partial class xrptIncomeStatement : DevExpress.XtraReports.UI.XtraReport
     {

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xDlgCount
     {
@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.simpleButtonOK = new DevExpress.XtraEditors.SimpleButton();
-            this.layoutControl1 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.layoutControl1 = new McREAD.Controls.DerivedClasses.McLayoutControl();
             this.calcEditStockOnHand = new DevExpress.XtraEditors.CalcEdit();
             this.checkEditIsIgnoreCost = new DevExpress.XtraEditors.CheckEdit();
             this.checkEditIsAllowNoPrice = new DevExpress.XtraEditors.CheckEdit();

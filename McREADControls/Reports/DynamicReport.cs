@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Controls.Reports
+namespace McREAD.Controls.Reports
 {
 
     public class DynamicReport : XtraReport

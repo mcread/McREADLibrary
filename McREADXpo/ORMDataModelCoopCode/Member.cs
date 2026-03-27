@@ -8,7 +8,7 @@ using System.Reflection;
 using DevExpress.Xpo.DB;
 using DevExpress.Data.Filtering;
 
-namespace Enterprise.Types.Generated.XPO.Coop
+namespace McREAD.Types.Generated.XPO.Coop
 {
 
     public partial class Member

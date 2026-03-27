@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlAPEntry
     {
@@ -30,10 +30,10 @@
         {
             this.components = new System.ComponentModel.Container();
             this.layoutControlAPEntry = new DevExpress.XtraLayout.LayoutControl();
-            this.xctlNameType1 = new Enterprise.Controls.xctlEntityType();
+            this.xctlNameType1 = new McREAD.Controls.xctlEntityType();
             this.lookUpEditAPAccountId = new DevExpress.XtraEditors.LookUpEdit();
             this.accountsPayableConfigBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.xpDataViewAPConfig1 = new Enterprise.Controls.InheritedControls.xpDataViewAPConfig();
+            this.xpDataViewAPConfig1 = new McREAD.Controls.InheritedControls.xpDataViewAPConfig();
             this.textEditAmount = new DevExpress.XtraEditors.TextEdit();
             this.textEditReferenceDoc = new DevExpress.XtraEditors.TextEdit();
             this.textEditAddress = new DevExpress.XtraEditors.TextEdit();
@@ -42,12 +42,12 @@
             this.dateEditDueDate = new DevExpress.XtraEditors.DateEdit();
             this.lookUpEditProvider = new DevExpress.XtraEditors.SearchLookUpEdit();
             this.providerBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.xpDataViewProvider1 = new Enterprise.Controls.InheritedControls.xpDataViewProvider();
+            this.xpDataViewProvider1 = new McREAD.Controls.InheritedControls.xpDataViewProvider();
             this.searchLookUpEdit1View = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colProviderId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colProviderName = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.mcSearchLookUpEditCostCenter = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcSearchLookUpEditCostCenterView = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.mcSearchLookUpEditCostCenter = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcSearchLookUpEditCostCenterView = new McREAD.Controls.DerivedClasses.McGridView();
             this.layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemCostCenter = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
@@ -59,11 +59,11 @@
             this.layoutControlItemParticulars = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemDueDate = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemEntityType = new DevExpress.XtraLayout.LayoutControlItem();
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.chartOfAccountBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.xpDataViewChartOfAccount1 = new Enterprise.Controls.InheritedControls.xpDataViewChartOfAccount();
+            this.xpDataViewChartOfAccount1 = new McREAD.Controls.InheritedControls.xpDataViewChartOfAccount();
             this.personnelBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.xpDataViewPersonnel1 = new Enterprise.Controls.InheritedControls.xpDataViewPersonnel();
+            this.xpDataViewPersonnel1 = new McREAD.Controls.InheritedControls.xpDataViewPersonnel();
             this.xpCollectionAPConfig = new DevExpress.Xpo.XPCollection(this.components);
             this.session1 = new DevExpress.Xpo.Session(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlAPEntry)).BeginInit();
@@ -170,12 +170,12 @@
             this.xctlNameType1.VoucherHeaderName = null;
             this.xctlNameType1.WhereClause = null;
             this.xctlNameType1.XML_LayoutPath = null;
-            this.xctlNameType1.OnCustomerSelectedEvent += new Enterprise.Controls.xctlEntityType.OnCustomerSelectedEventHandler(this.xctlNameType1_OnCustomerSelectedEvent);
-            this.xctlNameType1.OnContactSelectedEvent += new Enterprise.Controls.xctlEntityType.OnContactSelectedEventHandler(this.xctlNameType1_OnContactSelectedEvent);
-            this.xctlNameType1.OnPersonnelSelectedEvent += new Enterprise.Controls.xctlEntityType.OnPersonnelSelectedEventHandler(this.xctlNameType1_OnPersonnelSelectedEvent);
-            this.xctlNameType1.OnProviderSelectedEvent += new Enterprise.Controls.xctlEntityType.OnProviderSelectedEventHandler(this.xctlNameType1_OnProviderSelectedEvent);
-            this.xctlNameType1.OnMemberSelectedEvent += new Enterprise.Controls.xctlEntityType.OnMemberSelectedEventHandler(this.xctlNameType1_OnMemberSelectedEvent);
-            this.xctlNameType1.OnBranchSelectedEvent += new Enterprise.Controls.xctlEntityType.OnBranchSelectedEventHandler(this.xctlNameType1_OnBranchSelectedEvent);
+            this.xctlNameType1.OnCustomerSelectedEvent += new McREAD.Controls.xctlEntityType.OnCustomerSelectedEventHandler(this.xctlNameType1_OnCustomerSelectedEvent);
+            this.xctlNameType1.OnContactSelectedEvent += new McREAD.Controls.xctlEntityType.OnContactSelectedEventHandler(this.xctlNameType1_OnContactSelectedEvent);
+            this.xctlNameType1.OnPersonnelSelectedEvent += new McREAD.Controls.xctlEntityType.OnPersonnelSelectedEventHandler(this.xctlNameType1_OnPersonnelSelectedEvent);
+            this.xctlNameType1.OnProviderSelectedEvent += new McREAD.Controls.xctlEntityType.OnProviderSelectedEventHandler(this.xctlNameType1_OnProviderSelectedEvent);
+            this.xctlNameType1.OnMemberSelectedEvent += new McREAD.Controls.xctlEntityType.OnMemberSelectedEventHandler(this.xctlNameType1_OnMemberSelectedEvent);
+            this.xctlNameType1.OnBranchSelectedEvent += new McREAD.Controls.xctlEntityType.OnBranchSelectedEventHandler(this.xctlNameType1_OnBranchSelectedEvent);
             // 
             // lookUpEditAPAccountId
             // 
@@ -835,7 +835,7 @@
             // 
             // xpCollectionAPConfig
             // 
-            this.xpCollectionAPConfig.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.AccountsPayableConfig);
+            this.xpCollectionAPConfig.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.AccountsPayableConfig);
             this.xpCollectionAPConfig.Session = this.session1;
             // 
             // xctlAPEntry

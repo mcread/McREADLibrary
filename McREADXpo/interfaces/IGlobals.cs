@@ -1,7 +1,7 @@
 ﻿using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.HelperClasses;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Types.Generated.XPO.interfaces
+namespace McREAD.Types.Generated.XPO.interfaces
 {
 
     public interface IGlobals

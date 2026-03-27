@@ -10,16 +10,16 @@ using DevExpress.LookAndFeel;
 using DevExpress.Xpo;
 using DevExpress.XtraBars;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
+using McREAD.Types.GeneratedTypes.XPO;
 using static DevExpress.Utils.Drawing.Helpers.NativeMethods;
 
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xfrmItemTracking : McREAD.Utilities.xfrmBaseForm
     {
-        public Enterprise.Types.GeneratedTypes.XPO.ItemTracking ItemTracked
+        public McREAD.Types.GeneratedTypes.XPO.ItemTracking ItemTracked
         {
             get;
             set;
@@ -87,7 +87,7 @@ namespace Enterprise.Controls.Dialogs
             this.RestoreLayout();
             this.barEditItemChangeStatus.Visibility = BarItemVisibility.Never;
 
-            if (Enterprise.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)) || Enterprise.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Inventory)) || Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)) || McREAD.Controls.Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Inventory)) || McREAD.Controls.Globals.IsConfigure)
             {
                 this.iEdit.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                 this.iDelete.Visibility = BarItemVisibility.Always;
@@ -101,8 +101,8 @@ namespace Enterprise.Controls.Dialogs
         
             // Company company = new Company();
             // company = company.Load(Convert.ToInt32(global::Enterprise.UI.Properties.Settings.Default.DefaultCompanyId));
-            this.CompanyBusinessName = Enterprise.Controls.Globals.DefaultCompany.CompanyName;
-            this.CompanyAddress = Enterprise.Controls.Globals.DefaultCompany.CompanyAddress;
+            this.CompanyBusinessName = McREAD.Controls.Globals.DefaultCompany.CompanyName;
+            this.CompanyAddress = McREAD.Controls.Globals.DefaultCompany.CompanyAddress;
             //company = null;
             this.SubHeading = "As of " + DateTime.Now.Date.ToShortDateString();
 
@@ -124,8 +124,8 @@ namespace Enterprise.Controls.Dialogs
             this.RestoreLayout();
             // Company company = new Company();
             // company = company.Load(Convert.ToInt32(global::Enterprise.UI.Properties.Settings.Default.DefaultCompanyId));
-            this.CompanyBusinessName = Enterprise.Controls.Globals.DefaultCompany.CompanyName;
-            this.CompanyAddress = Enterprise.Controls.Globals.DefaultCompany.CompanyAddress;
+            this.CompanyBusinessName = McREAD.Controls.Globals.DefaultCompany.CompanyName;
+            this.CompanyAddress = McREAD.Controls.Globals.DefaultCompany.CompanyAddress;
             //company = null;
             this.SubHeading = "As of " + DateTime.Now.Date.ToShortDateString();
 
@@ -206,7 +206,7 @@ namespace Enterprise.Controls.Dialogs
         }
         public void LoadItemTrackingStatus()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
 
                 string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataView1) + " FROM ItemTrackingStatusView ";
@@ -267,13 +267,13 @@ namespace Enterprise.Controls.Dialogs
         public void SaveLayout()
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         public void RestoreLayout()
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -368,7 +368,7 @@ namespace Enterprise.Controls.Dialogs
             DataViewRecord drv = this.mcGridView1.GetFocusedRow() as DataViewRecord;
             if (drv != null)
             {
-                Enterprise.Controls.Dialogs.xfrmItemTrackingLedger xfrm = new xfrmItemTrackingLedger();
+                McREAD.Controls.Dialogs.xfrmItemTrackingLedger xfrm = new xfrmItemTrackingLedger();
                 xfrm.SerialNumbers = Convert.ToString(drv["SerialNumber"]);
                 //xfrm.ItemTracked = this.ItemTracked;
                 xfrm.Provider = Provider.GetByProviderId(Convert.ToInt32(drv["ProviderId"]));
@@ -416,8 +416,8 @@ namespace Enterprise.Controls.Dialogs
                 if (serialNumber != string.Empty)
                 {
                     var transLog = new TransactionLog(item.Session);
-                    transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: "Change serial number of stock: " + item.ItemDescription.Trim() + " /w (ItemTracking#" + item.ItemTrackingId.ToString() + ") from " + item.SerialNumber + " to " + serialNumber,
-                    action: "Change Serial Number", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+                    transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: "Change serial number of stock: " + item.ItemDescription.Trim() + " /w (ItemTracking#" + item.ItemTrackingId.ToString() + ") from " + item.SerialNumber + " to " + serialNumber,
+                    action: "Change Serial Number", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
                     item.SerialNumber = serialNumber.Trim();
                     item.Save();
                     item.Reload();
@@ -470,8 +470,8 @@ namespace Enterprise.Controls.Dialogs
                     {
                        
                             var transLog = new TransactionLog(item.Session);
-                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: $"Change Item Status: {item.ItemDescription.Trim()} /w (ItemTracking#{item.ItemTrackingId.ToString()})",
-                            action: "Change Item Status", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: $"Change Item Status: {item.ItemDescription.Trim()} /w (ItemTracking#{item.ItemTrackingId.ToString()})",
+                            action: "Change Item Status", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
                             //item.ItemTrackingStustusId
                             item.Save();
                             item.Reload();
@@ -495,8 +495,8 @@ namespace Enterprise.Controls.Dialogs
                 if (MessageBox.Show("About to change item status of stock item", "Change Item Stutus", MessageBoxButtons.OKCancel) == DialogResult.OK)
                 {
 
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
                     try
                     {
 
@@ -511,8 +511,8 @@ namespace Enterprise.Controls.Dialogs
 
                                 var transLog = new TransactionLog(item.Session);
 
-                                transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: $"Change Item Status: {item.ItemDescription.Trim()} /w (ItemTracking#{item.ItemTrackingId.ToString()}) From '{item.ItemStatusId.ItemStatus}' To '{itm.ItemStatus}'",
-                                action: "Change Item Status", hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+                                transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: $"Change Item Status: {item.ItemDescription.Trim()} /w (ItemTracking#{item.ItemTrackingId.ToString()}) From '{item.ItemStatusId.ItemStatus}' To '{itm.ItemStatus}'",
+                                action: "Change Item Status", hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
                                 item.ItemStatusId = itm;
 
                                 item.Save();
@@ -521,14 +521,14 @@ namespace Enterprise.Controls.Dialogs
                             }
                         }
 
-                        Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                        Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                        McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                        McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
                     }
                     catch (Exception err)
                     {
-                        Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                        Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                        Enterprise.Controls.Globals.LogError(err);
+                        McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                        McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                        McREAD.Controls.Globals.LogError(err);
 
                         if (err is System.Data.SqlClient.SqlException)
                         {

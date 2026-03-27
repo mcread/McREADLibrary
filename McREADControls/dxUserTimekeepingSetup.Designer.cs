@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlStudentTimekeepingSetup
     {
@@ -342,7 +342,7 @@
             // pictureEditPhoto
             // 
             this.pictureEditPhoto.Cursor = System.Windows.Forms.Cursors.Default;
-            this.pictureEditPhoto.EditValue = global::Enterprise.Controls.Properties.Resources.noimage;
+            this.pictureEditPhoto.EditValue = global::McREAD.Controls.Properties.Resources.noimage;
             this.pictureEditPhoto.Location = new System.Drawing.Point(12, 12);
             this.pictureEditPhoto.Name = "pictureEditPhoto";
             this.pictureEditPhoto.Properties.ShowCameraMenuItem = DevExpress.XtraEditors.Controls.CameraMenuItemVisibility.Auto;

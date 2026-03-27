@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlStockTransactionDetail
     {
@@ -32,7 +32,7 @@
             this.repositoryItemCalcEditQty = new DevExpress.XtraEditors.Repository.RepositoryItemCalcEdit();
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.stockTransactionDetailBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colOrderNumber = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colStockId = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -77,11 +77,11 @@
             this.stockInventoryLookUpBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.repositoryItemCheckEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit();
             this.dataNavigator1 = new DevExpress.XtraEditors.DataNavigator();
-            this.stockInventoryView1TableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockInventoryView1TableAdapter();
-            this.stockInventoryLookUpTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockInventoryLookUpTableAdapter();
-            this.packageTypeTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTypeTableAdapter();
-            this.packageTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter();
-            this.purchaseOrderDetailforStockViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PurchaseOrderDetailforStockViewTableAdapter();
+            this.stockInventoryView1TableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockInventoryView1TableAdapter();
+            this.stockInventoryLookUpTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockInventoryLookUpTableAdapter();
+            this.packageTypeTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTypeTableAdapter();
+            this.packageTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter();
+            this.purchaseOrderDetailforStockViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PurchaseOrderDetailforStockViewTableAdapter();
             this.purchaseOrderDetailforStockViewbindingSource = new System.Windows.Forms.BindingSource(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCalcEditQty)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
@@ -724,13 +724,13 @@
         private DevExpress.XtraGrid.Columns.GridColumn colWholesalePrice;
         private DevExpress.XtraEditors.Repository.RepositoryItemCheckEdit repositoryItemCheckEdit1;
         private System.Windows.Forms.BindingSource stockInventoryView1BindingSource;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.StockInventoryView1TableAdapter stockInventoryView1TableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.StockInventoryView1TableAdapter stockInventoryView1TableAdapter;
         private System.Windows.Forms.BindingSource stockInventoryLookUpBindingSource;
         private System.Windows.Forms.BindingSource packageTypeBindingSource;
         private System.Windows.Forms.BindingSource packageBindingSource;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.StockInventoryLookUpTableAdapter stockInventoryLookUpTableAdapter;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTypeTableAdapter packageTypeTableAdapter;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter packageTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.StockInventoryLookUpTableAdapter stockInventoryLookUpTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTypeTableAdapter packageTypeTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter packageTableAdapter;
         private System.Windows.Forms.BindingSource stockTransactionDetailBindingSource;
         private EnterpriseDatasetTableAdapters.PurchaseOrderDetailforStockViewTableAdapter purchaseOrderDetailforStockViewTableAdapter;
         private System.Windows.Forms.BindingSource purchaseOrderDetailforStockViewbindingSource;

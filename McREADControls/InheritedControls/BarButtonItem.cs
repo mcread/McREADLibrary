@@ -5,9 +5,9 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.Generated.XPO.Enterprise;
+using McREAD.Types.Generated.XPO.Enterprise;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     public partial class BarButtonItem : DevExpress.XtraBars.BarButtonItem
     {

@@ -7,7 +7,7 @@ using System.Data;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Types.GeneratedTypes.XPO ;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using System.Xml;
@@ -20,7 +20,7 @@ using DevExpress.Xpo.DB;
 using DevExpress.CodeParser;
 using System.IO;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class zctlJobOrderDetails : DevExpress.XtraEditors.XtraUserControl
     {
@@ -320,7 +320,7 @@ namespace Enterprise.Controls
                                     gridView1.SetRowCellValue(e.RowHandle, gridView1.Columns["UnitPrice"], Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["TotalPrice"])) / Convert.ToDecimal(Convert.ToDecimal(e.Value)));
 
                         DataRowView row = (DataRowView)gridView1.GetFocusedRow();
-                        Enterprise.Controls.Globals.ComputePrice(ref row);
+                        McREAD.Controls.Globals.ComputePrice(ref row);
                         gridView1.PostEditor();
                         gridView1.UpdateCurrentRow();
 
@@ -338,7 +338,7 @@ namespace Enterprise.Controls
                             gridView1.SetRowCellValue(e.RowHandle, gridView1.Columns["NetPrice"], Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["TotalPrice"])) - Convert.ToDecimal(Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["Discount"]))));
 
                             DataRowView row = (DataRowView)gridView1.GetFocusedRow();
-                            Enterprise.Controls.Globals.ComputePrice(ref row);
+                            McREAD.Controls.Globals.ComputePrice(ref row);
                             gridView1.PostEditor();
                             gridView1.UpdateCurrentRow();
 
@@ -720,16 +720,16 @@ namespace Enterprise.Controls
         }
         public void RestoreLayout(string frmName, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
         public void SaveLayout(string formName, bool IsSaveToCommon = false)
         {
             this.gridView1.FindFilterText = null;
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         private void repositoryItemSearchLookUpEditJob_EditValueChanged(object sender, EventArgs e)
@@ -868,7 +868,7 @@ namespace Enterprise.Controls
             if (Convert.ToDecimal(calc.EditValue) == 0)
             {
                 DataRow currentRow = gridView1.GetFocusedDataRow() as DataRow;
-                Enterprise.Controls.Globals.ComputePrice(currentRow);
+                McREAD.Controls.Globals.ComputePrice(currentRow);
 
             }
 
@@ -891,7 +891,7 @@ namespace Enterprise.Controls
             if (Convert.ToDecimal(calc.EditValue) == 0)
             {
                 DataRow currentRow = gridView1.GetFocusedDataRow() as DataRow;
-                Enterprise.Controls.Globals.ComputePrice(currentRow);
+                McREAD.Controls.Globals.ComputePrice(currentRow);
 
             }
 
@@ -914,7 +914,7 @@ namespace Enterprise.Controls
             if (Convert.ToDecimal(calc.EditValue) == 0)
             {
                 DataRow currentRow = gridView1.GetFocusedDataRow() as DataRow;
-                Enterprise.Controls.Globals.ComputePrice(currentRow);
+                McREAD.Controls.Globals.ComputePrice(currentRow);
 
             }
 
@@ -1147,7 +1147,7 @@ namespace Enterprise.Controls
         
         private string GetSerialNumbers(Stock stock, string serialNumbers, out int itemCount, out string[] toBeSeparateSerialNumbers, bool IsEdit = true, int itemQty = 1)
         {
-            return Enterprise.Controls.Globals.GetSerialNumbers(stock, serialNumbers, itemQty, out itemCount,toBeSeparateSerialNumbers: out toBeSeparateSerialNumbers, IsEdit: IsEdit);
+            return McREAD.Controls.Globals.GetSerialNumbers(stock, serialNumbers, itemQty, out itemCount,toBeSeparateSerialNumbers: out toBeSeparateSerialNumbers, IsEdit: IsEdit);
         }
 
         private void repositoryItemMcSearchLookUpEditStock_EditValueChanged(object sender, EventArgs e)

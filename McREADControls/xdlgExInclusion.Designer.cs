@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xdlgExInclusion
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
-            this.xpDataViewStockInventory1 = new Enterprise.Controls.InheritedControls.xpDataViewStockInventory();
+            this.xpDataViewStockInventory1 = new McREAD.Controls.InheritedControls.xpDataViewStockInventory();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colClassName = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colDescription = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -324,7 +324,7 @@
             // 
             this.iClose.Caption = "Close";
             this.iClose.Id = 1;
-            this.iClose.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._075b_UpFolder_32x32_72;
+            this.iClose.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._075b_UpFolder_32x32_72;
             this.iClose.Name = "iClose";
             this.iClose.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iClose_ItemClick);
             // 
@@ -333,7 +333,7 @@
             this.iSelect.Caption = "Select";
             this.iSelect.Enabled = false;
             this.iSelect.Id = 2;
-            this.iSelect.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_72;
+            this.iSelect.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_72;
             this.iSelect.Name = "iSelect";
             this.iSelect.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iSelect_ItemClick);
             // 

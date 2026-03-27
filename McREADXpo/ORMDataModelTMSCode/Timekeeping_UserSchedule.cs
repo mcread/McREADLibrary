@@ -7,7 +7,7 @@ using System.ComponentModel;
 using System.Reflection;
 using DevExpress.XtraRichEdit.Import.Doc;
 
-namespace Enterprise.Types.Generated.XPO.Timekeeping
+namespace McREAD.Types.Generated.XPO.Timekeeping
 {
 
     public partial class Timekeeping_UserSchedule

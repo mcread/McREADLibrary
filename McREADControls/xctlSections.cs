@@ -8,16 +8,16 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.Generated.XPO.Timekeeping;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Timekeeping;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo.DB;
 using DevExpress.XtraGrid.Views.Grid;
 using McREAD.Utilities;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlSections :Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlSections :McREAD.Controls.DerivedClasses.McControl
     {      
         //private Enterprise.Controls.ServiceReferenceSection.SectionsRequest SectionsRequest;
         //private Enterprise.Controls.ServiceReferenceSection.SectionsResponse SectionsResponse;
@@ -109,7 +109,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataView1) + " FROM EmployeeView
             }
             for (int i = 0; i < selectedRows.Length; i++)
             {
-                Enterprise.Types.GeneratedTypes.XPO.Section drv = gridView1.GetRow(selectedRows[i]) as Enterprise.Types.GeneratedTypes.XPO.Section;
+                McREAD.Types.GeneratedTypes.XPO.Section drv = gridView1.GetRow(selectedRows[i]) as McREAD.Types.GeneratedTypes.XPO.Section;
                 SelectedSections.Add(drv);
                 drv = null;
             }
@@ -241,7 +241,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataView1) + " FROM EmployeeView
 
         private void xctlGridSections_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.gridControl1.SetDefaultOptions(this, this.gridView1);
                 FillSectionNames();

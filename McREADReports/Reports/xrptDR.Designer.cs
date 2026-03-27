@@ -1,5 +1,5 @@
 ﻿
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     partial class xrptDR
     {
@@ -357,7 +357,7 @@ namespace Enterprise.Reports
             this.xrLabel2 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel1 = new DevExpress.XtraReports.UI.XRLabel();
             this.sqlDataSource1 = new DevExpress.DataAccess.Sql.SqlDataSource(this.components);
-            this.inventoryDataset1 = new Enterprise.Reports.InventoryDataset();
+            this.inventoryDataset1 = new McREAD.Reports.InventoryDataset();
             this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
             this.xrLabelBranchName = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel7 = new DevExpress.XtraReports.UI.XRLabel();
@@ -2022,7 +2022,7 @@ namespace Enterprise.Reports
      //   private Enterprise.Reports.InventoryDataset inventoryDataset1;
       //  private Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
         private DevExpress.DataAccess.Sql.SqlDataSource sqlDataSource1;
-        private Enterprise.Reports.InventoryDataset inventoryDataset1;
+        private McREAD.Reports.InventoryDataset inventoryDataset1;
         private DevExpress.XtraReports.UI.XRLabel xrLabel6;
         private DevExpress.XtraReports.UI.XRLabel xrLabel5;
         private DevExpress.XtraReports.UI.XRLabel xrLabel4;

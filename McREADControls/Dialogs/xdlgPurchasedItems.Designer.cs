@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgPurchasedItems
     {
@@ -30,37 +30,37 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgPurchasedItems));
             DevExpress.XtraPrinting.Drawing.Watermark watermark1 = new DevExpress.XtraPrinting.Drawing.Watermark();
-            this.gridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
-            this.xpDataViewPurchasedItemsView1 = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.gridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colStockInventoryId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colUnitCost = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colLocation = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPackageId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockPackageType = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colUnitOfMeasure = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colClassName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocumentId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colQuantity = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSerialNumbers = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTransactionDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTotalAmount = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockDescription = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colReferenceDoc = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colReferenceDoc2 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colProviderName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPurchaseOrderId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPurchaseOrderStockId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTotalCost = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTotalCostTaxExcluded = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colVATAmount = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colInventoryId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTotalCostTaxIncluded = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPONo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPRNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colRRNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.gridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
+            this.xpDataViewPurchasedItemsView1 = new McREAD.Controls.InheritedControls.XPDataView();
+            this.gridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colStockInventoryId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colUnitCost = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colLocation = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPackageId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockPackageType = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colUnitOfMeasure = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colClassName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocumentId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colQuantity = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSerialNumbers = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTransactionDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTotalAmount = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockDescription = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colReferenceDoc = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colReferenceDoc2 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colProviderName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPurchaseOrderId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPurchaseOrderStockId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTotalCost = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTotalCostTaxExcluded = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colVATAmount = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colInventoryId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTotalCostTaxIncluded = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPONo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPRNo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colRRNo = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.repositoryItemMemoExEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemMemoExEdit();
-            this.xpDataViewStockByDescription1 = new Enterprise.Controls.InheritedControls.xpDataViewStockByDescription();
+            this.xpDataViewStockByDescription1 = new McREAD.Controls.InheritedControls.xpDataViewStockByDescription();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.printingSystem0)).BeginInit();
@@ -868,13 +868,13 @@
 
         #endregion
 
-        private Enterprise.Controls.DerivedClasses.McGridControl gridControl1;
-        private Enterprise.Controls.DerivedClasses.McGridView gridView1;
+        private McREAD.Controls.DerivedClasses.McGridControl gridControl1;
+        private McREAD.Controls.DerivedClasses.McGridView gridView1;
         private Controls.InheritedControls.xpDataViewStockByDescription xpDataViewStockByDescription1;
         private InheritedControls.XPDataView xpDataViewPurchasedItemsView1;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colStockInventoryId;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colUnitCost;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colLocation;
+        private McREAD.Controls.DerivedClasses.McGridColumn colStockInventoryId;
+        private McREAD.Controls.DerivedClasses.McGridColumn colUnitCost;
+        private McREAD.Controls.DerivedClasses.McGridColumn colLocation;
         private DerivedClasses.McGridColumn colPackageId;
         private DerivedClasses.McGridColumn colStockPackageType;
         private DerivedClasses.McGridColumn colUnitOfMeasure;

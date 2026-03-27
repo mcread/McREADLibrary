@@ -28,8 +28,8 @@ using DevExpress.XtraPrinting;
 using DevExpress.XtraReports.Design.ParameterEditor;
 using DevExpress.XtraReports.UI;
 using DevExpress.XtraRichEdit.Import.Doc;
-using Enterprise.Controls.DerivedClasses;
-using Enterprise.Controls.Interfaces;
+using McREAD.Controls.DerivedClasses;
+using McREAD.Controls.Interfaces;
 using McREAD.Utilities;
 using McREAD.Utilities.Helpers;
 using Microsoft.Office.Interop.Excel;
@@ -56,7 +56,7 @@ using PopupMenuShowingEventArgs = DevExpress.XtraGrid.Views.Grid.PopupMenuShowin
 //using Enterprise.Controls.InheritedControls;
 
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
     public static class GridHelper
     {
@@ -569,15 +569,15 @@ namespace Enterprise.Controls.Helpers
 
         public static int GetGridViewVisibleWidth(this GridControl grid)
         {
-            IEnumerable<Enterprise.Controls.InheritedControls.GridColumn> columns = grid.ViewCollection.OfType<Enterprise.Controls.InheritedControls.GridView>().SelectMany(view => view.Columns.OfType<Enterprise.Controls.InheritedControls.GridColumn>());
+            IEnumerable<McREAD.Controls.InheritedControls.GridColumn> columns = grid.ViewCollection.OfType<McREAD.Controls.InheritedControls.GridView>().SelectMany(view => view.Columns.OfType<McREAD.Controls.InheritedControls.GridColumn>());
             int gridWidth = 0;
-            foreach (Enterprise.Controls.InheritedControls.GridColumn gridColumn in columns)
+            foreach (McREAD.Controls.InheritedControls.GridColumn gridColumn in columns)
             {
                 if (gridColumn.Visible)
                     gridWidth += gridColumn.Width;
             }
 
-            foreach (Enterprise.Controls.InheritedControls.GridColumn gridColumn in columns)
+            foreach (McREAD.Controls.InheritedControls.GridColumn gridColumn in columns)
             {
                 var rate = gridColumn.Width / gridWidth;
                 if (gridColumn.Visible)
@@ -585,17 +585,17 @@ namespace Enterprise.Controls.Helpers
             }
             return gridWidth;
         }
-        public static int GetGridViewVisibleWidth(Enterprise.Controls.InheritedControls.GridView grid)
+        public static int GetGridViewVisibleWidth(McREAD.Controls.InheritedControls.GridView grid)
         {
             //IEnumerable<Enterprise.Controls.InheritedControls.GridColumn> columns = grid.Columns;// erprise.Controls.InheritedControls.GridView>().SelectMany(view => view.Columns.OfType<Enterprise.Controls.InheritedControls.GridColumn>());
             int gridWidth = 0;
-            foreach (Enterprise.Controls.InheritedControls.GridColumn gridColumn in grid.Columns)
+            foreach (McREAD.Controls.InheritedControls.GridColumn gridColumn in grid.Columns)
             {
                 if (gridColumn.Visible)
                     gridWidth += gridColumn.Width;
             }
 
-            foreach (Enterprise.Controls.InheritedControls.GridColumn gridColumn in grid.Columns)
+            foreach (McREAD.Controls.InheritedControls.GridColumn gridColumn in grid.Columns)
             {
                 var rate = gridColumn.Width / gridWidth;
                 if (gridColumn.Visible)
@@ -675,17 +675,17 @@ namespace Enterprise.Controls.Helpers
         {
             InitializeContextMenu(grid);//   SetDefaultOptions(grid, true);
 
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(form, gridView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(form, gridView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(form, gridView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(form, gridView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
-        public static void SetDefaultOptions(this GridControl grid, XtraForm form, Enterprise.Controls.InheritedControls.GridView gridView)
+        public static void SetDefaultOptions(this GridControl grid, XtraForm form, McREAD.Controls.InheritedControls.GridView gridView)
         {
             InitializeContextMenu(grid);//   SetDefaultOptions(grid, true);
             gridView.ViewTitle = form.Text;
             gridView.ReportName = form.Name;
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(form, gridView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(form, gridView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(form, gridView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(form, gridView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
         public static void SetDefaultOptions(this GridControl grid, XtraForm form, McGridView gridView)
@@ -694,23 +694,23 @@ namespace Enterprise.Controls.Helpers
             gridView.ViewTitle = form.Text;
             gridView.ReportName = form.Name;
 
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(form, gridView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(form, gridView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(form, gridView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(form, gridView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
         public static void SetDefaultOptions(this GridControl grid, string parentControlName, GridView gridView)
         {
             InitializeContextMenu(grid);//   SetDefaultOptions(grid, true);
 
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(parentControlName, gridView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(parentControlName, gridView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(parentControlName, gridView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(parentControlName, gridView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
         public static void SetDefaultOptions(this GridControl grid, DevExpress.XtraEditors.XtraUserControl form, GridView gridView)
         {
             InitializeContextMenu(grid);//   SetDefaultOptions(grid, true);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(form.Name, gridView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(form.Name, gridView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(form.Name, gridView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(form.Name, gridView, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
         public static void ClearDefaultOptions(this GridControl grid, DevExpress.XtraEditors.XtraUserControl form, GridView gridView)
@@ -1028,7 +1028,7 @@ namespace Enterprise.Controls.Helpers
                 Items.Add(new DXMenuItem("Print Preview", printPreview_Click));
                 Items.Add(new DXMenuItem("Design Report", DesignReport_Click));
 
-                if (Enterprise.Controls.Globals.IsConfigure)
+                if (McREAD.Controls.Globals.IsConfigure)
                 {
                     Items.Add(new DXMenuItem("Design Grid", DesignGrid_Click));
                 }
@@ -2484,7 +2484,7 @@ namespace Enterprise.Controls.Helpers
 
 
         #region "Report Generation"
-        public static void PrintPreview(this Enterprise.Controls.InheritedControls.GridView gridView1, XtraForm xfrm)
+        public static void PrintPreview(this McREAD.Controls.InheritedControls.GridView gridView1, XtraForm xfrm)
         {
             Reports.XtraReport1 report = new Reports.XtraReport1(gridView1);
             ReportHelper.InitReport(report);
@@ -2496,7 +2496,7 @@ namespace Enterprise.Controls.Helpers
 
         }
 
-        public static void DesignReport(this Enterprise.Controls.InheritedControls.GridView gridView1, XtraForm xfrm)
+        public static void DesignReport(this McREAD.Controls.InheritedControls.GridView gridView1, XtraForm xfrm)
         {
             Reports.XtraReport1 report = new Reports.XtraReport1(gridView1);
             ReportHelper.InitReport(report);
@@ -2504,7 +2504,7 @@ namespace Enterprise.Controls.Helpers
             // printTool.ShowPreviewDialog();
             ReportDesignTool designTool = new ReportDesignTool(report);
             designTool.ShowDesignerDialog();
-            McREAD.Utilities.CFunctions.SaveReportLayout(xfrm.Name, report, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveReportLayout(xfrm.Name, report, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -2637,12 +2637,12 @@ namespace Enterprise.Controls.Helpers
                     view = searchLookUpEdit.Properties.View; 
                 if (viewName == null)
                 {
-                    McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentFormName + name + view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentFormName + name + view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     //  McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name + view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
                 }
                 else
                 {
-                    McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentFormName + name, view, viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentFormName + name, view, viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     //  McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name, view, viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
                 }
 
@@ -2681,12 +2681,12 @@ namespace Enterprise.Controls.Helpers
                 McGridView view = searchLookUpEdit.Properties.View as McGridView;
                 if (viewName == null)
                 {
-                    McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentFormName + name + view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentFormName + name + view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     //  McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name + view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
                 }
                 else
                 {
-                    McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentFormName + name, view, viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentFormName + name, view, viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     //  McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name, view, viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
                 }
 
@@ -2748,13 +2748,13 @@ namespace Enterprise.Controls.Helpers
                     view.FindFilterText = null;
                 if (viewName == null)
                 {
-                    McREAD.Utilities.CFunctions.SaveLayoutToXML(parentFormName + name + view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-                    McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(parentFormName + name + view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveLayoutToXML(parentFormName + name + view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(parentFormName + name + view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
                 else
                 {
-                    McREAD.Utilities.CFunctions.SaveLayoutToXML(parentFormName + name, view, viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-                    McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(parentFormName + name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveLayoutToXML(parentFormName + name, view, viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(parentFormName + name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 }
             }
@@ -2779,13 +2779,13 @@ namespace Enterprise.Controls.Helpers
                     view.FindFilterText = null;
                 if (viewName == null)
                 {
-                    McREAD.Utilities.CFunctions.SaveLayoutToXML(parentFormName + name + view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-                    McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(parentFormName + name + view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveLayoutToXML(parentFormName + name + view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(parentFormName + name + view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
                 else
                 {
-                    McREAD.Utilities.CFunctions.SaveLayoutToXML(parentFormName + name, view, viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-                    McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(parentFormName + name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveLayoutToXML(parentFormName + name, view, viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(parentFormName + name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 }
             }
@@ -2936,7 +2936,7 @@ namespace Enterprise.Controls.Helpers
 
             e.Menu.Items.Add(new DXMenuItem("Print Preview", printPreview));
 
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 e.Menu.Items.Add(new DXMenuItem("Design Grid", designGrid));
                 e.Menu.Items.Add(new DXMenuItem("Design Report", designReport));
@@ -3002,7 +3002,7 @@ namespace Enterprise.Controls.Helpers
             }
         }
 
-        public static void GridView_PopupMenuShowing(this Enterprise.Controls.InheritedControls.GridView view, object sender, DevExpress.XtraGrid.Views.Grid.PopupMenuShowingEventArgs e)
+        public static void GridView_PopupMenuShowing(this McREAD.Controls.InheritedControls.GridView view, object sender, DevExpress.XtraGrid.Views.Grid.PopupMenuShowingEventArgs e)
         {
             gHitInfo = e.HitInfo;
 
@@ -3095,7 +3095,7 @@ namespace Enterprise.Controls.Helpers
 
             e.Menu.Items.Add(new DXMenuItem("Print Preview", printPreview));
 
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 e.Menu.Items.Add(new DXMenuItem("Design Grid", designGrid));
                 e.Menu.Items.Add(new DXMenuItem("Design Report", designReport));
@@ -3606,19 +3606,19 @@ namespace Enterprise.Controls.Helpers
 
         public static void SaveLayout(this DevExpress.XtraGrid.Views.Grid.GridView view)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            SaveColumnLayout(view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            SaveColumnLayout(view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
         public  static void RestoreLayout(this DevExpress.XtraGrid.Views.Grid.GridView view, bool IsRestoreFromCommon=false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            RestoreColumnLayout(view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            RestoreColumnLayout(view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
 
@@ -3813,18 +3813,18 @@ namespace Enterprise.Controls.Helpers
 
         public static void SaveAppearance(this DevExpress.XtraGrid.Views.Grid.GridView view)
         {
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         public  static void SavePrintAppearance(this DevExpress.XtraGrid.Views.Grid.GridView view)
         {
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(view.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(view.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         public static void ResetGridView(this DevExpress.XtraGrid.Views.Grid.GridView view)
         {
             
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(view.Name, view, isResetDefaults: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(view.Name, view, isResetDefaults: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         public static void DesignGrid(this DevExpress.XtraGrid.GridControl gridControl )
@@ -3877,7 +3877,7 @@ namespace Enterprise.Controls.Helpers
         #region "XPDataView"
 
 
-        public static string GetFields2(ref Enterprise.Controls.InheritedControls.XPDataView xpDataView, string prefix = null, DataTable sourceTableOrView = null)
+        public static string GetFields2(ref McREAD.Controls.InheritedControls.XPDataView xpDataView, string prefix = null, DataTable sourceTableOrView = null)
         {
             string strFields = "";
             string strAbsentColumns = "";
@@ -3917,7 +3917,7 @@ namespace Enterprise.Controls.Helpers
             {
                 var props = xpDataView.Properties;
 
-                Enterprise.Controls.InheritedControls.XPDataView newDataView = new Controls.InheritedControls.XPDataView();
+                McREAD.Controls.InheritedControls.XPDataView newDataView = new Controls.InheritedControls.XPDataView();
 
                 foreach (DataViewProperty property in props)
                 {

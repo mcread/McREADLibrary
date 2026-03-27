@@ -8,15 +8,15 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using System.Drawing.Printing;
 using System.Runtime.InteropServices;
 using McREAD.Utilities;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraEditors;
 using DevExpress.XtraLayout.Customization.Behaviours;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class tscrnStockDialog : XtraUserControl
     {
@@ -180,7 +180,7 @@ namespace Enterprise.Controls
         public void RestoreLayout(string rootName, bool IsRestoreFromCommon = false)
         {
             this.RootName = rootName;
-           this.layoutControl1.RestoreLayout(rootName + "." + this.InstanceName + this.PageId.ToString(),  settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+           this.layoutControl1.RestoreLayout(rootName + "." + this.InstanceName + this.PageId.ToString(),  settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
         
         public string RootName
@@ -197,7 +197,7 @@ namespace Enterprise.Controls
         public void SaveLayout(string rootName, bool IsSaveToCommon = false)
         {
             this.rootName = rootName;
-           this.layoutControl1.SaveLayout(rootName + "." + this.InstanceName+this.PageId.ToString(), settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+           this.layoutControl1.SaveLayout(rootName + "." + this.InstanceName+this.PageId.ToString(), settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
         public void LoadRef()
         {
@@ -327,10 +327,10 @@ namespace Enterprise.Controls
                     }
 
                     BuyerDiscount buyerDiscount = null;
-                    buyerDiscount = BuyerDiscount.GetByStockClassIdAndBranchId(Convert.ToInt32(ActiveButton.Stock.StockClassId), Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                    buyerDiscount = BuyerDiscount.GetByStockClassIdAndBranchId(Convert.ToInt32(ActiveButton.Stock.StockClassId), McREAD.Controls.Globals.DefaultBranch.BranchId);
                     if (buyerDiscount == null)
                     {
-                        buyerDiscount = BuyerDiscount.GetByBuyerIsDealerAndBranchId(Convert.ToBoolean(this.IsDealer), Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                        buyerDiscount = BuyerDiscount.GetByBuyerIsDealerAndBranchId(Convert.ToBoolean(this.IsDealer), McREAD.Controls.Globals.DefaultBranch.BranchId);
                         if (buyerDiscount != null)
                         {
                             PercentDiscount = buyerDiscount.DiscountRate;
@@ -354,7 +354,7 @@ namespace Enterprise.Controls
                     dlg.SetUnitPrice();
                    
 
-                    if ((ActiveButton.StockInventory.RetailPrice == 0 && !IsDealer) || !Enterprise.Controls.Globals.IsFrontEndForFood)
+                    if ((ActiveButton.StockInventory.RetailPrice == 0 && !IsDealer) || !McREAD.Controls.Globals.IsFrontEndForFood)
                         dlg.IsGetUnitPrice = true;
 
                     if (ActiveButton.StockInventoryId > 0 && !IsDealer)
@@ -480,7 +480,7 @@ namespace Enterprise.Controls
                             var serialNumbers = ""; // gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
                             decimal freightCost = 0;
 
-                            ActiveButton.SerialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock: ActiveButton.Stock, StockInventoryId: ActiveButton.StockInventory.StockInventoryId, serialNumbers: serialNumbers, itemCount: out itemCount, unitPrice: out unitPrice, unitCost: out unitCost, freightCost: out freightCost);
+                            ActiveButton.SerialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock: ActiveButton.Stock, StockInventoryId: ActiveButton.StockInventory.StockInventoryId, serialNumbers: serialNumbers, itemCount: out itemCount, unitPrice: out unitPrice, unitCost: out unitCost, freightCost: out freightCost);
 
                             //gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"], serialNumbers);
                             ActiveButton.Quantity = itemCount;
@@ -505,7 +505,7 @@ namespace Enterprise.Controls
         private void assignProductToolStripMenuItem_Click(object sender, EventArgs e)
         {
             //   var control = sender ;
-            xdlgStockInventory dlg = new Enterprise.Controls.xdlgStockInventory();
+            xdlgStockInventory dlg = new McREAD.Controls.xdlgStockInventory();
             dlg.WarehouseId = Globals.DefaultBranch.WarehouseId;
             dlg.LoadData();
             dlg.ShowDialog();
@@ -699,7 +699,7 @@ namespace Enterprise.Controls
           
             if (dlg == null)
             {
-                dlg = new Enterprise.Controls.xdlgStockInventory();
+                dlg = new McREAD.Controls.xdlgStockInventory();
 
                 dlg.WarehouseId = Globals.DefaultBranch.WarehouseId;
                 if (stockClassId != null)
@@ -774,13 +774,13 @@ namespace Enterprise.Controls
                     ActiveButton.IsPageGroup = true;
                     ActiveButton.Text = dlg.CategoryName;
                     ActiveButton.StockCategoryId = dlg.StockCategoryId;
-                    ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(ActiveButton.Name.ToString(), this.InstanceName,Enterprise.Controls.Globals.DefaultBranch.BranchId, this.pageId);
+                    ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(ActiveButton.Name.ToString(), this.InstanceName,McREAD.Controls.Globals.DefaultBranch.BranchId, this.pageId);
                     if (btn == null)
                     {
                         btn = new ButtonAssignment();
                         btn.CompoundKey1.ButtonName = ActiveButton.Name;
                         btn.CompoundKey1.InstanceName = this.InstanceName;
-                        btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                        btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                         btn.CompoundKey1.PageId = this.pageId;
                     }
 
@@ -875,9 +875,9 @@ namespace Enterprise.Controls
         static xdlgStockInventory dlg;
         private void tscrnStockDialog_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
-                dlg = new Enterprise.Controls.xdlgStockInventory();
+                dlg = new McREAD.Controls.xdlgStockInventory();
                 dlg.IsGetPermission = false;
                 dlg.WarehouseId = Globals.DefaultBranch.WarehouseId;
 

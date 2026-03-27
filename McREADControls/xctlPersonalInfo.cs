@@ -8,13 +8,13 @@ using System.Text;
 using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.Generated.XPO.PersonalData;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.PersonalData;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using DevExpress.Data.Filtering;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlPersonalInfo : DevExpress.XtraEditors.XtraUserControl
     {
@@ -86,11 +86,11 @@ namespace Enterprise.Controls
      //   private McREAD.Utilities.CFunctions fnc = new McREAD.Utilities.CFunctions();
         private void xctlPersonalInfo_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
-                this.subDivisionTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.houseModelTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.contactViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.subDivisionTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.houseModelTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.contactViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
                 this.subDivisionTableAdapter.Fill(this.enterpriseDataset.SubDivision);
                 this.houseModelTableAdapter.Fill(this.enterpriseDataset.HouseModel);
                 this.contactViewTableAdapter.Fill(this.enterpriseDataset.ContactView);
@@ -100,12 +100,12 @@ namespace Enterprise.Controls
         public void RestoreLayout()
         {
             
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, ref this.layoutControlPageBasicInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, ref this.layoutControlPageEmploymentInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, ref this.layoutControlPageSpouseInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, ref this.layoutControlCharacterReference, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, ref this.layoutControlParentInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridViewPersonalBankInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, ref this.layoutControlPageBasicInfo, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, ref this.layoutControlPageEmploymentInfo, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, ref this.layoutControlPageSpouseInfo, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, ref this.layoutControlCharacterReference, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, ref this.layoutControlParentInfo, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridViewPersonalBankInfo, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             this.xctlContactInfoPersonnel.RestoreLayout(this.Name);
             this.xctlContactInfoEmployer.RestoreLayout(this.Name);
             this.xctlContactInfoSpouseEmployerOrBusinessContactInfo.RestoreLayout(this.Name);
@@ -117,9 +117,9 @@ namespace Enterprise.Controls
 
      
 
-        private Enterprise.Types.GeneratedTypes.XPO.Customer customer;
+        private McREAD.Types.GeneratedTypes.XPO.Customer customer;
 
-         private Enterprise.Types.GeneratedTypes.XPO.Personnel personnel;
+         private McREAD.Types.GeneratedTypes.XPO.Personnel personnel;
 
         public void SetPersonnel()
         {
@@ -490,7 +490,7 @@ namespace Enterprise.Controls
             this.xctlNameInfoMother.SaveLayout(this.Name);
             this.xctlNameInfoSpouse.SaveLayout(this.Name);
         }
-        public void Display(ref Enterprise.Types.GeneratedTypes.XPO.Customer customer)
+        public void Display(ref McREAD.Types.GeneratedTypes.XPO.Customer customer)
         {
 
             persData = new Biodata(DevExpress.Xpo.XpoDefault.Session);
@@ -1213,7 +1213,7 @@ namespace Enterprise.Controls
 
 
 
-        public static void FillPersonalInfoSheet(ref Enterprise.Types.GeneratedTypes.XPO.Customer customer, string xlsxFile)
+        public static void FillPersonalInfoSheet(ref McREAD.Types.GeneratedTypes.XPO.Customer customer, string xlsxFile)
         {
             Biodata persData;
             persData = new Biodata(DevExpress.Xpo.XpoDefault.Session);
@@ -1396,7 +1396,7 @@ namespace Enterprise.Controls
             //    customer = customer.Load(Convert.ToInt32(persData.CustomerId));
             if (Convert.ToInt32(customer.HousingUnitId) > 0)
             {
-                Enterprise.Types.Generated.XPO.Enterprise.Housing.HousingUnit house = Enterprise.Types.Generated.XPO.Enterprise.Housing.HousingUnit.Load(Convert.ToInt32(customer.HousingUnitId));
+                McREAD.Types.Generated.XPO.Enterprise.Housing.HousingUnit house = McREAD.Types.Generated.XPO.Enterprise.Housing.HousingUnit.Load(Convert.ToInt32(customer.HousingUnitId));
 
                 //this.lookUpEditSubDivision.EditValue = house.SubdivisionId;
                 //this.lookUpEditHouseUnit.EditValue = house.HousingUnitId;

@@ -9,7 +9,7 @@ using DevExpress.XtraGrid.Design;
 using DevExpress.XtraGrid;
 using DevExpress.XtraPivotGrid;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public class MyGridControlDesigner : GridControlDesigner
     {

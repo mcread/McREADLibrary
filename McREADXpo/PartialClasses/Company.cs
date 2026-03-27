@@ -6,7 +6,7 @@ using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class Company
     {
@@ -25,7 +25,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
 
         }
 
-        public static Enterprise.Types.GeneratedTypes.XPO.Company GetCompany(Session session = null)
+        public static McREAD.Types.GeneratedTypes.XPO.Company GetCompany(Session session = null)
         {
             XPCollection companyList;
             if (session == null)

@@ -8,18 +8,18 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.XtraLayout;
 using DevExpress.Xpo;
 using System.IO;
 using System.Xml;
 using DevExpress.Utils.Menu;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
 
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     [ToolboxItem(true)]
     public partial class McDataControl : DevExpress.XtraEditors.XtraUserControl
@@ -162,8 +162,8 @@ namespace Enterprise.Controls.DerivedClasses
                     if (layoutControl != null)
                     {
                         var layout = layoutControl as LayoutControl;
-                        layout.SaveLayoutToXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-                        McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name + this.Name + layout.Name, layout, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        layout.SaveLayoutToXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name + this.Name + layout.Name, layout, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
             }
         }
@@ -180,8 +180,8 @@ namespace Enterprise.Controls.DerivedClasses
                     if (layoutControl != null)
                     {
                         var layout = layoutControl as LayoutControl;
-                        layout.SaveLayoutToXML(name+this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-                        McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name+this.Name, layout, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        layout.SaveLayoutToXML(name+this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name+this.Name, layout, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
             }
         }
@@ -196,8 +196,8 @@ namespace Enterprise.Controls.DerivedClasses
                     if (layoutControl != null)
                     {
                         var layout = layoutControl as LayoutControl;
-                        layout.RestoreLayoutFromXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-                        McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name + this.Name, layout, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        layout.RestoreLayoutFromXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name + this.Name, layout, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
 
             }
@@ -216,8 +216,8 @@ namespace Enterprise.Controls.DerivedClasses
                     if (layoutControl != null)
                     {
                         var layout = layoutControl as LayoutControl;
-                        layout.RestoreLayoutFromXML(name + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-                        McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name + this.Name, layout, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        layout.RestoreLayoutFromXML(name + this.Name, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name + this.Name, layout, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
 
             }
@@ -230,7 +230,7 @@ namespace Enterprise.Controls.DerivedClasses
                 if (layoutControl != null)
                 {
                     if (this.ParentFormName != null)
-                        McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.ParentFormName + this.Name + layoutControl.Name, layoutControl, IsResetDefaults: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.ParentFormName + this.Name + layoutControl.Name, layoutControl, IsResetDefaults: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
             }
         }
@@ -244,7 +244,7 @@ namespace Enterprise.Controls.DerivedClasses
                 var hitInfo = layoutCtrl.CalcHitInfo(e.Location);
                 LayoutControlItem CurrentLayoutControlItem = hitInfo.Item as LayoutControlItem;
                 if (Globals.LoggedPersonnel != null)
-                    if (Enterprise.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)))
+                    if (McREAD.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)))
                         if (e.Button == MouseButtons.Right)
                         {
                             // ShowContextMenu(layoutCtrl, hitInfo);

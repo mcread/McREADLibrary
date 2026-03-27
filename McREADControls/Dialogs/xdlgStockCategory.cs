@@ -8,11 +8,11 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Types.Generated.XPO.Enterprise;
+using McREAD.Types.Generated.XPO.Enterprise;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xdlgStockCategory : McREAD.Utilities.xfrmBaseForm
     {
@@ -107,8 +107,8 @@ namespace Enterprise.Controls.Dialogs
             DataViewRecord dr = gridView1.GetFocusedRow() as DataViewRecord;
             this.StockCategoryId = Convert.ToInt32(dr["StockCategoryId"]);
             this.CategoryName = dr["CategoryName"].ToString();
-            Enterprise.Types.GeneratedTypes.XPO.StockCategory StockCategory = new Enterprise.Types.GeneratedTypes.XPO.StockCategory();
-            StockCategory = new Session().GetObjectByKey(StockCategory.ClassInfo, this.StockCategoryId) as Enterprise.Types.GeneratedTypes.XPO.StockCategory;
+            McREAD.Types.GeneratedTypes.XPO.StockCategory StockCategory = new McREAD.Types.GeneratedTypes.XPO.StockCategory();
+            StockCategory = new Session().GetObjectByKey(StockCategory.ClassInfo, this.StockCategoryId) as McREAD.Types.GeneratedTypes.XPO.StockCategory;
             // this.barStaticItem1.Caption = this.CategoryName;
             this.iSelect.Enabled = true;
         }
@@ -118,7 +118,7 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName +"\\"+ this.Name, this);
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
 
         }
@@ -126,7 +126,7 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + this.Name, this);
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

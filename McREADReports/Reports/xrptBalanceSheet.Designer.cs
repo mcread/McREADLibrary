@@ -1,5 +1,5 @@
 ﻿
-namespace Enterprise.Reports.Accounting
+namespace McREAD.Reports.Accounting
 {
     partial class xrptBalanceSheet
     {
@@ -257,8 +257,8 @@ namespace Enterprise.Reports.Accounting
             this.topMarginBand1 = new DevExpress.XtraReports.UI.TopMarginBand();
             this.bottomMarginBand1 = new DevExpress.XtraReports.UI.BottomMarginBand();
             this.sqlDataSource1 = new DevExpress.DataAccess.Sql.SqlDataSource(this.components);
-            this.accountingDataset1 = new Enterprise.Reports.AccountingDataset();
-            this.aRTradeRegisterViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter();
+            this.accountingDataset1 = new McREAD.Reports.AccountingDataset();
+            this.aRTradeRegisterViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter();
             this.calculatedFieldEndingBalance = new DevExpress.XtraReports.UI.CalculatedField();
             this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
             this.xrPageInfo2 = new DevExpress.XtraReports.UI.XRPageInfo();
@@ -1189,8 +1189,8 @@ namespace Enterprise.Reports.Accounting
         private DevExpress.XtraReports.UI.BottomMarginBand bottomMarginBand1;
         private DevExpress.DataAccess.Sql.SqlDataSource sqlDataSource1;
         private DevExpress.XtraReports.UI.XRPictureBox xrPictureBox1;
-        private Enterprise.Reports.AccountingDataset accountingDataset1;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter aRTradeRegisterViewTableAdapter;
+        private McREAD.Reports.AccountingDataset accountingDataset1;
+        private McREAD.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter aRTradeRegisterViewTableAdapter;
         private DevExpress.XtraReports.UI.CalculatedField calculatedFieldEndingBalance;
         private DevExpress.XtraReports.UI.XRLabel EndingBalance_1;
         private DevExpress.XtraReports.UI.XRLabel xrLabel2;

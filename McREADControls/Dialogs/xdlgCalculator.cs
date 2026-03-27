@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xdlgCalculator : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgCalculator : McREAD.Controls.Forms.xfrmBaseForm
     {
         public xdlgCalculator()
         {

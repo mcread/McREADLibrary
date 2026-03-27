@@ -1,6 +1,6 @@
 using DevExpress.Data.Filtering ;
 using DevExpress.Xpo ;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.Database;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,7 +13,7 @@ using System.Windows.Forms;
 using System.Xml.Serialization;
 
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
 
     public partial class VoucherHeader: IEntityReadOnly
@@ -217,12 +217,12 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                 this.CancelledBy = Convert.ToInt32(loggedPersonnel.PersonnelId);
                 this.IsApproved = false;
                 this.DisApprovedBy = Convert.ToInt32(loggedPersonnel.PersonnelId);
-                this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Cancelled);
+                this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Cancelled);
 
                 this.Save();
                 this.Reload();
 
-                Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(loggedPersonnel.PersonnelId, this.DocumentId, Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Cancelled), DateTime.Now);
+                McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(loggedPersonnel.PersonnelId, this.DocumentId, Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Cancelled), DateTime.Now);
 
                 return true;
 
@@ -237,9 +237,9 @@ namespace Enterprise.Types.GeneratedTypes.XPO
         }
         public bool Approve(Personnel approvingPersonnel, DateTime approvalDate, bool IsDoNotChangeTransactionDate = false, DocumentType docType = null)
         {
-            int actionTakenId = Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
-             int cancelTakenId = Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Cancelled);
-             int heldTakenId = Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Held);
+            int actionTakenId = Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
+             int cancelTakenId = Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Cancelled);
+             int heldTakenId = Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Held);
         
             if (docType == null)
             {
@@ -248,7 +248,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
 
             }
 
-            var docTakenLog = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, session: this.Session);
+            var docTakenLog = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, session: this.Session);
             
             bool IsApprovedByThisPersonnel = docTakenLog == null ? true : false;
             bool IsCancelledAlready = DocumentActionLog.IsActionTaken(this.DocumentId,cancelTakenId);
@@ -306,11 +306,11 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                         }
                     }
                 }
-                Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, approvalDate);
+                McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, approvalDate);
                 this.NumberOfApprovingPersonnel = Convert.ToInt16(docType.NumberOfApprovingPersonnel);
-                this.IsApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(this.DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
+                this.IsApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(this.DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
                 if (this.IsApproved)
-                    this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                    this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
 
                 this.Save();
                 this.Reload();
@@ -325,7 +325,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
 
         public bool MarkChecked(Personnel checkIngPersonnel, DateTime checkedDate, bool IsDoNotChangeTransactionDate = false, DocumentType docType = null)
         {
-            int actionTakenId = Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Checked);
+            int actionTakenId = Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Checked);
             if (docType == null)
             {
                 var docLog = DocumentLog.GetByDocumentId(this.DocumentId);
@@ -333,7 +333,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             }
 
             // Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(checkIngPersonnel.PersonnelId, this.DocumentId, Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Cancelled), DateTime.Now);
-            var docTakenLog = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(checkIngPersonnel.PersonnelId, this.DocumentId, actionTakenId, session: this.Session);
+            var docTakenLog = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(checkIngPersonnel.PersonnelId, this.DocumentId, actionTakenId, session: this.Session);
             if (docTakenLog==null)
             {
                 this.IsChecked = true;
@@ -342,9 +342,9 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                 //this.DateOfApproval = checkedDate;
                 //Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, this.DocumentId, 100);
 
-                Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(checkIngPersonnel.PersonnelId, this.DocumentId, actionTakenId, checkedDate);
+                McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(checkIngPersonnel.PersonnelId, this.DocumentId, actionTakenId, checkedDate);
                 this.NumberOfApprovingPersonnel = Convert.ToInt16(docType.NumberOfApprovingPersonnel);
-                this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Checked);
+                this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Checked);
 
                 // this.IsApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(this.DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
                 this.Save();
@@ -364,7 +364,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             if (validationDate == null)
                 validationDate = DateTime.Now;
 
-            int actionTakenId = Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Validated);
+            int actionTakenId = Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Validated);
             if (docType == null)
             {
                 var docLog = DocumentLog.GetByDocumentId(this.DocumentId);
@@ -372,7 +372,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             }
 
             // Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(checkIngPersonnel.PersonnelId, this.DocumentId, Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Cancelled), DateTime.Now);
-            var docTakenLog = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(validatingPersonnel.PersonnelId, this.DocumentId, actionTakenId, session: this.Session);
+            var docTakenLog = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(validatingPersonnel.PersonnelId, this.DocumentId, actionTakenId, session: this.Session);
             if (docTakenLog == null)
             {
                 this.IsValidated = true;
@@ -381,9 +381,9 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                 //this.DateOfApproval = checkedDate;
                 //Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, this.DocumentId, 100);
 
-                Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(validatingPersonnel.PersonnelId, this.DocumentId, actionTakenId, (DateTime) validationDate);
+                McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(validatingPersonnel.PersonnelId, this.DocumentId, actionTakenId, (DateTime) validationDate);
                 this.NumberOfApprovingPersonnel = Convert.ToInt16(docType.NumberOfApprovingPersonnel);
-                this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Validated);
+                this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Validated);
 
                 // this.IsApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(this.DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
                 this.Save();
@@ -441,7 +441,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             return;
         }
 
-      public void UpdateStatus(Enterprise.Types.Enum.DocumentStatusActionTaken actionTakenId)
+      public void UpdateStatus(McREAD.Types.Enum.DocumentStatusActionTaken actionTakenId)
         {           
             this.StatusId = Convert.ToByte(actionTakenId);
             this.Save();
@@ -465,11 +465,11 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             this.IsPaid = true;
            // this.IsValidated = true;
             this.PaidBy = disbusrsingPersonnel.PersonnelId;
-            Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(disbusrsingPersonnel.PersonnelId, this.DocumentId, Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Released), DateTime.Now);
+            McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(disbusrsingPersonnel.PersonnelId, this.DocumentId, Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Released), DateTime.Now);
 
             // this.DateOfPayment = DateTime.Now;
             // this.TransactionDate = DateTime.Now.Date;
-            this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Paid);
+            this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Paid);
 
             this.Save();
             this.Reload();
@@ -485,10 +485,10 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             this.DateOfApproval = DateTime.MinValue;
             this.DisApprovedBy = approvingPersonnel.PersonnelId;
             this.DateOfDisapproval = DateTime.Now;
-            this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Held);
+            this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Held);
             this.Save();
             this.Reload();
-            Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, this.DocumentId, Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Held), DateOfDisapproval);
+            McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, this.DocumentId, Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Held), DateOfDisapproval);
         }
 
         public  string DocNo

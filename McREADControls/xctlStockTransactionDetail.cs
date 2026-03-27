@@ -6,14 +6,14 @@ using System.Data;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 //using DB = Enterprise.DB;
 using McREAD.Utilities;
 using Microsoft.VisualBasic.FileIO;
 using DevExpress.Xpo ;
 using DevExpress.Data.Filtering;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlStockTransactionDetail : DevExpress.XtraEditors.XtraUserControl
     {
@@ -143,9 +143,9 @@ namespace Enterprise.Controls
                     stockInItem.StoreAsPacked = Convert.ToBoolean(drStock["StoreAsPacked"]);
                 if (Convert.ToDateTime(drStock["ExpiryDate"]) != DateTime.MinValue)
                     stockInItem.ExpiryDate = Convert.ToDateTime(drStock["ExpiryDate"]);
-                stockInItem.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                stockInItem.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                
-                stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, Convert.ToInt32(this.TransactionId), stockInventoryList, Convert.ToDecimal(drStock["RetailPrice"]), Convert.ToDecimal(drStock["WholesalePrice"]), Convert.ToInt32(drStock["PackageId"]), Convert.ToString(drStock["TagName"]), Convert.ToInt32(drStock["WarehouseId"]), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
+                stockReceiptDetail.InventoryId = stockInventory.Update(stockReceiptDetail, stock, stockReceipt, Convert.ToInt32(this.TransactionId), stockInventoryList, Convert.ToDecimal(drStock["RetailPrice"]), Convert.ToDecimal(drStock["WholesalePrice"]), Convert.ToInt32(drStock["PackageId"]), Convert.ToString(drStock["TagName"]), Convert.ToInt32(drStock["WarehouseId"]), Convert.ToBoolean(drStock["IsGiveAway"]), Convert.ToBoolean(drStock["StoreAsPacked"]), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, expiryDate: drStock["ExpiryDate"]);
                 stockReceiptDetail.Save();
                 stockReceiptDetail.Reload();
                 stockInventory = null;

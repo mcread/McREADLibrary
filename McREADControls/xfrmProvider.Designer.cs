@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xfrmProvider
     {
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.xctlProvider1 = new Enterprise.Controls.xctlProvider();
+            this.xctlProvider1 = new McREAD.Controls.xctlProvider();
             this.ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
             this.iSaveProvider = new DevExpress.XtraBars.BarButtonItem();
             this.iClose = new DevExpress.XtraBars.BarButtonItem();
@@ -71,7 +71,7 @@
             // 
             this.iSaveProvider.Caption = "Save";
             this.iSaveProvider.Id = 1;
-            this.iSaveProvider.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.FloppyDisk;
+            this.iSaveProvider.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.FloppyDisk;
             this.iSaveProvider.Name = "iSaveProvider";
             this.iSaveProvider.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iSaveProvider_ItemClick);
             // 
@@ -79,7 +79,7 @@
             // 
             this.iClose.Caption = "Close";
             this.iClose.Id = 2;
-            this.iClose.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._075b_UpFolder_32x32_72;
+            this.iClose.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._075b_UpFolder_32x32_72;
             this.iClose.Name = "iClose";
             this.iClose.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iClose_ItemClick);
             // 

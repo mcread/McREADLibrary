@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Sales
+﻿namespace McREAD.Controls.Sales
 {
     partial class xctlPOS
     {
@@ -141,7 +141,7 @@
             // 
             this.simpleButtonXRead.Appearance.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.simpleButtonXRead.Appearance.Options.UseFont = true;
-            this.simpleButtonXRead.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.new_32x321;
+            this.simpleButtonXRead.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.new_32x321;
             this.simpleButtonXRead.Location = new System.Drawing.Point(1460, 77);
             this.simpleButtonXRead.Name = "simpleButtonXRead";
             this.simpleButtonXRead.Size = new System.Drawing.Size(211, 36);
@@ -154,7 +154,7 @@
             // 
             this.simpleButtonZRead.Appearance.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.simpleButtonZRead.Appearance.Options.UseFont = true;
-            this.simpleButtonZRead.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.bofileattachment_32x32;
+            this.simpleButtonZRead.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.bofileattachment_32x32;
             this.simpleButtonZRead.Location = new System.Drawing.Point(1675, 77);
             this.simpleButtonZRead.Name = "simpleButtonZRead";
             this.simpleButtonZRead.Size = new System.Drawing.Size(143, 36);
@@ -180,7 +180,7 @@
             // 
             this.simpleButtonPrintReceipt.Appearance.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.simpleButtonPrintReceipt.Appearance.Options.UseFont = true;
-            this.simpleButtonPrintReceipt.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.employeedirectory_32x32;
+            this.simpleButtonPrintReceipt.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.employeedirectory_32x32;
             this.simpleButtonPrintReceipt.Location = new System.Drawing.Point(1384, 20);
             this.simpleButtonPrintReceipt.Name = "simpleButtonPrintReceipt";
             this.simpleButtonPrintReceipt.Size = new System.Drawing.Size(213, 36);
@@ -206,7 +206,7 @@
             // 
             this.simpleButtonRefund.Appearance.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.simpleButtonRefund.Appearance.Options.UseFont = true;
-            this.simpleButtonRefund.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.clear_32x321;
+            this.simpleButtonRefund.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.clear_32x321;
             this.simpleButtonRefund.Location = new System.Drawing.Point(920, 20);
             this.simpleButtonRefund.Name = "simpleButtonRefund";
             this.simpleButtonRefund.Size = new System.Drawing.Size(213, 36);

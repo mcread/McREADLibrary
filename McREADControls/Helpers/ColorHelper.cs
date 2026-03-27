@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
     public static class ColorHelper
     {

@@ -1,11 +1,11 @@
 ﻿using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 //using Enterprise.DB;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.Database;
 using System.Data.Linq.Mapping;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     public partial class xpDataViewStockInventory : DevExpress.Xpo.XPDataView
     {

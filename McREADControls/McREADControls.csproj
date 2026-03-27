@@ -7,7 +7,7 @@
     <ProjectGuid>{7F836472-99C3-4688-B673-28E6CA647757}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Enterprise.Controls</RootNamespace>
+    <RootNamespace>McREAD.Controls</RootNamespace>
     <AssemblyName>McREADControls</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
@@ -131,9 +131,6 @@
     <Reference Include="DevExpress.XtraTreeMap.v24.2.UI, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraVerticalGrid.v24.2, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraWizard.v24.2, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
-    <Reference Include="Enterprise.XPO.v24.2">
-      <HintPath>..\..\Enterprise\Enterprise.XPO\bin\Debug\Enterprise.XPO.v24.2.dll</HintPath>
-    </Reference>
     <Reference Include="lcgsmSMSLib, Version=3.2.0.0, Culture=neutral, PublicKeyToken=fb745344826e18a3, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Program Files (x86)\Logiccode\Logiccode GSM SMS .Net Library\lcgsmSMSLib.dll</HintPath>
@@ -141,14 +138,8 @@
     <Reference Include="McREADClasses.NET4">
       <HintPath>..\McREADClassLibrary\BIN\Debug\McREADClasses.NET4.dll</HintPath>
     </Reference>
-    <Reference Include="McREADCSharpLib.v24.2">
-      <HintPath>..\McREADCSharpLIb\bin\Debug\McREADCSharpLib.v24.2.dll</HintPath>
-    </Reference>
     <Reference Include="McREADDataEngine.NET4">
       <HintPath>..\McREADDataEngine\BIN\Debug\McREADDataEngine.NET4.dll</HintPath>
-    </Reference>
-    <Reference Include="McReadInterfaces">
-      <HintPath>..\McReadInterfaces\bin\Debug\McReadInterfaces.dll</HintPath>
     </Reference>
     <Reference Include="McREADMisc.n4.0.v17.1">
       <HintPath>..\McREAD\BIN\Debug\McREADMisc.n4.0.v17.1.dll</HintPath>
@@ -2578,10 +2569,22 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\McREADCSharpLib\McREADCSharpLib.csproj">
+      <Project>{b052f6e4-c757-41e6-b6bb-399d713c2ca2}</Project>
+      <Name>McREADCSharpLib</Name>
+    </ProjectReference>
     <ProjectReference Include="..\McREADDataService\McREADDataService.csproj">
       <Project>{a5f69acd-4f53-4de4-84f5-6ad7ae031a30}</Project>
       <Name>McREADDataService</Name>
       <Aliases>McREADService</Aliases>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADInterfaces\McREADInterfaces.csproj">
+      <Project>{fd7109d8-b34e-4e26-9f98-5930da5250aa}</Project>
+      <Name>McREADInterfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADXpo\McREADXpo.csproj">
+      <Project>{662a951f-70ac-45fb-b9ab-1c300805b136}</Project>
+      <Name>McREADXpo</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

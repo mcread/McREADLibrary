@@ -1,5 +1,5 @@
 ﻿
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     partial class xdlgDocumentInfo
     {
@@ -31,30 +31,30 @@ namespace Enterprise.Controls.Dialogs
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgDocumentInfo));
-            this.mcGridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
+            this.mcGridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
             this.xpDataViewDocumentInfo = new DevExpress.Xpo.XPDataView(this.components);
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colDocCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTransactionDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocumentTitle = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocumentId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPhone = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colFax = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colEmail = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPostalCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIsCancelled = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colBranchCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colOfficeCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colReferenceDoc = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colReferenceDoc2 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTIN = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSSS_EmployerId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPHIC_EmployerId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colGSIS_EmployerId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colHDMF_EmployerId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colMainDocNO = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colHostBranchId = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colDocCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTransactionDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocNo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocumentTitle = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocumentId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPhone = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colFax = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colEmail = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPostalCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIsCancelled = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colBranchCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colOfficeCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colReferenceDoc = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colReferenceDoc2 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTIN = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSSS_EmployerId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPHIC_EmployerId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colGSIS_EmployerId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colHDMF_EmployerId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colMainDocNO = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colHostBranchId = new McREAD.Controls.DerivedClasses.McGridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.printingSystem0)).BeginInit();

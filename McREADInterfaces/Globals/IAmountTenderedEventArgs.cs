@@ -1,9 +1,9 @@
 using System;
 using System.Data;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.Coop;
 using System.Drawing;
 
 namespace McREAD.Interfaces.Globals
@@ -11,7 +11,7 @@ namespace McREAD.Interfaces.Globals
     public interface IAmountTenderedEventArgs
     {
         double AmountTendered { get; set; }
-        Enterprise.Types.Generated.XPO.HelperClasses.PaymentInfo PaymentInfo { get; set; }
+        McREAD.Types.Generated.XPO.HelperClasses.PaymentInfo PaymentInfo { get; set; }
         string CashType { get; set; }
         string CheckNO { get; set; }
         string PayingBank { get; set; }

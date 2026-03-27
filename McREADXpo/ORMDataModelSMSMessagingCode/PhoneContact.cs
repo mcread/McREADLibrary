@@ -7,7 +7,7 @@ using System.ComponentModel;
 using System.Reflection;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Types.Generated.XPO.SMSMessaging
+namespace McREAD.Types.Generated.XPO.SMSMessaging
 {
 
     public partial class PhoneContact

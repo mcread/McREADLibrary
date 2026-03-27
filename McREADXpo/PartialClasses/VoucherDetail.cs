@@ -8,7 +8,7 @@ using System.Collections;
 using DevExpress.Xpo.DB;
 using System.Runtime.CompilerServices;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class VoucherDetail : IEntityReadOnly
     {

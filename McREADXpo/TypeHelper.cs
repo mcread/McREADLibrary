@@ -11,7 +11,7 @@ using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace Enterprise.Types.Generated.XPO
+namespace McREAD.Types.Generated.XPO
 {
     public static class TypeHelper
     {

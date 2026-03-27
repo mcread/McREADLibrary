@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Payroll
+﻿namespace McREAD.Controls.Payroll
 {
     partial class xctlPayrollSession
     {
@@ -48,20 +48,20 @@
             this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlRight = new DevExpress.XtraBars.BarDockControl();
-            this.xpDataViewPayrollSessions = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcGridControlPayrollSession = new Enterprise.Controls.DerivedClasses.McGridControl();
-            this.mcGridViewPayrollSession = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colOfficeCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colOfficeName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPeriod = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPayroll_Id = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStartDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colEndDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colProcess_Flag = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colShortName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIsPayrollSpecial = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIs1stHalf = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIs2ndHalf = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.xpDataViewPayrollSessions = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcGridControlPayrollSession = new McREAD.Controls.DerivedClasses.McGridControl();
+            this.mcGridViewPayrollSession = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colOfficeCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colOfficeName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPeriod = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPayroll_Id = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStartDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colEndDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colProcess_Flag = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colShortName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIsPayrollSpecial = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIs1stHalf = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIs2ndHalf = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
@@ -153,8 +153,8 @@
             // 
             this.iNew.Caption = "New";
             this.iNew.Id = 0;
-            this.iNew.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.addfile_16x16;
-            this.iNew.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.addfile_32x32;
+            this.iNew.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.addfile_16x16;
+            this.iNew.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.addfile_32x32;
             this.iNew.Name = "iNew";
             this.iNew.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             this.iNew.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iNew_ItemClick);
@@ -163,8 +163,8 @@
             // 
             this.iEdit.Caption = "Edit";
             this.iEdit.Id = 1;
-            this.iEdit.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.formatastable_16x16;
-            this.iEdit.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.formatastable_32x32;
+            this.iEdit.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.formatastable_16x16;
+            this.iEdit.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.formatastable_32x32;
             this.iEdit.Name = "iEdit";
             this.iEdit.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             this.iEdit.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iEdit_ItemClick);
@@ -173,8 +173,8 @@
             // 
             this.iRemove.Caption = "Remove";
             this.iRemove.Id = 2;
-            this.iRemove.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.removesheetrows_16x16;
-            this.iRemove.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.removesheetrows_32x32;
+            this.iRemove.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.removesheetrows_16x16;
+            this.iRemove.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.removesheetrows_32x32;
             this.iRemove.Name = "iRemove";
             this.iRemove.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             this.iRemove.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iRemove_ItemClick);
@@ -193,8 +193,8 @@
             // 
             this.iExpand.Caption = "Expand";
             this.iExpand.Id = 5;
-            this.iExpand.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.printsortdesc_16x165;
-            this.iExpand.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.printsortdesc_32x325;
+            this.iExpand.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.printsortdesc_16x165;
+            this.iExpand.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.printsortdesc_32x325;
             this.iExpand.Name = "iExpand";
             this.iExpand.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             toolTipTitleItem3.Text = "Expand";
@@ -207,8 +207,8 @@
             this.iCollapse.Caption = "Collapse";
             this.iCollapse.Enabled = false;
             this.iCollapse.Id = 6;
-            this.iCollapse.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.printsortasc_16x165;
-            this.iCollapse.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.printsortasc_32x325;
+            this.iCollapse.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.printsortasc_16x165;
+            this.iCollapse.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.printsortasc_32x325;
             this.iCollapse.Name = "iCollapse";
             this.iCollapse.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             toolTipTitleItem4.Text = "Collapse";
@@ -220,8 +220,8 @@
             // 
             this.iImportManhours.Caption = "Import";
             this.iImportManhours.Id = 7;
-            this.iImportManhours.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.importmap_16x16;
-            this.iImportManhours.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.importmap_32x32;
+            this.iImportManhours.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.importmap_16x16;
+            this.iImportManhours.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.importmap_32x32;
             this.iImportManhours.Name = "iImportManhours";
             this.iImportManhours.PaintStyle = DevExpress.XtraBars.BarItemPaintStyle.CaptionGlyph;
             this.iImportManhours.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iImportManhours_ItemClick);

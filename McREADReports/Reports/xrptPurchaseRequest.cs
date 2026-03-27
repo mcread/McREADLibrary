@@ -3,11 +3,11 @@ using System;
 using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Utilities;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.Database;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class xrptPurchaseRequest : DevExpress.XtraReports.UI.XtraReport
     {
@@ -61,8 +61,8 @@ namespace Enterprise.Reports
 
         private void xrTableCell_PrintedTimeStamp_BeforePrint(object sender, CancelEventArgs e)
         {
-            if (Enterprise.Controls.Globals.LoggedPersonnel != null)
-                (sender as XRTableCell).Text = $"Printed: {DateTime.Now.ToString()}, By:{Enterprise.Controls.Globals.LoggedPersonnel.Username}";
+            if (McREAD.Controls.Globals.LoggedPersonnel != null)
+                (sender as XRTableCell).Text = $"Printed: {DateTime.Now.ToString()}, By:{McREAD.Controls.Globals.LoggedPersonnel.Username}";
         }
 
         private void xrTableCell_Doc_Info_BeforePrint(object sender, CancelEventArgs e)

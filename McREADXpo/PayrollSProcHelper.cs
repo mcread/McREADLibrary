@@ -4,13 +4,13 @@ using System.Linq;
 using System.Text;
 using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
-using Enterprise.Types.Generated.XPO;
-using Enterprise.Types.Generated.XPO.Enterprise;
-using Enterprise.Types.Generated.XPO.Enterprise.Payroll;
-using Enterprise.Types.Generated.XPO.Enterprise.NonPersistent;
-using DeductionView = Enterprise.Types.Generated.XPO.Enterprise.Payroll.DeductionView;
+using McREAD.Types.Generated.XPO;
+using McREAD.Types.Generated.XPO.Enterprise;
+using McREAD.Types.Generated.XPO.Enterprise.Payroll;
+using McREAD.Types.Generated.XPO.Enterprise.NonPersistent;
+using DeductionView = McREAD.Types.Generated.XPO.Enterprise.Payroll.DeductionView;
 
-namespace Enterprise.Types.Generated.XPO.Enterprise.Helpers
+namespace McREAD.Types.Generated.XPO.Enterprise.Helpers
 {
     #region PayrollSProcHelper
 

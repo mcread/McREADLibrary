@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xdlgJobItem
     {
@@ -31,10 +31,10 @@
             this.components = new System.ComponentModel.Container();
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
             this.jobBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItemJobItem = new DevExpress.XtraLayout.LayoutControlItem();
-            this.jobTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.JobTableAdapter();
+            this.jobTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.JobTableAdapter();
             this.lookUpEditJobIem = new DevExpress.XtraEditors.TextEdit();
             ((System.ComponentModel.ISupportInitialize)(this.printingSystem1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ribbonControl1)).BeginInit();

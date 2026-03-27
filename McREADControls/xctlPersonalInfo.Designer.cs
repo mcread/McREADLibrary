@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlPersonalInfo
     {
@@ -29,15 +29,15 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            Enterprise.Types.NameInfo nameInfo1 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo2 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo3 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo4 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo5 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo6 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo7 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo8 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo9 = new Enterprise.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo1 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo2 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo3 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo4 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo5 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo6 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo7 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo8 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo9 = new McREAD.Types.NameInfo();
             this.xtraTabControlPersonalInfo = new DevExpress.XtraTab.XtraTabControl();
             this.xtraTabPage1 = new DevExpress.XtraTab.XtraTabPage();
             this.layoutControlPageBasicInfo = new DevExpress.XtraLayout.LayoutControl();
@@ -48,8 +48,8 @@
             this.radioGroupSex = new DevExpress.XtraEditors.RadioGroup();
             this.radioGroupCivilStatus = new DevExpress.XtraEditors.RadioGroup();
             this.dateEditBirthDate = new DevExpress.XtraEditors.DateEdit();
-            this.xctlContactInfoPersonnel = new Enterprise.Controls.xctlContactInfo();
-            this.xctlNameInfoPersonnel = new Enterprise.Controls.xctlNameInfo();
+            this.xctlContactInfoPersonnel = new McREAD.Controls.xctlContactInfo();
+            this.xctlNameInfoPersonnel = new McREAD.Controls.xctlNameInfo();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem17 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -79,7 +79,7 @@
             this.textEditApplicantTIN = new DevExpress.XtraEditors.TextEdit();
             this.textEditApplicantOccupation = new DevExpress.XtraEditors.TextEdit();
             this.spinEditLengthOfStay = new DevExpress.XtraEditors.SpinEdit();
-            this.xctlContactInfoEmployer = new Enterprise.Controls.xctlContactInfo();
+            this.xctlContactInfoEmployer = new McREAD.Controls.xctlContactInfo();
             this.textEditEmployerOrBusinessName = new DevExpress.XtraEditors.TextEdit();
             this.dateEditCTCIssueDate = new DevExpress.XtraEditors.DateEdit();
             this.layoutControlGroup2 = new DevExpress.XtraLayout.LayoutControlGroup();
@@ -108,15 +108,15 @@
             this.textEditSpouseDesignation = new DevExpress.XtraEditors.TextEdit();
             this.calcEditSpouseOtherIncome = new DevExpress.XtraEditors.CalcEdit();
             this.textEditSpouseCitizenship = new DevExpress.XtraEditors.TextEdit();
-            this.xctlContactInfoSpouse = new Enterprise.Controls.xctlContactInfo();
+            this.xctlContactInfoSpouse = new McREAD.Controls.xctlContactInfo();
             this.calcEditSpouseSalary = new DevExpress.XtraEditors.CalcEdit();
             this.textEditSpouseTIN = new DevExpress.XtraEditors.TextEdit();
             this.textEditSpouseBirthPlace = new DevExpress.XtraEditors.TextEdit();
             this.textEditSpouseOccupation = new DevExpress.XtraEditors.TextEdit();
-            this.xctlContactInfoSpouseEmployerOrBusinessContactInfo = new Enterprise.Controls.xctlContactInfo();
+            this.xctlContactInfoSpouseEmployerOrBusinessContactInfo = new McREAD.Controls.xctlContactInfo();
             this.textEditSpouseEmployerOrBusinessName = new DevExpress.XtraEditors.TextEdit();
             this.dateEditSpouseDateOfBirth = new DevExpress.XtraEditors.DateEdit();
-            this.xctlNameInfoSpouse = new Enterprise.Controls.xctlNameInfo();
+            this.xctlNameInfoSpouse = new McREAD.Controls.xctlNameInfo();
             this.layoutControlGroup3 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem35 = new DevExpress.XtraLayout.LayoutControlItem();
             this.emptySpaceItem12 = new DevExpress.XtraLayout.EmptySpaceItem();
@@ -133,8 +133,8 @@
             this.layoutControlItemSpouseTIN = new DevExpress.XtraLayout.LayoutControlItem();
             this.xtraTabPage5 = new DevExpress.XtraTab.XtraTabPage();
             this.layoutControlParentInfo = new DevExpress.XtraLayout.LayoutControl();
-            this.xctlNameInfoMother = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfoFather = new Enterprise.Controls.xctlNameInfo();
+            this.xctlNameInfoMother = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfoFather = new McREAD.Controls.xctlNameInfo();
             this.layoutControlGroup6 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItemFather = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemMother = new DevExpress.XtraLayout.LayoutControlItem();
@@ -194,11 +194,11 @@
             this.emptySpaceItem17 = new DevExpress.XtraLayout.EmptySpaceItem();
             this.xtraTabPage8 = new DevExpress.XtraTab.XtraTabPage();
             this.layoutControlDependents = new DevExpress.XtraLayout.LayoutControl();
-            this.xctlNameInfoDependent5 = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfoDependent4 = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfoDependent1 = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfoDependent2 = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfoDependent3 = new Enterprise.Controls.xctlNameInfo();
+            this.xctlNameInfoDependent5 = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfoDependent4 = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfoDependent1 = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfoDependent2 = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfoDependent3 = new McREAD.Controls.xctlNameInfo();
             this.layoutControlGroup12 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlGroupDependent1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem11 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -212,17 +212,17 @@
             this.layoutControlGroupDependent5 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem39 = new DevExpress.XtraLayout.LayoutControlItem();
             this.contactViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.subDivisionBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.housingUnitsViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.houseModelBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.xpDataViewPersonalBankInfo = new DevExpress.Xpo.XPDataView(this.components);
             this.housingUnitBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.subDivisionTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.SubDivisionTableAdapter();
-            this.housingUnitTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.HousingUnitTableAdapter();
-            this.housingUnitsViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.HousingUnitsViewTableAdapter();
-            this.houseModelTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.HouseModelTableAdapter();
-            this.contactViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ContactViewTableAdapter();
+            this.subDivisionTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.SubDivisionTableAdapter();
+            this.housingUnitTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.HousingUnitTableAdapter();
+            this.housingUnitsViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.HousingUnitsViewTableAdapter();
+            this.houseModelTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.HouseModelTableAdapter();
+            this.contactViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ContactViewTableAdapter();
             this.xpCollectionPersonalBankInfo = new DevExpress.Xpo.XPCollection(this.components);
             this.xpDataViewBankInfo = new DevExpress.Xpo.XPDataView(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.xtraTabControlPersonalInfo)).BeginInit();
@@ -2651,7 +2651,7 @@
             // 
             // xpCollectionPersonalBankInfo
             // 
-            this.xpCollectionPersonalBankInfo.ObjectType = typeof(Enterprise.Types.Generated.XPO.PersonalData.PersonalBankInfo);
+            this.xpCollectionPersonalBankInfo.ObjectType = typeof(McREAD.Types.Generated.XPO.PersonalData.PersonalBankInfo);
             // 
             // xpDataViewBankInfo
             // 

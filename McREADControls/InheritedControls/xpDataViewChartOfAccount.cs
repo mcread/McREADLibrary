@@ -4,10 +4,10 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     public partial class xpDataViewChartOfAccount : DevExpress.Xpo.XPDataView
     {
@@ -27,8 +27,8 @@ namespace Enterprise.Controls.InheritedControls
 
             if (!this.IsInDesignMode())
             {
-                if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                    session = Enterprise.Controls.Globals.DataSessions.SessionLocal;
+                if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                    session = McREAD.Controls.Globals.DataSessions.SessionLocal;
                 else
                     session = new Session();
                         
@@ -50,8 +50,8 @@ namespace Enterprise.Controls.InheritedControls
         {
             if (!this.IsInDesignMode())
             {
-                if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                    session = Enterprise.Controls.Globals.DataSessions.SessionLocal;
+                if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                    session = McREAD.Controls.Globals.DataSessions.SessionLocal;
                 else
                     session = new Session();
 

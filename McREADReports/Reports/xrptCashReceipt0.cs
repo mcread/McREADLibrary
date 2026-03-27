@@ -1,11 +1,11 @@
 ﻿using DevExpress.XtraReports.UI;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
 
-namespace Enterprise.Reports.Accounting
+namespace McREAD.Reports.Accounting
 {
     public partial class xrptCashReceipt0 : McREAD.Utilities.McXtraReport
     {

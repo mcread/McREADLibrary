@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Reports
+﻿namespace McREAD.Reports
 {
     partial class AccountingPrintTool
     {
@@ -34,20 +34,20 @@
             //this.trialBalanceDetailSummaryTableAdapter = new  EnterpriseReportsDatasetTableAdapters.TrialBalanceDetailSummaryTableAdapter();
             //this.trialBalanceHeaderTableAdapter = new  EnterpriseReportsDatasetTableAdapters.TrialBalanceHeaderTableAdapter();
             this.xpDataViewDocumentInfoView = new DevExpress.Xpo.XPDataView(this.components);
-            this.accountingDataset1 = new Enterprise.Reports.AccountingDataset();
+            this.accountingDataset1 = new McREAD.Reports.AccountingDataset();
             this.bindingSource1 = new System.Windows.Forms.BindingSource(this.components);
-            this.aRTradeSummaryByCustomerMonthYearTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearTableAdapter();
-            this.customerViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.CustomerViewTableAdapter();
-            this.documentInfoViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.DocumentInfoViewTableAdapter();
-            this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter();
-            this.voucherHeaderViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.VoucherHeaderViewTableAdapter();
-            this.voucherDetailViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.VoucherDetailViewTableAdapter();
-            this.cashReceiptViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.CashReceiptViewTableAdapter();
-            this.cashReceiptTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.CashReceiptTableAdapter();
-            this.cashReceiptDetailTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.CashReceiptDetailTableAdapter();
-            this.managersViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.ManagersViewTableAdapter();
-            this.cashReceiptDetailViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.CashReceiptDetailViewTableAdapter();
-            this.checkRegisterTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.CheckRegisterTableAdapter();
+            this.aRTradeSummaryByCustomerMonthYearTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearTableAdapter();
+            this.customerViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.CustomerViewTableAdapter();
+            this.documentInfoViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter();
+            this.voucherHeaderViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.VoucherHeaderViewTableAdapter();
+            this.voucherDetailViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.VoucherDetailViewTableAdapter();
+            this.cashReceiptViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.CashReceiptViewTableAdapter();
+            this.cashReceiptTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.CashReceiptTableAdapter();
+            this.cashReceiptDetailTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.CashReceiptDetailTableAdapter();
+            this.managersViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.ManagersViewTableAdapter();
+            this.cashReceiptDetailViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.CashReceiptDetailViewTableAdapter();
+            this.checkRegisterTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.CheckRegisterTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.xpDataViewDocumentInfoView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.accountingDataset1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingSource1)).BeginInit();
@@ -173,24 +173,24 @@
 
         #endregion
 
-        private Enterprise.Reports.AccountingDataset accountingDataset1;
+        private McREAD.Reports.AccountingDataset accountingDataset1;
         private System.Windows.Forms.BindingSource bindingSource1;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearTableAdapter aRTradeSummaryByCustomerMonthYearTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.CustomerViewTableAdapter customerViewTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.VoucherHeaderViewTableAdapter voucherHeaderViewTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.VoucherDetailViewTableAdapter voucherDetailViewTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearTableAdapter aRTradeSummaryByCustomerMonthYearTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.CustomerViewTableAdapter customerViewTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.VoucherHeaderViewTableAdapter voucherHeaderViewTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.VoucherDetailViewTableAdapter voucherDetailViewTableAdapter;
     //    private Enterprise.Reports.EnterpriseReportsDatasetTableAdapters.TrialBalanceSummaryByDocCodeViewTableAdapter trialBalanceSummaryByDocCodeViewTableAdapter;
      //   private Enterprise.Reports.EnterpriseReportsDatasetTableAdapters.TrialBalanceDetailViewTableAdapter trialBalanceDetailViewTableAdapter;
      //   private Enterprise.Reports.EnterpriseReportsDatasetTableAdapters.TrialBalanceDetailSummaryTableAdapter trialBalanceDetailSummaryTableAdapter;
      //   private Enterprise.Reports.EnterpriseReportsDatasetTableAdapters.TrialBalanceHeaderTableAdapter trialBalanceHeaderTableAdapter;
         private DevExpress.Xpo.XPDataView xpDataViewDocumentInfoView;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.CashReceiptViewTableAdapter cashReceiptViewTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.CashReceiptTableAdapter cashReceiptTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.CashReceiptDetailTableAdapter cashReceiptDetailTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.ManagersViewTableAdapter managersViewTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.CashReceiptDetailViewTableAdapter cashReceiptDetailViewTableAdapter;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.CheckRegisterTableAdapter checkRegisterTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.CashReceiptViewTableAdapter cashReceiptViewTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.CashReceiptTableAdapter cashReceiptTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.CashReceiptDetailTableAdapter cashReceiptDetailTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.ManagersViewTableAdapter managersViewTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.CashReceiptDetailViewTableAdapter cashReceiptDetailViewTableAdapter;
+        private McREAD.Reports.AccountingDatasetTableAdapters.CheckRegisterTableAdapter checkRegisterTableAdapter;
     }
 }

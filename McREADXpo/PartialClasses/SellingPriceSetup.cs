@@ -7,7 +7,7 @@ using System.ComponentModel;
 using System.Reflection;
 
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
 
     public partial class SellingPriceSetup
@@ -342,7 +342,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             return specialPrice;
 
         }
-      public static SellingPriceSetup SetSpecialPrice(int StockInventoryId, decimal sellingPrice, bool IsNotVATinclusive, int DocumentId, int hostBranchId, Customer Customer = null, Enterprise.Types.Generated.XPO.Coop.Member Member = null, Branch Branch= null, Contact Contact=null, Personnel Personnel = null, Provider Provider = null, Session session = null)
+      public static SellingPriceSetup SetSpecialPrice(int StockInventoryId, decimal sellingPrice, bool IsNotVATinclusive, int DocumentId, int hostBranchId, Customer Customer = null, McREAD.Types.Generated.XPO.Coop.Member Member = null, Branch Branch= null, Contact Contact=null, Personnel Personnel = null, Provider Provider = null, Session session = null)
         {
             if (session == null)
                  { if (XpoDefault.Session == null) session = new Session(); else session=XpoDefault.Session;}
@@ -480,7 +480,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
         }
 
 
-        public static SellingPriceSetup GetSpecialPrice(int StockInventoryId, int hostBranchId, Customer Customer = null, Enterprise.Types.Generated.XPO.Coop.Member Member = null, Branch Branch= null, Contact Contact=null, Personnel Personnel = null, Provider Provider = null, Session session = null)
+        public static SellingPriceSetup GetSpecialPrice(int StockInventoryId, int hostBranchId, Customer Customer = null, McREAD.Types.Generated.XPO.Coop.Member Member = null, Branch Branch= null, Contact Contact=null, Personnel Personnel = null, Provider Provider = null, Session session = null)
         {
             if (session == null)
                  { if (XpoDefault.Session == null) session = new Session(); else session=XpoDefault.Session;}

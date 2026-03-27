@@ -10,17 +10,17 @@ using DevExpress.XtraEditors;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using System.Configuration;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
-using Enterprise.Controls.Helpers;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Controls.DerivedClasses;
 //using DevExpress.ExpressApp.Security.Strategy.PermissionMatrix;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlDRHeader : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlDRHeader : McREAD.Controls.DerivedClasses.McControl
     {
         public xctlDRHeader()
         {
@@ -890,7 +890,7 @@ namespace Enterprise.Controls
         public Client Client { get; private set; }
         public Contact Contact { get; private set; }
         public Personnel Personnel { get; private set; }
-        public Enterprise.Types.Generated.XPO.Coop.Member Member { get; private set; }
+        public McREAD.Types.Generated.XPO.Coop.Member Member { get; private set; }
         public Provider Provider { get; private set; }
         public SubsidiaryAccount Subsidiary { get; private set; }
 
@@ -987,7 +987,7 @@ namespace Enterprise.Controls
         private void lookUpEditDRType_EditValueChanged(object sender, EventArgs e)
         {
             this.DeliveryTypeId = Convert.ToInt32(this.lookUpEditDRType.EditValue);
-            if (this.DeliveryTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase) || this.DeliveryTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+            if (this.DeliveryTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CashPurchase) || this.DeliveryTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
             {
                 RaiseOnSalesTransactionActivatedEvent();
             }
@@ -1029,7 +1029,7 @@ namespace Enterprise.Controls
             if (radioGroupNameClass.EditValue.ToString() == "customer")
             {
                 IsDRToCustomer = true;
-                this.DocCode = Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode;
+                this.DocCode = McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode;
 
             }
             //if (radioGroupNameClass.EditValue.ToString() == "contact")
@@ -1109,7 +1109,7 @@ namespace Enterprise.Controls
                 }
             }
 
-            if (this.DeliveryTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.PurchaseReturn))
+            if (this.DeliveryTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.PurchaseReturn))
             {
                 if (!IsEditMode)
                 {
@@ -1118,7 +1118,7 @@ namespace Enterprise.Controls
 
                     // this.Delivery.DocumentId = this.Document.GetNextDocNo(this.DocumentCode, Globals.LoggedPersonnel, this.TransactionDate, Globals.DefaultBranch.BranchId, session, ForcedDocNo: this.textEditDocNo.Properties.NullText); this.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToInt32(branchId), session, currentSeries, ForcedDocNo: forcedDocNo); this.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToInt32(branchId), session, currentSeries, ForcedDocNo: forcedDocNo);
                     // this.Delivery.DocumentId = this.Document.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.BranchId), session, currentSeries, ForcedDocNo: this.textEditDocNo.Properties.NullText);
-                    this.PurchaseReturn.DocumentId = this.Document.GetNextDocNo(Enterprise.Controls.DocumentTypeCodes.PurchaseReturnDocumentCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToInt32(Globals.DefaultBranch.BranchId), session, currentSeries, lastDocReference: this.textEditReferenceDoc.EditValue == null ? null : this.textEditReferenceDoc.EditValue.ToString(), DocReference2: this.textEditBuyerReferenceDoc.EditValue == null ? null : this.textEditBuyerReferenceDoc.EditValue.ToString());
+                    this.PurchaseReturn.DocumentId = this.Document.GetNextDocNo(McREAD.Controls.DocumentTypeCodes.PurchaseReturnDocumentCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), Convert.ToInt32(Globals.DefaultBranch.BranchId), session, currentSeries, lastDocReference: this.textEditReferenceDoc.EditValue == null ? null : this.textEditReferenceDoc.EditValue.ToString(), DocReference2: this.textEditBuyerReferenceDoc.EditValue == null ? null : this.textEditBuyerReferenceDoc.EditValue.ToString());
                 }
                 this.PurchaseReturnDocInfoLog = DocumentInfoView.GetByDocumentId((int)this.PurchaseReturn.DocumentId);
 
@@ -1135,7 +1135,7 @@ namespace Enterprise.Controls
                     this.PurchaseReturn.BranchId = this.BranchId;
                     //this.PurchaseReturn.IsDelivered = false;
                     //this.PurchaseReturn.IsInTransit = true;
-                    this.PurchaseReturn.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.InTransit);
+                    this.PurchaseReturn.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.InTransit);
                   
                 }
 
@@ -1145,11 +1145,11 @@ namespace Enterprise.Controls
 
                 this.PurchaseReturn.Remarks = this.Remarks;
 
-                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.DRToName), "Pur-Ret",hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: DRDocInfo.DocumentId);
+                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.DRToName), "Pur-Ret",hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: DRDocInfo.DocumentId);
 
 
                 this.PurchaseReturn.TransactionId = this.TransactionLog.TransactionId;
-                this.PurchaseReturn.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                this.PurchaseReturn.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                 if (this.lookUpEditCostCenter.EditValue != null)
                     if (!string.IsNullOrEmpty(this.lookUpEditCostCenter.EditValue.ToString()))
                         this.PurchaseReturn.CostCenterId = Convert.ToInt32(this.lookUpEditCostCenter.EditValue);
@@ -1160,9 +1160,9 @@ namespace Enterprise.Controls
             }
 
             if (IsEditMode)
-                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.DRToName), "Edit-DR", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: DRDocInfo.DocumentId);
+                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.DRToName), "Edit-DR", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: DRDocInfo.DocumentId);
             else
-                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.DRDocInfo.DocNo + ", " + Convert.ToString(this.DRToName), action, hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: DRDocInfo.DocumentId);
+                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.DRDocInfo.DocNo + ", " + Convert.ToString(this.DRToName), action, hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: DRDocInfo.DocumentId);
 
             //  this.Delivery.TransactionId = this.TransactionLog.TransactionId;
             if (IsDRToContact)
@@ -1172,7 +1172,7 @@ namespace Enterprise.Controls
                 if (this.CustomerId != null)
                     this.Delivery.CustomerId = this.CustomerId;
                 else
-                    this.Delivery.CustomerId = Enterprise.Controls.Globals.CompanyAccountSetup.DefaultCustomerId;
+                    this.Delivery.CustomerId = McREAD.Controls.Globals.CompanyAccountSetup.DefaultCustomerId;
             }
             if (IsDRToPersonnel)
                 this.Delivery.PersonnelId = this.PersonnelId;
@@ -1184,7 +1184,7 @@ namespace Enterprise.Controls
                 this.Delivery.BranchId = this.BranchId;
                 this.Delivery.IsDelivered = false;
                 this.Delivery.IsInTransit = true;
-                this.Delivery.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.InTransit);
+                this.Delivery.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.InTransit);
 
                 Branch destinationBranch = null;
                 if (this.Delivery.BranchId != null)
@@ -1197,7 +1197,7 @@ namespace Enterprise.Controls
                 {
                     this.Delivery.StockRequestId = this.StockRequest.StockRequestId;
                     this.StockRequest.IsInTransit = true;
-                    this.StockRequest.Status = Convert.ToByte(Enterprise.Controls.Globals.ItemStatus.InTransit);
+                    this.StockRequest.Status = Convert.ToByte(McREAD.Controls.Globals.ItemStatus.InTransit);
                     this.StockRequest.Save();
                     this.StockRequest.Reload();
                 }
@@ -1227,7 +1227,7 @@ namespace Enterprise.Controls
             this.Delivery.Remarks = this.Remarks;
             this.Delivery.TransactionId = this.TransactionLog.TransactionId;
             //this.Delivery.BranchId = this.BranchId;
-            this.Delivery.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            this.Delivery.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
        
             if (this.lookUpEditCostCenter.EditValue != null)
                 if (!string.IsNullOrEmpty(this.lookUpEditCostCenter.EditValue.ToString()))
@@ -1302,9 +1302,9 @@ namespace Enterprise.Controls
             }
 
             if (IsEditMode)
-                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.DRToName), "Edit-DR", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: DRDocInfo.DocumentId);
+                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.DRToName), "Edit-DR", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: DRDocInfo.DocumentId);
             else
-                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.DRDocInfo.DocNo + ", " + Convert.ToString(this.DRToName), action, hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: DRDocInfo.DocumentId);
+                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.DRDocInfo.DocNo + ", " + Convert.ToString(this.DRToName), action, hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: DRDocInfo.DocumentId);
 
             //  this.PurchaseReturn.TransactionId = this.TransactionLog.TransactionId;
             if (IsDRToContact)
@@ -1332,7 +1332,7 @@ namespace Enterprise.Controls
             this.PurchaseReturn.Remarks = this.Remarks;
             this.PurchaseReturn.TransactionId = this.TransactionLog.TransactionId;
             //this.PurchaseReturn.BranchId = this.BranchId;
-            this.PurchaseReturn.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            this.PurchaseReturn.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             if (this.lookUpEditCostCenter.EditValue != null)
                 if (!string.IsNullOrEmpty(this.lookUpEditCostCenter.EditValue.ToString()))
                     this.PurchaseReturn.CostCenterId = Convert.ToInt32(this.lookUpEditCostCenter.EditValue);
@@ -1476,7 +1476,7 @@ namespace Enterprise.Controls
             this.StockRequest.DocumentId = this.Document.GetNextDocNo(this.DocumentCode, Globals.LoggedPersonnel, this.TransactionDate, Globals.DefaultBranch.BranchId, session);
 
 
-            this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.DRToName), action, hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: StockRequest.DocumentId);
+            this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.DRToName), action, hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: StockRequest.DocumentId);
 
             //  this.StockRequest.TransactionId = this.TransactionLog.TransactionId;
             if (IsDRToContact)
@@ -1524,15 +1524,15 @@ namespace Enterprise.Controls
 
         private void xctlDRHeader_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                  if (this.Branch == null && this.Personnel == null && this.Customer == null && this.Contact == null && this.Provider == null && this.Member == null && this.Subsidiary == null)
                 {
                     this.xctlEntityType1.SetDefaultNameClass("Customer");
-                    this.DocCode = Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode;
+                    this.DocCode = McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode;
 
                 }
-                this.lookUpEditDRdBy.EditValue = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+                this.lookUpEditDRdBy.EditValue = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
                 this.lookUpEditDRdBy.Refresh();
                 this.textEditDocNo.Properties.ReadOnly = true;
                 GetNextDocNo();
@@ -1551,7 +1551,7 @@ namespace Enterprise.Controls
             //FormHelper.RestoreChildControlSettings(this);
             //  RegistryTools.LoadChildSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
             //this.layoutControl1.ParentFormName = rootLayoutControlName;
-            this.layoutControl1.RestoreLayout(rootLayoutControlName + "_" + this.Name.ToString(), settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            this.layoutControl1.RestoreLayout(rootLayoutControlName + "_" + this.Name.ToString(), settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             this.layoutControlItemReferenceDoc.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
             this.xctlEntityType1.RestoreLayout(rootLayoutControlName, IsRestoreFromCommon: IsRestoreFromCommon);
         }
@@ -1563,7 +1563,7 @@ namespace Enterprise.Controls
 
             this.xctlEntityType1.SaveLayout(rootLayoutControlName, IsSaveToCommon: IsSaveToCommon);
             // this.layoutControl1.ParentFormName = rootLayoutControlName;
-            this.layoutControl1.SaveLayout(rootLayoutControlName + "_" + this.Name.ToString(), settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            this.layoutControl1.SaveLayout(rootLayoutControlName + "_" + this.Name.ToString(), settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         private void lookUpEditWarehouse_EditValueChanged(object sender, EventArgs e)
@@ -1579,7 +1579,7 @@ namespace Enterprise.Controls
             if (!this.IsInDesignMode())
             {
                 Session session = new Session();
-                string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewSalesOrderHeaderView) + " FROM SalesOrderHeaderView WHERE HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId + " AND IsServed=0";
+                string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewSalesOrderHeaderView) + " FROM SalesOrderHeaderView WHERE HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId + " AND IsServed=0";
                 SelectedData salesOrders = session.ExecuteQuery(strSQL);
                 this.xpDataViewSalesOrderHeaderView.LoadData(salesOrders);
             }
@@ -1592,10 +1592,10 @@ namespace Enterprise.Controls
                 //string whse = ConfigurationManager.AppSettings["WarehouseID"];
                 //if (whse != null)
                 //{            
-                this.lookUpEditWarehouse.EditValue = Enterprise.Controls.Globals.DefaultBranch.WarehouseId;
+                this.lookUpEditWarehouse.EditValue = McREAD.Controls.Globals.DefaultBranch.WarehouseId;
                 this.layoutControlItemWarehouse.Enabled = true;
                 //}
-                this.xpCollectionDRType = new XPCollection(new Session(), typeof(Enterprise.Types.GeneratedTypes.XPO.StockIssuanceType));
+                this.xpCollectionDRType = new XPCollection(new Session(), typeof(McREAD.Types.GeneratedTypes.XPO.StockIssuanceType));
                 if (this.dateEditTransactionDate.EditValue == null)
                     this.dateEditTransactionDate.EditValue = DateTime.Now;
                 this.xpDataViewWarehouse1.LoadData();
@@ -1644,7 +1644,7 @@ namespace Enterprise.Controls
             if (!Globals.IsInDesignMode())
             {
                 // string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDRHeader) + " FROM DRHeaderEntityView WHERE HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId + " AND BranchId Is Null AND IsDelivered=0 AND IssuanceTypeId IN (" + Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase).ToString() + ", " + Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase).ToString() + ")";
-                string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDRHeader) + " FROM DRHeaderEntityView WHERE HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId + " AND BranchId Is Null";
+                string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDRHeader) + " FROM DRHeaderEntityView WHERE HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId + " AND BranchId Is Null";
                 SelectedData DeliveryReceipts = new Session().ExecuteQuery(strSQL);
                 this.xpDataViewDRHeader.LoadData(DeliveryReceipts);
             }
@@ -2075,7 +2075,7 @@ namespace Enterprise.Controls
             this.Section = null;
 
             IsDRToCustomer = true;
-            this.DocCode = Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode;
+            this.DocCode = McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode;
             this.GetNextDocNo();
 
 
@@ -2331,7 +2331,7 @@ namespace Enterprise.Controls
             this.Division = null;
             this.Section = null;
 
-            this.DocCode = Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode;
+            this.DocCode = McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode;
             this.GetNextDocNo();
 
             IsDRToBranch = true;
@@ -2980,7 +2980,7 @@ namespace Enterprise.Controls
                 if (!string.IsNullOrEmpty(txt.EditValue.ToString()))
                     if (txt.EditValue.ToString().ToLower() != "n/a")
                     {
-                        Enterprise.Types.GeneratedTypes.XPO.DocumentLog docLog = Enterprise.Types.GeneratedTypes.XPO.DocumentLog.GetByReferenceDoc(Enterprise.Controls.Globals.DefaultBranch.BranchId, this.DocCode, txt.EditValue.ToString());
+                        McREAD.Types.GeneratedTypes.XPO.DocumentLog docLog = McREAD.Types.GeneratedTypes.XPO.DocumentLog.GetByReferenceDoc(McREAD.Controls.Globals.DefaultBranch.BranchId, this.DocCode, txt.EditValue.ToString());
                         if (docLog != null)
                             if (!docLog.IsCancelled)
                             {
@@ -3004,7 +3004,7 @@ namespace Enterprise.Controls
                 if (!string.IsNullOrEmpty(txt.EditValue.ToString()))
                     if (txt.EditValue.ToString().ToLower() != "n/a")
                     {
-                        Enterprise.Types.GeneratedTypes.XPO.DocumentLog docLog = Enterprise.Types.GeneratedTypes.XPO.DocumentLog.GetByReferenceDoc2(Enterprise.Controls.Globals.DefaultBranch.BranchId, this.DocCode, txt.EditValue.ToString());
+                        McREAD.Types.GeneratedTypes.XPO.DocumentLog docLog = McREAD.Types.GeneratedTypes.XPO.DocumentLog.GetByReferenceDoc2(McREAD.Controls.Globals.DefaultBranch.BranchId, this.DocCode, txt.EditValue.ToString());
                         if (docLog != null)
                             if (!docLog.IsCancelled)
                             {
@@ -3061,7 +3061,7 @@ namespace Enterprise.Controls
             //  SetNameClass(salesOrder);
 
             if (arg == null)
-                arg = new Enterprise.Controls.CustomerHeaderEventArgs();
+                arg = new McREAD.Controls.CustomerHeaderEventArgs();
             arg.SalesOrder = salesOrder;
             arg.WarehouseId = this.WarehouseID;
             RaiseOnSalesOrderSelectedEvent();
@@ -3144,12 +3144,12 @@ namespace Enterprise.Controls
             if (rcvr.EditValue != null)
             {
                 if (Convert.ToBoolean(rcvr.EditValue))
-                    this.DocCode = Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode;
+                    this.DocCode = McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode;
                 else
-                    this.DocCode = Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode;
+                    this.DocCode = McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode;
             }
             else
-                this.DocCode = Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode;
+                this.DocCode = McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode;
             this.GetNextDocNo();
         }
 

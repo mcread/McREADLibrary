@@ -4,10 +4,10 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
 
-namespace Enterprise.Types.Generated.XPO.Payroll
+namespace McREAD.Types.Generated.XPO.Payroll
 {
 
 

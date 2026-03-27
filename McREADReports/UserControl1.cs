@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class UserControl1: UserControl
     {

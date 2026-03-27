@@ -1,6 +1,6 @@
-﻿using Enterprise.Controls.DerivedClasses;
+﻿using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     partial class xfrmItemTrackingSearch
     {
@@ -44,24 +44,24 @@ namespace Enterprise.Controls.Dialogs
             this.layoutControlItemRRNo = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemStockDescription = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemUoM = new DevExpress.XtraLayout.LayoutControlItem();
-            this.mcGridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
+            this.mcGridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
             this.xpDataView1 = new DevExpress.Xpo.XPDataView(this.components);
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colItemTrackingId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemDescription = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemTransactionDescription = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSerialNumber = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemStatus = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockReceiptDetailId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockInventoryId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemLocation = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colUnitCost = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colFreightCost = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colProviderName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colProviderId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockBeginningBalanceDetailId = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colItemTrackingId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemDescription = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemTransactionDescription = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSerialNumber = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemStatus = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockReceiptDetailId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockInventoryId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemLocation = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colUnitCost = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colFreightCost = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colProviderName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colProviderId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockBeginningBalanceDetailId = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.xpDataViewItemTrackingStatus = new DevExpress.Xpo.XPDataView(this.components);
-            this.enterpriseDataset1 = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset1 = new McREAD.Controls.EnterpriseDataset();
             this.iViewTraceLedger = new DevExpress.XtraBars.BarButtonItem();
             this.ribbonPageGroupSearch = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.barEditItemTargetSerialNumber = new DevExpress.XtraBars.BarEditItem();

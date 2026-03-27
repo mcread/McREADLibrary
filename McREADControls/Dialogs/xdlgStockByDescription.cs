@@ -8,11 +8,11 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraEditors;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xdlgStockByDescription : McREAD.Utilities.xfrmBaseForm
     {
@@ -83,14 +83,14 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
         public void RestoreLayout()
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

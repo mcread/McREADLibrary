@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo.Metadata;
-namespace Enterprise.Types.GeneratedTypes.XPO.Views
+namespace McREAD.Types.GeneratedTypes.XPO.Views
 {
 
     [NonPersistent]

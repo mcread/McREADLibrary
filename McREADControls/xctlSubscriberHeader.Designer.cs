@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlSubscriberHeader
     {
@@ -40,7 +40,7 @@
             this.textEditLot = new DevExpress.XtraEditors.TextEdit();
             this.lookUpEditStatus = new DevExpress.XtraEditors.LookUpEdit();
             this.xpDataViewStatus = new DevExpress.Xpo.XPDataView(this.components);
-            this.xctlContactInfo1 = new Enterprise.Controls.xctlContactInfo();
+            this.xctlContactInfo1 = new McREAD.Controls.xctlContactInfo();
             this.lookUpEditDistrict = new DevExpress.XtraEditors.LookUpEdit();
             this.xpDataViewDistrict = new DevExpress.Xpo.XPDataView(this.components);
             this.dateEditDateInstalled = new DevExpress.XtraEditors.DateEdit();
@@ -50,27 +50,27 @@
             this.textEdit1 = new DevExpress.XtraEditors.TextEdit();
             this.textEdit3 = new DevExpress.XtraEditors.TextEdit();
             this.radioGroupWaterSource = new DevExpress.XtraEditors.RadioGroup();
-            this.lookUpEditSubscriber = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.lookUpEditSubscriber = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
             this.xpDataViewSubscribers = new DevExpress.Xpo.XPDataView(this.components);
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.mcGridColumn1 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn2 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn3 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn4 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn5 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn6 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn7 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn8 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn14 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn15 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn16 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn17 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn18 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn9 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn10 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn11 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn12 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.mcGridColumn13 = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
+            this.mcGridColumn1 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn2 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn3 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn4 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn5 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn6 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn7 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn8 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn14 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn15 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn16 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn17 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn18 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn9 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn10 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn11 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn12 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.mcGridColumn13 = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.emptySpaceItem2 = new DevExpress.XtraLayout.EmptySpaceItem();
             this.layoutControlItemDistrict = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemSubscriberClass = new DevExpress.XtraLayout.LayoutControlItem();

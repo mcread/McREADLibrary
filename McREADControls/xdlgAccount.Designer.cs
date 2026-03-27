@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xdlgAccount
     {
@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgAccount));
-            this.gridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
-            this.xpDataViewChartOfAccount1 = new Enterprise.Controls.InheritedControls.xpDataViewChartOfAccount();
-            this.gridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.gridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
+            this.xpDataViewChartOfAccount1 = new McREAD.Controls.InheritedControls.xpDataViewChartOfAccount();
+            this.gridView1 = new McREAD.Controls.DerivedClasses.McGridView();
             this.colAccountId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colAccountName = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colAccountfamilyName = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -433,8 +433,8 @@
 
         #endregion
 
-        private Enterprise.Controls.DerivedClasses.McGridControl gridControl1;
-        private Enterprise.Controls.DerivedClasses.McGridView gridView1;
+        private McREAD.Controls.DerivedClasses.McGridControl gridControl1;
+        private McREAD.Controls.DerivedClasses.McGridView gridView1;
         private System.Windows.Forms.StatusStrip statusStrip1;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
         private InheritedControls.xpDataViewChartOfAccount xpDataViewChartOfAccount1;

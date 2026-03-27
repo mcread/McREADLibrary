@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.UI.Reports
+namespace McREAD.UI.Reports
 {
     public partial class xfrmReportDesigner : McREAD.Utilities.xtraForm
     {

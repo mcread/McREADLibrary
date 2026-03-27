@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xwtStock
     {
@@ -37,12 +37,12 @@
             this.layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
             this.bindingSourceStockCategory = new System.Windows.Forms.BindingSource();
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.bindingSourceStockClass = new System.Windows.Forms.BindingSource();
             this.stockGenericDescriptionViewBindingSource = new System.Windows.Forms.BindingSource();
-            this.stockGenericDescriptionViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockGenericDescriptionViewTableAdapter();
-            this.stockClassTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockClassTableAdapter();
-            this.stockCategoryTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockCategoryTableAdapter();
+            this.stockGenericDescriptionViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockGenericDescriptionViewTableAdapter();
+            this.stockClassTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockClassTableAdapter();
+            this.stockCategoryTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockCategoryTableAdapter();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.layoutControl2 = new DevExpress.XtraLayout.LayoutControl();
             this.layoutControlGroup2 = new DevExpress.XtraLayout.LayoutControlGroup();

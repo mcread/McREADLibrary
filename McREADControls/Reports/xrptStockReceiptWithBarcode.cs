@@ -3,9 +3,9 @@ using System.Drawing;
 using System.Collections;
 using System.ComponentModel;
 using DevExpress.XtraReports.UI;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.UI.Inventory
+namespace McREAD.UI.Inventory
 {
     public partial class xrptStockReceipt : DevExpress.XtraReports.UI.XtraReport
     {

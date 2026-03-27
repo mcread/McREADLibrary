@@ -17,7 +17,7 @@ namespace McREAD.Interfaces
 
         [OperationContract]
         [WebInvoke(Method = "GET", UriTemplate = "GetInboxConfig", RequestFormat = WebMessageFormat.Json, ResponseFormat = WebMessageFormat.Json, BodyStyle = WebMessageBodyStyle.Wrapped)]
-        Enterprise.Types.Generated.XPO.Payroll.EmailInboxConfig GetInboxConfig(string emailAddress);
+        McREAD.Types.Generated.XPO.Payroll.EmailInboxConfig GetInboxConfig(string emailAddress);
 
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "OpenEmailInbox", RequestFormat = WebMessageFormat.Json, ResponseFormat = WebMessageFormat.Json, BodyStyle = WebMessageBodyStyle.Wrapped)]

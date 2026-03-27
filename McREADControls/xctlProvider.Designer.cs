@@ -1,6 +1,6 @@
 ﻿using DevExpress.XtraEditors;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     partial class xctlProvider
     {
@@ -31,16 +31,16 @@ namespace Enterprise.Controls
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            Enterprise.Types.NameInfo nameInfo1 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo2 = new Enterprise.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo1 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo2 = new McREAD.Types.NameInfo();
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
             this.textEditBusinessStyle = new DevExpress.XtraEditors.TextEdit();
-            this.xctlNameInfo2 = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfo1 = new Enterprise.Controls.xctlNameInfo();
+            this.xctlNameInfo2 = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfo1 = new McREAD.Controls.xctlNameInfo();
             this.textEditTaxIDNumber = new DevExpress.XtraEditors.TextEdit();
             this.textEditBankAccount = new DevExpress.XtraEditors.TextEdit();
-            this.xctlContactInfo2 = new Enterprise.Controls.xctlContactInfo();
-            this.xctlContactInfo1 = new Enterprise.Controls.xctlContactInfo();
+            this.xctlContactInfo2 = new McREAD.Controls.xctlContactInfo();
+            this.xctlContactInfo1 = new McREAD.Controls.xctlContactInfo();
             this.textEditContactPerson = new DevExpress.XtraEditors.TextEdit();
             this.textEditProviderName = new DevExpress.XtraEditors.TextEdit();
             this.textEditShortname = new DevExpress.XtraEditors.TextEdit();
@@ -66,11 +66,11 @@ namespace Enterprise.Controls
             this.layoutControlGroupContactPerson = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItemContactPersonNameInfo = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemBusinessStyle = new DevExpress.XtraLayout.LayoutControlItem();
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.entityTypeBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.xpViewEntityType = new DevExpress.Xpo.XPView(this.components);
             this.session1 = new DevExpress.Xpo.Session(this.components);
-            this.entityTypeTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.EntityTypeTableAdapter();
+            this.entityTypeTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.EntityTypeTableAdapter();
             this.checkEditIsACtive = new DevExpress.XtraEditors.CheckEdit();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             this.checkEditIsRoaming = new DevExpress.XtraEditors.CheckEdit();
@@ -174,11 +174,11 @@ namespace Enterprise.Controls
             this.xctlNameInfo2.Size = new System.Drawing.Size(953, 64);
             this.xctlNameInfo2.TabIndex = 16;
             this.xctlNameInfo2.TitleOfCourtesy = null;
-            this.xctlNameInfo2.OnNameUpdatedEvent += new Enterprise.Controls.xctlNameInfo.OnNameUpdatedEventHandler(this.xctlNameInfo2_OnNameUpdatedEvent);
-            this.xctlNameInfo2.OnFirstnameUpdatedEvent += new Enterprise.Controls.xctlNameInfo.OnFirstnameUpdatedEventHandler(this.xctlNameInfo2_OnFirstnameUpdatedEvent);
-            this.xctlNameInfo2.OnLastnameUpdatedEvent += new Enterprise.Controls.xctlNameInfo.OnLastnameUpdatedEventHandler(this.xctlNameInfo2_OnLastnameUpdatedEvent);
-            this.xctlNameInfo2.OnMiddlenameUpdatedEvent += new Enterprise.Controls.xctlNameInfo.OnMiddlenameUpdatedEventHandler(this.xctlNameInfo2_OnMiddlenameUpdatedEvent);
-            this.xctlNameInfo2.OnNameSuffixUpdatedEvent += new Enterprise.Controls.xctlNameInfo.OnNameSuffixUpdatedEventHandler(this.xctlNameInfo2_OnNameSuffixUpdatedEvent);
+            this.xctlNameInfo2.OnNameUpdatedEvent += new McREAD.Controls.xctlNameInfo.OnNameUpdatedEventHandler(this.xctlNameInfo2_OnNameUpdatedEvent);
+            this.xctlNameInfo2.OnFirstnameUpdatedEvent += new McREAD.Controls.xctlNameInfo.OnFirstnameUpdatedEventHandler(this.xctlNameInfo2_OnFirstnameUpdatedEvent);
+            this.xctlNameInfo2.OnLastnameUpdatedEvent += new McREAD.Controls.xctlNameInfo.OnLastnameUpdatedEventHandler(this.xctlNameInfo2_OnLastnameUpdatedEvent);
+            this.xctlNameInfo2.OnMiddlenameUpdatedEvent += new McREAD.Controls.xctlNameInfo.OnMiddlenameUpdatedEventHandler(this.xctlNameInfo2_OnMiddlenameUpdatedEvent);
+            this.xctlNameInfo2.OnNameSuffixUpdatedEvent += new McREAD.Controls.xctlNameInfo.OnNameSuffixUpdatedEventHandler(this.xctlNameInfo2_OnNameSuffixUpdatedEvent);
             this.xctlNameInfo2.Leave += new System.EventHandler(this.xctlNameInfo2_Leave);
             this.xctlNameInfo2.MouseLeave += new System.EventHandler(this.xctlNameInfo2_MouseLeave);
             // 
@@ -203,11 +203,11 @@ namespace Enterprise.Controls
             this.xctlNameInfo1.Size = new System.Drawing.Size(953, 64);
             this.xctlNameInfo1.TabIndex = 15;
             this.xctlNameInfo1.TitleOfCourtesy = null;
-            this.xctlNameInfo1.OnNameUpdatedEvent += new Enterprise.Controls.xctlNameInfo.OnNameUpdatedEventHandler(this.xctlNameInfo1_OnNameUpdatedEvent);
-            this.xctlNameInfo1.OnFirstnameUpdatedEvent += new Enterprise.Controls.xctlNameInfo.OnFirstnameUpdatedEventHandler(this.xctlNameInfo1_OnFirstnameUpdatedEvent);
-            this.xctlNameInfo1.OnLastnameUpdatedEvent += new Enterprise.Controls.xctlNameInfo.OnLastnameUpdatedEventHandler(this.xctlNameInfo1_OnLastnameUpdatedEvent);
-            this.xctlNameInfo1.OnMiddlenameUpdatedEvent += new Enterprise.Controls.xctlNameInfo.OnMiddlenameUpdatedEventHandler(this.xctlNameInfo1_OnMiddlenameUpdatedEvent);
-            this.xctlNameInfo1.OnNameSuffixUpdatedEvent += new Enterprise.Controls.xctlNameInfo.OnNameSuffixUpdatedEventHandler(this.xctlNameInfo1_OnNameSuffixUpdatedEvent);
+            this.xctlNameInfo1.OnNameUpdatedEvent += new McREAD.Controls.xctlNameInfo.OnNameUpdatedEventHandler(this.xctlNameInfo1_OnNameUpdatedEvent);
+            this.xctlNameInfo1.OnFirstnameUpdatedEvent += new McREAD.Controls.xctlNameInfo.OnFirstnameUpdatedEventHandler(this.xctlNameInfo1_OnFirstnameUpdatedEvent);
+            this.xctlNameInfo1.OnLastnameUpdatedEvent += new McREAD.Controls.xctlNameInfo.OnLastnameUpdatedEventHandler(this.xctlNameInfo1_OnLastnameUpdatedEvent);
+            this.xctlNameInfo1.OnMiddlenameUpdatedEvent += new McREAD.Controls.xctlNameInfo.OnMiddlenameUpdatedEventHandler(this.xctlNameInfo1_OnMiddlenameUpdatedEvent);
+            this.xctlNameInfo1.OnNameSuffixUpdatedEvent += new McREAD.Controls.xctlNameInfo.OnNameSuffixUpdatedEventHandler(this.xctlNameInfo1_OnNameSuffixUpdatedEvent);
             this.xctlNameInfo1.Leave += new System.EventHandler(this.xctlNameInfo1_Leave);
             this.xctlNameInfo1.MouseLeave += new System.EventHandler(this.xctlNameInfo1_MouseLeave);
             // 
@@ -636,7 +636,7 @@ namespace Enterprise.Controls
             // 
             // xpViewEntityType
             // 
-            this.xpViewEntityType.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.EntityType);
+            this.xpViewEntityType.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.EntityType);
             this.xpViewEntityType.Properties.AddRange(new DevExpress.Xpo.ViewProperty[] {
             new DevExpress.Xpo.ViewProperty("TypeCode", DevExpress.Xpo.SortDirection.None, "[TypeCode]", false, true),
             new DevExpress.Xpo.ViewProperty("Description", DevExpress.Xpo.SortDirection.None, "[Description]", false, true),

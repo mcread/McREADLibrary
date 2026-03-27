@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.DerivedClasses
+﻿namespace McREAD.Controls.DerivedClasses
 {
     partial class McControl
     {
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.layoutControl = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.layoutControl = new McREAD.Controls.DerivedClasses.McLayoutControl();
             this.Root = new DevExpress.XtraLayout.LayoutControlGroup();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();

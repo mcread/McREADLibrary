@@ -7,7 +7,7 @@ using DevExpress.Data.Filtering;
 using DevExpress.Xpo.DB;
 using DevExpress.Data.Filtering.Exceptions;
 
-namespace Enterprise.Types.GeneratedTypes.XPO.Billing
+namespace McREAD.Types.GeneratedTypes.XPO.Billing
 {
     public partial class BillRate
     {

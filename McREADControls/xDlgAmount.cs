@@ -7,8 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
-namespace Enterprise.Controls
+using McREAD.Types.GeneratedTypes.XPO;
+namespace McREAD.Controls
 {
     public partial class xDlgAmount : Form
     {

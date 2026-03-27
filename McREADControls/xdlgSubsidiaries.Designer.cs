@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xdlgSubsidiaries
     {
@@ -32,11 +32,11 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgSubsidiaries));
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.customerViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colCustomerId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colCustomerName = new DevExpress.XtraGrid.Columns.GridColumn();
-            this.customerViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CustomerViewTableAdapter();
+            this.customerViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.CustomerViewTableAdapter();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
@@ -252,7 +252,7 @@
             // 
             this.iClose.Caption = "Close";
             this.iClose.Id = 1;
-            this.iClose.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._075b_UpFolder_32x32_72;
+            this.iClose.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._075b_UpFolder_32x32_72;
             this.iClose.Name = "iClose";
             this.iClose.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iClose_ItemClick);
             // 
@@ -261,7 +261,7 @@
             this.iSelect.Caption = "Select Customer";
             this.iSelect.Enabled = false;
             this.iSelect.Id = 2;
-            this.iSelect.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_72;
+            this.iSelect.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_72;
             this.iSelect.Name = "iSelect";
             this.iSelect.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iSelect_ItemClick);
             // 

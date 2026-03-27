@@ -5,10 +5,10 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using Enterprise.Types.Generated.XPO.Timekeeping;
+using McREAD.Types.Generated.XPO.Timekeeping;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
 
     public partial class Department

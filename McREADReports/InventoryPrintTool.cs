@@ -19,11 +19,11 @@ using DevExpress.XtraReports.Configuration;
 using DevExpress.XtraReports.Serialization;
 using DevExpress.XtraReports.UI;
 using DevExpress.XtraSpreadsheet.Forms;
-using Enterprise.Types.Generated.XPO.Coop;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.HelperClasses;
-using Enterprise.Types.Generated.XPO.Views;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.Generated.XPO.Views;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Interfaces;
 using McREAD.Utilities;
 using System;
@@ -43,13 +43,13 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BranchView = Enterprise.Types.Generated.XPO.Database.BranchView;
-using DocumentInfoView = Enterprise.Types.Generated.XPO.Database.DocumentInfoView;
-using ProviderView = Enterprise.Types.Generated.XPO.Database.ProviderView;
-using SalesHeaderView = Enterprise.Types.Generated.XPO.Database.SalesHeaderView;
-using VoucherHeaderView = Enterprise.Types.Generated.XPO.Database.VoucherHeaderView;
+using BranchView = McREAD.Types.Generated.XPO.Database.BranchView;
+using DocumentInfoView = McREAD.Types.Generated.XPO.Database.DocumentInfoView;
+using ProviderView = McREAD.Types.Generated.XPO.Database.ProviderView;
+using SalesHeaderView = McREAD.Types.Generated.XPO.Database.SalesHeaderView;
+using VoucherHeaderView = McREAD.Types.Generated.XPO.Database.VoucherHeaderView;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class InventoryPrintTool : UserControl, McREAD.Interfaces.IInventoryReports
     {
@@ -72,10 +72,10 @@ namespace Enterprise.Reports
             {
                 var localInventoryDataset = new InventoryDataset();
 
-                this.stockIssuanceTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockIssuanceHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockIssuanceDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.stockIssuanceTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockIssuanceHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockIssuanceDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
                 this.stockIssuanceTableAdapter.FillByDocumentId(localInventoryDataset.StockIssuance, DocumentId);
@@ -96,9 +96,9 @@ namespace Enterprise.Reports
                     row.EndEdit();
                 }
 
-                Enterprise.Reports.XtraReportWithdrawal rpt = new Enterprise.Reports.XtraReportWithdrawal();
+                McREAD.Reports.XtraReportWithdrawal rpt = new McREAD.Reports.XtraReportWithdrawal();
                 // rpt.RestoreReportLayout(rpt.Name);
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 rpt.BindLoadedReport();
                 rpt.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.Custom;
@@ -132,10 +132,10 @@ namespace Enterprise.Reports
             {
                 var localInventoryDataset = new InventoryDataset();
 
-                this.stockIssuanceTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockIssuanceHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockIssuanceDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.stockIssuanceTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockIssuanceHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockIssuanceDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
                 this.stockIssuanceTableAdapter.FillByDocumentId(localInventoryDataset.StockIssuance, DocumentId);
@@ -154,8 +154,8 @@ namespace Enterprise.Reports
 
                     row.EndEdit();
                 }
-                Enterprise.Reports.XtraReportWithdrawal rpt = new Enterprise.Reports.XtraReportWithdrawal();
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Reports.XtraReportWithdrawal rpt = new McREAD.Reports.XtraReportWithdrawal();
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 //OpenFileDialog dlg = new OpenFileDialog();
                 //dlg.DefaultExt = "repx";
                 //dlg.ShowDialog();
@@ -191,9 +191,9 @@ namespace Enterprise.Reports
             Thread thread = new Thread(() =>
             {
                 var localInventoryDataset = new InventoryDataset();
-                this.sOAHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.sOADetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.sOAHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.sOADetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
                 this.sOAHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.SOAHeaderView, DocumentId);
@@ -215,8 +215,8 @@ namespace Enterprise.Reports
                 ////}
 
 
-                Enterprise.Reports.xrptSOA rpt = new Reports.xrptSOA();
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Reports.xrptSOA rpt = new Reports.xrptSOA();
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 //OpenFileDialog dlg = new OpenFileDialog();
                 //dlg.DefaultExt = "repx";
                 //dlg.ShowDialog();
@@ -249,7 +249,7 @@ namespace Enterprise.Reports
                 if (IsPreview & !IsDesign)
                 {
                     // Override the Send Pdf command.
-                    var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                    var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                     commHandler.DocLog = docLog;
                     commHandler.contactName = string.Empty;
                     printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -263,7 +263,7 @@ namespace Enterprise.Reports
                     if (IsSendAsEmail)
                     {
 
-                        Enterprise.Controls.Utils.SendReport(rpt, SOADocNo["BranchDocNO"] != null ? SOADocNo["BranchDocNo"].ToString() : string.Empty, contactName != null ? contactName.Text : string.Empty, Enterprise.Controls.Globals.DefaultBranch);
+                        McREAD.Controls.Utils.SendReport(rpt, SOADocNo["BranchDocNO"] != null ? SOADocNo["BranchDocNo"].ToString() : string.Empty, contactName != null ? contactName.Text : string.Empty, McREAD.Controls.Globals.DefaultBranch);
 
 
                         //// Create a new memory stream and export the report into it as PDF.
@@ -313,9 +313,9 @@ namespace Enterprise.Reports
                 PurchaseOrder po = new PurchaseOrder();
                 po = po.Load(purchaseOrderId);
 
-                this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.pOHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.purchaseOrderDetailforStockViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.pOHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.purchaseOrderDetailforStockViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                 this.documentInfoViewTableAdapter.FillByDocumentId(localInventoryDataset.DocumentInfoView, Convert.ToInt32(po.DocumentId));
                 this.pOHeaderViewTableAdapter.FillByPurchaseOrderId(localInventoryDataset.POHeaderView, purchaseOrderId);
@@ -354,9 +354,9 @@ namespace Enterprise.Reports
 
                 }
 
-                Enterprise.Reports.xrptPurchaseOrder rpt = new Reports.xrptPurchaseOrder();
+                McREAD.Reports.xrptPurchaseOrder rpt = new Reports.xrptPurchaseOrder();
 
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 if (po.IsCancelled)
                     rpt.AddTextWaterMark("CANCELLED");
@@ -474,13 +474,13 @@ namespace Enterprise.Reports
 
                 if (IsPrintSignature || po.IsApproved)
                 {
-                    listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(po.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                    listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(po.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
                     if (listOfPersonnelApproved != null)
                     {
                         XRPictureBox txtApprovedBy1 = rpt.FindControl("xrPictureApprovedBy1", true) as XRPictureBox;
                         XRPictureBox txtApprovedBy2 = rpt.FindControl("xrPictureApprovedBy2", true) as XRPictureBox;
                         int i = 0;
-                        foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                        foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                         {
                             Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
 
@@ -539,7 +539,7 @@ namespace Enterprise.Reports
                     if (IsViewOnly && !IsSendAsEmail)
                     {
                         // Override the Send Pdf command.
-                        var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                        var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                         commHandler.DocLog = poDocLog;
                         commHandler.contactName = contactName.Text;
                         printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -551,7 +551,7 @@ namespace Enterprise.Reports
                         printTool.Print();
                     if (IsSendAsEmail)
                     {
-                        Enterprise.Controls.Utils.SendReport(rpt, poDocLog, contactName != null ? contactName.Text : string.Empty, Enterprise.Controls.Globals.DefaultBranch);
+                        McREAD.Controls.Utils.SendReport(rpt, poDocLog, contactName != null ? contactName.Text : string.Empty, McREAD.Controls.Globals.DefaultBranch);
                         // Create a new memory stream and export the report into it as PDF.
                         // MemoryStream mem = new MemoryStream();
                         // rpt.ExportToPdf(mem);
@@ -582,7 +582,7 @@ namespace Enterprise.Reports
                     designTool.ShowRibbonDesignerDialog();
                     if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
             });
             thread.SetApartmentState(ApartmentState.STA);
@@ -653,7 +653,7 @@ namespace Enterprise.Reports
             // po = po.Load(purchaseOrderId);
             //this.documentInfoViewTableAdapter.FillByDocumentId(localInventoryDataset.DocumentInfoView, Convert.ToInt32(po.DocumentId));
             //this.pOHeaderViewTableAdapter.FillByPurchaseOrderId(localInventoryDataset.POHeaderView, purchaseOrderId);
-            this.purchaseOrderDetailforStockViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.purchaseOrderDetailforStockViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
             this.purchaseOrderDetailforStockViewTableAdapter.FillByPurchaseOrderDetailsForStockId(localInventoryDataset.PurchaseOrderDetailforStockView, purchaseOrderDetailId);
 
 
@@ -718,8 +718,8 @@ namespace Enterprise.Reports
 
             localInventoryDataset.AcceptChanges();
 
-            Enterprise.Reports.xrptBarcode rpt = new Reports.xrptBarcode();
-            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Reports.xrptBarcode rpt = new Reports.xrptBarcode();
+            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             // XRBarCode xrBarcode1 = rpt.FindControl("xrBarCode1", true) as XRBarCode;
             //  XRBarCode xrBarcode2 = rpt.FindControl("xrBarCode2", true) as XRBarCode;
@@ -756,7 +756,7 @@ namespace Enterprise.Reports
                 designTool.ShowRibbonDesignerDialog();
                 if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             }
         }
 
@@ -879,7 +879,7 @@ namespace Enterprise.Reports
             {
                 var localInventoryDataset = new InventoryDataset();
 
-                this.purchaseOrderDetailforStockViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.purchaseOrderDetailforStockViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                 PurchaseOrder po = new PurchaseOrder();
                 po = po.Load(purchaseOrderId);
@@ -948,8 +948,8 @@ namespace Enterprise.Reports
                 }
 
                 dataSet.AcceptChanges();
-                Enterprise.Reports.xrptBarcode rpt = new Reports.xrptBarcode();
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Reports.xrptBarcode rpt = new Reports.xrptBarcode();
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 //  XRBarCode xrBarcode1 = rpt.FindControl("xrBarCode1", true) as XRBarCode;
                 // XRBarCode xrBarcode2 = rpt.FindControl("xrBarCode2", true) as XRBarCode;
@@ -986,7 +986,7 @@ namespace Enterprise.Reports
                     designTool.ShowRibbonDesignerDialog();
                     if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
 
             }
@@ -1005,7 +1005,7 @@ namespace Enterprise.Reports
             {
                 var localInventoryDataset = new InventoryDataset();
 
-                this.stockReceiptDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.stockReceiptDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
                 localInventoryDataset.StockReceiptDetailView.Clear();
@@ -1055,9 +1055,9 @@ namespace Enterprise.Reports
 
                 dataSet.AcceptChanges();
 
-                Enterprise.Reports.xrptBarcodeLabel rpt = new Reports.xrptBarcodeLabel();
+                McREAD.Reports.xrptBarcodeLabel rpt = new Reports.xrptBarcodeLabel();
 
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 XRBarCode xrBarcode1 = rpt.FindControl("xrBarCode1", true) as XRBarCode;
 
@@ -1090,7 +1090,7 @@ namespace Enterprise.Reports
                     designTool.ShowRibbonDesignerDialog();
                     if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
             }
             );
@@ -1108,7 +1108,7 @@ namespace Enterprise.Reports
 
                 var localInventoryDataset = new InventoryDataset();
 
-                this.stockReceiptDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.stockReceiptDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                 this.stockReceiptDetailViewTableAdapter.ClearBeforeFill = false;
                 localInventoryDataset.StockReceiptDetailView.Clear();
@@ -1164,9 +1164,9 @@ namespace Enterprise.Reports
 
                 dataSet.AcceptChanges();
 
-                Enterprise.Reports.xrptBarcodeSerialNumber2 rpt = new Reports.xrptBarcodeSerialNumber2();
+                McREAD.Reports.xrptBarcodeSerialNumber2 rpt = new Reports.xrptBarcodeSerialNumber2();
 
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 XRBarCode xrBarcode1 = rpt.FindControl("xrBarCode1", true) as XRBarCode;
 
@@ -1196,7 +1196,7 @@ namespace Enterprise.Reports
                     designTool.ShowRibbonDesignerDialog();
                     if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
             }
             );
@@ -1214,7 +1214,7 @@ namespace Enterprise.Reports
 
                 var localInventoryDataset = new InventoryDataset();
 
-                this.stockReceiptDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.stockReceiptDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                 this.stockReceiptDetailViewTableAdapter.ClearBeforeFill = false;
                 localInventoryDataset.StockReceiptDetailView.Clear();
@@ -1269,9 +1269,9 @@ namespace Enterprise.Reports
 
                 dataSet.AcceptChanges();
 
-                Enterprise.Reports.xrptBarcodeSerialNumber2 rpt = new Reports.xrptBarcodeSerialNumber2();
+                McREAD.Reports.xrptBarcodeSerialNumber2 rpt = new Reports.xrptBarcodeSerialNumber2();
 
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 XRBarCode xrBarcode1 = rpt.FindControl("xrBarCode1", true) as XRBarCode;
 
@@ -1301,7 +1301,7 @@ namespace Enterprise.Reports
                     designTool.ShowRibbonDesignerDialog();
                     if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
             }
             );
@@ -1318,7 +1318,7 @@ namespace Enterprise.Reports
             {
                 var localInventoryDataset = new InventoryDataset();
 
-                this.stockReceiptDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.stockReceiptDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
                 //  PurchaseOrder po = new PurchaseOrder();
@@ -1368,8 +1368,8 @@ namespace Enterprise.Reports
 
                 dataSet.AcceptChanges();
 
-                Enterprise.Reports.xrptBarcodeLabel rpt = new Reports.xrptBarcodeLabel();
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Reports.xrptBarcodeLabel rpt = new Reports.xrptBarcodeLabel();
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 XRBarCode xrBarcode1 = rpt.FindControl("xrBarCode1", true) as XRBarCode;
                 XRLabel xrLabel = rpt.FindControl("xrLabelDescription", true) as XRLabel;
@@ -1409,7 +1409,7 @@ namespace Enterprise.Reports
                     designTool.ShowRibbonDesignerDialog();
                     if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
 
 
@@ -1439,9 +1439,9 @@ namespace Enterprise.Reports
             {
                 var localInventoryDataset = new InventoryDataset();
 
-                this.stockReceiptHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockReceiptDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.stockReceiptHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockReceiptDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                 this.stockReceiptHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.StockReceiptHeaderView, DocumentId);
                 // this.stockIssuanceHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.StockIssuanceHeaderView, DocumentId);
@@ -1460,9 +1460,9 @@ namespace Enterprise.Reports
 
                     row.EndEdit();
                 }
-                Enterprise.Reports.xrptStockReceipt rpt = new Enterprise.Reports.xrptStockReceipt();
+                McREAD.Reports.xrptStockReceipt rpt = new McREAD.Reports.xrptStockReceipt();
 
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 XRLabel PORef = rpt.FindControl("xrLabelPORef", true) as XRLabel;
                 var stockReceipt = StockReceipt.GetByDocumentId(DocumentId);
@@ -1528,11 +1528,11 @@ namespace Enterprise.Reports
                     XPCollection listOfPersonnelApproved = null;
                     if (session != null)
                     {
-                        if (session.Equals(Enterprise.Controls.Globals.DataSessions.SessionMain))
+                        if (session.Equals(McREAD.Controls.Globals.DataSessions.SessionMain))
                         {
                             SqlConnection connection = null;
-                            if (Enterprise.Controls.Globals.DataSessions.DataSourceList.Count > 0)
-                                foreach (DataSource dataSource in Enterprise.Controls.Globals.DataSessions.DataSourceList)
+                            if (McREAD.Controls.Globals.DataSessions.DataSourceList.Count > 0)
+                                foreach (DataSource dataSource in McREAD.Controls.Globals.DataSessions.DataSourceList)
                                 {
                                     if (dataSource.Alias.ToLower() == "main")
                                     {
@@ -1550,9 +1550,9 @@ namespace Enterprise.Reports
                     }
                     else
                     {
-                        this.pRHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.pRStockDetailsViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                        this.pRHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.pRStockDetailsViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                     }
 
@@ -1691,9 +1691,9 @@ namespace Enterprise.Reports
 
 
                     //   Enterprise.Reports.xrptStockDelivery rpt = new Enterprise.Reports.xrptStockDelivery();
-                    Enterprise.Reports.xrptPurchaseRequest rpt = new Reports.xrptPurchaseRequest();
+                    McREAD.Reports.xrptPurchaseRequest rpt = new Reports.xrptPurchaseRequest();
 
-                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                     var rrNo = rpt.Report.FindControl("xrBarCodeDocNo", true);
                     if (rrNo != null)
@@ -1781,12 +1781,12 @@ namespace Enterprise.Reports
                         }
                     }
 
-                    listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
+                    listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
 
                     if (listOfPersonnelApproved != null)
                     {
                         int i = 0;
-                        foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                        foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                         {
                             Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId, session: session);
 
@@ -1806,7 +1806,7 @@ namespace Enterprise.Reports
                                             }
                                             approvedBy1.Visible = true;
                                             approvedBy1.Text = approvedByPersonnel.FullNameWithMiddleInitial();
-                                            if (DocumentActionLog.IsActionTaken(DocumentId, Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved)))
+                                            if (DocumentActionLog.IsActionTaken(DocumentId, Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved)))
                                                 imgApprovedBy1.Visible = true;
 
                                             imgApprovedBy1.Top = 0;
@@ -1861,7 +1861,7 @@ namespace Enterprise.Reports
                         if (hostBranch.BranchHeadPersonnelId != null)
                             toApproveByPersonnel = Personnel.GetByPersonnelId((int)hostBranch.BranchHeadPersonnelId, session: session);
 
-                        if (DocumentActionLog.IsActionTaken(DocumentId, Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved)))
+                        if (DocumentActionLog.IsActionTaken(DocumentId, Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved)))
                             rpt.approvedBy1 = toApproveByPersonnel;
 
 
@@ -1902,7 +1902,7 @@ namespace Enterprise.Reports
                         if (IsPreview && !IsSendAsEmail)
                         {
                             // Override the Send Pdf command.
-                            var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                            var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                             commHandler.DocLog = rpt.Doc_Info as DocumentInfoView;
                             commHandler.contactName = string.Empty;
                             printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -1913,7 +1913,7 @@ namespace Enterprise.Reports
                             printTool.Print();
                         if (IsSendAsEmail)
                         {
-                            Enterprise.Controls.Utils.SendReport(rpt, rpt.Doc_Info, contactName: string.Empty, Enterprise.Controls.Globals.DefaultBranch);
+                            McREAD.Controls.Utils.SendReport(rpt, rpt.Doc_Info, contactName: string.Empty, McREAD.Controls.Globals.DefaultBranch);
                         }
                     }
                     else
@@ -1922,7 +1922,7 @@ namespace Enterprise.Reports
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
 
                 }
@@ -1947,11 +1947,11 @@ namespace Enterprise.Reports
                 XPCollection listOfPersonnelApproved = null;
                 if (session != null)
                 {
-                    if (session.Equals(Enterprise.Controls.Globals.DataSessions.SessionMain))
+                    if (session.Equals(McREAD.Controls.Globals.DataSessions.SessionMain))
                     {
                         SqlConnection connection = null;
-                        if (Enterprise.Controls.Globals.DataSessions.DataSourceList.Count > 0)
-                            foreach (DataSource dataSource in Enterprise.Controls.Globals.DataSessions.DataSourceList)
+                        if (McREAD.Controls.Globals.DataSessions.DataSourceList.Count > 0)
+                            foreach (DataSource dataSource in McREAD.Controls.Globals.DataSessions.DataSourceList)
                             {
                                 if (dataSource.Alias.ToLower() == "main")
                                 {
@@ -1969,9 +1969,9 @@ namespace Enterprise.Reports
                 }
                 else
                 {
-                    this.dRHeaderEntityViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.deliveryDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                    this.dRHeaderEntityViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.deliveryDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                 }
 
@@ -2015,7 +2015,7 @@ namespace Enterprise.Reports
                                 foreach (string sn in serials)
                                 {
 
-                                    insideComponentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, session: session);
+                                    insideComponentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, session: session);
 
                                     // insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, out arVoucherId, session: session);
                                 }
@@ -2055,9 +2055,9 @@ namespace Enterprise.Reports
 
 
                 //   Enterprise.Reports.xrptStockDelivery rpt = new Enterprise.Reports.xrptStockDelivery();
-                Enterprise.Reports.xrptDR rpt = new Reports.xrptDR();
+                McREAD.Reports.xrptDR rpt = new Reports.xrptDR();
 
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 var rrNo = rpt.Report.FindControl("xrBarCodeDrNo", true);
                 if (rrNo != null)
                     rrNo.Text = docInfoRow["DocNo"].ToString().Contains(docInfoRow["OfficeCode"].ToString()) ? docInfoRow["DocNo"].ToString() : docInfoRow["OfficeCode"].ToString() + "-" + docInfoRow["DocNo"].ToString();
@@ -2080,13 +2080,13 @@ namespace Enterprise.Reports
 
                 // if (IsPrintSignature || RRHeader.IsApproved)
                 // {
-                listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
+                listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
                 if (listOfPersonnelApproved != null)
                 {
                     XRPictureBox txtApprovedBy1 = rpt.FindControl("xrPictureApprovedBy1", true) as XRPictureBox;
                     XRPictureBox txtApprovedBy2 = rpt.FindControl("xrPictureApprovedBy2", true) as XRPictureBox;
                     int i = 0;
-                    foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                    foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                     {
                         Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId, session: session);
 
@@ -2149,7 +2149,7 @@ namespace Enterprise.Reports
                     if (IsPreview && !IsSendAsEmail)
                     {
                         // Override the Send Pdf command.
-                        var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                        var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                         commHandler.DocLog = drDocLog as DocumentInfoView;
                         commHandler.contactName = string.Empty;
                         printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -2160,7 +2160,7 @@ namespace Enterprise.Reports
                         printTool.Print();
                     if (IsSendAsEmail)
                     {
-                        Enterprise.Controls.Utils.SendReport(rpt, drDocLog, contactName: string.Empty, Enterprise.Controls.Globals.DefaultBranch);
+                        McREAD.Controls.Utils.SendReport(rpt, drDocLog, contactName: string.Empty, McREAD.Controls.Globals.DefaultBranch);
                     }
                 }
                 else
@@ -2169,7 +2169,7 @@ namespace Enterprise.Reports
                     designTool.ShowRibbonDesignerDialog();
                     if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
 
             }
@@ -2196,9 +2196,9 @@ namespace Enterprise.Reports
 
                     Session session = new Session();
 
-                    this.dRHeaderEntityViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.deliveryDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                    this.dRHeaderEntityViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.deliveryDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
                     this.dRHeaderEntityViewTableAdapter.FillByDocumentId(localInventoryDataset.DRHeaderEntityView, DocumentId);
@@ -2240,7 +2240,7 @@ namespace Enterprise.Reports
                                     string[] serials = row["SerialNumbers"].ToString().Trim().Split(',');
                                     foreach (string sn in serials)
                                     {
-                                        insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
+                                        insideCompoentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
                                     }
 
                                     if (!string.IsNullOrEmpty(insideCompoentsDescription))
@@ -2257,8 +2257,8 @@ namespace Enterprise.Reports
                             lastPackageId = Convert.ToInt32(row["PackageId"]);
                     }
 
-                    Enterprise.Reports.xrptCommercialStockDelivery rpt = new Enterprise.Reports.xrptCommercialStockDelivery();
-                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Reports.xrptCommercialStockDelivery rpt = new McREAD.Reports.xrptCommercialStockDelivery();
+                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     rpt.ScriptsSource = string.Empty;
                     XRLabel consigneeAddress = rpt.FindControl("xrLabelConsigneeAddress", true) as XRLabel;
 
@@ -2270,7 +2270,7 @@ namespace Enterprise.Reports
 
                     if (rpt.Watermarks.Count == 1)
                     {
-                        rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: false, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                        rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: false, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
                         if (IsRemovePictureWaterMark)
                             rpt.Watermarks[0].ImageTransparency = 255;
                         else
@@ -2278,7 +2278,7 @@ namespace Enterprise.Reports
                     }
                     else
                     {
-                        rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                        rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
                         if (IsRemovePictureWaterMark)
                             rpt.Watermarks[0].ImageTransparency = 255;
                         else
@@ -2298,10 +2298,10 @@ namespace Enterprise.Reports
 
                     }
 
-                    Enterprise.Types.GeneratedTypes.XPO.Delivery dr = Enterprise.Types.GeneratedTypes.XPO.Delivery.GetByDocumentId(DocumentId);
+                    McREAD.Types.GeneratedTypes.XPO.Delivery dr = McREAD.Types.GeneratedTypes.XPO.Delivery.GetByDocumentId(DocumentId);
                     if (dr != null)
                     {
-                        if (dr.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase))
+                        if (dr.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CashPurchase))
                         {
                             //unit price
                             XRLabel unitPrice = rpt.FindControl("xrTableCelUnitPrice", true) as XRLabel;
@@ -2329,7 +2329,7 @@ namespace Enterprise.Reports
 
 
 
-                        if (dr.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                        if (dr.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                         {
                             XRTableCell labelDesc = rpt.FindControl("xrTableCellDescription", true) as XRTableCell;
                             XRTableCell tableCellQuatity = rpt.FindControl("xrTableCellQuantity", true) as XRTableCell;
@@ -2404,7 +2404,7 @@ namespace Enterprise.Reports
                         if (i > 0) // page index is zero-based, so 1 = 2nd page
                             rpt.PrintingSystem.Pages[i].AssignWatermark(new PageWatermark
                             {
-                                Image = Image.FromFile(rpt.GetPictureWatermarkPath(imageName: "CommercialDR.jpg", isNew: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder)),
+                                Image = Image.FromFile(rpt.GetPictureWatermarkPath(imageName: "CommercialDR.jpg", isNew: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder)),
                                 ImageTransparency = 0,
                                 ShowBehind = true,
                                 ImageAlign = ContentAlignment.BottomCenter,
@@ -2431,7 +2431,7 @@ namespace Enterprise.Reports
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
                     //ReportDesignTool designTool = new ReportDesignTool(rpt);
                     //designTool.ShowDesignerDialog();
@@ -2496,7 +2496,7 @@ namespace Enterprise.Reports
                         {
                             if (!Convert.IsDBNull(row["PackageId"]))
                                 if (!Convert.ToInt32(row["PackageId"]).Equals(lastPackageId))
-                                    aliasUoM = PackageAlias.GetByPackageIdAndHostBranchId(Convert.ToInt32(row["PackageId"]), Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.BranchId), session: session);
+                                    aliasUoM = PackageAlias.GetByPackageIdAndHostBranchId(Convert.ToInt32(row["PackageId"]), Convert.ToInt32(McREAD.Controls.Globals.DefaultBranch.BranchId), session: session);
                             row.BeginEdit();
                             string desc = row["Description"].ToString();
 
@@ -2524,7 +2524,7 @@ namespace Enterprise.Reports
                                         string[] serials = row["SerialNumbers"].ToString().Trim().Split(',');
                                         foreach (string sn in serials)
                                         {
-                                            insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
+                                            insideCompoentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
                                         }
 
                                         if (!string.IsNullOrEmpty(insideCompoentsDescription))
@@ -2541,8 +2541,8 @@ namespace Enterprise.Reports
                                 lastPackageId = Convert.ToInt32(row["PackageId"]);
                         }
 
-                        Enterprise.Reports.xrptCommercialStockDelivery rpt = new Enterprise.Reports.xrptCommercialStockDelivery();
-                        McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Reports.xrptCommercialStockDelivery rpt = new McREAD.Reports.xrptCommercialStockDelivery();
+                        McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                         rpt.ScriptsSource = string.Empty;
                         rpt.DataSource = localInventoryDataset;
                         rpt.DataMember = "StockTransactionDetail";
@@ -2640,7 +2640,7 @@ namespace Enterprise.Reports
 
                         if (rpt.Watermarks.Count == 1)
                         {
-                            rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: false, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                            rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: false, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
                             if (IsRemovePictureWaterMark)
                                 rpt.Watermarks[0].ImageTransparency = 255;
                             else
@@ -2648,14 +2648,14 @@ namespace Enterprise.Reports
                         }
                         else
                         {
-                            rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                            rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
                             if (IsRemovePictureWaterMark)
                                 rpt.Watermarks[0].ImageTransparency = 255;
                             else
                                 rpt.Watermarks[0].ImageTransparency = 0;
                         }
 
-                        var preparedByPersonnel = Enterprise.Controls.Globals.LoggedPersonnel; // Personnel.GetByPersonnelId((int)(DocumentLog.GetByDocumentId(DocumentId).CreatedBy));
+                        var preparedByPersonnel = McREAD.Controls.Globals.LoggedPersonnel; // Personnel.GetByPersonnelId((int)(DocumentLog.GetByDocumentId(DocumentId).CreatedBy));
                         // var receivedByPersonnel = Personnel.GetByPersonnelId((int)drHeader.StockReceivedBy);
                         XRLabel preparedByName = rpt.FindControl("xrLabelPreparedBy", true) as XRLabel;
                         if (preparedByName != null)
@@ -2680,10 +2680,10 @@ namespace Enterprise.Reports
                             TotalPrice.ExpressionBindings.Add(new ExpressionBinding("BeforePrint", "Text", "sumSum([TotalPriceTaxIncluded])"));
                         }
 
-                        Enterprise.Types.GeneratedTypes.XPO.Delivery dr = null; // Enterprise.Types.GeneratedTypes.XPO.Delivery.GetByDocumentId(DocumentId);
+                        McREAD.Types.GeneratedTypes.XPO.Delivery dr = null; // Enterprise.Types.GeneratedTypes.XPO.Delivery.GetByDocumentId(DocumentId);
                         if (dr != null)
                         {
-                            if (dr.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase))
+                            if (dr.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CashPurchase))
                             {
                                 //unit price
                                 XRLabel unitPrice = rpt.FindControl("xrTableCelUnitPrice", true) as XRLabel;
@@ -2711,7 +2711,7 @@ namespace Enterprise.Reports
 
 
 
-                            if (dr.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                            if (dr.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                             {
                                 XRTableCell labelDesc = rpt.FindControl("xrTableCellDescription", true) as XRTableCell;
                                 XRTableCell tableCellQuatity = rpt.FindControl("xrTableCellQuantity", true) as XRTableCell;
@@ -2851,7 +2851,7 @@ namespace Enterprise.Reports
                             designTool.ShowRibbonDesignerDialog();
                             if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                         }
                         //ReportDesignTool designTool = new ReportDesignTool(rpt);
                         //designTool.ShowDesignerDialog();
@@ -3079,9 +3079,9 @@ namespace Enterprise.Reports
 
                         Session session = new Session();
 
-                        this.salesOrderHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.salesOrderDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                        this.salesOrderHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.salesOrderDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                         this.salesOrderHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.SalesOrderHeaderView, DocumentId);
                         // this.stockIssuanceHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.StockIssuanceHeaderView, DocumentId);
@@ -3117,7 +3117,7 @@ namespace Enterprise.Reports
                                         string[] serials = row["SerialNumbers"].ToString().Trim().Split(',');
                                         foreach (string sn in serials)
                                         {
-                                            insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
+                                            insideCompoentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
 
                                             //insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, out arVoucherId);
                                         }
@@ -3156,10 +3156,10 @@ namespace Enterprise.Reports
                                 localInventoryDataset.SalesOrderHeaderView.Rows[0]["ReferenceDoc2"] += strRefDoc;
                             }
 
-                            Enterprise.Reports.xrptSalesOrder2 rpt = new xrptSalesOrder2();
+                            McREAD.Reports.xrptSalesOrder2 rpt = new xrptSalesOrder2();
                             //McREAD.Reports.xrptChargeInvoice rpt = new xrptChargeInvoice();
 
-                            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                             rpt.BindLoadedReport();
 
@@ -3175,10 +3175,10 @@ namespace Enterprise.Reports
 
 
 
-                            Enterprise.Types.GeneratedTypes.XPO.SalesOrder salesOrderHeader = Enterprise.Types.GeneratedTypes.XPO.SalesOrder.GetByDocumentId(DocumentId);
+                            McREAD.Types.GeneratedTypes.XPO.SalesOrder salesOrderHeader = McREAD.Types.GeneratedTypes.XPO.SalesOrder.GetByDocumentId(DocumentId);
                             DocumentInfoView docInfo = DocumentInfoView.GetByDocumentId(DocumentId);
 
-                            Enterprise.Types.EntityInfo entityInfo = null;
+                            McREAD.Types.EntityInfo entityInfo = null;
 
 
                             //XRLabel xrTotalPriceTaxExcluded = rpt.FindControl("xrLabelTotalPriceTaxExcluded", true) as XRLabel;
@@ -3197,7 +3197,7 @@ namespace Enterprise.Reports
                             decimal totalAmountDue = totalPriceTaxExcluded - totalDiscount;
                             decimal addVAT = 0;
                             //  if (totalDiscount > 0)
-                            addVAT = Math.Round(totalAmountDue * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                            addVAT = Math.Round(totalAmountDue * McREAD.Controls.Globals.VAT_OutputRate, 2);
 
                             decimal netSales = totalAmountDue + addVAT;
 
@@ -3206,7 +3206,7 @@ namespace Enterprise.Reports
 
                             if (salesOrderHeader != null)
                             {
-                                entityInfo = Enterprise.Controls.Globals.GetEntityInfo(salesOrderHeader);
+                                entityInfo = McREAD.Controls.Globals.GetEntityInfo(salesOrderHeader);
 
                                 XRLabel xrBuyerName = rpt.FindControl("xrLabelBuyerName", true) as XRLabel;
                                 if (xrBuyerName != null)
@@ -3237,7 +3237,7 @@ namespace Enterprise.Reports
                                     }
                                 }
 
-                                if (salesOrderHeader.SalesType == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                                if (salesOrderHeader.SalesType == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                                 {
                                     //unit price
                                     XRLabel unitPrice = rpt.FindControl("xrLabelUnitPrice", true) as XRLabel;
@@ -3297,7 +3297,7 @@ namespace Enterprise.Reports
 
                                 designTool.ShowRibbonDesignerDialog();
                                 if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                             }
                             //ReportDesignTool designTool = new ReportDesignTool(rpt);
                             //designTool.ShowDesignerDialog();
@@ -3334,9 +3334,9 @@ namespace Enterprise.Reports
 
                     var localInventoryDataset = new InventoryDataset();
 
-                    this.salesHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.salesViewByStockItemTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                    this.salesHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.salesViewByStockItemTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                     this.salesHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.SalesHeaderView, DocumentId);
                     // this.stockIssuanceHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.StockIssuanceHeaderView, DocumentId);
@@ -3371,7 +3371,7 @@ namespace Enterprise.Reports
                                     string[] serials = row["SerialNumbers"].ToString().Trim().Split(',');
                                     foreach (string sn in serials)
                                     {
-                                        insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
+                                        insideCompoentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
 
                                         //insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, out arVoucherId);
                                     }
@@ -3410,17 +3410,17 @@ namespace Enterprise.Reports
                             localInventoryDataset.SalesHeaderView.Rows[0]["ReferenceDoc2"] += strRefDoc;
                         }
 
-                        Enterprise.Reports.xrptChargeInvoice rpt = new xrptChargeInvoice();
+                        McREAD.Reports.xrptChargeInvoice rpt = new xrptChargeInvoice();
                         //McREAD.Reports.xrptChargeInvoice rpt = new xrptChargeInvoice();
 
-                        McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                         rpt.BindLoadedReport();
 
                         if (rpt.Watermarks.Count == 1)
-                            rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: false, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                            rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: false, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
                         else
-                            rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                            rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
 
                         if (IsRemovePictureWaterMark && !IsDesign)
                             rpt.Watermarks[0].ImageTransparency = 255;
@@ -3429,10 +3429,10 @@ namespace Enterprise.Reports
 
 
 
-                        Enterprise.Types.GeneratedTypes.XPO.SalesHeader salesHeader = Enterprise.Types.GeneratedTypes.XPO.SalesHeader.GetByDocumentId(DocumentId);
+                        McREAD.Types.GeneratedTypes.XPO.SalesHeader salesHeader = McREAD.Types.GeneratedTypes.XPO.SalesHeader.GetByDocumentId(DocumentId);
                         DocumentInfoView docInfo = DocumentInfoView.GetByDocumentId(DocumentId);
 
-                        Enterprise.Types.EntityInfo entityInfo = null;
+                        McREAD.Types.EntityInfo entityInfo = null;
 
                         XRLabel xrBuyerAddress = rpt.FindControl("xrLabelBuyerAddress", true) as XRLabel;
                         XRLabel xrBuyerTIN = rpt.FindControl("xrLabelBuyerTIN", true) as XRLabel;
@@ -3454,7 +3454,7 @@ namespace Enterprise.Reports
                         decimal totalAmountDue = totalPriceTaxExcluded - totalDiscount;
                         decimal addVAT = 0;
                         //  if (totalDiscount > 0)
-                        addVAT = Math.Round(totalAmountDue * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                        addVAT = Math.Round(totalAmountDue * McREAD.Controls.Globals.VAT_OutputRate, 2);
 
                         decimal netSales = totalAmountDue + addVAT;
 
@@ -3463,7 +3463,7 @@ namespace Enterprise.Reports
 
                         if (salesHeader != null)
                         {
-                            entityInfo = Enterprise.Controls.Globals.GetEntityInfo(salesHeader);
+                            entityInfo = McREAD.Controls.Globals.GetEntityInfo(salesHeader);
 
                             if (xrBuyerAddress != null)
                             {
@@ -3488,7 +3488,7 @@ namespace Enterprise.Reports
                                 }
                             }
 
-                            if (salesHeader.SalesType == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                            if (salesHeader.SalesType == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                             {
                                 //unit price
                                 XRLabel unitPrice = rpt.FindControl("xrLabelUnitPrice", true) as XRLabel;
@@ -3537,7 +3537,7 @@ namespace Enterprise.Reports
                             if (i > 0) // page index is zero-based, so 1 = 2nd page
                                 rpt.PrintingSystem.Pages[i].AssignWatermark(new PageWatermark
                                 {
-                                    Image = Image.FromFile(rpt.GetPictureWatermarkPath(imageName: "ChargeInvoice.jpg", isNew: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder)),
+                                    Image = Image.FromFile(rpt.GetPictureWatermarkPath(imageName: "ChargeInvoice.jpg", isNew: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder)),
                                     ImageTransparency = 0,
                                     ShowBehind = true,
                                     ImageAlign = ContentAlignment.BottomCenter,
@@ -3561,7 +3561,7 @@ namespace Enterprise.Reports
 
                             designTool.ShowRibbonDesignerDialog();
                             if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                         }
                         //ReportDesignTool designTool = new ReportDesignTool(rpt);
                         //designTool.ShowDesignerDialog();
@@ -3594,9 +3594,9 @@ namespace Enterprise.Reports
 
                     var localInventoryDataset = new InventoryDataset();
 
-                    this.salesHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.salesViewByStockItemTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                    this.salesHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.salesViewByStockItemTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                     this.salesHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.SalesHeaderView, DocumentId);
                     // this.stockIssuanceHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.StockIssuanceHeaderView, DocumentId);
@@ -3631,7 +3631,7 @@ namespace Enterprise.Reports
                                     string[] serials = row["SerialNumbers"].ToString().Trim().Split(',');
                                     foreach (string sn in serials)
                                     {
-                                        insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
+                                        insideCompoentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
 
                                         //insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, out arVoucherId);
                                     }
@@ -3670,16 +3670,16 @@ namespace Enterprise.Reports
                             localInventoryDataset.SalesHeaderView.Rows[0]["ReferenceDoc2"] += strRefDoc;
                         }
 
-                        Enterprise.Reports.xrptChargeInvoice rpt = new xrptChargeInvoice();
+                        McREAD.Reports.xrptChargeInvoice rpt = new xrptChargeInvoice();
                         // McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-                        McREAD.Utilities.CFunctions.RestoreReportLayout(barManager, this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.RestoreReportLayout(barManager, this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                         rpt.BindLoadedReport();
 
                         if (rpt.Watermarks.Count == 1)
-                            rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: false, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                            rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: false, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
                         else
-                            rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                            rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
 
                         if (IsRemovePictureWaterMark && !IsDesign)
                             rpt.Watermarks[0].ImageTransparency = 255;
@@ -3688,10 +3688,10 @@ namespace Enterprise.Reports
 
 
 
-                        Enterprise.Types.GeneratedTypes.XPO.SalesHeader salesHeader = Enterprise.Types.GeneratedTypes.XPO.SalesHeader.GetByDocumentId(DocumentId);
+                        McREAD.Types.GeneratedTypes.XPO.SalesHeader salesHeader = McREAD.Types.GeneratedTypes.XPO.SalesHeader.GetByDocumentId(DocumentId);
                         DocumentInfoView docInfo = DocumentInfoView.GetByDocumentId(DocumentId);
 
-                        Enterprise.Types.EntityInfo entityInfo = null;
+                        McREAD.Types.EntityInfo entityInfo = null;
 
                         XRLabel xrBuyerAddress = rpt.FindControl("xrLabelBuyerAddress", true) as XRLabel;
                         XRLabel xrBuyerTIN = rpt.FindControl("xrLabelBuyerTIN", true) as XRLabel;
@@ -3713,7 +3713,7 @@ namespace Enterprise.Reports
                         decimal totalAmountDue = totalPriceTaxExcluded - totalDiscount;
                         decimal addVAT = 0;
                         //  if (totalDiscount > 0)
-                        addVAT = Math.Round(totalAmountDue * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                        addVAT = Math.Round(totalAmountDue * McREAD.Controls.Globals.VAT_OutputRate, 2);
 
                         decimal netSales = totalAmountDue + addVAT;
 
@@ -3722,7 +3722,7 @@ namespace Enterprise.Reports
 
                         if (salesHeader != null)
                         {
-                            entityInfo = Enterprise.Controls.Globals.GetEntityInfo(salesHeader);
+                            entityInfo = McREAD.Controls.Globals.GetEntityInfo(salesHeader);
 
                             if (xrBuyerAddress != null)
                             {
@@ -3743,7 +3743,7 @@ namespace Enterprise.Reports
                                 }
                             }
 
-                            if (salesHeader.SalesType == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                            if (salesHeader.SalesType == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                             {
                                 //unit price
                                 XRLabel unitPrice = rpt.FindControl("xrLabelUnitPrice", true) as XRLabel;
@@ -3803,7 +3803,7 @@ namespace Enterprise.Reports
                             designTool.ShowRibbonDesignerDialog();
                             if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                         }
                         //ReportDesignTool designTool = new ReportDesignTool(rpt);
                         //designTool.ShowDesignerDialog();
@@ -3839,11 +3839,11 @@ namespace Enterprise.Reports
 
                 using (UnitOfWork uow = new UnitOfWork())
                 {
-                    await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                    await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                    await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                    await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                    await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesViewByStockItem", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                    await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesViewByStockItem", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
                 }
 
                 foreach (DataRow row in localInventoryDataset.SalesViewByStockItem.Rows)
@@ -3858,19 +3858,19 @@ namespace Enterprise.Reports
 
                     row.EndEdit();
                 }
-                Enterprise.Reports.xrptCashSalesInvoice rpt = new xrptCashSalesInvoice();
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Reports.xrptCashSalesInvoice rpt = new xrptCashSalesInvoice();
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 if (IsRemovePictureWaterMark)
                     rpt.Watermark.ImageTransparency = 255;
                 else
                     rpt.Watermark.ImageTransparency = 0;
 
-                Enterprise.Types.GeneratedTypes.XPO.SalesHeader salesHeader = Enterprise.Types.GeneratedTypes.XPO.SalesHeader.GetByDocumentId(DocumentId);
+                McREAD.Types.GeneratedTypes.XPO.SalesHeader salesHeader = McREAD.Types.GeneratedTypes.XPO.SalesHeader.GetByDocumentId(DocumentId);
                 SalesHeaderView salesHeaderView = null; //SalesHeaderView.GetBySalesHeaderId(Convert.ToInt32(salesHeader.SalesHeaderId));
                                                         //  if (salesHeader!=null)
                                                         //   salesHeaderView = SalesHeaderView.GetBySalesHeaderId(Convert.ToInt32(salesHeader.SalesHeaderId));
-                Enterprise.Types.EntityInfo entityInfo = null;
+                McREAD.Types.EntityInfo entityInfo = null;
 
                 XRLabel xrBuyerAddress = rpt.FindControl("xrLabelBuyerAddress", true) as XRLabel;
                 XRLabel xrBuyerTIN = rpt.FindControl("xrLabelBuyerTIN", true) as XRLabel;
@@ -3892,7 +3892,7 @@ namespace Enterprise.Reports
                 decimal totalAmountDue = totalPriceTaxExcluded - totalDiscount;
                 decimal addVAT = 0;
                 //  if (totalDiscount > 0)
-                addVAT = Math.Round(totalAmountDue * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                addVAT = Math.Round(totalAmountDue * McREAD.Controls.Globals.VAT_OutputRate, 2);
 
 
                 decimal netSales = totalAmountDue + addVAT;
@@ -3912,7 +3912,7 @@ namespace Enterprise.Reports
 
                 if (salesHeader != null)
                 {
-                    entityInfo = Enterprise.Controls.Globals.GetEntityInfo(salesHeader);
+                    entityInfo = McREAD.Controls.Globals.GetEntityInfo(salesHeader);
 
                     if (xrBuyerAddress != null)
                     {
@@ -3932,7 +3932,7 @@ namespace Enterprise.Reports
                             rpt.preparedBy = preparedByPersonnel;
                         }
                     }
-                    if (salesHeader.SalesType == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                    if (salesHeader.SalesType == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                     {
                         //unit price
                         XRLabel unitPrice = rpt.FindControl("xrLabelUnitPrice", true) as XRLabel;
@@ -3981,7 +3981,7 @@ namespace Enterprise.Reports
                     designTool.ShowRibbonDesignerDialog();
                     if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
                 //ReportDesignTool designTool = new ReportDesignTool(rpt);
                 //designTool.ShowDesignerDialog();
@@ -4005,9 +4005,9 @@ namespace Enterprise.Reports
                 // var stockReceipt = StockReceipt.GetByDocumentId(DocumentId);
                 DocumentInfoView rrDocLog = DocumentInfoView.GetByDocumentId(DocumentId);
 
-                this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockReceiptHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockReceiptDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockReceiptHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockReceiptDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
                 this.documentInfoViewTableAdapter.FillByDocumentId(localInventoryDataset.DocumentInfoView, Convert.ToInt32(DocumentId));
@@ -4080,9 +4080,9 @@ namespace Enterprise.Reports
                     row.EndEdit();
                 }
 
-                Enterprise.Reports.xrptStockReceipt rpt = new xrptStockReceipt();// XtraReportStockReceipt();
+                McREAD.Reports.xrptStockReceipt rpt = new xrptStockReceipt();// XtraReportStockReceipt();
 
-                bool IsExistCustommizedRpt = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                bool IsExistCustommizedRpt = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 StockReceipt stockReceipt = StockReceipt.GetByDocumentId(DocumentId);
                 XRLabel rrSource = rpt.FindControl("xrLabelSource", true) as XRLabel;
@@ -4285,7 +4285,7 @@ namespace Enterprise.Reports
                 printTool.PreviewForm.FormClosed += new FormClosedEventHandler(PreviewForm_FormClosed);
 
                 // Override the Send Pdf command.
-                var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
 
                 commHandler.DocLog = rrDocLog;
                 commHandler.contactName = string.Empty;
@@ -4313,9 +4313,9 @@ namespace Enterprise.Reports
                 {
                     var localInventoryDataset = new InventoryDataset();
 
-                    this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.salesReturnHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.salesReturnDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                    this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.salesReturnHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.salesReturnDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                     // var salesReturn = SalesReturn.GetByDocumentId(DocumentId);
                     DocumentInfoView rrDocLog = DocumentInfoView.GetByDocumentId(DocumentId);
@@ -4403,9 +4403,9 @@ namespace Enterprise.Reports
                         row.EndEdit();
                     }
 
-                    Enterprise.Reports.xrptSalesReturn2 rpt = new Reports.xrptSalesReturn2();// XtraReportSalesReturn();
+                    McREAD.Reports.xrptSalesReturn2 rpt = new Reports.xrptSalesReturn2();// XtraReportSalesReturn();
 
-                    bool IsExistCustommizedRpt = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    bool IsExistCustommizedRpt = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                     rpt.BindLoadedReport();
 
@@ -4611,7 +4611,7 @@ namespace Enterprise.Reports
                         printTool.PreviewForm.FormClosed += new FormClosedEventHandler(PreviewForm_FormClosed);
 
                         // Override the Send Pdf command.
-                        var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                        var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
 
                         commHandler.DocLog = rrDocLog;
                         commHandler.contactName = string.Empty;
@@ -4626,7 +4626,7 @@ namespace Enterprise.Reports
                         ReportDesignTool designTool = new ReportDesignTool(rpt);
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
 
                 });
@@ -4650,11 +4650,11 @@ namespace Enterprise.Reports
 
                 using (UnitOfWork uow = new UnitOfWork())
                 {
-                    await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                    await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                    await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DRHeaderEntityView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                    await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DRHeaderEntityView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                    await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DeliveryDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                    await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DeliveryDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
                 }
 
@@ -4680,8 +4680,8 @@ namespace Enterprise.Reports
 
                     row.EndEdit();
                 }
-                Enterprise.Reports.xrptCommercialStockDelivery rpt = new Enterprise.Reports.xrptCommercialStockDelivery();
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Reports.xrptCommercialStockDelivery rpt = new McREAD.Reports.xrptCommercialStockDelivery();
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 rpt.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.Letter;
                 //if (localInventoryDataset.StockReceiptDetailView.Count > 5)
@@ -4695,7 +4695,7 @@ namespace Enterprise.Reports
                 ReportDesignTool designTool = new ReportDesignTool(rpt);
                 designTool.ShowRibbonDesignerDialog();
                 if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             }
         }
@@ -4708,13 +4708,13 @@ namespace Enterprise.Reports
 
                 using (UnitOfWork uow = new UnitOfWork())
                 {
-                    await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                    await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                    await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuance", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                    await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuance", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                    await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuanceHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                    await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuanceHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                    await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuanceDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                    await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuanceDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
                 }
 
@@ -4730,8 +4730,8 @@ namespace Enterprise.Reports
                 //this.stockIssuanceDetailViewTableAdapter.FillByDocumentId(localInventoryDataset.StockIssuanceDetailView, DocumentId);
                 //this.documentInfoViewTableAdapter.FillByDocumentId(localInventoryDataset.DocumentInfoView, Convert.ToInt32(DocumentId));
 
-                Enterprise.Reports.XtraReportWithdrawal rpt = new Enterprise.Reports.XtraReportWithdrawal();
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Reports.XtraReportWithdrawal rpt = new McREAD.Reports.XtraReportWithdrawal();
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 rpt.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.Custom;
                 rpt.PageSize = new Size(850, 550);
@@ -4743,7 +4743,7 @@ namespace Enterprise.Reports
                 designTool.ShowRibbonDesignerDialog();
                 if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             }
         }
@@ -4754,11 +4754,11 @@ namespace Enterprise.Reports
 
             using (UnitOfWork uow = new UnitOfWork())
             {
-                await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockReceiptHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockReceiptHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockReceiptDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockReceiptDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
             }
 
             //this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
@@ -4772,8 +4772,8 @@ namespace Enterprise.Reports
             //// this.stockIssuanceHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.StockIssuanceHeaderView, DocumentId);
             //this.stockReceiptDetailViewTableAdapter.FillByDocumentId(localInventoryDataset.StockReceiptDetailView, DocumentId);
 
-            Enterprise.Reports.xrptStockReceipt rpt = new xrptStockReceipt();// XtraReportStockReceipt();
-            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Reports.xrptStockReceipt rpt = new xrptStockReceipt();// XtraReportStockReceipt();
+            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             rpt.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.Custom;
             if (localInventoryDataset.StockReceiptDetailView.Count > 5)
@@ -4790,23 +4790,23 @@ namespace Enterprise.Reports
             designTool.ShowRibbonDesignerDialog();
             if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         private void ChangeSqlConnection()
         {
-            this.stockIssuanceDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.stockIssuanceHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.stockIssuanceTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.stockReceiptDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.stockReceiptHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.stockReceiptViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.documentInfoViewTableAdapter1.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.dRHeaderEntityViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.stockIssuanceDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.stockIssuanceHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.stockIssuanceTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.stockReceiptDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.stockReceiptHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.stockReceiptViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.documentInfoViewTableAdapter1.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.dRHeaderEntityViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
-            this.pOHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.purchaseOrderDetailforStockViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.pOHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.purchaseOrderDetailforStockViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
         }
 
@@ -4821,11 +4821,11 @@ namespace Enterprise.Reports
                     XPCollection listOfPersonnelApproved = null;
                     if (session != null)
                     {
-                        if (session.Equals(Enterprise.Controls.Globals.DataSessions.SessionMain))
+                        if (session.Equals(McREAD.Controls.Globals.DataSessions.SessionMain))
                         {
                             SqlConnection connection = null;
-                            if (Enterprise.Controls.Globals.DataSessions.DataSourceList.Count > 0)
-                                foreach (DataSource dataSource in Enterprise.Controls.Globals.DataSessions.DataSourceList)
+                            if (McREAD.Controls.Globals.DataSessions.DataSourceList.Count > 0)
+                                foreach (DataSource dataSource in McREAD.Controls.Globals.DataSessions.DataSourceList)
                                 {
                                     if (dataSource.Alias.ToLower() == "main")
                                     {
@@ -4850,9 +4850,9 @@ namespace Enterprise.Reports
                     }
                     else
                     {
-                        this.dRHeaderEntityViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.deliveryDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                        this.dRHeaderEntityViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.deliveryDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                     }
 
@@ -4896,7 +4896,7 @@ namespace Enterprise.Reports
                                     foreach (string sn in serials)
                                     {
 
-                                        insideComponentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, session: session);
+                                        insideComponentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, session: session);
 
                                         // insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, out arVoucherId, session: session);
                                     }
@@ -4936,9 +4936,9 @@ namespace Enterprise.Reports
 
 
                     //   Enterprise.Reports.xrptStockDelivery rpt = new Enterprise.Reports.xrptStockDelivery();
-                    Enterprise.Reports.xrptDR rpt = new Reports.xrptDR();
+                    McREAD.Reports.xrptDR rpt = new Reports.xrptDR();
 
-                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     var rrNo = rpt.Report.FindControl("xrBarCodeDrNo", true);
                     if (rrNo != null)
                         rrNo.Text = docInfoRow["DocNo"].ToString().Contains(docInfoRow["OfficeCode"].ToString()) ? docInfoRow["DocNo"].ToString() : docInfoRow["OfficeCode"].ToString() + "-" + docInfoRow["DocNo"].ToString();
@@ -4959,13 +4959,13 @@ namespace Enterprise.Reports
 
                     // if (IsPrintSignature || RRHeader.IsApproved)
                     // {
-                    listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
+                    listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
                     if (listOfPersonnelApproved != null)
                     {
                         XRPictureBox txtApprovedBy1 = rpt.FindControl("xrPictureApprovedBy1", true) as XRPictureBox;
                         XRPictureBox txtApprovedBy2 = rpt.FindControl("xrPictureApprovedBy2", true) as XRPictureBox;
                         int i = 0;
-                        foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                        foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                         {
                             Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId, session: session);
 
@@ -5025,7 +5025,7 @@ namespace Enterprise.Reports
                         if (IsPreview && !IsSendAsEmail)
                         {
                             // Override the Send Pdf command.
-                            var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                            var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                             commHandler.DocLog = drDocLog as DocumentInfoView;
                             commHandler.contactName = string.Empty;
                             printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -5036,7 +5036,7 @@ namespace Enterprise.Reports
                             printTool.Print();
                         if (IsSendAsEmail)
                         {
-                            Enterprise.Controls.Utils.SendReport(rpt, drDocLog, contactName: string.Empty, Enterprise.Controls.Globals.DefaultBranch);
+                            McREAD.Controls.Utils.SendReport(rpt, drDocLog, contactName: string.Empty, McREAD.Controls.Globals.DefaultBranch);
                         }
                     }
                     else
@@ -5044,7 +5044,7 @@ namespace Enterprise.Reports
                         ReportDesignTool designTool = new ReportDesignTool(rpt);
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
 
                 }
@@ -5182,43 +5182,43 @@ namespace Enterprise.Reports
                     }
                     else
                     {
-                        if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
+                        if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
                         {
                             PrintChargeInvoice(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
                         {
                             PrintSalesOrder(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
                         {
                             PrintStockReceipt(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
                         {
                             PrintDeliveryReceipt(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
                         {
                             PrintCommercialDeliveryReceipt(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
                         {
                             PrintPurchaseOrder(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
                         {
                             PrintPurchaseRequest(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
                         {
                             PrintSalesReturn(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
                         {
                             PrintCashSalesInvoice(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
                         {
                             PrintStockIssuance(reportData.Parameters);
                         }
@@ -5226,7 +5226,7 @@ namespace Enterprise.Reports
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
                     MessageBox.Show(err.Message);
                 }
             }
@@ -5245,43 +5245,43 @@ namespace Enterprise.Reports
                     }
                     else
                     {
-                        if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
+                        if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode.ToUpper())
                         {
                             PrintChargeInvoice(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesOrderDocumentCode.ToUpper())
                         {
                             PrintSalesOrder(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
                         {
                             PrintStockReceipt(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode.ToUpper())
                         {
                             PrintDeliveryReceipt(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CommercialDeliveryReceiptDocumentCode.ToUpper())
                         {
                             PrintCommercialDeliveryReceipt(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode.ToUpper())
                         {
                             PrintPurchaseOrder(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseRequestDocumentCode.ToUpper())
                         {
                             PrintPurchaseRequest(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.SalesReturnDocumentCode.ToUpper())
                         {
                             PrintSalesReturn(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
                         {
                             PrintCashSalesInvoice(reportData.Parameters);
                         }
-                        else if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
+                        else if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode.ToUpper())
                         {
                             PrintStockIssuance(reportData.Parameters);
                         }
@@ -5344,7 +5344,7 @@ namespace Enterprise.Reports
 
                             designTool.ShowRibbonDesignerDialog();
                             if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                         }
 
                     }
@@ -5410,7 +5410,7 @@ namespace Enterprise.Reports
 
                             designTool.ShowRibbonDesignerDialog();
                             if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                         }
                         //ReportDesignTool designTool = new ReportDesignTool(rpt);
                         //designTool.ShowDesignerDialog();
@@ -5450,11 +5450,11 @@ namespace Enterprise.Reports
 
             using (UnitOfWork uow = new UnitOfWork())
             {
-                Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
+                McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
 
-                Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesOrderHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
+                McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesOrderHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
 
-                Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesOrderDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
+                McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesOrderDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
 
             }
 
@@ -5487,7 +5487,7 @@ namespace Enterprise.Reports
                         string[] serials = row["SerialNumbers"].ToString().Trim().Split(',');
                         foreach (string sn in serials)
                         {
-                            insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
+                            insideCompoentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
 
                             //insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, out arVoucherId);
                         }
@@ -5526,9 +5526,9 @@ namespace Enterprise.Reports
                 localInventoryDataset.SalesOrderHeaderView.Rows[0]["ReferenceDoc2"] += strRefDoc;
             }
 
-            Enterprise.Reports.xrptSalesOrder2 rpt = new xrptSalesOrder2();
+            McREAD.Reports.xrptSalesOrder2 rpt = new xrptSalesOrder2();
 
-            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             rpt.BindLoadedReport();
 
@@ -5543,10 +5543,10 @@ namespace Enterprise.Reports
             //    rpt.Watermarks[0].ImageTransparency = 0;
 
 
-            Enterprise.Types.GeneratedTypes.XPO.SalesOrder salesOrderHeader = Enterprise.Types.GeneratedTypes.XPO.SalesOrder.GetByDocumentId(DocumentId);
+            McREAD.Types.GeneratedTypes.XPO.SalesOrder salesOrderHeader = McREAD.Types.GeneratedTypes.XPO.SalesOrder.GetByDocumentId(DocumentId);
             DocumentInfoView docInfo = DocumentInfoView.GetByDocumentId(DocumentId);
 
-            Enterprise.Types.EntityInfo entityInfo = null;
+            McREAD.Types.EntityInfo entityInfo = null;
 
             XRLabel xrBuyerAddress = rpt.FindControl("xrLabelBuyerAddress", true) as XRLabel;
             XRLabel xrBuyerTIN = rpt.FindControl("xrLabelBuyerTIN", true) as XRLabel;
@@ -5568,7 +5568,7 @@ namespace Enterprise.Reports
             decimal totalAmountDue = totalPriceTaxExcluded - totalDiscount;
             decimal addVAT = 0;
             //  if (totalDiscount > 0)
-            addVAT = Math.Round(totalAmountDue * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+            addVAT = Math.Round(totalAmountDue * McREAD.Controls.Globals.VAT_OutputRate, 2);
 
             decimal netSales = totalAmountDue + addVAT;
 
@@ -5577,7 +5577,7 @@ namespace Enterprise.Reports
 
             if (salesOrderHeader != null)
             {
-                entityInfo = Enterprise.Controls.Globals.GetEntityInfo(salesOrderHeader);
+                entityInfo = McREAD.Controls.Globals.GetEntityInfo(salesOrderHeader);
 
                 if (xrBuyerAddress != null)
                 {
@@ -5599,7 +5599,7 @@ namespace Enterprise.Reports
                     }
                 }
 
-                if (salesOrderHeader.SalesType == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                if (salesOrderHeader.SalesType == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                 {
                     //unit price
                     XRLabel unitPrice = rpt.FindControl("xrLabelUnitPrice", true) as XRLabel;
@@ -5715,7 +5715,7 @@ namespace Enterprise.Reports
                             designTool.ShowRibbonDesignerDialog();
                             if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                         }
                         //ReportDesignTool designTool = new ReportDesignTool(rpt);
                         //designTool.ShowDesignerDialog();
@@ -5781,7 +5781,7 @@ namespace Enterprise.Reports
                         if (IsPreview && !IsSendAsEmail)
                         {
                             // Override the Send Pdf command.
-                            var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                            var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                             commHandler.DocLog = drDocLog as DocumentInfoView;
                             commHandler.contactName = string.Empty;
                             printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -5792,7 +5792,7 @@ namespace Enterprise.Reports
                             printTool.Print();
                         if (IsSendAsEmail)
                         {
-                            Enterprise.Controls.Utils.SendReport(rpt, drDocLog, contactName: string.Empty, Enterprise.Controls.Globals.DefaultBranch);
+                            McREAD.Controls.Utils.SendReport(rpt, drDocLog, contactName: string.Empty, McREAD.Controls.Globals.DefaultBranch);
                         }
                     }
                     else
@@ -5801,7 +5801,7 @@ namespace Enterprise.Reports
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
 
                 }
@@ -6209,7 +6209,7 @@ namespace Enterprise.Reports
                         printTool.PreviewForm.FormClosed += new FormClosedEventHandler(PreviewForm_FormClosed);
 
                         // Override the Send Pdf command.
-                        var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                        var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
 
                         commHandler.DocLog = rrDocLog;
                         commHandler.contactName = string.Empty;
@@ -6226,7 +6226,7 @@ namespace Enterprise.Reports
 
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
 
                 });
@@ -6273,11 +6273,11 @@ namespace Enterprise.Reports
                     XPCollection listOfPersonnelApproved = null;
                     if (session != null)
                     {
-                        if (session.Equals(Enterprise.Controls.Globals.DataSessions.SessionMain))
+                        if (session.Equals(McREAD.Controls.Globals.DataSessions.SessionMain))
                         {
                             SqlConnection connection = null;
-                            if (Enterprise.Controls.Globals.DataSessions.DataSourceList.Count > 0)
-                                foreach (DataSource dataSource in Enterprise.Controls.Globals.DataSessions.DataSourceList)
+                            if (McREAD.Controls.Globals.DataSessions.DataSourceList.Count > 0)
+                                foreach (DataSource dataSource in McREAD.Controls.Globals.DataSessions.DataSourceList)
                                 {
                                     if (dataSource.Alias.ToLower() == "main")
                                     {
@@ -6308,11 +6308,11 @@ namespace Enterprise.Reports
 
                     using (UnitOfWork uow = new UnitOfWork())
                     {
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "PRHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "PRHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "PRStockDetailsView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "PRStockDetailsView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
                     }
 
@@ -6447,9 +6447,9 @@ namespace Enterprise.Reports
 
 
                     //   Enterprise.Reports.xrptStockDelivery rpt = new Enterprise.Reports.xrptStockDelivery();
-                    Enterprise.Reports.xrptPurchaseRequest rpt = new Reports.xrptPurchaseRequest();
+                    McREAD.Reports.xrptPurchaseRequest rpt = new Reports.xrptPurchaseRequest();
 
-                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                     var rrNo = rpt.Report.FindControl("xrBarCodeDocNo", true);
                     if (rrNo != null)
@@ -6537,12 +6537,12 @@ namespace Enterprise.Reports
                         }
                     }
 
-                    listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
+                    listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
 
                     if (listOfPersonnelApproved != null)
                     {
                         int i = 0;
-                        foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                        foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                         {
                             Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId, session: session);
 
@@ -6562,7 +6562,7 @@ namespace Enterprise.Reports
                                             }
                                             approvedBy1.Visible = true;
                                             approvedBy1.Text = approvedByPersonnel.FullNameWithMiddleInitial();
-                                            if (DocumentActionLog.IsActionTaken(DocumentId, Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved)))
+                                            if (DocumentActionLog.IsActionTaken(DocumentId, Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved)))
                                                 imgApprovedBy1.Visible = true;
 
                                             imgApprovedBy1.Top = 0;
@@ -6617,7 +6617,7 @@ namespace Enterprise.Reports
                         if (hostBranch.BranchHeadPersonnelId != null)
                             toApproveByPersonnel = Personnel.GetByPersonnelId((int)hostBranch.BranchHeadPersonnelId, session: session);
 
-                        if (DocumentActionLog.IsActionTaken(DocumentId, Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved)))
+                        if (DocumentActionLog.IsActionTaken(DocumentId, Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved)))
                             rpt.approvedBy1 = toApproveByPersonnel;
 
 
@@ -6658,7 +6658,7 @@ namespace Enterprise.Reports
                         if (IsPreview && !IsSendAsEmail)
                         {
                             // Override the Send Pdf command.
-                            var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                            var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                             commHandler.DocLog = rpt.Doc_Info as DocumentInfoView;
                             commHandler.contactName = string.Empty;
                             printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -6669,7 +6669,7 @@ namespace Enterprise.Reports
                             printTool.Print();
                         if (IsSendAsEmail)
                         {
-                            Enterprise.Controls.Utils.SendReport(rpt, rpt.Doc_Info, contactName: string.Empty, Enterprise.Controls.Globals.DefaultBranch);
+                            McREAD.Controls.Utils.SendReport(rpt, rpt.Doc_Info, contactName: string.Empty, McREAD.Controls.Globals.DefaultBranch);
                         }
                     }
                     else
@@ -6678,7 +6678,7 @@ namespace Enterprise.Reports
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
 
                 }
@@ -6717,11 +6717,11 @@ namespace Enterprise.Reports
                     XPCollection listOfPersonnelApproved = null;
                     if (session != null)
                     {
-                        if (session.Equals(Enterprise.Controls.Globals.DataSessions.SessionMain))
+                        if (session.Equals(McREAD.Controls.Globals.DataSessions.SessionMain))
                         {
                             SqlConnection connection = null;
-                            if (Enterprise.Controls.Globals.DataSessions.DataSourceList.Count > 0)
-                                foreach (DataSource dataSource in Enterprise.Controls.Globals.DataSessions.DataSourceList)
+                            if (McREAD.Controls.Globals.DataSessions.DataSourceList.Count > 0)
+                                foreach (DataSource dataSource in McREAD.Controls.Globals.DataSessions.DataSourceList)
                                 {
                                     if (dataSource.Alias.ToLower() == "main")
                                     {
@@ -6759,11 +6759,11 @@ namespace Enterprise.Reports
 
                     using (UnitOfWork uow = new UnitOfWork())
                     {
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DRHeaderEntityView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DRHeaderEntityView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DeliveryDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DeliveryDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
                     }
 
@@ -6804,7 +6804,7 @@ namespace Enterprise.Reports
                                     foreach (string sn in serials)
                                     {
 
-                                        insideComponentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, session: session);
+                                        insideComponentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, session: session);
 
                                         // insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, out arVoucherId, session: session);
                                     }
@@ -6844,9 +6844,9 @@ namespace Enterprise.Reports
 
 
                     //   Enterprise.Reports.xrptStockDelivery rpt = new Enterprise.Reports.xrptStockDelivery();
-                    Enterprise.Reports.xrptDR rpt = new Reports.xrptDR();
+                    McREAD.Reports.xrptDR rpt = new Reports.xrptDR();
 
-                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     var rrNo = rpt.Report.FindControl("xrBarCodeDrNo", true);
                     if (rrNo != null)
                         rrNo.Text = docInfoRow["DocNo"].ToString().Contains(docInfoRow["OfficeCode"].ToString()) ? docInfoRow["DocNo"].ToString() : docInfoRow["OfficeCode"].ToString() + "-" + docInfoRow["DocNo"].ToString();
@@ -6869,13 +6869,13 @@ namespace Enterprise.Reports
 
                     // if (IsPrintSignature || RRHeader.IsApproved)
                     // {
-                    listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
+                    listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
                     if (listOfPersonnelApproved != null)
                     {
                         XRPictureBox txtApprovedBy1 = rpt.FindControl("xrPictureApprovedBy1", true) as XRPictureBox;
                         XRPictureBox txtApprovedBy2 = rpt.FindControl("xrPictureApprovedBy2", true) as XRPictureBox;
                         int i = 0;
-                        foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                        foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                         {
                             Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId, session: session);
 
@@ -6936,7 +6936,7 @@ namespace Enterprise.Reports
                         if (IsPreview && !IsSendAsEmail)
                         {
                             // Override the Send Pdf command.
-                            var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                            var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                             commHandler.DocLog = drDocLog as DocumentInfoView;
                             commHandler.contactName = string.Empty;
                             printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -6947,7 +6947,7 @@ namespace Enterprise.Reports
                             printTool.Print();
                         if (IsSendAsEmail)
                         {
-                            Enterprise.Controls.Utils.SendReport(rpt, drDocLog, contactName: string.Empty, Enterprise.Controls.Globals.DefaultBranch);
+                            McREAD.Controls.Utils.SendReport(rpt, drDocLog, contactName: string.Empty, McREAD.Controls.Globals.DefaultBranch);
                         }
                     }
                     else
@@ -6956,7 +6956,7 @@ namespace Enterprise.Reports
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
 
                 }
@@ -7008,11 +7008,11 @@ namespace Enterprise.Reports
 
                     using (UnitOfWork uow = new UnitOfWork())
                     {
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={po.DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={po.DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "POHeaderView", whereClause: $"PurchaseOrderId={po.PurchaseOrderId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "POHeaderView", whereClause: $"PurchaseOrderId={po.PurchaseOrderId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "PurchaseOrderDetailforStockView", whereClause: $"PurchaseOrderId={po.PurchaseOrderId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "PurchaseOrderDetailforStockView", whereClause: $"PurchaseOrderId={po.PurchaseOrderId}", dataSet: localInventoryDataset, session: uow);
 
                     }
 
@@ -7098,9 +7098,9 @@ namespace Enterprise.Reports
 
                     }
 
-                    Enterprise.Reports.xrptPurchaseOrder rpt = new Reports.xrptPurchaseOrder();
+                    McREAD.Reports.xrptPurchaseOrder rpt = new Reports.xrptPurchaseOrder();
 
-                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
 
                     rpt.BindLoadedReport();
@@ -7218,15 +7218,15 @@ namespace Enterprise.Reports
                             }
                         }
 
-                    if (IsPrintSignature || po.IsApproved || po.POStatus == Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.PartiallyApproved))
+                    if (IsPrintSignature || po.IsApproved || po.POStatus == Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.PartiallyApproved))
                     {
-                        listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(po.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                        listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(po.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
                         if (listOfPersonnelApproved != null)
                         {
                             XRPictureBox txtApprovedBy1 = rpt.FindControl("xrPictureApprovedBy1", true) as XRPictureBox;
                             XRPictureBox txtApprovedBy2 = rpt.FindControl("xrPictureApprovedBy2", true) as XRPictureBox;
                             int i = 0;
-                            foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                            foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                             {
                                 Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
 
@@ -7286,7 +7286,7 @@ namespace Enterprise.Reports
                         if (IsPreview && !IsSendAsEmail)
                         {
                             // Override the Send Pdf command.
-                            var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                            var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                             commHandler.DocLog = poDocLog;
                             commHandler.contactName = contactName.Text;
 
@@ -7299,7 +7299,7 @@ namespace Enterprise.Reports
                             printTool.Print();
                         if (IsSendAsEmail)
                         {
-                            Enterprise.Controls.Utils.SendReport(rpt, poDocLog, contactName != null ? contactName.Text : string.Empty, Enterprise.Controls.Globals.DefaultBranch);
+                            McREAD.Controls.Utils.SendReport(rpt, poDocLog, contactName != null ? contactName.Text : string.Empty, McREAD.Controls.Globals.DefaultBranch);
 
                             // Create a new memory stream and export the report into it as PDF.
                             // MemoryStream mem = new MemoryStream();
@@ -7331,7 +7331,7 @@ namespace Enterprise.Reports
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
                 });
                 thread.SetApartmentState(ApartmentState.STA);
@@ -7364,13 +7364,13 @@ namespace Enterprise.Reports
 
                     using (UnitOfWork uow = new UnitOfWork())
                     {
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuance", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuance", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuanceHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuanceHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuanceDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockIssuanceDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
                     }
 
@@ -7388,9 +7388,9 @@ namespace Enterprise.Reports
                         row.EndEdit();
                     }
 
-                    Enterprise.Reports.XtraReportWithdrawal rpt = new Enterprise.Reports.XtraReportWithdrawal();
+                    McREAD.Reports.XtraReportWithdrawal rpt = new McREAD.Reports.XtraReportWithdrawal();
                     // rpt.RestoreReportLayout(rpt.Name);
-                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                     rpt.BindLoadedReport();
                     rpt.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.Custom;
@@ -7451,11 +7451,11 @@ namespace Enterprise.Reports
 
                     using (UnitOfWork uow = new UnitOfWork())
                     {
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesViewByStockItem", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesViewByStockItem", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
                     }
 
@@ -7472,19 +7472,19 @@ namespace Enterprise.Reports
 
                         row.EndEdit();
                     }
-                    Enterprise.Reports.xrptCashSalesInvoice rpt = new xrptCashSalesInvoice();
-                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Reports.xrptCashSalesInvoice rpt = new xrptCashSalesInvoice();
+                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                     if (IsRemovePictureWaterMark)
                         rpt.Watermark.ImageTransparency = 255;
                     else
                         rpt.Watermark.ImageTransparency = 0;
 
-                    Enterprise.Types.GeneratedTypes.XPO.SalesHeader salesHeader = Enterprise.Types.GeneratedTypes.XPO.SalesHeader.GetByDocumentId(DocumentId);
+                    McREAD.Types.GeneratedTypes.XPO.SalesHeader salesHeader = McREAD.Types.GeneratedTypes.XPO.SalesHeader.GetByDocumentId(DocumentId);
                     SalesHeaderView salesHeaderView = null; //SalesHeaderView.GetBySalesHeaderId(Convert.ToInt32(salesHeader.SalesHeaderId));
                                                             //  if (salesHeader!=null)
                                                             //   salesHeaderView = SalesHeaderView.GetBySalesHeaderId(Convert.ToInt32(salesHeader.SalesHeaderId));
-                    Enterprise.Types.EntityInfo entityInfo = null;
+                    McREAD.Types.EntityInfo entityInfo = null;
 
                     XRLabel xrBuyerAddress = rpt.FindControl("xrLabelBuyerAddress", true) as XRLabel;
                     XRLabel xrBuyerTIN = rpt.FindControl("xrLabelBuyerTIN", true) as XRLabel;
@@ -7506,7 +7506,7 @@ namespace Enterprise.Reports
                     decimal totalAmountDue = totalPriceTaxExcluded - totalDiscount;
                     decimal addVAT = 0;
                     //  if (totalDiscount > 0)
-                    addVAT = Math.Round(totalAmountDue * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                    addVAT = Math.Round(totalAmountDue * McREAD.Controls.Globals.VAT_OutputRate, 2);
 
 
                     decimal netSales = totalAmountDue + addVAT;
@@ -7526,7 +7526,7 @@ namespace Enterprise.Reports
 
                     if (salesHeader != null)
                     {
-                        entityInfo = Enterprise.Controls.Globals.GetEntityInfo(salesHeader);
+                        entityInfo = McREAD.Controls.Globals.GetEntityInfo(salesHeader);
 
                         if (xrBuyerAddress != null)
                         {
@@ -7546,7 +7546,7 @@ namespace Enterprise.Reports
                                 rpt.preparedBy = preparedByPersonnel;
                             }
                         }
-                        if (salesHeader.SalesType == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                        if (salesHeader.SalesType == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                         {
                             //unit price
                             XRLabel unitPrice = rpt.FindControl("xrLabelUnitPrice", true) as XRLabel;
@@ -7595,7 +7595,7 @@ namespace Enterprise.Reports
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
                     //ReportDesignTool designTool = new ReportDesignTool(rpt);
                     //designTool.ShowDesignerDialog();
@@ -7647,11 +7647,11 @@ namespace Enterprise.Reports
 
                     using (UnitOfWork uow = new UnitOfWork())
                     {
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesReturnHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesReturnHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesReturnDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SalesReturnDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
                     }
 
@@ -7734,9 +7734,9 @@ namespace Enterprise.Reports
                         row.EndEdit();
                     }
 
-                    Enterprise.Reports.xrptSalesReturn2 rpt = new Reports.xrptSalesReturn2();// XtraReportSalesReturn();
+                    McREAD.Reports.xrptSalesReturn2 rpt = new Reports.xrptSalesReturn2();// XtraReportSalesReturn();
 
-                    bool IsExistCustommizedRpt = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    bool IsExistCustommizedRpt = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                     SalesReturn salesReturn = SalesReturn.GetByDocumentId(DocumentId);
                     XRLabel rrSource = rpt.FindControl("xrLabelSource", true) as XRLabel;
@@ -7940,7 +7940,7 @@ namespace Enterprise.Reports
                         printTool.PreviewForm.FormClosed += new FormClosedEventHandler(PreviewForm_FormClosed);
 
                         // Override the Send Pdf command.
-                        var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                        var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
 
                         commHandler.DocLog = rrDocLog;
                         commHandler.contactName = string.Empty;
@@ -7955,7 +7955,7 @@ namespace Enterprise.Reports
                         ReportDesignTool designTool = new ReportDesignTool(rpt);
                         designTool.ShowRibbonDesignerDialog();
                         if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     }
 
                 });
@@ -7992,11 +7992,11 @@ namespace Enterprise.Reports
 
                     using (UnitOfWork uow = new UnitOfWork())
                     {
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SOAHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SOAHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SOADetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "SOADetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow);
 
                     }
 
@@ -8025,8 +8025,8 @@ namespace Enterprise.Reports
                     ////}
 
 
-                    Enterprise.Reports.xrptSOA rpt = new Reports.xrptSOA();
-                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Reports.xrptSOA rpt = new Reports.xrptSOA();
+                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                     //OpenFileDialog dlg = new OpenFileDialog();
                     //dlg.DefaultExt = "repx";
                     //dlg.ShowDialog();
@@ -8059,7 +8059,7 @@ namespace Enterprise.Reports
                     if (IsPreview & !IsDesign)
                     {
                         // Override the Send Pdf command.
-                        var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                        var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                         commHandler.DocLog = docLog;
                         printTool.PreviewForm.Text = docLog.DocNo;
                         commHandler.contactName = string.Empty;
@@ -8074,7 +8074,7 @@ namespace Enterprise.Reports
                         if (IsSendAsEmail)
                         {
 
-                            Enterprise.Controls.Utils.SendReport(rpt, SOADocNo["BranchDocNO"] != null ? SOADocNo["BranchDocNo"].ToString() : string.Empty, contactName != null ? contactName.Text : string.Empty, Enterprise.Controls.Globals.DefaultBranch);
+                            McREAD.Controls.Utils.SendReport(rpt, SOADocNo["BranchDocNO"] != null ? SOADocNo["BranchDocNo"].ToString() : string.Empty, contactName != null ? contactName.Text : string.Empty, McREAD.Controls.Globals.DefaultBranch);
 
 
                             //// Create a new memory stream and export the report into it as PDF.
@@ -8129,11 +8129,11 @@ namespace Enterprise.Reports
 
             using (UnitOfWork uow = new UnitOfWork())
             {
-                Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
+                McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
 
-                Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockReceiptHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
+                McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockReceiptHeaderView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
 
-                Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockReceiptDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
+                McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "StockReceiptDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
 
             }
 
@@ -8202,9 +8202,9 @@ namespace Enterprise.Reports
                 row.EndEdit();
             }
 
-            Enterprise.Reports.xrptStockReceipt rpt = new xrptStockReceipt();// XtraReportStockReceipt();
+            McREAD.Reports.xrptStockReceipt rpt = new xrptStockReceipt();// XtraReportStockReceipt();
 
-            bool IsExistCustommizedRpt = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            bool IsExistCustommizedRpt = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             rpt.BindLoadedReport();
 
@@ -8454,11 +8454,11 @@ namespace Enterprise.Reports
 
             using (UnitOfWork uow = new UnitOfWork())
             {
-                Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
+                McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
 
-                Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DRHeaderEntityView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
+                McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DRHeaderEntityView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
 
-                Enterprise.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DeliveryDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
+                McREAD.Controls.Globals.CopyToDataSetAsync<InventoryDataset>(viewName: "DeliveryDetailView", whereClause: $"DocumentId={DocumentId}", dataSet: localInventoryDataset, session: uow).GetAwaiter().GetResult();
 
             }
 
@@ -8496,7 +8496,7 @@ namespace Enterprise.Reports
                             foreach (string sn in serials)
                             {
 
-                                insideComponentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, session: session);
+                                insideComponentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, session: session);
 
                                 // insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, out arVoucherId, session: session);
                             }
@@ -8526,9 +8526,9 @@ namespace Enterprise.Reports
                 row.EndEdit();
             }
 
-            Enterprise.Reports.xrptDR rpt = new Reports.xrptDR();
+            McREAD.Reports.xrptDR rpt = new Reports.xrptDR();
 
-            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             var rrNo = rpt.Report.FindControl("xrBarCodeDrNo", true);
             if (rrNo != null)
                 rrNo.Text = docInfoRow["DocNo"].ToString().Contains(docInfoRow["OfficeCode"].ToString()) ? docInfoRow["DocNo"].ToString() : docInfoRow["OfficeCode"].ToString() + "-" + docInfoRow["DocNo"].ToString();
@@ -8541,13 +8541,13 @@ namespace Enterprise.Reports
                 preparedByName.Text = preparedByPersonnel.FullNameWithMiddleInitial();
             rpt.preparedBy = preparedByPersonnel;
 
-            listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
+            listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved, session: session);
             if (listOfPersonnelApproved != null)
             {
                 XRPictureBox txtApprovedBy1 = rpt.FindControl("xrPictureApprovedBy1", true) as XRPictureBox;
                 XRPictureBox txtApprovedBy2 = rpt.FindControl("xrPictureApprovedBy2", true) as XRPictureBox;
                 int i = 0;
-                foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                 {
                     Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId, session: session);
 
@@ -8610,9 +8610,9 @@ namespace Enterprise.Reports
 
             Session session = new Session();
 
-            this.dRHeaderEntityViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.deliveryDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.dRHeaderEntityViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.deliveryDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
             this.dRHeaderEntityViewTableAdapter.FillByDocumentId(localInventoryDataset.DRHeaderEntityView, DocumentId);
@@ -8654,7 +8654,7 @@ namespace Enterprise.Reports
                             string[] serials = row["SerialNumbers"].ToString().Trim().Split(',');
                             foreach (string sn in serials)
                             {
-                                insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
+                                insideCompoentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
                             }
 
                             if (!string.IsNullOrEmpty(insideCompoentsDescription))
@@ -8671,8 +8671,8 @@ namespace Enterprise.Reports
                     lastPackageId = Convert.ToInt32(row["PackageId"]);
             }
 
-            Enterprise.Reports.xrptCommercialStockDelivery rpt = new Enterprise.Reports.xrptCommercialStockDelivery();
-            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Reports.xrptCommercialStockDelivery rpt = new McREAD.Reports.xrptCommercialStockDelivery();
+            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             XRLabel consigneeAddress = rpt.FindControl("xrLabelConsigneeAddress", true) as XRLabel;
 
@@ -8684,7 +8684,7 @@ namespace Enterprise.Reports
 
             if (rpt.Watermarks.Count == 1)
             {
-                rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: false, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: false, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
                 if (IsRemovePictureWaterMark)
                     rpt.Watermarks[0].ImageTransparency = 255;
                 else
@@ -8692,7 +8692,7 @@ namespace Enterprise.Reports
             }
             else
             {
-                rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                rpt.SetPictureWatermark(imageName: "CommercialDR.jpg", isNew: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
                 if (IsRemovePictureWaterMark)
                     rpt.Watermarks[0].ImageTransparency = 255;
                 else
@@ -8712,10 +8712,10 @@ namespace Enterprise.Reports
 
             }
 
-            Enterprise.Types.GeneratedTypes.XPO.Delivery dr = Enterprise.Types.GeneratedTypes.XPO.Delivery.GetByDocumentId(DocumentId);
+            McREAD.Types.GeneratedTypes.XPO.Delivery dr = McREAD.Types.GeneratedTypes.XPO.Delivery.GetByDocumentId(DocumentId);
             if (dr != null)
             {
-                if (dr.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CashPurchase))
+                if (dr.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CashPurchase))
                 {
                     //unit price
                     XRLabel unitPrice = rpt.FindControl("xrTableCelUnitPrice", true) as XRLabel;
@@ -8743,7 +8743,7 @@ namespace Enterprise.Reports
 
 
 
-                if (dr.IssuanceTypeId == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                if (dr.IssuanceTypeId == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                 {
                     XRTableCell labelDesc = rpt.FindControl("xrTableCellDescription", true) as XRTableCell;
                     XRTableCell tableCellQuatity = rpt.FindControl("xrTableCellQuantity", true) as XRTableCell;
@@ -8817,7 +8817,7 @@ namespace Enterprise.Reports
                 if (i > 0) // page index is zero-based, so 1 = 2nd page
                     rpt.PrintingSystem.Pages[i].AssignWatermark(new PageWatermark
                     {
-                        Image = Image.FromFile(rpt.GetPictureWatermarkPath(imageName: "CommercialDR.jpg", isNew: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder)),
+                        Image = Image.FromFile(rpt.GetPictureWatermarkPath(imageName: "CommercialDR.jpg", isNew: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder)),
                         ImageTransparency = 0,
                         ShowBehind = true,
                         ImageAlign = ContentAlignment.BottomCenter,
@@ -8848,9 +8848,9 @@ namespace Enterprise.Reports
 
             var localInventoryDataset = new InventoryDataset();
 
-            this.salesHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.salesViewByStockItemTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.salesHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.salesViewByStockItemTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
             this.salesHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.SalesHeaderView, DocumentId);
             // this.stockIssuanceHeaderViewTableAdapter.FillByDocumentId(localInventoryDataset.StockIssuanceHeaderView, DocumentId);
@@ -8885,7 +8885,7 @@ namespace Enterprise.Reports
                         string[] serials = row["SerialNumbers"].ToString().Trim().Split(',');
                         foreach (string sn in serials)
                         {
-                            insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
+                            insideCompoentsDescription += McREAD.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), serialNumber: sn, session: session);
 
                             //insideCompoentsDescription += Enterprise.Controls.Globals.GetInsideComponents(Convert.ToInt32(row["StockId"]), sn, out arVoucherId);
                         }
@@ -8924,18 +8924,18 @@ namespace Enterprise.Reports
                 localInventoryDataset.SalesHeaderView.Rows[0]["ReferenceDoc2"] += strRefDoc;
             }
 
-            Enterprise.Reports.xrptChargeInvoice rpt = new xrptChargeInvoice();
+            McREAD.Reports.xrptChargeInvoice rpt = new xrptChargeInvoice();
             //McREAD.Reports.xrptChargeInvoice rpt = new xrptChargeInvoice();
 
-            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             rpt.BindLoadedReport();
 
 
             if (rpt.Watermarks.Count == 1)
-                rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: false, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: false, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
             else
-                rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder);
+                rpt.SetPictureWatermark(imageName: "ChargeInvoice.jpg", isNew: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder);
 
 
             if (IsRemovePictureWaterMark && !IsDesign)
@@ -8945,10 +8945,10 @@ namespace Enterprise.Reports
 
 
 
-            Enterprise.Types.GeneratedTypes.XPO.SalesHeader salesHeader = Enterprise.Types.GeneratedTypes.XPO.SalesHeader.GetByDocumentId(DocumentId);
+            McREAD.Types.GeneratedTypes.XPO.SalesHeader salesHeader = McREAD.Types.GeneratedTypes.XPO.SalesHeader.GetByDocumentId(DocumentId);
             DocumentInfoView docInfo = DocumentInfoView.GetByDocumentId(DocumentId);
 
-            Enterprise.Types.EntityInfo entityInfo = null;
+            McREAD.Types.EntityInfo entityInfo = null;
 
             XRLabel xrBuyerAddress = rpt.FindControl("xrLabelBuyerAddress", true) as XRLabel;
             XRLabel xrBuyerTIN = rpt.FindControl("xrLabelBuyerTIN", true) as XRLabel;
@@ -8970,7 +8970,7 @@ namespace Enterprise.Reports
             decimal totalAmountDue = totalPriceTaxExcluded - totalDiscount;
             decimal addVAT = 0;
             //  if (totalDiscount > 0)
-            addVAT = Math.Round(totalAmountDue * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+            addVAT = Math.Round(totalAmountDue * McREAD.Controls.Globals.VAT_OutputRate, 2);
 
             decimal netSales = totalAmountDue + addVAT;
 
@@ -8980,7 +8980,7 @@ namespace Enterprise.Reports
             if (salesHeader != null)
             {
 
-                entityInfo = Enterprise.Controls.Globals.GetEntityInfo(salesHeader);
+                entityInfo = McREAD.Controls.Globals.GetEntityInfo(salesHeader);
 
                 if (entityInfo.ContactInfo != null)
                     if (xrBuyerAddress != null)
@@ -9007,7 +9007,7 @@ namespace Enterprise.Reports
                     }
                 }
 
-                if (salesHeader.SalesType == Convert.ToInt32(Enterprise.Controls.StockInventoryMovementMode.CreditPurchase))
+                if (salesHeader.SalesType == Convert.ToInt32(McREAD.Controls.StockInventoryMovementMode.CreditPurchase))
                 {
                     //unit price
                     XRLabel unitPrice = rpt.FindControl("xrLabelUnitPrice", true) as XRLabel;
@@ -9060,7 +9060,7 @@ namespace Enterprise.Reports
                 if (i > 0) // page index is zero-based, so 1 = 2nd page
                     rpt.PrintingSystem.Pages[i].AssignWatermark(new PageWatermark
                     {
-                        Image = Image.FromFile(rpt.GetPictureWatermarkPath(imageName: "ChargeInvoice.jpg", isNew: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, NetworkFolder: Enterprise.Controls.Globals.NetworkFolder)),
+                        Image = Image.FromFile(rpt.GetPictureWatermarkPath(imageName: "ChargeInvoice.jpg", isNew: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder, NetworkFolder: McREAD.Controls.Globals.NetworkFolder)),
                         ImageTransparency = 0,
                         ShowBehind = true,
                         ImageAlign = ContentAlignment.BottomCenter,

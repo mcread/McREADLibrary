@@ -4,17 +4,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.XtraLayout;
 using DevExpress.Xpo;
 using System.IO;
 using System.Windows.Forms;
 using System.Xml;
 using DevExpress.Utils.Menu;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     public class McDataLayoutControl : DevExpress.XtraDataLayout.DataLayoutControl
     {
@@ -167,7 +167,7 @@ namespace Enterprise.Controls.DerivedClasses
                 if (layoutControl != null)
                 {
                     if (this.ParentFormName != string.Empty)
-                        McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.ParentFormName, layoutControl, IsResetDefaults: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.ParentFormName, layoutControl, IsResetDefaults: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
             }
         }

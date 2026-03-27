@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlCheckInfo
     {
@@ -31,21 +31,21 @@
         {
             this.components = new System.ComponentModel.Container();
             this.bankCodesBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset1 = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset1 = new McREAD.Controls.EnterpriseDataset();
             this.bankBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripComboBox1 = new System.Windows.Forms.ToolStripComboBox();
             this.documentInfoViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.CheckRegisterBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.checkRegisterTableAdapter1 = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CheckRegisterTableAdapter();
-            this.bankCodesTableAdapter1 = new Enterprise.Controls.EnterpriseDatasetTableAdapters.BankCodesTableAdapter();
-            this.documentInfoViewTableAdapter1 = new Enterprise.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
-            this.bankTableAdapter1 = new Enterprise.Controls.EnterpriseDatasetTableAdapters.BankTableAdapter();
-            this.accountingDataset1 = new Enterprise.Controls.Datasets.AccountingDataset();
+            this.checkRegisterTableAdapter1 = new McREAD.Controls.EnterpriseDatasetTableAdapters.CheckRegisterTableAdapter();
+            this.bankCodesTableAdapter1 = new McREAD.Controls.EnterpriseDatasetTableAdapters.BankCodesTableAdapter();
+            this.documentInfoViewTableAdapter1 = new McREAD.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.bankTableAdapter1 = new McREAD.Controls.EnterpriseDatasetTableAdapters.BankTableAdapter();
+            this.accountingDataset1 = new McREAD.Controls.Datasets.AccountingDataset();
             this.bindingSource1 = new System.Windows.Forms.BindingSource(this.components);
-            this.cashPositionTableAdapter = new Enterprise.Controls.Datasets.AccountingDatasetTableAdapters.CashPositionTableAdapter();
-            this.checkWithNoVoucherTableAdapter = new Enterprise.Controls.Datasets.AccountingDatasetTableAdapters.CheckWithNoVoucherTableAdapter();
-            this.layoutControlCheckInfo = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.cashPositionTableAdapter = new McREAD.Controls.Datasets.AccountingDatasetTableAdapters.CashPositionTableAdapter();
+            this.checkWithNoVoucherTableAdapter = new McREAD.Controls.Datasets.AccountingDatasetTableAdapters.CheckWithNoVoucherTableAdapter();
+            this.layoutControlCheckInfo = new McREAD.Controls.DerivedClasses.McLayoutControl();
             this.textEditBankBalance = new DevExpress.XtraEditors.TextEdit();
             this.lookUpEditBankCode = new DevExpress.XtraEditors.LookUpEdit();
             this.dateEditDateCredited = new DevExpress.XtraEditors.DateEdit();
@@ -548,7 +548,7 @@
 
         #endregion
 
-        private Enterprise.Controls.DerivedClasses.McLayoutControl layoutControlCheckInfo;
+        private McREAD.Controls.DerivedClasses.McLayoutControl layoutControlCheckInfo;
         private DevExpress.XtraLayout.LayoutControlGroup layoutControlGroup1;
         private System.Windows.Forms.BindingSource bankBindingSource;
         private EnterpriseDataset enterpriseDataset;

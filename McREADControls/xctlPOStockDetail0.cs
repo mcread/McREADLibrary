@@ -14,24 +14,24 @@ using McREAD.Utilities;
 using Microsoft.VisualBasic.FileIO;
 using DevExpress.Xpo.DB ;
 //usingDB = Enterprise.DB;
-using xp = Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using xp = McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.Utils.Drawing;
 using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using DevExpress.XtraGrid.Drawing;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.DataProcessing;
 using DevExpress.Utils.Menu;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using System.Linq;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.SMSMessaging;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.SMSMessaging;
 using System.Collections;
 using DevExpress.Web.Internal.XmlProcessor;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 using DevExpress.XtraSpreadsheet.Model;
 using DevExpress.Spreadsheet;
 using DevExpress.XtraTreeList.Data;
@@ -40,10 +40,10 @@ using McREAD.GlobalClasses;
 using DevExpress.XtraDiagram.Base;
 //using Microsoft.Office.Interop.Outlook;
 using DevExpress.XtraScheduler.Native;
-using Enterprise.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.Generated.XPO.HelperClasses;
 //using Enterprise.DB;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlPOStockDetail : DevExpress.XtraEditors.XtraUserControl
     {
@@ -454,11 +454,11 @@ namespace Enterprise.Controls
                         if (!Convert.IsDBNull(drStock["UnitCostIsTaxIncluded"]))
                             purchaseOrderDetailForStock.IsUnitCostTaxIncluded = Convert.ToBoolean(drStock["UnitCostIsTaxIncluded"]);
                         if (purchaseOrderDetailForStock.PackedQtyServed >= purchaseOrderDetailForStock.PackedQty || purchaseOrderDetailForStock.QuantityServed >= purchaseOrderDetailForStock.Quantity)
-                        purchaseOrderDetailForStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served );
+                        purchaseOrderDetailForStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served );
                         if ((purchaseOrderDetailForStock.PackedQtyServed > 0 && purchaseOrderDetailForStock.PackedQtyServed < purchaseOrderDetailForStock.PackedQty ) || ( purchaseOrderDetailForStock.Quantity  > 0 && purchaseOrderDetailForStock.QuantityServed < purchaseOrderDetailForStock.Quantity))
-                            purchaseOrderDetailForStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                            purchaseOrderDetailForStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
                         if (purchaseOrderDetailForStock.PackedQtyServed == 0 || purchaseOrderDetailForStock.QuantityServed == 0)
-                            purchaseOrderDetailForStock.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+                            purchaseOrderDetailForStock.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
 
                         if (!Convert.IsDBNull(drStock["CostCenterId"]))
                             purchaseOrderDetailForStock.CostCenterId = Convert.ToInt32(drStock["CostCenterId"]);
@@ -638,9 +638,9 @@ namespace Enterprise.Controls
                                 }
                                 else //Cancel Prepayment voucher which not yet processed
                                 {
-                                    Enterprise.Controls.xfrmVoucher.CancelVoucher(voucherAffectedByBranchRemoval, "Prepayment removed from " + PODocInfo.DocNo);
+                                    McREAD.Controls.xfrmVoucher.CancelVoucher(voucherAffectedByBranchRemoval, "Prepayment removed from " + PODocInfo.DocNo);
                                     purchaseOrder.UpdateCheckVoucherDocumentIds(docPrePaymentCVInfo.DocumentId, isRemove: true);
-                                    transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), PODocInfo.DocNo + " with PO Item ID#:" + string.Format("{0:0000000}", poItem.PurchaseOrderStockId) + " removed Voucher " + docPrePaymentCVInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docPrePaymentCVInfo.DocumentId), "PO-Edit", hostBranch: Branch.GetByBranchId((int)voucherAffectedByBranchRemoval.HostBranchId), MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
+                                    transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), PODocInfo.DocNo + " with PO Item ID#:" + string.Format("{0:0000000}", poItem.PurchaseOrderStockId) + " removed Voucher " + docPrePaymentCVInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docPrePaymentCVInfo.DocumentId), "PO-Edit", hostBranch: Branch.GetByBranchId((int)voucherAffectedByBranchRemoval.HostBranchId), MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
                                     purchaseOrder.UpdateCheckVoucherDocumentIds(voucherAffectedByBranchRemoval.DocumentId, isRemove: true);
                                 }
                             }
@@ -838,10 +838,10 @@ namespace Enterprise.Controls
                                     {
                                         if (voucherHeader.ProviderId != purchaseOrder.ProviderId)
                                         {
-                                            Enterprise.Controls.xfrmVoucher.CancelVoucher(voucherHeader, "Supplier was changed in " + PODocInfo.DocNo);
+                                            McREAD.Controls.xfrmVoucher.CancelVoucher(voucherHeader, "Supplier was changed in " + PODocInfo.DocNo);
                                             var docCVOldInfo = VoucherHeaderView.GetByVoucherId(Convert.ToInt32(lastVoucherId), session);
                                             purchaseOrder.UpdateCheckVoucherDocumentIds(docCVOldInfo.DocumentId, isRemove: true);
-                                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), " Cancelled and removed Voucher " + docCVOldInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docCVOldInfo.DocumentId), "PO-Edit", hostBranch: Branch.GetByBranchId((int)voucherHeader.HostBranchId), MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
+                                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), " Cancelled and removed Voucher " + docCVOldInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docCVOldInfo.DocumentId), "PO-Edit", hostBranch: Branch.GetByBranchId((int)voucherHeader.HostBranchId), MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
                                             //purchaseOrder.UpdateCheckVoucherDocumentIds(voucherAffectedByBranchRemoval.DocumentId, isRemove: true);
                                             voucherHeader = null;
                                             isNoVoucherDetected = true;
@@ -872,10 +872,10 @@ namespace Enterprise.Controls
                             // voucherHeader = VoucherHeader.GetByVoucherId(order.PrepaymentVoucherId, session: session);
                             // docLogCV = new DocumentLog(session);
 
-                            prepaymentVoucherDocumentId = docLogCV.GetNextDocNo(Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode, Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), purchaseOrder.TransactionDate, branchId: branch.BranchId);
+                            prepaymentVoucherDocumentId = docLogCV.GetNextDocNo(McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode, Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), purchaseOrder.TransactionDate, branchId: branch.BranchId);
                             voucherHeader = new xp.VoucherHeader(session);
                             voucherHeader.DocumentId = Convert.ToInt32(prepaymentVoucherDocumentId);
-                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), Convert.ToString(provider.ProviderName) + " Amount: " + Convert.ToString(prePaymentAmount), "CV-Entry", hostBranch: branch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: prepaymentVoucherDocumentId);
+                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), Convert.ToString(provider.ProviderName) + " Amount: " + Convert.ToString(prePaymentAmount), "CV-Entry", hostBranch: branch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: prepaymentVoucherDocumentId);
                         }
                         //edit voucher if voucher is detected
                         else
@@ -892,7 +892,7 @@ namespace Enterprise.Controls
                             }
 
                             prepaymentVoucherDocumentId = voucherHeader.DocumentId;
-                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), Convert.ToString(provider.ProviderName) + " Amount: " + Convert.ToString(prePaymentAmount), "CV-Edit", hostBranch: branch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: voucherHeader.DocumentId);
+                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), Convert.ToString(provider.ProviderName) + " Amount: " + Convert.ToString(prePaymentAmount), "CV-Edit", hostBranch: branch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: voucherHeader.DocumentId);
 
                             if (voucherHeader.TotalAmount != order.PrepaymentAmount)
                             {
@@ -966,7 +966,7 @@ namespace Enterprise.Controls
                             if (order.CostCenterId > 0)
                                 voucherHeader.CostCenterId = order.CostCenterId;
                             //voucherHeader.PreparedBy = Enterprise.lOGpersonnel.Fullname ;
-                            voucherHeader.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+                            voucherHeader.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
 
                             voucherHeader.Save();
                             voucherHeader.Reload();
@@ -1096,9 +1096,9 @@ namespace Enterprise.Controls
 
 
                                     if (docCVOldInfo != null)
-                                        transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), PODocInfo.DocNo + " with PO Item ID#:" + string.Format("{0:0000000}", poItem.PurchaseOrderStockId) + " changed Voucher from " + docCVOldInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docCVOldInfo.DocumentId) + " to " + docCVNewInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docCVNewInfo.DocumentId), "PO-Edit", hostBranch: branch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
+                                        transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), PODocInfo.DocNo + " with PO Item ID#:" + string.Format("{0:0000000}", poItem.PurchaseOrderStockId) + " changed Voucher from " + docCVOldInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docCVOldInfo.DocumentId) + " to " + docCVNewInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docCVNewInfo.DocumentId), "PO-Edit", hostBranch: branch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
                                     else
-                                        transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), description: PODocInfo.DocNo + " with PO Item ID#:" + string.Format("{0:0000000}", poItem.PurchaseOrderStockId) + $" New {docCVNewInfo.DocNo} w/ Doc ID#: {string.Format("{0:0000000}", docCVNewInfo.DocumentId)}", "PO-Edit", hostBranch: branch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
+                                        transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), description: PODocInfo.DocNo + " with PO Item ID#:" + string.Format("{0:0000000}", poItem.PurchaseOrderStockId) + $" New {docCVNewInfo.DocNo} w/ Doc ID#: {string.Format("{0:0000000}", docCVNewInfo.DocumentId)}", "PO-Edit", hostBranch: branch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
 
 
                                     //use LINQ to update the grid
@@ -1228,10 +1228,10 @@ namespace Enterprise.Controls
 
                                         if (isOKToProceedCancelVoucher)
                                         {
-                                            Enterprise.Controls.xfrmVoucher.CancelVoucher(voucherAffectedByBranchRemoval, "Removed from " + PODocInfo.DocNo);
+                                            McREAD.Controls.xfrmVoucher.CancelVoucher(voucherAffectedByBranchRemoval, "Removed from " + PODocInfo.DocNo);
                                             var docCVOldInfo = VoucherHeaderView.GetByVoucherId(Convert.ToInt32(poItem.PrepaymentVoucherId), session);
                                             purchaseOrder.UpdateCheckVoucherDocumentIds(docCVOldInfo.DocumentId, isRemove: true);
-                                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), PODocInfo.DocNo + " with PO Item ID#:" + string.Format("{0:0000000}", poItem.PurchaseOrderStockId) + " removed Voucher " + docCVOldInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docCVOldInfo.DocumentId), "PO-Edit", hostBranch: branch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
+                                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), PODocInfo.DocNo + " with PO Item ID#:" + string.Format("{0:0000000}", poItem.PurchaseOrderStockId) + " removed Voucher " + docCVOldInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docCVOldInfo.DocumentId), "PO-Edit", hostBranch: branch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
 
                                             //use LINQ to update the grid
                                             var result = from POItem in dataset.StockTransactionDetail.AsEnumerable()
@@ -1274,11 +1274,11 @@ namespace Enterprise.Controls
                         {
                             var docRemovedCV = DocumentInfoView.GetByDocumentId(n, session);
 
-                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), docRemovedCV.DocNo + " was removed from " + PODocInfo.DocNo, "PO-Edit", hostBranch: Branch.GetByBranchId(PODocInfo.HostBranchId), MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
+                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), docRemovedCV.DocNo + " was removed from " + PODocInfo.DocNo, "PO-Edit", hostBranch: Branch.GetByBranchId(PODocInfo.HostBranchId), MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
                             purchaseOrder.UpdateCheckVoucherDocumentIds(n, isRemove: true);
                             var removedVoucher = xp.VoucherHeader.GetByDocumentId(n, session);
 
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(removedVoucher, "Prepayment voucher was cancelled reason: removed from " + PODocInfo.DocNo);
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(removedVoucher, "Prepayment voucher was cancelled reason: removed from " + PODocInfo.DocNo);
 
                             XPCollection poItemsAffected = PurchaseOrderDetailForStock.GetByPrepaymentVoucherId(removedVoucher.VoucherId, session);
 
@@ -1325,7 +1325,7 @@ namespace Enterprise.Controls
             DocumentInfoView poDocInfo = DocumentInfoView.GetByDocumentId(purchaseOrder.DocumentId, session);
 
             Branch branch = null;
-            CompanyAccountingSetup companyAccountSetup = Enterprise.Controls.Globals.CompanyAccountSetup;
+            CompanyAccountingSetup companyAccountSetup = McREAD.Controls.Globals.CompanyAccountSetup;
 
             string vouchersAffected = string.Empty;
 
@@ -1616,9 +1616,9 @@ namespace Enterprise.Controls
                         //else //Cancel Prepayment voucher which not yet processed
                         {
                             purchaseOrder.PrepaymentAmount -= Convert.ToDecimal(voucherToBeCancelled.TotalAmount);
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(voucherToBeCancelled, strReason: "Prepayment removed from " + PODocInfo.DocNo);
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(voucherToBeCancelled, strReason: "Prepayment removed from " + PODocInfo.DocNo);
                             //purchaseOrder = purchaseOrder.UpdateCheckVoucherDocumentIds(docPrePaymentCVInfo.DocumentId, isRemove: true);
-                            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), PODocInfo.DocNo + " removed Voucher " + docPrePaymentCVInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docPrePaymentCVInfo.DocumentId), "PO-Edit", hostBranch: Branch.GetByBranchId((int)voucherToBeCancelled.HostBranchId), MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
+                            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(purchaseOrder.TransactionDate), PODocInfo.DocNo + " removed Voucher " + docPrePaymentCVInfo.DocNo + " w/ Doc ID#:" + string.Format("{0:0000000}", docPrePaymentCVInfo.DocumentId), "PO-Edit", hostBranch: Branch.GetByBranchId((int)voucherToBeCancelled.HostBranchId), MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: purchaseOrder.DocumentId);
                             purchaseOrder = purchaseOrder.UpdateCheckVoucherDocumentIds(voucherToBeCancelled.DocumentId, isRemove: true);
                         }
                     }
@@ -2413,7 +2413,7 @@ namespace Enterprise.Controls
             foreach (var voucher in prepaymentVoucherList)
             {
               
-                var vHeader = Enterprise.Controls.Globals.GenerateVoucher(voucher, session);
+                var vHeader = McREAD.Controls.Globals.GenerateVoucher(voucher, session);
 
                 int[] purchaseOrderItemIDs = voucher.Tag.GetIDsOnly();
 
@@ -3041,7 +3041,7 @@ namespace Enterprise.Controls
                     bool IsDataChanged = false;
                     if (branch == null) 
                     {
-                        branch = Enterprise.Controls.Globals.DefaultBranch;
+                        branch = McREAD.Controls.Globals.DefaultBranch;
                     }
 
                     if (branch != null)
@@ -3464,7 +3464,7 @@ namespace Enterprise.Controls
                                 //if voucher is not cancelled, chk check number not set
                                 if (!voucherHeader.IsCancelled)
                                 {
-                                    if (DocumentLog.GetByDocumentId(voucherHeader.DocumentId, session).DocCode == Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode)
+                                    if (DocumentLog.GetByDocumentId(voucherHeader.DocumentId, session).DocCode == McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode)
                                     {
                                         var chk = CheckRegister.GetByVoucherId(voucherHeader.VoucherId, session);
                                         if (chk != null)
@@ -3635,7 +3635,7 @@ namespace Enterprise.Controls
 
 
                     var voucherDefs = new cVoucher();
-                    voucherDefs.DocCode = Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
+                    voucherDefs.DocCode = McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
 
                     voucherDefs.HostBranchId = hostBranch.BranchId;
                     voucherDefs.CostCenterId = costCenterId;
@@ -3696,7 +3696,7 @@ namespace Enterprise.Controls
                         { }
                         else
                         {
-                            voucherDefs.DocCode = Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode;
+                            voucherDefs.DocCode = McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode;
                         }
                     }
 
@@ -3780,7 +3780,7 @@ namespace Enterprise.Controls
 
                 var voucherDefs = new cVoucher() { HostBranchId = hostBranch.BranchId, CostCenterId = costCenterId, TransactionDate = disbursementDate, TotalAmount = Convert.ToDouble(paymentAmount) };
 
-                voucherDefs.DocCode = Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
+                voucherDefs.DocCode = McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
                 voucherDefs.TransactionDate = disbursementDate;
                 voucherDefs.Particulars = particulars;
 
@@ -3820,12 +3820,12 @@ namespace Enterprise.Controls
                 {
                     if (bank.AccountType == "CHECKING")
                     {
-                        voucherDefs.DocCode = Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
+                        voucherDefs.DocCode = McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
 
                     }
                     else
                     {
-                        voucherDefs.DocCode = Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode;
+                        voucherDefs.DocCode = McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode;
                     }
                 }
                 voucherDetailCredit.Debit = 0;
@@ -4103,11 +4103,11 @@ namespace Enterprise.Controls
 
         private void xctlStockTransactionDetail_Load(object sender, EventArgs e)
         {
-            this.measurementUnitTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.packageTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.packageTypeTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.brandTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.stockViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.measurementUnitTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.packageTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.packageTypeTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.brandTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.stockViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
             LoadRef();
         }
@@ -4115,7 +4115,7 @@ namespace Enterprise.Controls
 
         public void LoadRef()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.measurementUnitTableAdapter.Fill(this.enterpriseDataset.MeasurementUnit);
                 //this.stockGenericDescriptionViewTableAdapter.Fill(this.enterpriseDataset.StockGenericDescriptionView);
@@ -4207,8 +4207,8 @@ namespace Enterprise.Controls
                     {
                         drs["StockGenericDescriptionId"] = Convert.ToInt32(dr["StockGenericDescriptionId"]);
 
-                        if (Enterprise.Controls.Globals.StockNamingConventionPrefix != null)
-                            drs["Description"] = Convert.ToString(dr["StockGenericDescriptionBy" + Enterprise.Controls.Globals.StockNamingConventionPrefix.Trim()]);
+                        if (McREAD.Controls.Globals.StockNamingConventionPrefix != null)
+                            drs["Description"] = Convert.ToString(dr["StockGenericDescriptionBy" + McREAD.Controls.Globals.StockNamingConventionPrefix.Trim()]);
                         else
                             drs["Description"] = Convert.ToString(dr["StockGenericDescription"]);
                     }
@@ -4350,8 +4350,8 @@ namespace Enterprise.Controls
                                 drs["StockGenericDescriptionId"] = Convert.ToInt32(dr["StockGenericDescriptionId"]);
                                 drs["StockId"] = DBNull.Value;
 
-                                if (Enterprise.Controls.Globals.StockNamingConventionPrefix != null)
-                                    drs["Description"] = Convert.ToString(dr["StockGenericDescriptionBy" + Enterprise.Controls.Globals.StockNamingConventionPrefix.Trim()]);
+                                if (McREAD.Controls.Globals.StockNamingConventionPrefix != null)
+                                    drs["Description"] = Convert.ToString(dr["StockGenericDescriptionBy" + McREAD.Controls.Globals.StockNamingConventionPrefix.Trim()]);
                                 else
                                 {
                                     if (!Convert.IsDBNull(dr["Description"]))
@@ -4372,8 +4372,8 @@ namespace Enterprise.Controls
                             drs["StockGenericDescriptionId"] = Convert.ToInt32(dr["StockGenericDescriptionId"]);
                             drs["StockId"] = DBNull.Value;
 
-                            if (Enterprise.Controls.Globals.StockNamingConventionPrefix != null)
-                                drs["Description"] = Convert.ToString(dr["StockGenericDescriptionBy" + Enterprise.Controls.Globals.StockNamingConventionPrefix.Trim()]);
+                            if (McREAD.Controls.Globals.StockNamingConventionPrefix != null)
+                                drs["Description"] = Convert.ToString(dr["StockGenericDescriptionBy" + McREAD.Controls.Globals.StockNamingConventionPrefix.Trim()]);
                             else
                             {
                                 if (!Convert.IsDBNull(dr["Description"]))
@@ -4540,7 +4540,7 @@ namespace Enterprise.Controls
         {
             int num = 0;
             this.colDescription.ColumnEdit = null;
-            this.purchaseOrderDetailforStockViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.purchaseOrderDetailforStockViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
             this.purchaseOrderDetailforStockViewTableAdapter.FillByPOId(this.enterpriseDataset.PurchaseOrderDetailforStockView, purchaseOrderId);
             this.enterpriseDataset.StockTransactionDetail.Rows.Clear();
             //int num = 0;StockQuotationDetailedByPQView
@@ -5001,7 +5001,7 @@ namespace Enterprise.Controls
             drTrans["StockGenericDescriptionId"] = stock.StockGenericDescriptionId;
             if (stock.StockBrandId != null)
                 drTrans["BrandId"] = stock.StockBrandId;
-            Enterprise.Types.GeneratedTypes.XPO.Package pack = new xp.Package();
+            McREAD.Types.GeneratedTypes.XPO.Package pack = new xp.Package();
             pack = pack.GetByUnitOfMeasureAndContents(stock.UnitOfMeasure, 1);
             drTrans["PackageId"] = pack.PackageId;
             drTrans["Contents"] = pack.NumberOfContents;
@@ -5356,7 +5356,7 @@ namespace Enterprise.Controls
                             if (stock.PrimaryVendorId != null)
                                 if (stock.PrimaryVendorId == this.CurrentProvider.ProviderId)
                                 {
-                                    var vendorDiscountList = VendorDiscount.GetByProviderIdAndBranchId(this.CurrentProvider.ProviderId, Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                    var vendorDiscountList = VendorDiscount.GetByProviderIdAndBranchId(this.CurrentProvider.ProviderId, McREAD.Controls.Globals.DefaultBranch.BranchId);
                                     if (vendorDiscountList != null)
                                     {
                                         bool IsMatchStock = true;
@@ -6240,9 +6240,9 @@ namespace Enterprise.Controls
         {
             IsBundleMode = !IsBundleMode;
             if (IsBundleMode)
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_ws", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_ws", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             else
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_rt", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName + "_rt", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -6469,9 +6469,9 @@ namespace Enterprise.Controls
         {
             formName = name;
             if (IsBundleMode)
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "_ws", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "_ws", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             else
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "_rt", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "_rt", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             // McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name, this.repositoryItemSearchLookUpEditInventoryView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
             //McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name, this.repositoryItemSearchLookUpEditStockView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
@@ -6483,9 +6483,9 @@ namespace Enterprise.Controls
         {
             formName = name;
             if (IsBundleMode)
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "_ws", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "_ws", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             else
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "_rt", this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "_rt", this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             // McREAD.Utilities.CFunctions.SaveLayoutToXML(name, this.repositoryItemSearchLookUpEditInventoryView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
             // McREAD.Utilities.CFunctions.SaveLayoutToXML(name, this.repositoryItemSearchLookUpEditStockView, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
@@ -6539,7 +6539,7 @@ namespace Enterprise.Controls
                 if (stock.PrimaryVendorId != null)
                     if (stock.PrimaryVendorId == this.CurrentProvider.ProviderId)
                     {
-                        var vendorDiscountList = VendorDiscount.GetByProviderIdAndBranchId(this.CurrentProvider.ProviderId, Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                        var vendorDiscountList = VendorDiscount.GetByProviderIdAndBranchId(this.CurrentProvider.ProviderId, McREAD.Controls.Globals.DefaultBranch.BranchId);
                         if (vendorDiscountList != null)
                         {
                             bool IsMatchStock = true;

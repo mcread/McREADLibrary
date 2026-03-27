@@ -3,9 +3,9 @@ using System.Collections;
 using System.Linq;
 using System.Text;
 using DevExpress.Xpo ;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Types.GeneratedTypes.XPO ;
 using DevExpress.Data.Filtering;
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class StockCategory
     {

@@ -1,6 +1,6 @@
 ﻿ using DevExpress.XtraGrid.Design;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Enterprise;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Enterprise;
 using Microsoft.Office.Interop.Excel;
 using System;
 using System.Collections.Generic;
@@ -12,9 +12,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xdlgReportConfig : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgReportConfig : McREAD.Controls.Forms.xfrmBaseForm
     {
 
         public ReportConfig SelectedReportConfig

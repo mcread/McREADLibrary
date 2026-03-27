@@ -9,15 +9,15 @@ using System.Windows.Forms;
 using DevExpress.XtraGrid;
 using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraSpreadsheet.Commands;
-using Enterprise.Controls.Helpers;
-using Enterprise.Controls.Properties;
+using McREAD.Controls.Helpers;
+using McREAD.Controls.Properties;
 using DevExpress.XtraLayout;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class tscrnAccountDialog : Enterprise.Controls.DerivedClasses.McControl
+    public partial class tscrnAccountDialog : McREAD.Controls.DerivedClasses.McControl
     {
         // Declare the delegate (if using non-generic pattern).
         public delegate void OnAccountConfirmedUpdatedEventHandler(object sender, AccountDialogEventArgs e);
@@ -377,7 +377,7 @@ namespace Enterprise.Controls
             SimpleButton btn = (SimpleButton)sender;
             if (btn.AccountId == 0 && btn.StockInventoryId == null && !btn.IsPageGroup)
             {
-                xdlgAccount dlg = new Enterprise.Controls.xdlgAccount();
+                xdlgAccount dlg = new McREAD.Controls.xdlgAccount();
                 dlg.ShowDialog();
                 if (dlg.DialogResult == DialogResult.OK)
                 {
@@ -645,7 +645,7 @@ namespace Enterprise.Controls
         private void assignAccountToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var control = sender;
-            xdlgAccount dlg = new Enterprise.Controls.xdlgAccount();
+            xdlgAccount dlg = new McREAD.Controls.xdlgAccount();
             dlg.ShowDialog();
             if (dlg.DialogResult == DialogResult.OK)
             {
@@ -817,9 +817,9 @@ namespace Enterprise.Controls
 
         private void copyButtonDefsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
-                string branchId = Enterprise.Controls.Globals.DefaultBranch.BranchId.ToString();
+                string branchId = McREAD.Controls.Globals.DefaultBranch.BranchId.ToString();
 
                 FormHelper.InputBox("Branch ID#", "Enter Branch ID#", ref branchId);
                 string strInstanceName = this.InstanceName;
@@ -893,7 +893,7 @@ namespace Enterprise.Controls
         private void addPartnerAccountToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var control = sender;
-            xdlgAccount dlg = new Enterprise.Controls.xdlgAccount();
+            xdlgAccount dlg = new McREAD.Controls.xdlgAccount();
             dlg.ShowDialog();
             if (dlg.DialogResult == DialogResult.OK)
             {

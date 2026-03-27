@@ -7,7 +7,7 @@ using System.ComponentModel;
 using System.Reflection;
 using System.Collections;
 using DevExpress.Xpo.DB;
-namespace Enterprise.Types.Generated.XPO.Views
+namespace McREAD.Types.Generated.XPO.Views
 {
 
     public partial class ManhourOutputView

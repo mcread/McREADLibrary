@@ -1,4 +1,4 @@
-﻿using Enterprise.Types.GeneratedTypes.XPO;
+﻿using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
     public partial class xfrmRRHeader : xfrmBaseForm
     {
@@ -66,7 +66,7 @@ namespace Enterprise.Controls.Forms
             //  McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.zctlStockTransactionDetails1.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
             //    FormHelper.RestoreChildControlSettings(this);
 
-            this.xctlRRHeader1.CheckStockReceiptStatus(Enterprise.Controls.StockInventoryMovementMode.StockTransfer);
+            this.xctlRRHeader1.CheckStockReceiptStatus(McREAD.Controls.StockInventoryMovementMode.StockTransfer);
             this.iOK.Visibility = DevExpress.XtraBars.BarItemVisibility.Never;
             this.xctlRRHeader1.EnablePOReference(false);
            // this.zctlStockTransactionDetails1.WarehouseID = Globals.DefaultBranch.WarehouseId;

@@ -8,15 +8,15 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.Generated.XPO.Timekeeping;
+using McREAD.Types.Generated.XPO.Timekeeping;
 using DevExpress.Xpo.DB;
 using DevExpress.XtraGrid.Views.Grid;
 using McREAD.Utilities;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlGridOffices :Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlGridOffices :McREAD.Controls.DerivedClasses.McControl
     {      
         //private Enterprise.Controls.ServiceReferenceOffice.OfficesRequest officesRequest;
         //private Enterprise.Controls.ServiceReferenceOffice.OfficesResponse officesResponse;
@@ -59,7 +59,7 @@ namespace Enterprise.Controls
             //officesRequest = new Enterprise.Controls.ServiceReferenceOffice.OfficesRequest();
             //officesRequest.Sorted =true;
             //officesResponse = officeService.GetAllOffice(officesRequest);
-            XPCollection offices = Enterprise.Types.Generated.XPO.Timekeeping.Office_tk.GetAllOffices(IsActiveOnly: IsActiveOnly, VisibleOnly: VisibleOnly);  // officesResponse.OfficeList;
+            XPCollection offices = McREAD.Types.Generated.XPO.Timekeeping.Office_tk.GetAllOffices(IsActiveOnly: IsActiveOnly, VisibleOnly: VisibleOnly);  // officesResponse.OfficeList;
             if (offices != null)
             {
                 this.gridControl1.DataSource = offices;
@@ -82,7 +82,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewOffice) + " FROM Office 
             }
         }
 
-        public Enterprise.Types.Generated.XPO.Timekeeping.Office_tk OfficeSelected
+        public McREAD.Types.Generated.XPO.Timekeeping.Office_tk OfficeSelected
         {
             get;
             set;
@@ -111,7 +111,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewOffice) + " FROM Office 
             }
             for (int i = 0; i < selectedRows.Length; i++)
             {
-                Enterprise.Types.Generated.XPO.Timekeeping.Office_tk drv = gridView1.GetRow(selectedRows[i]) as Enterprise.Types.Generated.XPO.Timekeeping.Office_tk;
+                McREAD.Types.Generated.XPO.Timekeeping.Office_tk drv = gridView1.GetRow(selectedRows[i]) as McREAD.Types.Generated.XPO.Timekeeping.Office_tk;
                 SelectedOffices.Add(drv);
                 drv = null;
             }
@@ -119,7 +119,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewOffice) + " FROM Office 
 
         private void gridView1_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
-            OfficeSelected = this.gridView1.GetFocusedRow() as Enterprise.Types.Generated.XPO.Timekeeping.Office_tk;
+            OfficeSelected = this.gridView1.GetFocusedRow() as McREAD.Types.Generated.XPO.Timekeeping.Office_tk;
             RaiseOnOfficeSelectedEvent();
         }
 
@@ -207,14 +207,14 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewOffice) + " FROM Office 
         private void gridView1_RowClick(object sender, RowClickEventArgs e)
         {
 
-            OfficeSelected = this.gridView1.GetRow(e.RowHandle) as Enterprise.Types.Generated.XPO.Timekeeping.Office_tk;
+            OfficeSelected = this.gridView1.GetRow(e.RowHandle) as McREAD.Types.Generated.XPO.Timekeeping.Office_tk;
             RaiseOnOfficeSelectedEvent();
 
         }
 
         private void gridView1_RowCellClick(object sender, RowCellClickEventArgs e)
         {
-            OfficeSelected = this.gridView1.GetRow(e.RowHandle) as Enterprise.Types.Generated.XPO.Timekeeping.Office_tk;
+            OfficeSelected = this.gridView1.GetRow(e.RowHandle) as McREAD.Types.Generated.XPO.Timekeeping.Office_tk;
             RaiseOnOfficeSelectedEvent();
             
         }
@@ -226,7 +226,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewOffice) + " FROM Office 
 
         private void xctlGridOffices_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.gridControl1.SetDefaultOptions(this, this.gridView1);
                 FillOfficeNames();

@@ -10,8 +10,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Enterprise.Controls.Helpers;
-using Enterprise.Controls.Interfaces;
+using McREAD.Controls.Helpers;
+using McREAD.Controls.Interfaces;
 using DevExpress.XtraEditors.Repository;
 using System.IO;
 using System.Drawing.Text;
@@ -20,7 +20,7 @@ using System.ComponentModel;
 using System.Windows.Forms.Design;
 using DevExpress.Utils;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     [ToolboxItem(true)]
     [Designer(typeof(ControlDesigner))]
@@ -101,7 +101,7 @@ namespace Enterprise.Controls.DerivedClasses
         {
             gHitInfo = e.HitInfo;
 
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 e.Menu.Items.Add(new DXMenuItem("Design Grid", designGrid));
                 e.Menu.Items.Add(new DXMenuItem("Populate Fields", populateFields));
@@ -545,7 +545,7 @@ namespace Enterprise.Controls.DerivedClasses
                 PivotGridField pivotField = ((PopupMenuShowingEventArgs)menuItem.Tag).Field;
                 if (pivotField != null)
                 {
-                    var xdlg = new Enterprise.Controls.Dialogs.dlgPropertyEditor();
+                    var xdlg = new McREAD.Controls.Dialogs.dlgPropertyEditor();
                     xdlg.propertyGridControl1.SelectedObject = pivotField;
                     xdlg.ShowDialog();
                 }
@@ -577,7 +577,7 @@ namespace Enterprise.Controls.DerivedClasses
         {
             this.Fields.Clear();
             if (xpDataView == null && viewName != null)
-                McREAD.Utilities.Database.CFunctions.PopulatePivotGridFields(this, McREAD.Utilities.Database.CFunctions.GetViewSchema(viewName, sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+                McREAD.Utilities.Database.CFunctions.PopulatePivotGridFields(this, McREAD.Utilities.Database.CFunctions.GetViewSchema(viewName, sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
             if (xpDataView != null && viewName == null)
                 McREAD.Utilities.Database.CFunctions.PopulatePivotGridFields(this, xpDataView: xpDataView);
 
@@ -743,7 +743,7 @@ namespace Enterprise.Controls.DerivedClasses
             this.OptionsView.ShowRowHeaders = true;
 
 
-            var xdlg = new Enterprise.Controls.Dialogs.dlgPropertyEditor();
+            var xdlg = new McREAD.Controls.Dialogs.dlgPropertyEditor();
             xdlg.propertyGridControl1.SelectedObject = this;
             xdlg.ShowDialog();
             this.OptionsView.ShowFilterHeaders = false;

@@ -1,10 +1,10 @@
 ﻿using DevExpress.Office.Utils;
 using DevExpress.Xpo;
 using DevExpress.XtraRichEdit.Fields;
-using Enterprise.Types;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.HelperClasses;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.GlobalClasses;
 using McREAD.Interfaces;
 using McREAD.Utilities;
@@ -14,9 +14,9 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Linq;
-using static Enterprise.Controls.Globals;
+using static McREAD.Controls.Globals;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public class LiquidationVoucher
     {
@@ -638,9 +638,9 @@ namespace Enterprise.Controls
             if (totalVat == 0 || totalNet == 0)
                 return 0;
 
-            var unitCostTaxExcluded = ((decimal)liquidatedNet / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+            var unitCostTaxExcluded = ((decimal)liquidatedNet / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
-            var unitCostTax = (decimal)liquidatedNet - ((decimal)liquidatedNet / (1 + ((decimal)Enterprise.Controls.Globals.VAT_InputRate)));
+            var unitCostTax = (decimal)liquidatedNet - ((decimal)liquidatedNet / (1 + ((decimal)McREAD.Controls.Globals.VAT_InputRate)));
 
             var VAT_InputAmount = (decimal)liquidatedNet - unitCostTaxExcluded;
             var unitCostTaxIncluded = (decimal)liquidatedNet;
@@ -890,7 +890,7 @@ namespace Enterprise.Controls
                             addNet: amountTaxExcluded,
                             addVat: amountVAT,
                             RRLineInfo: rrLine,
-                            accSetup: Enterprise.Controls.Globals.CompanyAccountSetup,
+                            accSetup: McREAD.Controls.Globals.CompanyAccountSetup,
                             session: session);
                     }
 
@@ -960,7 +960,7 @@ namespace Enterprise.Controls
                                 addNet: amountTaxExcluded,
                                 addVat: amountVAT,
                                 RRLineInfo: rrLine,
-                                accSetup: Enterprise.Controls.Globals.CompanyAccountSetup,
+                                accSetup: McREAD.Controls.Globals.CompanyAccountSetup,
                                 session: session);
                         }
 
@@ -1026,9 +1026,9 @@ namespace Enterprise.Controls
                         StockReceiptId = rrLine.StockReceiptId,
                         LinkedPrepayment = null,
                         RRLineInfo = rrLine,
-                        NetAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.PurchasesTradeId,
-                        VatAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.VAT_InputId,
-                        DiscountAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.PurchaseDiscountsId,
+                        NetAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.PurchasesTradeId,
+                        VatAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.VAT_InputId,
+                        DiscountAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.PurchaseDiscountsId,
                         PurchaseOrderId = rrLine.PurchaseOrderId,
                         PurchaseOrderStockId = rrLine.PurchaseOrderStockId,
                         RRDocInfo = rrDocInfo,
@@ -1199,7 +1199,7 @@ namespace Enterprise.Controls
                         addNet: amountNet,
                         addVat: amountVAT,
                         RRLineInfo: rrLine,
-                        accSetup: Enterprise.Controls.Globals.CompanyAccountSetup,
+                        accSetup: McREAD.Controls.Globals.CompanyAccountSetup,
                         session: session);
                 }
 
@@ -1260,9 +1260,9 @@ namespace Enterprise.Controls
                         StockReceiptId = rrLine.StockReceiptId,
                         LinkedPrepayment = null,
                         RRLineInfo = rrLine,
-                        NetAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.PurchasesTradeId,
-                        VatAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.VAT_InputId,
-                        DiscountAmountAccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.PurchaseDiscountsId,
+                        NetAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.PurchasesTradeId,
+                        VatAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.VAT_InputId,
+                        DiscountAmountAccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.PurchaseDiscountsId,
                         PurchaseOrderId = rrLine.PurchaseOrderId,
                         PurchaseOrderStockId = rrLine.PurchaseOrderStockId,
                         RRDocInfo = rrDocInfo,
@@ -1414,7 +1414,7 @@ Session session)
               
                 cVoucher voucherHeader = new cVoucher();
 
-                voucherHeader.DocCode = Enterprise.Controls.DocumentTypeCodes.GeneralJournalDocumentCode;
+                voucherHeader.DocCode = McREAD.Controls.DocumentTypeCodes.GeneralJournalDocumentCode;
                 voucherHeader.ReferenceDocumentId = ppHeader.DocumentId;
                 voucherHeader.TransactionDate = stockReceipt.TransactionDate;
                 voucherHeader.ProviderId = stockReceipt.ProviderId;
@@ -1463,7 +1463,7 @@ Session session)
                 voucherDetailDebit.Debit = liquidationRecord.NetAmount;
                 voucherDetailDebit.Credit = 0;
                 voucherDetailDebit.AccountId = accSetup.PurchasesTradeId;
-                voucherDetailDebit.SetJournalEntity(accountId: voucherDetailDebit.AccountId, branchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                voucherDetailDebit.SetJournalEntity(accountId: voucherDetailDebit.AccountId, branchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                 voucherDetails.Add(voucherDetailDebit);
 
                 if (Convert.ToDecimal(currentLiquidation != null ? currentLiquidation.VAT_InputAmount : liquidationRecord.VatAmount) > 0)
@@ -1485,7 +1485,7 @@ Session session)
 
                     voucherDetailCredit.AccountId = liquidationCreditSide;
                     voucherDetailCredit.SetJournalEntity(accountId: voucherDetailCredit.AccountId,
-                         sourceEntity: (Enterprise.Types.IEntityReadOnly)voucherHeader);
+                         sourceEntity: (McREAD.Types.IEntityReadOnly)voucherHeader);
                
 
                     voucherDetailCredit.Credit = liquidationRecord.NetAmount + liquidationRecord.VatAmount;

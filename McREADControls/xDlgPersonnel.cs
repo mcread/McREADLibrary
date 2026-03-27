@@ -6,14 +6,14 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 using DevExpress.XtraEditors;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraGrid.Views.Grid;
 
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xDlgPersonnel : DevExpress.XtraEditors.XtraForm 
     {
@@ -64,7 +64,7 @@ namespace Enterprise.Controls
                 this.gridControl1.DataSource = Globals.PersonnelLookUp;
             else
             {
-                this.gridControl1.DataSource = Personnel.GetPersonnelLookupByBranchIdAndPersonnelIdList((int)Enterprise.Controls.Globals.DefaultBranch.BranchId, this.PersonnelIdList);
+                this.gridControl1.DataSource = Personnel.GetPersonnelLookupByBranchIdAndPersonnelIdList((int)McREAD.Controls.Globals.DefaultBranch.BranchId, this.PersonnelIdList);
 
             }
             if (IsSetup)
@@ -161,7 +161,7 @@ namespace Enterprise.Controls
 
         private void iSaveLayout_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

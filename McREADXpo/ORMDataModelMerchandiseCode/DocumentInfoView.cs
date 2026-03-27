@@ -9,7 +9,7 @@ using System.Reflection;
 using System.Runtime.Serialization;
 
 
-namespace Enterprise.Types.Generated.XPO.Database
+namespace McREAD.Types.Generated.XPO.Database
 {
     [DataContract]
     public partial class DocumentInfoView

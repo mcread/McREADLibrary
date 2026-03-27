@@ -6,17 +6,17 @@ using System.Data;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO.Billing;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO.Billing;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlSubscriberHeader : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlSubscriberHeader : McREAD.Controls.DerivedClasses.McControl
     {
         public xctlSubscriberHeader()
         {
@@ -71,7 +71,7 @@ namespace Enterprise.Controls
         public void LoadRefs()
         {
             string strSQL = "SELECT " +
-McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewSubscribers) + " FROM SubscribersView Where BranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId.ToString();
+McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewSubscribers) + " FROM SubscribersView Where BranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId.ToString();
 
             
             SelectedData subscribers = new Session().ExecuteQuery(strSQL);
@@ -173,7 +173,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewSubscriberClass) + " FRO
             if (this.textEditLot.EditValue != null)
                 Subscriber.Lot = this.textEditLot.EditValue.ToString();
             Subscriber.IsAllowDiscount = this.checkEditIsSeniorCitizenDiscount.Checked;
-            Subscriber.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            Subscriber.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             Subscriber.WaterSourceCode = Convert.ToString(this.radioGroupWaterSource.EditValue);
             Subscriber.PipeSize = Convert.ToString(this.comboBoxEditPipeSize.EditValue);
             if (this.spinEditDiscountRate.EditValue != null)
@@ -255,7 +255,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewSubscriberClass) + " FRO
             this.xctlContactInfo1.RestoreLayout(name + "Location", IsRestoreFromCommon: IsRestoreFromCommon);
            // McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name + "SubscriberHeader", this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             this.layoutControl.RestoreLayout(name + this.Name, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
         public void SaveLayout(string name, bool IsSaveToCommon = false)
         {
@@ -265,7 +265,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewSubscriberClass) + " FRO
 
            // McREAD.Utilities.CFunctions.SaveLayoutToXML(name + "SubscriberHeader", this.layoutControl,  HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             this.layoutControl.SaveLayout(name + this.Name, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
 
         }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Enterprise.Types.Generated.XPO.Enterprise
+namespace McREAD.Types.Generated.XPO.Enterprise
 {
     //public partial class ErroInfo:
     //{

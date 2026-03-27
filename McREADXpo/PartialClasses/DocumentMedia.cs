@@ -7,7 +7,7 @@ using DevExpress.Xpo.DB;
 using DevExpress.Data.Filtering;
 using System.Data;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
    public partial class DocumentMedia
     {

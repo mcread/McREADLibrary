@@ -14,7 +14,7 @@ using DevExpress.LookAndFeel;
 //using Enterprise.Controls.InheritedControls;
 
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
     public class ReportHelper
     {
@@ -28,7 +28,7 @@ namespace Enterprise.Controls.Helpers
             CreateReportDocument(report);
             return report;
         }
-        public static XtraReport InitReport(Enterprise.Controls.Reports.XtraReport1 report)
+        public static XtraReport InitReport(McREAD.Controls.Reports.XtraReport1 report)
         {
             cellColumnWidthCollection = new Dictionary<XRControl, float>();
             FillColumnCellWidthCollection(report);
@@ -39,7 +39,7 @@ namespace Enterprise.Controls.Helpers
         }
 
 
-        private static void CreateReportDocument(Enterprise.Controls.Reports.XtraReport1 report)
+        private static void CreateReportDocument(McREAD.Controls.Reports.XtraReport1 report)
         {
             report.CreateDocument();
 
@@ -101,7 +101,7 @@ namespace Enterprise.Controls.Helpers
             }
         }
 
-        public static bool RestoreReportLayout(ref Enterprise.Controls.Reports.XtraReport1 rpt, string name, string HomeFolder = null)
+        public static bool RestoreReportLayout(ref McREAD.Controls.Reports.XtraReport1 rpt, string name, string HomeFolder = null)
         {
             bool retVal = false;
 

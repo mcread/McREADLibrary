@@ -8,15 +8,15 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo.DB;
 using System.Data.Linq.Mapping;
 //using Enterprise.DB;
 using McREAD.Utilities.Database;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xdlgStockInventory : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgStockInventory : McREAD.Controls.Forms.xfrmBaseForm
         
     {
         public xdlgStockInventory()

@@ -1,5 +1,5 @@
 ﻿
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     partial class xctlLoggedUser
     {

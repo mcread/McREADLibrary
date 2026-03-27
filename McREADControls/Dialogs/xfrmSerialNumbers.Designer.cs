@@ -1,6 +1,6 @@
-﻿using Enterprise.Controls.DerivedClasses;
+﻿using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     partial class xfrmSerialNumbers
     {
@@ -51,17 +51,17 @@ namespace Enterprise.Controls.Dialogs
             this.layoutControlItemItemCount = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemMarkToBeSeparateRow = new DevExpress.XtraLayout.LayoutControlItem();
-            this.mcGridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
-            this.enterpriseDataset1 = new Enterprise.Controls.EnterpriseDataset();
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colStockId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockInventoryId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSerialNumber = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIsSeparateRow = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemTrackingId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDeliveryDetailId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockReceiptDetailId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.xpDataViewItemStatus = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.mcGridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
+            this.enterpriseDataset1 = new McREAD.Controls.EnterpriseDataset();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colStockId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockInventoryId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSerialNumber = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIsSeparateRow = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemTrackingId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDeliveryDetailId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockReceiptDetailId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.xpDataViewItemStatus = new McREAD.Controls.InheritedControls.XPDataView();
             this.iChangeitemStutus = new DevExpress.XtraBars.BarEditItem();
             this.repositoryItemLookUpEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();

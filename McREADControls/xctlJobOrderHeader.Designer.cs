@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlJobOrderHeader
     {
@@ -30,14 +30,14 @@
         {
             this.components = new System.ComponentModel.Container();
             this.customerBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
-            this.mcSearchLookUpEditCostCenter = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.xpDataViewCostCenter = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colCostCenterId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colCostCenterName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.xctlEntityType1 = new Enterprise.Controls.xctlEntityType();
+            this.mcSearchLookUpEditCostCenter = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.xpDataViewCostCenter = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colCostCenterId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colCostCenterName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.xctlEntityType1 = new McREAD.Controls.xctlEntityType();
             this.timeEditTimeRequired = new DevExpress.XtraEditors.TimeEdit();
             this.textEditRemarks = new DevExpress.XtraEditors.TextEdit();
             this.lookUpEditJobOrderDocNo = new DevExpress.XtraEditors.LookUpEdit();
@@ -63,8 +63,8 @@
             this.layoutControlItemRemarks = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemDueDate = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemCostCenter = new DevExpress.XtraLayout.LayoutControlItem();
-            this.customerTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CustomerTableAdapter();
-            this.documentInfoViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            this.customerTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.CustomerTableAdapter();
+            this.documentInfoViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter();
             this.customerBindingSource = new System.Windows.Forms.BindingSource(this.components);
             //this.cachedrptVoucher21 = new McREAD.Reports.CachedrptVoucher2();
             this.layoutControlItem9 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -314,13 +314,13 @@
             this.xctlEntityType1.VoucherHeaderName = null;
             this.xctlEntityType1.WhereClause = null;
             this.xctlEntityType1.XML_LayoutPath = null;
-            this.xctlEntityType1.OnCustomerSelectedEvent += new Enterprise.Controls.xctlEntityType.OnCustomerSelectedEventHandler(this.xctlNameType1_OnCustomerSelectedEvent);
-            this.xctlEntityType1.OnContactSelectedEvent += new Enterprise.Controls.xctlEntityType.OnContactSelectedEventHandler(this.xctlNameType1_OnContactSelectedEvent);
-            this.xctlEntityType1.OnPersonnelSelectedEvent += new Enterprise.Controls.xctlEntityType.OnPersonnelSelectedEventHandler(this.xctlNameType1_OnPersonnelSelectedEvent);
-            this.xctlEntityType1.OnProviderSelectedEvent += new Enterprise.Controls.xctlEntityType.OnProviderSelectedEventHandler(this.xctlNameType1_OnProviderSelectedEvent);
-            this.xctlEntityType1.OnMemberSelectedEvent += new Enterprise.Controls.xctlEntityType.OnMemberSelectedEventHandler(this.xctlNameType1_OnMemberSelectedEvent);
-            this.xctlEntityType1.OnBranchSelectedEvent += new Enterprise.Controls.xctlEntityType.OnBranchSelectedEventHandler(this.xctlNameType1_OnBranchSelectedEvent);
-            this.xctlEntityType1.OnSubsidiaryAccountSelectedEvent += new Enterprise.Controls.xctlEntityType.OnSubsidiaryAccountSelectedEventHandler(this.xctlNameType1_OnSubsidiaryAccountSelectedEvent);
+            this.xctlEntityType1.OnCustomerSelectedEvent += new McREAD.Controls.xctlEntityType.OnCustomerSelectedEventHandler(this.xctlNameType1_OnCustomerSelectedEvent);
+            this.xctlEntityType1.OnContactSelectedEvent += new McREAD.Controls.xctlEntityType.OnContactSelectedEventHandler(this.xctlNameType1_OnContactSelectedEvent);
+            this.xctlEntityType1.OnPersonnelSelectedEvent += new McREAD.Controls.xctlEntityType.OnPersonnelSelectedEventHandler(this.xctlNameType1_OnPersonnelSelectedEvent);
+            this.xctlEntityType1.OnProviderSelectedEvent += new McREAD.Controls.xctlEntityType.OnProviderSelectedEventHandler(this.xctlNameType1_OnProviderSelectedEvent);
+            this.xctlEntityType1.OnMemberSelectedEvent += new McREAD.Controls.xctlEntityType.OnMemberSelectedEventHandler(this.xctlNameType1_OnMemberSelectedEvent);
+            this.xctlEntityType1.OnBranchSelectedEvent += new McREAD.Controls.xctlEntityType.OnBranchSelectedEventHandler(this.xctlNameType1_OnBranchSelectedEvent);
+            this.xctlEntityType1.OnSubsidiaryAccountSelectedEvent += new McREAD.Controls.xctlEntityType.OnSubsidiaryAccountSelectedEventHandler(this.xctlNameType1_OnSubsidiaryAccountSelectedEvent);
             // 
             // timeEditTimeRequired
             // 
@@ -408,7 +408,7 @@
             // 
             // personnelBindingSource
             // 
-            this.personnelBindingSource.DataSource = typeof(Enterprise.Types.GeneratedTypes.XPO.Personnel);
+            this.personnelBindingSource.DataSource = typeof(McREAD.Types.GeneratedTypes.XPO.Personnel);
             // 
             // textEditReferenceDoc
             // 
@@ -708,7 +708,7 @@
             // 
             // customerBindingSource
             // 
-            this.customerBindingSource.DataSource = typeof(Enterprise.Types.GeneratedTypes.XPO.Customer);
+            this.customerBindingSource.DataSource = typeof(McREAD.Types.GeneratedTypes.XPO.Customer);
             // 
             // layoutControlItem9
             // 
@@ -786,7 +786,7 @@
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem4;
         private System.Windows.Forms.BindingSource customerBindingSource1;
         private EnterpriseDataset enterpriseDataset;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.CustomerTableAdapter customerTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.CustomerTableAdapter customerTableAdapter;
         private System.Windows.Forms.BindingSource documentInfoViewBindingSource;
         private EnterpriseDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
         protected DevExpress.XtraLayout.LayoutControlItem layoutControlItem1;

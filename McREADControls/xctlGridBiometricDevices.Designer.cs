@@ -1,4 +1,4 @@
-﻿namespace Enterprise.ControlsV171
+﻿namespace McREAD.ControlsV171
 {
     partial class xctlGridBiometricDevices
     {
@@ -29,24 +29,24 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.gridControl1 = new  Enterprise.Controls.DerivedClasses.McGridControl();
+            this.gridControl1 = new  McREAD.Controls.DerivedClasses.McGridControl();
             this.xpCollection1 = new DevExpress.Xpo.XPCollection(this.components);
             this.Session1 = new DevExpress.Xpo.Session(this.components);
-            this.gridView1 = new  Enterprise.Controls.DerivedClasses.McGridView();
-            this.colLocation = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colMachine_ID = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colIP_Address = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTCP_PortNumber = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colMAC_Address = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colConnectionType = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSerialPortNumber = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colBaudRate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colLastAccess = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colLastUser_ID = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colLastTimeLog = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colHandleNumber = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStatus = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDeviceSerialNumber = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.gridView1 = new  McREAD.Controls.DerivedClasses.McGridView();
+            this.colLocation = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colMachine_ID = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colIP_Address = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTCP_PortNumber = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colMAC_Address = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colConnectionType = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSerialPortNumber = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colBaudRate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colLastAccess = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colLastUser_ID = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colLastTimeLog = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colHandleNumber = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStatus = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDeviceSerialNumber = new McREAD.Controls.DerivedClasses.McGridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.gridControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xpCollection1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Session1)).BeginInit();
@@ -70,7 +70,7 @@
             this.xpCollection1.DisplayableProperties = "Machine_ID;ConnectionType;IP_Address;MAC_Address;DeviceSerialNumber;TCP_PortNumbe" +
     "r;SerialPortNumber;BaudRate;Location;LastAccess;LastUser_ID;LastTimeLog;HandleNu" +
     "mber;Status";
-            this.xpCollection1.ObjectType = typeof(Enterprise.Types.Generated.XPO.Timekeeping.Machine);
+            this.xpCollection1.ObjectType = typeof(McREAD.Types.Generated.XPO.Timekeeping.Machine);
             this.xpCollection1.Session = this.Session1;
             // 
             // gridView1
@@ -129,7 +129,7 @@
             this.gridView1.Appearance.VertLine.Options.UseFont = true;
             this.gridView1.Appearance.ViewCaption.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
             this.gridView1.Appearance.ViewCaption.Options.UseFont = true;
-            this.gridView1.Columns.AddRange(new Enterprise.Controls.DerivedClasses.McGridColumn[] {
+            this.gridView1.Columns.AddRange(new McREAD.Controls.DerivedClasses.McGridColumn[] {
             this.colLocation,
             this.colMachine_ID,
             this.colIP_Address,
@@ -274,23 +274,23 @@
 
         #endregion
 
-        private Enterprise.Controls.DerivedClasses.McGridControl gridControl1;
-        private Enterprise.Controls.DerivedClasses.McGridView gridView1;
+        private McREAD.Controls.DerivedClasses.McGridControl gridControl1;
+        private McREAD.Controls.DerivedClasses.McGridView gridView1;
         private DevExpress.Xpo.XPCollection xpCollection1;
         private DevExpress.Xpo.Session Session1;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colMachine_ID;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colConnectionType;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colIP_Address;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colMAC_Address;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colTCP_PortNumber;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colSerialPortNumber;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colBaudRate;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colLocation;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colLastAccess;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colLastUser_ID;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colLastTimeLog;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colHandleNumber;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colStatus;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colDeviceSerialNumber;
+        private McREAD.Controls.DerivedClasses.McGridColumn colMachine_ID;
+        private McREAD.Controls.DerivedClasses.McGridColumn colConnectionType;
+        private McREAD.Controls.DerivedClasses.McGridColumn colIP_Address;
+        private McREAD.Controls.DerivedClasses.McGridColumn colMAC_Address;
+        private McREAD.Controls.DerivedClasses.McGridColumn colTCP_PortNumber;
+        private McREAD.Controls.DerivedClasses.McGridColumn colSerialPortNumber;
+        private McREAD.Controls.DerivedClasses.McGridColumn colBaudRate;
+        private McREAD.Controls.DerivedClasses.McGridColumn colLocation;
+        private McREAD.Controls.DerivedClasses.McGridColumn colLastAccess;
+        private McREAD.Controls.DerivedClasses.McGridColumn colLastUser_ID;
+        private McREAD.Controls.DerivedClasses.McGridColumn colLastTimeLog;
+        private McREAD.Controls.DerivedClasses.McGridColumn colHandleNumber;
+        private McREAD.Controls.DerivedClasses.McGridColumn colStatus;
+        private McREAD.Controls.DerivedClasses.McGridColumn colDeviceSerialNumber;
     }
 }

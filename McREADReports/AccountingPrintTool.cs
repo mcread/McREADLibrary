@@ -13,11 +13,11 @@ using DevExpress.XtraPrinting.Preview;
 using DevExpress.XtraReports.Configuration;
 using DevExpress.XtraReports.UI;
 using DevExpress.XtraSpreadsheet.API.Native.Implementation;
-using Enterprise.Controls.Helpers;
-using Enterprise.Reports.Accounting;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.PersonalData;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
+using McREAD.Reports.Accounting;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.PersonalData;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.GlobalClasses;
 using McREAD.Interfaces;
 using McREAD.Utilities;
@@ -37,10 +37,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
-using VoucherDetail = Enterprise.Types.GeneratedTypes.XPO.VoucherDetail;
-using VoucherHeader = Enterprise.Types.GeneratedTypes.XPO.VoucherHeader;
+using VoucherDetail = McREAD.Types.GeneratedTypes.XPO.VoucherDetail;
+using VoucherHeader = McREAD.Types.GeneratedTypes.XPO.VoucherHeader;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class AccountingPrintTool : UserControl, IAccountingReports
     {
@@ -109,15 +109,15 @@ namespace Enterprise.Reports
             {
                 Thread thread = new Thread(() =>
                 {
-                    this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                    this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
-                    this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter.Fill(this.accountingDataset1.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountView, Enterprise.Controls.Globals.DefaultBranch.BranchId);
-                    this.documentInfoViewTableAdapter.FillByCompanyId(this.accountingDataset1.DocumentInfoView, Enterprise.Controls.Globals.DefaultCompany.CompanyId);
+                    this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter.Fill(this.accountingDataset1.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountView, McREAD.Controls.Globals.DefaultBranch.BranchId);
+                    this.documentInfoViewTableAdapter.FillByCompanyId(this.accountingDataset1.DocumentInfoView, McREAD.Controls.Globals.DefaultCompany.CompanyId);
                   
-                    Enterprise.Reports.Accounting.XtraReportARSummaryAccordingToSOA rpt = new  Accounting.XtraReportARSummaryAccordingToSOA();
+                    McREAD.Reports.Accounting.XtraReportARSummaryAccordingToSOA rpt = new  Accounting.XtraReportARSummaryAccordingToSOA();
                     // rpt.RestoreReportLayout(rpt.Name);
-                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                     rpt.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.Custom;
                     //if (this.inventoryDataset1.StockIssuanceDetailView.Count > 5)
@@ -146,16 +146,16 @@ namespace Enterprise.Reports
             {
                 Thread thread = new Thread(() =>
             {
-                this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
                 if (yearmonth == null)
-                    this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter.Fill(this.accountingDataset1.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountView, Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                    this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter.Fill(this.accountingDataset1.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountView, McREAD.Controls.Globals.DefaultBranch.BranchId);
                 else
-                    this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter.FillByCutOffMonthYear(this.accountingDataset1.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountView, yearmonth, Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                    this.aRTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountViewTableAdapter.FillByCutOffMonthYear(this.accountingDataset1.ARTradeSummaryByCustomerMonthYearAccordingToStatementOfAccountView, yearmonth, McREAD.Controls.Globals.DefaultBranch.BranchId);
                 //this.customerViewTableAdapter.Fill(this.accountingDataset1.CustomerView);
-                this.documentInfoViewTableAdapter.FillByCompanyId(this.accountingDataset1.DocumentInfoView, Enterprise.Controls.Globals.DefaultCompany.CompanyId);
-                Enterprise.Reports.Accounting.XtraReportARSummaryAccordingToSOA rpt = new  Accounting.XtraReportARSummaryAccordingToSOA();
+                this.documentInfoViewTableAdapter.FillByCompanyId(this.accountingDataset1.DocumentInfoView, McREAD.Controls.Globals.DefaultCompany.CompanyId);
+                McREAD.Reports.Accounting.XtraReportARSummaryAccordingToSOA rpt = new  Accounting.XtraReportARSummaryAccordingToSOA();
                 // rpt.RestoreReportLayout(rpt.Name);\
 
                 if (asOfDate == DateTime.MinValue)
@@ -163,7 +163,7 @@ namespace Enterprise.Reports
                 rpt.AsOfDate = asOfDate;
                 rpt.xrLabelAsOfDate.Text = "As of : " + asOfDate.ToString("MMMM dd, yyyy");
 
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 rpt.PaperKind = DevExpress.Drawing.Printing.DXPaperKind.Custom;
                 //if (this.inventoryDataset1.StockIssuanceDetailView.Count > 5)
@@ -193,12 +193,12 @@ namespace Enterprise.Reports
                 {
                     Thread thread = new Thread(() =>
                     {
-                        this.voucherHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.voucherDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                        this.voucherHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.voucherDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
-                        int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                        int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
 
                         Session session = new Session();
                         // this.ShowWaitForm();
@@ -404,8 +404,8 @@ namespace Enterprise.Reports
                                             dr["MemberId"] = vdtl.MemberId;
                                             if (account.HasSubsidiary)
                                             {
-                                                Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                                member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                                McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                                member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                                 string remarks = string.Empty;
@@ -453,8 +453,8 @@ namespace Enterprise.Reports
                                             dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                                             if (account.HasSubsidiary)
                                             {
-                                                Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                                subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                                McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                                subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                                 string remarks = string.Empty;
@@ -517,8 +517,8 @@ namespace Enterprise.Reports
 
 
 
-                            Enterprise.Reports.Accounting.xrptVoucher rpt = new Accounting.xrptVoucher();
-                            bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Reports.Accounting.xrptVoucher rpt = new Accounting.xrptVoucher();
+                            bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                             var rrNo = rpt.Report.FindControl("xrBarCodeVoucherNo", true);
                             if (rrNo != null)
@@ -565,10 +565,10 @@ namespace Enterprise.Reports
                                 }
                                 else
                                 {
-                                    var CheckedByPersonnelList = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Checked);
+                                    var CheckedByPersonnelList = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Checked);
                                     if (CheckedByPersonnelList != null)
                                     {
-                                        foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in CheckedByPersonnelList)
+                                        foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in CheckedByPersonnelList)
                                         {
                                             Personnel CheckedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
                                             rpt.checkedBy = CheckedByPersonnel;
@@ -617,7 +617,7 @@ namespace Enterprise.Reports
                             if (lblCheckDate != null)
                                 lblCheckDate.Visible = false;
 
-                            if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode || doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
+                            if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode || doclog.DocCode == McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
                             {
                                 if (lblCheckAmount != null)
                                     lblCheckAmount.Text = "Amount:";
@@ -629,7 +629,7 @@ namespace Enterprise.Reports
 
                             CheckRegister chk = CheckRegister.GetByVoucherId(voucherHeader.VoucherId);
 
-                            if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                            if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                             {
                                 chk = null;
                                 chkLine.Visible = false;
@@ -679,7 +679,7 @@ namespace Enterprise.Reports
                                 XRLabel txtBank = rpt.FindControl("TextBank", true) as XRLabel;
                                 if (txtBank != null)
                                 {
-                                    if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
+                                    if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
                                         txtBank.Text = "Source Fund: ";
                                     else
                                         txtBank.Text = "Bank: " + voucherHeaderView["PayingBank"].ToString();
@@ -788,13 +788,13 @@ namespace Enterprise.Reports
 
                             if (IsPrintSignature || voucherHeader.IsApproved)
                             {
-                                listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                                listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
                                 if (listOfPersonnelApproved != null)
                                 {
                                     // XRPictureBox txtApprovedBy1 = rpt.FindControl("xrPictureApprovedBy1", true) as XRPictureBox;
                                     // XRPictureBox txtApprovedBy2 = rpt.FindControl("xrPictureApprovedBy2", true) as XRPictureBox;
                                     int i = 0;
-                                    foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                                    foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                                     {
                                         Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
 
@@ -865,7 +865,7 @@ namespace Enterprise.Reports
                             if (preparedByPersonnelId != null)
                                 preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(preparedByPersonnelId));
                             else
-                                preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId));
+                                preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId));
 
 
                             XRLabel txtPreparedBy = rpt.FindControl("txtPreparedBy", true) as XRLabel;
@@ -1058,7 +1058,7 @@ namespace Enterprise.Reports
                             else
                             {
                                 // Override the Send Pdf command.
-                                var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                                var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                                 commHandler.DocLog = docInfoRow;
                                 commHandler.contactName = string.Empty;
                                 printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -1075,7 +1075,7 @@ namespace Enterprise.Reports
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
 
 
                     MessageBox.Show(err.Message);
@@ -1151,7 +1151,7 @@ namespace Enterprise.Reports
                 //    Enterprise.Controls.Globals.DefaultSqlConnection.Open();
 
 
-                int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
                
 
                 using (UnitOfWork session = new UnitOfWork())
@@ -1166,11 +1166,11 @@ namespace Enterprise.Reports
 
                         localDataset.Clear();
 
-                        Enterprise.Controls.Globals.CopyToDataSet<AccountingDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={voucherHeader.DocumentId}", dataSet: ref localDataset, session: session);
+                        McREAD.Controls.Globals.CopyToDataSet<AccountingDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={voucherHeader.DocumentId}", dataSet: ref localDataset, session: session);
 
-                        Enterprise.Controls.Globals.CopyToDataSet<AccountingDataset>(viewName: "VoucherHeaderView", whereClause: $"VoucherId={voucherHeader.VoucherId}", dataSet: ref localDataset, session: session);
+                        McREAD.Controls.Globals.CopyToDataSet<AccountingDataset>(viewName: "VoucherHeaderView", whereClause: $"VoucherId={voucherHeader.VoucherId}", dataSet: ref localDataset, session: session);
 
-                        Enterprise.Controls.Globals.CopyToDataSet<AccountingDataset>(viewName: "VoucherDetailView", whereClause: $"VoucherId={voucherHeader.VoucherId}", dataSet: ref localDataset, session: session);
+                        McREAD.Controls.Globals.CopyToDataSet<AccountingDataset>(viewName: "VoucherDetailView", whereClause: $"VoucherId={voucherHeader.VoucherId}", dataSet: ref localDataset, session: session);
 
 
                         // Async fill operations
@@ -1372,8 +1372,8 @@ namespace Enterprise.Reports
                                         dr["MemberId"] = vdtl.MemberId;
                                         if (account.HasSubsidiary)
                                         {
-                                            Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                            member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                            McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                            member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                             string remarks = string.Empty;
@@ -1421,8 +1421,8 @@ namespace Enterprise.Reports
                                         dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                                         if (account.HasSubsidiary)
                                         {
-                                            Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                            subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                            McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                            subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                             string remarks = string.Empty;
@@ -1486,10 +1486,10 @@ namespace Enterprise.Reports
                         // Process voucher details asynchronously
                         // ProcessVoucherDetails(voucherHeaderView, session);
 
-                        Enterprise.Reports.Accounting.xrptVoucher rpt = new Accounting.xrptVoucher();
+                        McREAD.Reports.Accounting.xrptVoucher rpt = new Accounting.xrptVoucher();
                         bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(
                             this.Name + doclog.DocCode, rpt,
-                            HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                         rpt.SectionHeader.BeforePrint += new DevExpress.XtraReports.UI.BeforePrintEventHandler(rpt.SectionHeader_BeforePrint);
                         rpt.Text1.SizeChanged += new DevExpress.XtraReports.UI.ChangeEventHandler(rpt.Text1_SizeChanged);
@@ -1535,7 +1535,7 @@ namespace Enterprise.Reports
                                         }
                                         else
                                         {
-                                            if (docType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode)
+                                            if (docType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode)
                                             {
                                                 PurchaseOrder refPurchaseOrderHeader = PurchaseOrder.GetByDocumentId(Convert.ToInt32(refDocInfo.DocumentId));
                                                 if (refPurchaseOrderHeader != null)
@@ -1544,7 +1544,7 @@ namespace Enterprise.Reports
                                                     refDocs.Text += $"Ref#: {refDocInfo.DocNo}, Date: {refDocInfo.TransactionDate}, Name: {name}";
                                                 }
                                             }
-                                            else if (docType.DocCode == Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode || docType.DocCode == Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode)
+                                            else if (docType.DocCode == McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode || docType.DocCode == McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode)
                                             {
                                                 SalesHeader refSalesInvoiceHeader = SalesHeader.GetByDocumentId(Convert.ToInt32(refDocInfo.DocumentId));
                                                 if (refSalesInvoiceHeader != null)
@@ -1554,7 +1554,7 @@ namespace Enterprise.Reports
                                                 }
                                             }
 
-                                            else if (docType.DocCode == Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode)
+                                            else if (docType.DocCode == McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode)
                                             {
                                                 Delivery refDeliveryHeader = Delivery.GetByDocumentId(Convert.ToInt32(refDocInfo.DocumentId));
                                                 if (refDeliveryHeader != null)
@@ -1563,7 +1563,7 @@ namespace Enterprise.Reports
                                                     refDocs.Text += $"Ref#: {refDocInfo.DocNo}, Date: {refDocInfo.TransactionDate}, Name: {name}";
                                                 }
                                             }
-                                            else if (docType.DocCode == Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
+                                            else if (docType.DocCode == McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
                                             {
                                                 StockReceipt refStockReceiptHeader = StockReceipt.GetByDocumentId(Convert.ToInt32(refDocInfo.DocumentId));
                                                 if (refStockReceiptHeader != null)
@@ -1594,10 +1594,10 @@ namespace Enterprise.Reports
                             }
                             else
                             {
-                                var CheckedByPersonnelList = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Checked);
+                                var CheckedByPersonnelList = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Checked);
                                 if (CheckedByPersonnelList != null)
                                 {
-                                    foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in CheckedByPersonnelList)
+                                    foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in CheckedByPersonnelList)
                                     {
                                         Personnel CheckedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
                                         rpt.checkedBy = CheckedByPersonnel;
@@ -1646,7 +1646,7 @@ namespace Enterprise.Reports
                         if (lblCheckDate != null)
                             lblCheckDate.Visible = false;
 
-                        if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode || doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
+                        if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode || doclog.DocCode == McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
                         {
                             if (lblCheckAmount != null)
                                 lblCheckAmount.Text = "Amount:";
@@ -1658,7 +1658,7 @@ namespace Enterprise.Reports
 
                         CheckRegister chk = CheckRegister.GetByVoucherId(voucherHeader.VoucherId);
 
-                        if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                        if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                         {
                             chk = null;
                             chkLine.Visible = false;
@@ -1708,7 +1708,7 @@ namespace Enterprise.Reports
                             XRLabel txtBank = rpt.FindControl("TextBank", true) as XRLabel;
                             if (txtBank != null)
                             {
-                                if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
+                                if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
                                     txtBank.Text = "Source Fund: ";
                                 else
                                     txtBank.Text = "Bank: " + voucherHeaderView["PayingBank"].ToString();
@@ -1817,13 +1817,13 @@ namespace Enterprise.Reports
 
                         if (IsPrintSignature || voucherHeader.IsApproved)
                         {
-                            listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                            listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
                             if (listOfPersonnelApproved != null)
                             {
                                 // XRPictureBox txtApprovedBy1 = rpt.FindControl("xrPictureApprovedBy1", true) as XRPictureBox;
                                 // XRPictureBox txtApprovedBy2 = rpt.FindControl("xrPictureApprovedBy2", true) as XRPictureBox;
                                 int i = 0;
-                                foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                                foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                                 {
                                     Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
 
@@ -1894,7 +1894,7 @@ namespace Enterprise.Reports
                         if (preparedByPersonnelId != null)
                             preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(preparedByPersonnelId));
                         else
-                            preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId));
+                            preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId));
 
 
                         XRLabel txtPreparedBy = rpt.FindControl("txtPreparedBy", true) as XRLabel;
@@ -1967,7 +1967,7 @@ namespace Enterprise.Reports
                         }
                         else
                         {
-                            var commHandler = new Enterprise.Controls.Reports.MyCommandHandler
+                            var commHandler = new McREAD.Controls.Reports.MyCommandHandler
                             {
                                 DocLog = docInfoRow,
                                 contactName = string.Empty
@@ -2009,7 +2009,7 @@ TaskCompletionSource<bool> previewShownTcs)
                 //    Enterprise.Controls.Globals.DefaultSqlConnection.Open();
 
 
-                int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
 
 
                 using (UnitOfWork session = new UnitOfWork())
@@ -2024,11 +2024,11 @@ TaskCompletionSource<bool> previewShownTcs)
 
                         localDataset.Clear();
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={voucherHeader.DocumentId}", dataSet: localDataset, session: session);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={voucherHeader.DocumentId}", dataSet: localDataset, session: session);
 
-                        await  Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherHeaderView", whereClause: $"VoucherId={voucherHeader.VoucherId}", dataSet: localDataset, session: session);
+                        await  McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherHeaderView", whereClause: $"VoucherId={voucherHeader.VoucherId}", dataSet: localDataset, session: session);
 
-                        await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherDetailView", whereClause: $"VoucherId={voucherHeader.VoucherId}", dataSet: localDataset, session: session);
+                        await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherDetailView", whereClause: $"VoucherId={voucherHeader.VoucherId}", dataSet: localDataset, session: session);
 
 
                         // Async fill operations
@@ -2230,8 +2230,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                         dr["MemberId"] = vdtl.MemberId;
                                         if (account.HasSubsidiary)
                                         {
-                                            Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                            member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                            McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                            member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                             string remarks = string.Empty;
@@ -2279,8 +2279,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                         dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                                         if (account.HasSubsidiary)
                                         {
-                                            Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                            subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                            McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                            subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                             string remarks = string.Empty;
@@ -2344,10 +2344,10 @@ TaskCompletionSource<bool> previewShownTcs)
                         // Process voucher details asynchronously
                         // ProcessVoucherDetails(voucherHeaderView, session);
 
-                        Enterprise.Reports.Accounting.xrptVoucher rpt = new Accounting.xrptVoucher();
+                        McREAD.Reports.Accounting.xrptVoucher rpt = new Accounting.xrptVoucher();
                         bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(
                             this.Name + doclog.DocCode, rpt,
-                            HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                         rpt.SectionHeader.BeforePrint += new DevExpress.XtraReports.UI.BeforePrintEventHandler(rpt.SectionHeader_BeforePrint);
                         rpt.Text1.SizeChanged += new DevExpress.XtraReports.UI.ChangeEventHandler(rpt.Text1_SizeChanged);
@@ -2393,7 +2393,7 @@ TaskCompletionSource<bool> previewShownTcs)
                                         }
                                         else
                                         {
-                                            if (docType.DocCode == Enterprise.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode)
+                                            if (docType.DocCode == McREAD.Controls.DocumentTypeCodes.PurchaseOrderDocumentCode)
                                             {
                                                 PurchaseOrder refPurchaseOrderHeader = PurchaseOrder.GetByDocumentId(Convert.ToInt32(refDocInfo.DocumentId));
                                                 if (refPurchaseOrderHeader != null)
@@ -2402,7 +2402,7 @@ TaskCompletionSource<bool> previewShownTcs)
                                                     refDocs.Text += $"Ref#: {refDocInfo.DocNo}, Date: {refDocInfo.TransactionDate}, Name: {name}";
                                                 }
                                             }
-                                            else if (docType.DocCode == Enterprise.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode || docType.DocCode == Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode)
+                                            else if (docType.DocCode == McREAD.Controls.DocumentTypeCodes.ChargeSalesInvoiceDocumentCode || docType.DocCode == McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode)
                                             {
                                                 SalesHeader refSalesInvoiceHeader = SalesHeader.GetByDocumentId(Convert.ToInt32(refDocInfo.DocumentId));
                                                 if (refSalesInvoiceHeader != null)
@@ -2412,7 +2412,7 @@ TaskCompletionSource<bool> previewShownTcs)
                                                 }
                                             }
 
-                                            else if (docType.DocCode == Enterprise.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode)
+                                            else if (docType.DocCode == McREAD.Controls.DocumentTypeCodes.DeliveryReceiptDocumentCode)
                                             {
                                                 Delivery refDeliveryHeader = Delivery.GetByDocumentId(Convert.ToInt32(refDocInfo.DocumentId));
                                                 if (refDeliveryHeader != null)
@@ -2421,7 +2421,7 @@ TaskCompletionSource<bool> previewShownTcs)
                                                     refDocs.Text += $"Ref#: {refDocInfo.DocNo}, Date: {refDocInfo.TransactionDate}, Name: {name}";
                                                 }
                                             }
-                                            else if (docType.DocCode == Enterprise.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
+                                            else if (docType.DocCode == McREAD.Controls.DocumentTypeCodes.StockReceivingDocumentCode)
                                             {
                                                 StockReceipt refStockReceiptHeader = StockReceipt.GetByDocumentId(Convert.ToInt32(refDocInfo.DocumentId));
                                                 if (refStockReceiptHeader != null)
@@ -2450,10 +2450,10 @@ TaskCompletionSource<bool> previewShownTcs)
                             }
                             else
                             {
-                                var CheckedByPersonnelList = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Checked);
+                                var CheckedByPersonnelList = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Checked);
                                 if (CheckedByPersonnelList != null)
                                 {
-                                    foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in CheckedByPersonnelList)
+                                    foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in CheckedByPersonnelList)
                                     {
                                         Personnel CheckedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
                                         rpt.checkedBy = CheckedByPersonnel;
@@ -2502,7 +2502,7 @@ TaskCompletionSource<bool> previewShownTcs)
                         if (lblCheckDate != null)
                             lblCheckDate.Visible = false;
 
-                        if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode || doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
+                        if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode || doclog.DocCode == McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
                         {
                             if (lblCheckAmount != null)
                                 lblCheckAmount.Text = "Amount:";
@@ -2514,7 +2514,7 @@ TaskCompletionSource<bool> previewShownTcs)
 
                         CheckRegister chk = CheckRegister.GetByVoucherId(voucherHeader.VoucherId);
 
-                        if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                        if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                         {
                             chk = null;
                             chkLine.Visible = false;
@@ -2564,7 +2564,7 @@ TaskCompletionSource<bool> previewShownTcs)
                             XRLabel txtBank = rpt.FindControl("TextBank", true) as XRLabel;
                             if (txtBank != null)
                             {
-                                if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
+                                if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
                                     txtBank.Text = "Source Fund: ";
                                 else
                                     txtBank.Text = "Bank: " + voucherHeaderView["PayingBank"].ToString();
@@ -2673,13 +2673,13 @@ TaskCompletionSource<bool> previewShownTcs)
 
                         if (IsPrintSignature || voucherHeader.IsApproved)
                         {
-                            listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                            listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
                             if (listOfPersonnelApproved != null)
                             {
                                 // XRPictureBox txtApprovedBy1 = rpt.FindControl("xrPictureApprovedBy1", true) as XRPictureBox;
                                 // XRPictureBox txtApprovedBy2 = rpt.FindControl("xrPictureApprovedBy2", true) as XRPictureBox;
                                 int i = 0;
-                                foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                                foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                                 {
                                     Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
 
@@ -2750,7 +2750,7 @@ TaskCompletionSource<bool> previewShownTcs)
                         if (preparedByPersonnelId != null)
                             preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(preparedByPersonnelId));
                         else
-                            preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId));
+                            preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId));
 
 
                         XRLabel txtPreparedBy = rpt.FindControl("txtPreparedBy", true) as XRLabel;
@@ -2864,7 +2864,7 @@ TaskCompletionSource<bool> previewShownTcs)
                         }
                         else
                         {
-                            var commHandler = new Enterprise.Controls.Reports.MyCommandHandler
+                            var commHandler = new McREAD.Controls.Reports.MyCommandHandler
                             {
                                 DocLog = docInfoRow,
                                 contactName = string.Empty
@@ -3044,8 +3044,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                 dr["MemberId"] = vdtl.MemberId;
                                 if (account.HasSubsidiary)
                                 {
-                                    Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                    member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                    McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                    member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                     string remarks = string.Empty;
@@ -3093,8 +3093,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                 dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                                 if (account.HasSubsidiary)
                                 {
-                                    Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                    subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                    McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                    subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                     string remarks = string.Empty;
@@ -3318,16 +3318,16 @@ TaskCompletionSource<bool> previewShownTcs)
                     Thread thread = new Thread(() =>
                     {
 
-                        this.voucherHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.voucherDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.managersViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.cashReceiptViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.cashReceiptTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                        this.voucherHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.voucherDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.managersViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.cashReceiptViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.cashReceiptTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
 
-                        int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                        int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
 
                         Session session = new Session();
                         // this.ShowWaitForm();
@@ -3521,8 +3521,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                         dr["MemberId"] = vdtl.MemberId;
                                         if (account.HasSubsidiary)
                                         {
-                                            Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                            member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                            McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                            member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                             string remarks = string.Empty;
@@ -3570,8 +3570,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                         dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                                         if (account.HasSubsidiary)
                                         {
-                                            Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                            subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                            McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                            subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                             string remarks = string.Empty;
@@ -3633,9 +3633,9 @@ TaskCompletionSource<bool> previewShownTcs)
                         }
 
 
-                        Enterprise.Reports.Accounting.xrptCashReceipt rpt = new  Accounting.xrptCashReceipt();
+                        McREAD.Reports.Accounting.xrptCashReceipt rpt = new  Accounting.xrptCashReceipt();
 
-                        bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                         var rrNo = rpt.Report.FindControl("xrBarCodeVoucherNo", true);
                         if (rrNo != null)
@@ -3693,7 +3693,7 @@ TaskCompletionSource<bool> previewShownTcs)
                         if (lblCheckDate != null)
                             lblCheckDate.Visible = false;
 
-                        if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                        if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                         {
                             if (lblCheckDetails != null)
                                 lblCheckDetails.Text = "Amount:";
@@ -3705,7 +3705,7 @@ TaskCompletionSource<bool> previewShownTcs)
 
                         CheckRegister chk = CheckRegister.GetByVoucherId(cashReceipt.VoucherId);
 
-                        if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                        if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                         {
                             chk = null;
                             chkLine.Visible = false;
@@ -3764,7 +3764,7 @@ TaskCompletionSource<bool> previewShownTcs)
                         if (preparedByPersonnelId != null)
                             preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(preparedByPersonnelId));
                         else
-                            preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId));
+                            preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId));
 
 
                         XRLabel txtPreparedBy = rpt.FindControl("TextReceivedByName", true) as XRLabel;
@@ -3827,7 +3827,7 @@ TaskCompletionSource<bool> previewShownTcs)
                             designTool.ShowRibbonDesignerDialog();
                             if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docInfoRow.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docInfoRow.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                         }
                         else
                         {
@@ -3836,7 +3836,7 @@ TaskCompletionSource<bool> previewShownTcs)
                             else
                             {
                                 // Override the Send Pdf command.
-                                var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                                var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                                 commHandler.DocLog = docInfoRow;
                                 commHandler.contactName = string.Empty;
                                 printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -3854,7 +3854,7 @@ TaskCompletionSource<bool> previewShownTcs)
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
 
 
                     MessageBox.Show(err.Message);
@@ -3873,17 +3873,17 @@ TaskCompletionSource<bool> previewShownTcs)
                     Thread thread = new Thread(() =>
                     {
 
-                        this.voucherHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.voucherDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.managersViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.cashReceiptViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.cashReceiptTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.cashReceiptDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                        this.voucherHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.voucherDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.managersViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.cashReceiptViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.cashReceiptTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.cashReceiptDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
 
-                        int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                        int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
 
                         Session session = new Session();
                         // this.ShowWaitForm();
@@ -4079,8 +4079,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                         dr["MemberId"] = vdtl.MemberId;
                                         if (account.HasSubsidiary)
                                         {
-                                            Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                            member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                            McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                            member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                             string remarks = string.Empty;
@@ -4128,8 +4128,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                         dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                                         if (account.HasSubsidiary)
                                         {
-                                            Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                            subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                            McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                            subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                             string remarks = string.Empty;
@@ -4191,9 +4191,9 @@ TaskCompletionSource<bool> previewShownTcs)
                         }
 
 
-                        Enterprise.Reports.Accounting.xrptCashReceipt0 rpt = new  Accounting.xrptCashReceipt0();
+                        McREAD.Reports.Accounting.xrptCashReceipt0 rpt = new  Accounting.xrptCashReceipt0();
 
-                        bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                         var rrNo = rpt.Report.FindControl("xrBarCodeVoucherNo", true);
                         if (rrNo != null)
@@ -4251,7 +4251,7 @@ TaskCompletionSource<bool> previewShownTcs)
                         if (lblCheckDate != null)
                             lblCheckDate.Visible = false;
 
-                        if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                        if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                         {
                             if (lblCheckDetails != null)
                                 lblCheckDetails.Text = "Amount:";
@@ -4263,7 +4263,7 @@ TaskCompletionSource<bool> previewShownTcs)
 
                         CheckRegister chk = CheckRegister.GetByVoucherId(cashReceipt.VoucherId);
 
-                        if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                        if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                         {
                             chk = null;
                             chkLine.Visible = false;
@@ -4319,7 +4319,7 @@ TaskCompletionSource<bool> previewShownTcs)
                         if (preparedByPersonnelId != null)
                             preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(preparedByPersonnelId));
                         else
-                            preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId));
+                            preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId));
 
 
                         XRLabel txtPreparedBy = rpt.FindControl("TextReceivedByName", true) as XRLabel;
@@ -4381,7 +4381,7 @@ TaskCompletionSource<bool> previewShownTcs)
                                 designTool.ShowRibbonDesignerDialog();
                                 if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docInfoRow.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docInfoRow.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                             }
                             else
                             {
@@ -4390,7 +4390,7 @@ TaskCompletionSource<bool> previewShownTcs)
                                 else
                                 {
                                     // Override the Send Pdf command.
-                                    var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                                    var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                                     commHandler.DocLog = docInfoRow;
                                     commHandler.contactName = string.Empty;
                                     printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -4409,7 +4409,7 @@ TaskCompletionSource<bool> previewShownTcs)
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
 
 
                     MessageBox.Show(err.Message);
@@ -4428,17 +4428,17 @@ TaskCompletionSource<bool> previewShownTcs)
                     //Task<byte[]> pdfBytes = Task.Run(() =>
                     //{
 
-                    this.voucherHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.voucherDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.managersViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.cashReceiptViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.cashReceiptTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.cashReceiptDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                    this.voucherHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.voucherDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.managersViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.cashReceiptViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.cashReceiptTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.cashReceiptDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
 
-                    int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                    int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
 
                     Session session = new Session();
                     // this.ShowWaitForm();
@@ -4634,8 +4634,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                     dr["MemberId"] = vdtl.MemberId;
                                     if (account.HasSubsidiary)
                                     {
-                                        Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                        member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                        McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                        member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                         string remarks = string.Empty;
@@ -4683,8 +4683,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                     dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                                     if (account.HasSubsidiary)
                                     {
-                                        Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                        subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                        McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                        subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                         string remarks = string.Empty;
@@ -4746,9 +4746,9 @@ TaskCompletionSource<bool> previewShownTcs)
                     }
 
 
-                    Enterprise.Reports.Accounting.xrptCashReceipt0 rpt = new Accounting.xrptCashReceipt0();
+                    McREAD.Reports.Accounting.xrptCashReceipt0 rpt = new Accounting.xrptCashReceipt0();
 
-                    bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                     var rrNo = rpt.Report.FindControl("xrBarCodeVoucherNo", true);
                     if (rrNo != null)
@@ -4806,7 +4806,7 @@ TaskCompletionSource<bool> previewShownTcs)
                     if (lblCheckDate != null)
                         lblCheckDate.Visible = false;
 
-                    if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                    if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                     {
                         if (lblCheckDetails != null)
                             lblCheckDetails.Text = "Amount:";
@@ -4818,7 +4818,7 @@ TaskCompletionSource<bool> previewShownTcs)
 
                     CheckRegister chk = CheckRegister.GetByVoucherId(cashReceipt.VoucherId);
 
-                    if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                    if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                     {
                         chk = null;
                         chkLine.Visible = false;
@@ -4874,7 +4874,7 @@ TaskCompletionSource<bool> previewShownTcs)
                     if (preparedByPersonnelId != null)
                         preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(preparedByPersonnelId));
                     else
-                        preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId));
+                        preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId));
 
 
                     XRLabel txtPreparedBy = rpt.FindControl("TextReceivedByName", true) as XRLabel;
@@ -4938,7 +4938,7 @@ TaskCompletionSource<bool> previewShownTcs)
                             designTool.ShowRibbonDesignerDialog();
                             if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docInfoRow.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docInfoRow.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                         }
                         else
                         {
@@ -4947,7 +4947,7 @@ TaskCompletionSource<bool> previewShownTcs)
                             else
                             {
                                 // Override the Send Pdf command.
-                                var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                                var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                                 commHandler.DocLog = docInfoRow;
                                 commHandler.contactName = string.Empty;
                                 printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -4989,7 +4989,7 @@ TaskCompletionSource<bool> previewShownTcs)
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
                     MessageBox.Show(err.Message);
                     // return null; // Return null in case of an error
                 }
@@ -5049,7 +5049,7 @@ TaskCompletionSource<bool> previewShownTcs)
 
 
 
-                        int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                        int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
 
                         //Session session = new Session();
                         // this.ShowWaitForm();
@@ -5069,17 +5069,17 @@ TaskCompletionSource<bool> previewShownTcs)
 
                         using (UnitOfWork session = new UnitOfWork())
                         {
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "ManagersView", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "ManagersView", dataSet: localDataset, session: session);
 
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={cashReceipt.DocumentId}", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={cashReceipt.DocumentId}", dataSet: localDataset, session: session);
 
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherHeaderView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherHeaderView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
 
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherDetailView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherDetailView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
 
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "CashReceiptView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "CashReceiptView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
 
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "CashReceiptDetailView", whereClause: $"CashReceiptId={cashReceipt.CashReceiptId}", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "CashReceiptDetailView", whereClause: $"CashReceiptId={cashReceipt.CashReceiptId}", dataSet: localDataset, session: session);
 
 
 
@@ -5260,8 +5260,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                             dr["MemberId"] = vdtl.MemberId;
                                             if (account.HasSubsidiary)
                                             {
-                                                Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                                member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                                McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                                member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                                 string remarks = string.Empty;
@@ -5309,8 +5309,8 @@ TaskCompletionSource<bool> previewShownTcs)
                                             dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                                             if (account.HasSubsidiary)
                                             {
-                                                Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                                subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                                McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                                subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                                 string remarks = string.Empty;
@@ -5373,9 +5373,9 @@ TaskCompletionSource<bool> previewShownTcs)
 
                         }
 
-                        Enterprise.Reports.Accounting.xrptCashReceipt0 rpt = new Accounting.xrptCashReceipt0();
+                        McREAD.Reports.Accounting.xrptCashReceipt0 rpt = new Accounting.xrptCashReceipt0();
 
-                        bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                         var rrNo = rpt.Report.FindControl("xrBarCodeVoucherNo", true);
                         if (rrNo != null)
@@ -5433,7 +5433,7 @@ TaskCompletionSource<bool> previewShownTcs)
                         if (lblCheckDate != null)
                             lblCheckDate.Visible = false;
 
-                        if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                        if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                         {
                             if (lblCheckDetails != null)
                                 lblCheckDetails.Text = "Amount:";
@@ -5445,7 +5445,7 @@ TaskCompletionSource<bool> previewShownTcs)
 
                         CheckRegister chk = CheckRegister.GetByVoucherId(cashReceipt.VoucherId);
 
-                        if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                        if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                         {
                             chk = null;
                             chkLine.Visible = false;
@@ -5501,7 +5501,7 @@ TaskCompletionSource<bool> previewShownTcs)
                         if (preparedByPersonnelId != null)
                             preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(preparedByPersonnelId));
                         else
-                            preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId));
+                            preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId));
 
 
                         XRLabel txtPreparedBy = rpt.FindControl("TextReceivedByName", true) as XRLabel;
@@ -5568,7 +5568,7 @@ TaskCompletionSource<bool> previewShownTcs)
                                 designTool.ShowRibbonDesignerDialog();
                                 if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docInfoRow.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docInfoRow.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                             }
                             else
                             {
@@ -5577,7 +5577,7 @@ TaskCompletionSource<bool> previewShownTcs)
                                 else
                                 {
                                     // Override the Send Pdf command.
-                                    var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                                    var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                                     commHandler.DocLog = docInfoRow;
                                     commHandler.contactName = string.Empty;
                                     printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -5626,7 +5626,7 @@ TaskCompletionSource<bool> previewShownTcs)
 
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
                     MessageBox.Show(err.Message);
                     // return null; // Return null in case of an error
                 }
@@ -5642,15 +5642,15 @@ TaskCompletionSource<bool> previewShownTcs)
             {
                 Thread thread = new Thread(() =>
                 {
-                    this.voucherHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.voucherDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.managersViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.cashReceiptViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                    this.cashReceiptTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                    this.voucherHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.voucherDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.managersViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.cashReceiptViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                    this.cashReceiptTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
-                    int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                    int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
 
                     Session session = new Session();
                     // this.ShowWaitForm();
@@ -5943,8 +5943,8 @@ TaskCompletionSource<bool> previewShownTcs)
                     //}
                     */
 
-                    Enterprise.Reports.Accounting.xrptCashReceipt rpt = new  Accounting.xrptCashReceipt();
-                    bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Reports.Accounting.xrptCashReceipt rpt = new  Accounting.xrptCashReceipt();
+                    bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                     var rrNo = rpt.Report.FindControl("xrBarCodeVoucherNo", true);
                     if (rrNo != null)
@@ -6070,7 +6070,7 @@ TaskCompletionSource<bool> previewShownTcs)
                     if (lblCheckDate != null)
                         lblCheckDate.Visible = false;
 
-                    if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                    if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                     {
                         if (lblCheckDetails != null)
                             lblCheckDetails.Text = "Amount:";
@@ -6082,7 +6082,7 @@ TaskCompletionSource<bool> previewShownTcs)
 
                     CheckRegister chk = CheckRegister.GetByVoucherId(cashReceipt.VoucherId);
 
-                    if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                    if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                     {
                         chk = null;
                         chkLine.Visible = false;
@@ -6325,7 +6325,7 @@ TaskCompletionSource<bool> previewShownTcs)
                     if (preparedByPersonnelId != null)
                         preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(preparedByPersonnelId));
                     else
-                        preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId));
+                        preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId));
 
 
                     XRLabel txtPreparedBy = rpt.FindControl("TextReceivedByName", true) as XRLabel;
@@ -6527,7 +6527,7 @@ TaskCompletionSource<bool> previewShownTcs)
                     else
                     {
                         // Override the Send Pdf command.
-                        var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                        var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                         commHandler.DocLog = docInfoRow;
                         commHandler.contactName = string.Empty;
                         printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -6544,7 +6544,7 @@ TaskCompletionSource<bool> previewShownTcs)
             }
             catch (Exception err)
             {
-                Enterprise.Controls.Globals.LogError(err);
+                McREAD.Controls.Globals.LogError(err);
 
                 MessageBox.Show(err.Message);
             }
@@ -6556,15 +6556,15 @@ TaskCompletionSource<bool> previewShownTcs)
             try
             {
 
-                this.voucherHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.voucherDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.voucherHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.voucherDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
                // this.managersViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
                // this.cashReceiptViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
                // this.cashReceiptTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
 
 
-                int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
 
                 // this.ShowWaitForm();
                 // this.SetWaitFormDescription("Generating Print Document...");
@@ -6579,8 +6579,8 @@ TaskCompletionSource<bool> previewShownTcs)
                 this.voucherDetailViewTableAdapter.FillByVoucherId(this.accountingDataset1.VoucherDetailView, voucherId);
 
 
-                Enterprise.Reports.Accounting.xrptVoucher rpt = new Reports.Accounting.xrptVoucher();
-                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + docLog.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Reports.Accounting.xrptVoucher rpt = new Reports.Accounting.xrptVoucher();
+                McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + docLog.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                 //frmCrystalViewer crvPrint = new frmCrystalViewer();
                 //frmCrystalViewerViewOnly crvView = new frmCrystalViewerViewOnly();
@@ -6660,7 +6660,7 @@ TaskCompletionSource<bool> previewShownTcs)
 
                 if (IsPrintSignature || voucherHeader.IsApproved)
                 {
-                    listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, actionTakenId);
+                    listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, actionTakenId);
                     if (listOfPersonnelApproved != null)
                     {
 
@@ -6670,7 +6670,7 @@ TaskCompletionSource<bool> previewShownTcs)
                         //CrystalDecisions.ReportAppServer.ReportDefModel.PictureObject signature1 =   rpt.ReportDefinition.ReportObjects["PictureSignature1"] as PictureObject;
                         //CrystalDecisions.ReportAppServer.ReportDefModel.PictureObject signature2 = rpt.ReportDefinition.ReportObjects["PictureSignature2"] as PictureObject;
                         int i = 0;
-                        foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                        foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                         {
                             //String MyfilePath = @"D:\McREAD\Customers\Microtrade\JoelCabreraSignature.png";
                             // PictureObject signature = null;
@@ -6887,13 +6887,13 @@ TaskCompletionSource<bool> previewShownTcs)
                 designTool.ShowRibbonDesignerDialog();
                 if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docLog.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docLog.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
 
             }
             catch (Exception err)
             {
-                Enterprise.Controls.Globals.LogError(err);
+                McREAD.Controls.Globals.LogError(err);
 
 
                 MessageBox.Show(err.Message);
@@ -6909,8 +6909,8 @@ TaskCompletionSource<bool> previewShownTcs)
           //  this.stockReceiptDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
           //  this.stockReceiptHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
           //  this.stockReceiptViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            this.voucherDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            this.voucherDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
          //   this.dRHeaderEntityViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
 
           //  this.pOHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
@@ -7006,7 +7006,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
                     MessageBox.Show(err.Message);
                 }
             }
@@ -7015,7 +7015,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
 
         public void GetTrialBalanceEntries(AccountingPeriod accPeriod, bool IsIncomeStatement = true)
         {
-            documentInfoViewTableAdapter2.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            documentInfoViewTableAdapter2.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
           
             Session session = new Session();
             TrialBalanceHeader tbHead = new TrialBalanceHeader(session);
@@ -7084,8 +7084,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
             //  TrialBalanceHeader tbHead = new TrialBalanceHeader();
             TrialBalanceDetailView tbDetail = new TrialBalanceDetailView(session);
 
-            documentInfoViewTableAdapter2.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            trialBalanceHeaderTableAdapter2.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            documentInfoViewTableAdapter2.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            trialBalanceHeaderTableAdapter2.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
             trialBalanceHeaderTableAdapter2.FillByTrialBalanceHeaderId(this.accountingDataset1.TrialBalanceHeader, tbHead.TrialBalanceId);
             // tbHead = tbHead.GetByStartEndDate(accPeriod.StartDate, accPeriod.EndDate);
@@ -7140,7 +7140,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
 
             if (netSurplus != 0 && !IsIncomeStatement)
             {
-                ChartOfAccount netAcc = ChartOfAccount.GetByAccountId(Enterprise.Controls.Globals.CompanyAccountSetup.NetSurplusId);
+                ChartOfAccount netAcc = ChartOfAccount.GetByAccountId(McREAD.Controls.Globals.CompanyAccountSetup.NetSurplusId);
                 DataRow rw = this.accountingDataset1.TrialBalanceDetailSummary.NewRow();
                 rw["AccountId"] = netAcc.AccountId;
                 rw["AccountCode"] = netAcc.AccountCode;
@@ -7175,8 +7175,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
             //  TrialBalanceHeader tbHead = new TrialBalanceHeader();
             TrialBalanceDetailView tbDetail = new TrialBalanceDetailView(session);
             // tbHead = tbHead.GetByStartEndDate(accPeriod.StartDate, accPeriod.EndDate);
-            documentInfoViewTableAdapter2.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-            trialBalanceHeaderTableAdapter2.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            documentInfoViewTableAdapter2.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+            trialBalanceHeaderTableAdapter2.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
             this.trialBalanceHeaderTableAdapter2.FillByTrialBalanceHeaderId(this.accountingDataset1.TrialBalanceHeader, tbHead.TrialBalanceId);
             // tbHead = tbHead.GetByStartEndDate(accPeriod.StartDate, accPeriod.EndDate);
@@ -7229,7 +7229,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
             }
             if (netSurplus != 0 && !IsIncomeStatement)
             {
-                ChartOfAccount netAcc = ChartOfAccount.GetByAccountId(Enterprise.Controls.Globals.CompanyAccountSetup.NetSurplusId);
+                ChartOfAccount netAcc = ChartOfAccount.GetByAccountId(McREAD.Controls.Globals.CompanyAccountSetup.NetSurplusId);
                 DataRow rw = this.accountingDataset1.TrialBalanceDetailSummary.NewRow();
                 rw["AccountId"] = netAcc.AccountId;
                 rw["AccountCode"] = netAcc.AccountCode;
@@ -7301,11 +7301,11 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                 GetTrialBalanceDetailSummary(tbHeader, true);
                 ComputeDebitCreditTotal();
             }
-            Enterprise.Reports.Accounting.xrptIncomeStatement rpt = new  Accounting.xrptIncomeStatement();
+            McREAD.Reports.Accounting.xrptIncomeStatement rpt = new  Accounting.xrptIncomeStatement();
 
             XRLabel txtChkBy = rpt.FindControl("TextCheckBy", true) as XRLabel;
             XRLabel txtChkByName = rpt.FindControl("TextCheckedByName", true) as XRLabel;
-            var CheckedByPersonnelList = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(tbHeader.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Checked);
+            var CheckedByPersonnelList = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(tbHeader.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Checked);
             if (txtChkBy != null)
             {
                 if (CheckedByPersonnelList == null)
@@ -7319,7 +7319,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                 {
                     if (CheckedByPersonnelList != null)
                     {
-                        foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in CheckedByPersonnelList)
+                        foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in CheckedByPersonnelList)
                         {
                             Personnel CheckedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
                             rpt.checkedBy = CheckedByPersonnel;
@@ -7379,7 +7379,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                 GetTrialBalanceDetailSummary(tbHeader, false);
                 ComputeDebitCreditTotal();
             }
-            Enterprise.Reports.Accounting.xrptBalanceSheet rpt = new  Accounting.xrptBalanceSheet();
+            McREAD.Reports.Accounting.xrptBalanceSheet rpt = new  Accounting.xrptBalanceSheet();
 
             rpt.DataSource = (this.accountingDataset1);
 
@@ -7404,9 +7404,9 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
 
             ContactInfo companyContactInfo = null;
             string companyAddress = "";
-            if (Enterprise.Controls.Globals.DefaultCompany.CompanyContactInfoId > 0)
+            if (McREAD.Controls.Globals.DefaultCompany.CompanyContactInfoId > 0)
             {
-                companyContactInfo = ContactInfo.GetByContactInfoId(Enterprise.Controls.Globals.DefaultCompany.CompanyContactInfoId);
+                companyContactInfo = ContactInfo.GetByContactInfoId(McREAD.Controls.Globals.DefaultCompany.CompanyContactInfoId);
                 if (companyContactInfo != null)
                     if (companyContactInfo.Address1 != null)
                         companyAddress = companyContactInfo.Address2;
@@ -7417,12 +7417,12 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
             string companyTIN3 = "";
             string companyTIN4 = "";
 
-            if (Enterprise.Controls.Globals.DefaultCompany.TIN != null)
+            if (McREAD.Controls.Globals.DefaultCompany.TIN != null)
             {
-                companyTIN1 = Enterprise.Controls.Globals.DefaultCompany.TIN.Substring(0, 3);
-                companyTIN2 = Enterprise.Controls.Globals.DefaultCompany.TIN.Substring(4, 3);
-                companyTIN3 = Enterprise.Controls.Globals.DefaultCompany.TIN.Substring(8, 3);
-                companyTIN4 = Enterprise.Controls.Globals.DefaultCompany.TIN.Substring(12, 3);
+                companyTIN1 = McREAD.Controls.Globals.DefaultCompany.TIN.Substring(0, 3);
+                companyTIN2 = McREAD.Controls.Globals.DefaultCompany.TIN.Substring(4, 3);
+                companyTIN3 = McREAD.Controls.Globals.DefaultCompany.TIN.Substring(8, 3);
+                companyTIN4 = McREAD.Controls.Globals.DefaultCompany.TIN.Substring(12, 3);
             }
 
 
@@ -7530,7 +7530,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                             range.Text = supplierContact != null ? supplierContact.Address1 : "";
                             break;
                         case "Rectangle 540":
-                            range.Text = Enterprise.Controls.Globals.DefaultCompany.CompanyName.ToUpper();
+                            range.Text = McREAD.Controls.Globals.DefaultCompany.CompanyName.ToUpper();
                             break;
                         case "Rectangle 496":
                             range.Text = companyTIN1;
@@ -7671,7 +7671,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                         if (!IsSaveAsExcel && !IsExportToPDF)
                         {
                             // Override the Send Pdf command.
-                            var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                            var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                             commHandler.FileName = fileName;
                             commHandler.contactName = string.Empty;
                             commHandler.DocumentTitle = "Certificate of Creditable Tax Withheld At Source";
@@ -7744,7 +7744,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                     }
                     else
                     {
-                        if (reportData.DocumentType.DocCode == Enterprise.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
+                        if (reportData.DocumentType.DocCode == McREAD.Controls.DocumentTypeCodes.CashSalesInvoiceDocumentCode.ToUpper())
                         {
                             GenerateCashReceipt(reportData.Parameters);
                         }
@@ -7752,7 +7752,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
                     MessageBox.Show(err.Message);
                 }
             }
@@ -7794,7 +7794,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
                     MessageBox.Show(err.Message);
                 }
             }
@@ -7828,12 +7828,12 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
 
                     Thread thread = new Thread(() =>
                     {
-                        this.voucherHeaderViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.voucherDetailViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                        this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                        this.voucherHeaderViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.voucherDetailViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                        this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
 
-                        int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                        int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
 
 
                         Session session = new Session();
@@ -8040,8 +8040,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                                             dr["MemberId"] = vdtl.MemberId;
                                             if (account.HasSubsidiary)
                                             {
-                                                Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                                member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                                McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                                member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                                 string remarks = string.Empty;
@@ -8089,8 +8089,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                                             dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                                             if (account.HasSubsidiary)
                                             {
-                                                Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                                subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                                McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                                subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                                 string remarks = string.Empty;
@@ -8153,8 +8153,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
 
 
 
-                            Enterprise.Reports.Accounting.xrptVoucher rpt = new Accounting.xrptVoucher();
-                            bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            McREAD.Reports.Accounting.xrptVoucher rpt = new Accounting.xrptVoucher();
+                            bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                             var rrNo = rpt.Report.FindControl("xrBarCodeVoucherNo", true);
                             if (rrNo != null)
@@ -8201,10 +8201,10 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                                 }
                                 else
                                 {
-                                    var CheckedByPersonnelList = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Checked);
+                                    var CheckedByPersonnelList = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Checked);
                                     if (CheckedByPersonnelList != null)
                                     {
-                                        foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in CheckedByPersonnelList)
+                                        foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in CheckedByPersonnelList)
                                         {
                                             Personnel CheckedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
                                             rpt.checkedBy = CheckedByPersonnel;
@@ -8253,7 +8253,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                             if (lblCheckDate != null)
                                 lblCheckDate.Visible = false;
 
-                            if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode || doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
+                            if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode || doclog.DocCode == McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
                             {
                                 if (lblCheckAmount != null)
                                     lblCheckAmount.Text = "Amount:";
@@ -8265,7 +8265,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
 
                             CheckRegister chk = CheckRegister.GetByVoucherId(voucherHeader.VoucherId);
 
-                            if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                            if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                             {
                                 chk = null;
                                 chkLine.Visible = false;
@@ -8315,7 +8315,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                                 XRLabel txtBank = rpt.FindControl("TextBank", true) as XRLabel;
                                 if (txtBank != null)
                                 {
-                                    if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
+                                    if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode)
                                         txtBank.Text = "Source Fund: ";
                                     else
                                         txtBank.Text = "Bank: " + voucherHeaderView["PayingBank"].ToString();
@@ -8424,13 +8424,13 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
 
                             if (IsPrintSignature || voucherHeader.IsApproved)
                             {
-                                listOfPersonnelApproved = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                                listOfPersonnelApproved = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.GetPersonnelByActionTakenId(voucherHeader.DocumentId, (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
                                 if (listOfPersonnelApproved != null)
                                 {
                                     // XRPictureBox txtApprovedBy1 = rpt.FindControl("xrPictureApprovedBy1", true) as XRPictureBox;
                                     // XRPictureBox txtApprovedBy2 = rpt.FindControl("xrPictureApprovedBy2", true) as XRPictureBox;
                                     int i = 0;
-                                    foreach (Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
+                                    foreach (McREAD.Types.GeneratedTypes.XPO.DocumentActionLog docActionLog in listOfPersonnelApproved)
                                     {
                                         Personnel approvedByPersonnel = Personnel.GetByPersonnelId(docActionLog.PersonnelId);
 
@@ -8501,7 +8501,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                             if (preparedByPersonnelId != null)
                                 preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(preparedByPersonnelId));
                             else
-                                preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId));
+                                preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId));
 
 
                             XRLabel txtPreparedBy = rpt.FindControl("txtPreparedBy", true) as XRLabel;
@@ -8695,7 +8695,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                             else
                             {
                                 // Override the Send Pdf command.
-                                var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                                var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                                 commHandler.DocLog = docInfoRow;
                                 commHandler.contactName = string.Empty;
                                 printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -8714,7 +8714,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
 
 
                     MessageBox.Show(err.Message);
@@ -8774,7 +8774,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
 
 
                     MessageBox.Show(err.Message);
@@ -8831,7 +8831,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
 
                      
 
-                            int actionTakenId = (int)Enterprise.Types.Enum.DocumentStatusActionTaken.Approved;
+                            int actionTakenId = (int)McREAD.Types.Enum.DocumentStatusActionTaken.Approved;
 
                         //Session session = new Session();
                         // this.ShowWaitForm();
@@ -8882,17 +8882,17 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
 
                         using (UnitOfWork session = new UnitOfWork())
                         {
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "ManagersView", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "ManagersView", dataSet: localDataset, session: session);
 
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={cashReceipt.DocumentId}", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "DocumentInfoView", whereClause: $"DocumentId={cashReceipt.DocumentId}", dataSet: localDataset, session: session);
 
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherHeaderView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherHeaderView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
 
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherDetailView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "VoucherDetailView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
 
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "CashReceiptView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "CashReceiptView", whereClause: $"VoucherId={cashReceipt.VoucherId}", dataSet: localDataset, session: session);
 
-                            await Enterprise.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "CashReceiptDetailView", whereClause: $"CashReceiptId={cashReceipt.CashReceiptId}", dataSet: localDataset, session: session);
+                            await McREAD.Controls.Globals.CopyToDataSetAsync<AccountingDataset>(viewName: "CashReceiptDetailView", whereClause: $"CashReceiptId={cashReceipt.CashReceiptId}", dataSet: localDataset, session: session);
 
 
                             DataRow cashReceiptViewRow = null;
@@ -9054,8 +9054,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                                             dr["MemberId"] = vdtl.MemberId;
                                             if (account.HasSubsidiary)
                                             {
-                                                Enterprise.Types.Generated.XPO.Coop.Member member = null;
-                                                member = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
+                                                McREAD.Types.Generated.XPO.Coop.Member member = null;
+                                                member = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(vdtl.MemberId), session: session);
 
 
                                                 string remarks = string.Empty;
@@ -9103,8 +9103,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                                             dr["SubsidiaryAccountId"] = vdtl.SubsidiaryAccountId;
                                             if (account.HasSubsidiary)
                                             {
-                                                Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
-                                                subsidiaryAccount = Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
+                                                McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount subsidiaryAccount = null;
+                                                subsidiaryAccount = McREAD.Types.GeneratedTypes.XPO.SubsidiaryAccount.GetBySubsidiaryAccountId(Convert.ToInt32(vdtl.SubsidiaryAccountId), session: session);
 
 
                                                 string remarks = string.Empty;
@@ -9166,9 +9166,9 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                             }
 
 
-                            Enterprise.Reports.Accounting.xrptCashReceipt0 rpt = new Accounting.xrptCashReceipt0();
+                            McREAD.Reports.Accounting.xrptCashReceipt0 rpt = new Accounting.xrptCashReceipt0();
 
-                            bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                            bool IsRptCustomized = McREAD.Utilities.CFunctions.RestoreReportLayout(this.Name + doclog.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
                             var rrNo = rpt.Report.FindControl("xrBarCodeVoucherNo", true);
                             if (rrNo != null)
@@ -9226,7 +9226,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                             if (lblCheckDate != null)
                                 lblCheckDate.Visible = false;
 
-                            if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                            if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                             {
                                 if (lblCheckDetails != null)
                                     lblCheckDetails.Text = "Amount:";
@@ -9238,7 +9238,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
 
                             CheckRegister chk = CheckRegister.GetByVoucherId(cashReceipt.VoucherId);
 
-                            if (doclog.DocCode == Enterprise.Controls.DocumentTypeCodes.FundTransferDocumentCode)
+                            if (doclog.DocCode == McREAD.Controls.DocumentTypeCodes.FundTransferDocumentCode)
                             {
                                 chk = null;
                                 chkLine.Visible = false;
@@ -9296,7 +9296,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                             if (preparedByPersonnelId != null)
                                 preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(preparedByPersonnelId));
                             else
-                                preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId));
+                                preparedByPersonnel = Personnel.GetByPersonnelId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId));
 
 
                             XRLabel txtPreparedBy = rpt.FindControl("TextReceivedByName", true) as XRLabel;
@@ -9359,7 +9359,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                                 designTool.ShowRibbonDesignerDialog();
                                 if (MessageBox.Show("Do you want to save the Report Template?", "Save Report Template", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
 
-                                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docInfoRow.DocCode, rpt, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                                    McREAD.Utilities.CFunctions.SaveReportLayout(this.Name + docInfoRow.DocCode, rpt, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                             }
                             else
                             {
@@ -9368,7 +9368,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                                 else
                                 {
                                     // Override the Send Pdf command.
-                                    var commHandler = new Enterprise.Controls.Reports.MyCommandHandler();
+                                    var commHandler = new McREAD.Controls.Reports.MyCommandHandler();
                                     commHandler.DocLog = docInfoRow;
                                     commHandler.contactName = string.Empty;
                                     printTool.PrintingSystem.AddCommandHandler(commHandler);
@@ -9386,7 +9386,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewDocumentInfoView) + " FR
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
 
 
                     MessageBox.Show(err.Message);

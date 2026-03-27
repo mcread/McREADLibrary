@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xdlgCostCenter : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgCostCenter : McREAD.Controls.Forms.xfrmBaseForm
     {
         public xdlgCostCenter()
         {

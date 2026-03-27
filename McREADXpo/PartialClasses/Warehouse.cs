@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using DevExpress.Xpo;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class Warehouse
     {

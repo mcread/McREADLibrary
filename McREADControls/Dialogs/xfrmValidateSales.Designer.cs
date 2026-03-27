@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgAmountTendered
     {
@@ -30,16 +30,16 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgAmountTendered));
-            this.xctlCashCount2 = new Enterprise.Controls.xctlCashCount();
+            this.xctlCashCount2 = new McREAD.Controls.xctlCashCount();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.splitContainerControl1 = new DevExpress.XtraEditors.SplitContainerControl();
-            this.mcLayoutControl1 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.mcLayoutControl1 = new McREAD.Controls.DerivedClasses.McLayoutControl();
             this.RadioGroupPaymentForm = new DevExpress.XtraEditors.RadioGroup();
             this.Root = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItemPaymentForm = new DevExpress.XtraLayout.LayoutControlItem();
             this.splitContainerControlPaymentForm = new DevExpress.XtraEditors.SplitContainerControl();
-            this.mcLayoutControl2 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
-            this.xctlCheckInfo1 = new Enterprise.Controls.xctlCheckInfo();
+            this.mcLayoutControl2 = new McREAD.Controls.DerivedClasses.McLayoutControl();
+            this.xctlCheckInfo1 = new McREAD.Controls.xctlCheckInfo();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
             this.xpDataViewCashForm = new DevExpress.Xpo.XPDataView(this.components);

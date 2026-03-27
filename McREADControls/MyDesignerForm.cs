@@ -9,7 +9,7 @@ using DevExpress.XtraGrid.Design;
 using DevExpress.XtraGrid;
 
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public class MyDesignerForm : frmDesigner
     {

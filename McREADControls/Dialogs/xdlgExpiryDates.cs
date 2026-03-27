@@ -7,9 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xdlgExpiryDates : McREAD.Utilities.xfrmBaseForm
     {
@@ -187,7 +187,7 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
 
         }
@@ -195,7 +195,7 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         private void xdlgExpiryDates_OnRestoreLayoutActivatedEvent(object sender, EventArgs e)

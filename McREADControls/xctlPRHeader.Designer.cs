@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlPRHeader
     {
@@ -31,11 +31,11 @@
             this.components = new System.ComponentModel.Container();
             this.xpDataViewPRHeaderView = new DevExpress.Xpo.XPDataView(this.components);
             this.xpDataViewPersonnelView = new DevExpress.Xpo.XPDataView(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.personnelBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.personnelTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter();
+            this.personnelTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter();
             this.bindingSourcePRHeader = new System.Windows.Forms.BindingSource(this.components);
-            this.purchaseRequestTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PurchaseRequestTableAdapter();
+            this.purchaseRequestTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PurchaseRequestTableAdapter();
             this.layoutControlItemRequiredDate = new DevExpress.XtraLayout.LayoutControlItem();
             this.dateEditRequiredDate = new DevExpress.XtraEditors.DateEdit();
             this.layoutControlItemCustomer = new DevExpress.XtraLayout.LayoutControlItem();
@@ -793,7 +793,7 @@
 
         #endregion
         private EnterpriseDataset enterpriseDataset;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter personnelTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter personnelTableAdapter;
         public System.Windows.Forms.BindingSource personnelBindingSource;
         private System.Windows.Forms.BindingSource bindingSourcePRHeader;
         private EnterpriseDatasetTableAdapters.PurchaseRequestTableAdapter purchaseRequestTableAdapter;

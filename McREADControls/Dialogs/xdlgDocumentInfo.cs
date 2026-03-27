@@ -1,6 +1,6 @@
 ﻿using DevExpress.Xpo;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,9 +11,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xdlgDocumentInfo : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgDocumentInfo : McREAD.Controls.Forms.xfrmBaseForm
     {
 
 
@@ -68,9 +68,9 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -78,9 +78,9 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + formName, this);
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -107,7 +107,7 @@ namespace Enterprise.Controls.Dialogs
 
         private void RefreshData()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 ShowWaitForm();
               

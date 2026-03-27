@@ -1,4 +1,4 @@
-﻿namespace Enterprise.UI.Reports
+﻿namespace McREAD.UI.Reports
 {
     partial class XtraReport3
     {

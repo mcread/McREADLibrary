@@ -7,7 +7,7 @@
 //     the code is regenerated.
 // </auto-generated>
 // ------------------------------------------------------------------------------
-namespace Enterprise.Types.Generated.XPO
+namespace McREAD.Types.Generated.XPO
 {
     using System.Linq;
     using System.Text;

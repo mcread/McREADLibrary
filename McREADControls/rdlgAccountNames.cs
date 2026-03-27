@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo ;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class rdlgAccountNames : DevExpress.XtraEditors.XtraForm
     {

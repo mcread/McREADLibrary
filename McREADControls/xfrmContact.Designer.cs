@@ -1,4 +1,4 @@
-﻿namespace Enterprise.UI.Dialogs
+﻿namespace McREAD.UI.Dialogs
 {
     partial class xfrmContact
     {
@@ -30,7 +30,7 @@
         {
             this.simpleButtonExit = new DevExpress.XtraEditors.SimpleButton();
             this.simpleButtonSave = new DevExpress.XtraEditors.SimpleButton();
-            this.xctlContact1 = new Enterprise.Controls.xctlAgentBroker();
+            this.xctlContact1 = new McREAD.Controls.xctlAgentBroker();
             this.SuspendLayout();
             // 
             // simpleButtonExit

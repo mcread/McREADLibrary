@@ -6,11 +6,11 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xfrmAP_Invoices : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xfrmAP_Invoices : McREAD.Controls.Forms.xfrmBaseForm
     {
         public xfrmAP_Invoices()
         {
@@ -33,7 +33,7 @@ namespace Enterprise.Controls.Dialogs
             // this.contactTableAdapter.Fill(this.enterpriseDataset.Contact);
             //   this.accountsPayableTableAdapter.Fill(this.enterpriseDataset.AccountsPayable);
             FormHelper.RestoreChildControlSettings(this);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name.ToString(), this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name.ToString(), this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             this.xctlAPEntry1.RestoreLayout(this.Name.ToString());
             this.iSave.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
             this.iNew.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
@@ -42,7 +42,7 @@ namespace Enterprise.Controls.Dialogs
 
         private void iClose_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-             McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+             McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             FormHelper.SaveChildControlSettings(this);
             this.Close();
         }

@@ -6,9 +6,9 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class 
         
@@ -37,7 +37,7 @@ namespace Enterprise.Controls
             this.xctlProvider1.SaveContactPerson();
             this.xctlProvider1.SaveProviderContactInfo();
             this.Provider = this.xctlProvider1.SaveProvider();
-            Enterprise.Controls.Globals.ProviderLookUpRefresh();
+            McREAD.Controls.Globals.ProviderLookUpRefresh();
 
             this.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.Close();

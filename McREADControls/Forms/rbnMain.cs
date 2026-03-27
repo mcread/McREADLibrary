@@ -2,16 +2,16 @@
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraBars.Helpers;
-using Enterprise.Controls;
+using McREAD.Controls;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views;
 using System.Collections;
 using System;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Utilities;
 
 
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
     public partial class rbnMain : RibbonForm
     {
@@ -21,7 +21,7 @@ namespace Enterprise.Controls.Forms
         public rbnMain()
         {
                  InitializeComponent();
-                 this.defaultLookAndFeel1.LookAndFeel.SkinName = Enterprise.Controls.Globals.DefaultSkinName;
+                 this.defaultLookAndFeel1.LookAndFeel.SkinName = McREAD.Controls.Globals.DefaultSkinName;
 
             splashScreenManager1.ShowWaitForm();
   
@@ -77,7 +77,7 @@ namespace Enterprise.Controls.Forms
         }
         private void rgbiSkins_Gallery_ItemClick(object sender, GalleryItemClickEventArgs e)
         {
-            Enterprise.Controls.Globals.DefaultSkinName = e.Item.Caption;
+            McREAD.Controls.Globals.DefaultSkinName = e.Item.Caption;
             //global::Enterprise.UI.Properties.Settings.Default.Save();
         }
         private void rbnfrmMain_Load(object sender, System.EventArgs e)
@@ -140,7 +140,7 @@ namespace Enterprise.Controls.Forms
             if (backgroundImagePath.FileName != "")
             {
                 this.BackgroundImage = new System.Drawing.Bitmap(@backgroundImagePath.FileName);
-                Enterprise.Controls.Globals.BackgroundImagePath = backgroundImagePath.FileName;
+                McREAD.Controls.Globals.BackgroundImagePath = backgroundImagePath.FileName;
                // Enterprise.Controls.Globals.Settings.Default.Save();
 
             }
@@ -156,7 +156,7 @@ namespace Enterprise.Controls.Forms
   
         private void iBackupDatabase_ItemClick(object sender, ItemClickEventArgs e)
         {
-            string dbName = Enterprise.Controls.Globals.LocalDatabaseName;
+            string dbName = McREAD.Controls.Globals.LocalDatabaseName;
 
             // string folder = Environment.SpecialFolder;
             //string target = folder + "\\DatabaseBackup\\" + dbName + ".bak";
@@ -172,9 +172,9 @@ namespace Enterprise.Controls.Forms
 
         private void iChangePassword_ItemClick(object sender, ItemClickEventArgs e)
         {
-            Enterprise.Controls.Forms.xfrmUserCredential dlg = new Controls.Forms.xfrmUserCredential();
+            McREAD.Controls.Forms.xfrmUserCredential dlg = new Controls.Forms.xfrmUserCredential();
             dlg.formName = "ChangePassword";
-            dlg.Personnel = Enterprise.Controls.Globals.LoggedPersonnel;
+            dlg.Personnel = McREAD.Controls.Globals.LoggedPersonnel;
             dlg.ChangeCaption("Change Password for " + dlg.Personnel.Username);
             dlg.UsernameFlagReadOnly(true);
             dlg.ShowDialog();

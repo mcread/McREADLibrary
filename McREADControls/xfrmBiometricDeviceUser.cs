@@ -6,12 +6,12 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Types.GeneratedTypes.XPO ;
 using McREAD.Utilities;
 
-namespace Enterprise.UI.Dialogs
+namespace McREAD.UI.Dialogs
 {
-    public partial class xfrmBiometricDeviceUser : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xfrmBiometricDeviceUser : McREAD.Controls.Forms.xfrmBaseForm
     {
         public xfrmBiometricDeviceUser()
         {
@@ -48,13 +48,13 @@ namespace Enterprise.UI.Dialogs
             this.xctlContact1.xctlNameInfo1.SaveLayout(this.Name + "." + this.xctlContact1.Name);
             this.xctlContact1.xctlContactInfo1.SaveLayout(this.Name + "." + this.xctlContact1.Name);
             this.xctlContact1.SaveLayout(this.Name);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name, this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name, this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
         }
 
         public void RestoreLayout(bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlContact1.xctlNameInfo1.RestoreLayout(this.Name + "." + this.xctlContact1.Name, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlContact1.xctlContactInfo1.RestoreLayout(this.Name + "." + this.xctlContact1.Name, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlContact1.RestoreLayout(this.Name, IsRestoreFromCommon: IsRestoreFromCommon);
@@ -81,7 +81,7 @@ namespace Enterprise.UI.Dialogs
                 if (xctlContact1.xctlContactInfo1.contactInfo != null)
                     xctlContact1.xctlNameInfo1.contactInfoId = xctlContact1.xctlContactInfo1.contactInfo.ContactInfoId;
                 xctlContact1.xctlNameInfo1.SaveAsBiometricUser(Convert.ToInt32(this.textEditUserId.EditValue));
-                Enterprise.Controls.Globals.PersonnelLookUpRefresh();
+                McREAD.Controls.Globals.PersonnelLookUpRefresh();
                 // this.Person.Signature = Functions.ConvertImageToByte(ref xctlContact1.imageEditSignature.EditValue as Image);
                 this.DialogResult = System.Windows.Forms.DialogResult.OK;
                 this.Close();

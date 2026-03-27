@@ -6,8 +6,8 @@ using DevExpress.XtraBars;
 using DevExpress.XtraPivotGrid;
 using DevExpress.XtraTreeList.Data;
 using DevExpress.XtraVerticalGrid.Rows;
-using Enterprise.Controls.DerivedClasses;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.DerivedClasses;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
 using McREAD.Utilities.Database;
 using System;
@@ -25,9 +25,9 @@ using System.Xml;
 using XmlElement = System.Xml.XmlElement;
 using XmlNode = System.Xml.XmlNode;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlDataBrowser : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlDataBrowser : McREAD.Controls.DerivedClasses.McControl
     {
 
         public string ViewType
@@ -125,15 +125,15 @@ namespace Enterprise.Controls
           //  McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentName, ref this.splitContainerControlRoot, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
          //   McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentName, ref this.splitContainerControlPivot, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
 
-            this.pivotGridControl1.RestoreLayoutFromXML(parentName+this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            this.vGridControl1.RestoreLayoutFromXML(parentName+this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            this.chartControl1.RestoreLayoutFromXML(parentName+this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.pivotGridControl1.RestoreLayoutFromXML(parentName+this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            this.vGridControl1.RestoreLayoutFromXML(parentName+this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            this.chartControl1.RestoreLayoutFromXML(parentName+this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
          
         }
 
         public void SaveChartLayout()
         {
-            this.chartControl1.SaveLayoutToXML(ParentFormName+this.Name.ToString() + this.xpDataViewData.ViewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.chartControl1.SaveLayoutToXML(ParentFormName+this.Name.ToString() + this.xpDataViewData.ViewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -144,7 +144,7 @@ namespace Enterprise.Controls
 
         public void LoadChartLayout()
         {
-            this.chartControl1.RestoreLayoutFromXML(ParentFormName+this.Name.ToString() + this.xpDataViewData.ViewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.chartControl1.RestoreLayoutFromXML(ParentFormName+this.Name.ToString() + this.xpDataViewData.ViewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
         public void SaveLayoutToXML(string viewName, bool IsSaveToCommon = false, string folderPath = "")
@@ -158,10 +158,10 @@ namespace Enterprise.Controls
             this.pivotGridControl1.OptionsView.ShowColumnHeaders = false;
             this.pivotGridControl1.OptionsView.ShowRowHeaders = true;
 
-            this.pivotGridControl1.SaveLayoutToXML(ParentFormName+viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            this.vGridControl1.SaveLayoutToXML(ParentFormName+viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.pivotGridControl1.SaveLayoutToXML(ParentFormName+viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            this.vGridControl1.SaveLayoutToXML(ParentFormName+viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
-            this.chartControl1.SaveLayoutToXML(ParentFormName + viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            this.chartControl1.SaveLayoutToXML(ParentFormName + viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             if (xpDataViewData.ViewName != null)
             {
                 object viewTitle = null;
@@ -337,7 +337,7 @@ namespace Enterprise.Controls
                 if (IsLoadProperties)
                 {
                     this.xpDataViewData.Properties.Clear();
-                    this.xpDataViewData.PopulateXPDataViewProperties(McREAD.Utilities.Database.CFunctions.GetViewSchema(ViewName, sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+                    this.xpDataViewData.PopulateXPDataViewProperties(McREAD.Utilities.Database.CFunctions.GetViewSchema(ViewName, sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
                 }
 
                 //this.xpDataViewData.Properties.Clear();

@@ -8,7 +8,7 @@ using McREAD.Utilities.Database;
 using DevExpress.Xpo.DB;
 using DevExpress.Xpo;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     public partial class xpDataViewCashTransactionDetail : DevExpress.Xpo.XPDataView
     {

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.InheritedControls
+﻿namespace McREAD.Controls.InheritedControls
 {
     partial class LookUpEditDR
     {
@@ -31,7 +31,7 @@
             DevExpress.Xpo.DataViewProperty dataViewProperty3 = new DevExpress.Xpo.DataViewProperty();
             DevExpress.Xpo.DataViewProperty dataViewProperty4 = new DevExpress.Xpo.DataViewProperty();
             this.fProperties = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
-            this.xpDataViewDR1 = new Enterprise.Controls.InheritedControls.xpDataViewDR();
+            this.xpDataViewDR1 = new McREAD.Controls.InheritedControls.xpDataViewDR();
             ((System.ComponentModel.ISupportInitialize)(this.fProperties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xpDataViewDR1)).BeginInit();
             this.SuspendLayout();

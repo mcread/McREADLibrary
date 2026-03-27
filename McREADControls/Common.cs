@@ -9,13 +9,13 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Configuration;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using System.Collections;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.PersonalData;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.PersonalData;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class Common : Component
     {
@@ -362,10 +362,10 @@ namespace Enterprise.Controls
             string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(xpDataViewSalesViewByStockItem) + " FROM SalesViewByStockItem ";
             strSQL += " WHERE DocumentId=" + documentId;
             SelectedData sData;
-            if (Enterprise.Controls.Globals.DataSessions != null)
+            if (McREAD.Controls.Globals.DataSessions != null)
             {
-                if (Enterprise.Controls.Globals.DataSessions.SessionCloud != null)
-                    sData = Enterprise.Controls.Globals.DataSessions.SessionCloud.ExecuteQuery(strSQL);
+                if (McREAD.Controls.Globals.DataSessions.SessionCloud != null)
+                    sData = McREAD.Controls.Globals.DataSessions.SessionCloud.ExecuteQuery(strSQL);
                 else
                     sData = new Session().ExecuteQuery(strSQL);
 
@@ -425,7 +425,7 @@ namespace Enterprise.Controls
             decimal totalAmountDue = totalPriceTaxExcluded - totalDiscount;
             decimal addVAT = 0;
             // if (totalDiscount > 0)
-            addVAT = Math.Round(totalAmountDue * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+            addVAT = Math.Round(totalAmountDue * McREAD.Controls.Globals.VAT_OutputRate, 2);
 
             decimal netSales = totalAmountDue + addVAT;
 
@@ -562,10 +562,10 @@ namespace Enterprise.Controls
             string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(xpDataViewSalesViewByStockItem) + " FROM SalesViewByStockItem ";
             strSQL += " WHERE DocumentId=" + documentId;
             SelectedData sData;
-            if (Enterprise.Controls.Globals.DataSessions != null)
+            if (McREAD.Controls.Globals.DataSessions != null)
             {
-                if (Enterprise.Controls.Globals.DataSessions.SessionCloud != null)
-                    sData = Enterprise.Controls.Globals.DataSessions.SessionCloud.ExecuteQuery(strSQL);
+                if (McREAD.Controls.Globals.DataSessions.SessionCloud != null)
+                    sData = McREAD.Controls.Globals.DataSessions.SessionCloud.ExecuteQuery(strSQL);
                 else
                     sData = new Session().ExecuteQuery(strSQL);
 
@@ -636,7 +636,7 @@ namespace Enterprise.Controls
                 decimal totalAmountDue = totalPriceTaxExcluded - totalDiscount;
                 decimal addVAT = 0;
                 //  if (totalDiscount > 0)
-                addVAT = Math.Round(totalAmountDue * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                addVAT = Math.Round(totalAmountDue * McREAD.Controls.Globals.VAT_OutputRate, 2);
 
                 decimal netSales = totalAmountDue + addVAT;
 

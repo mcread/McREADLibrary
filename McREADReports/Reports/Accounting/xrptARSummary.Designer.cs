@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Reports.Accounting
+﻿namespace McREAD.Reports.Accounting
 {
     partial class XtraReportARSummary
     {
@@ -149,7 +149,7 @@
             this.xrTableCell16 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell17 = new DevExpress.XtraReports.UI.XRTableCell();
             this.sqlDataSource2 = new DevExpress.DataAccess.Sql.SqlDataSource(this.components);
-            this.arTradeSummaryByCustomerMonthYearTableAdapter1 = new Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearTableAdapter();
+            this.arTradeSummaryByCustomerMonthYearTableAdapter1 = new McREAD.Reports.AccountingDatasetTableAdapters.ARTradeSummaryByCustomerMonthYearTableAdapter();
             this.topMarginBand1 = new DevExpress.XtraReports.UI.TopMarginBand();
             this.bottomMarginBand1 = new DevExpress.XtraReports.UI.BottomMarginBand();
             this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();

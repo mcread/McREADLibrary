@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgReportConfig
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgReportConfig));
-            this.mcLayoutControl1 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.mcLayoutControl1 = new McREAD.Controls.DerivedClasses.McLayoutControl();
             this.checkEditIsSaveToCommon = new DevExpress.XtraEditors.CheckEdit();
             this.checkEditIsDefault = new DevExpress.XtraEditors.CheckEdit();
             this.checkEditIsActive = new DevExpress.XtraEditors.CheckEdit();

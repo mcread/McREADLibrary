@@ -4,11 +4,11 @@ using DevExpress.Xpf.Layout.Core;
 using DevExpress.Xpo;
 using DevExpress.XtraDiagram.Base;
 using DevExpress.XtraSpreadsheet.TileLayout;
-using Enterprise.Controls.Resolver;
-using Enterprise.Types;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.HelperClasses;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Resolver;
+using McREAD.Types;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.GlobalClasses;
 using McREAD.Utilities;
 using McREAD.Utilities.GlobalClasses;
@@ -21,13 +21,13 @@ using System.Net.Mail;
 using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
-using static Enterprise.Controls.Globals;
+using static McREAD.Controls.Globals;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 using IEntity = McREAD.GlobalClasses.IEntity;
 using IEntityReadOnly = McREAD.GlobalClasses.IEntityReadOnly;
-using VoucherDetail = Enterprise.Types.GeneratedTypes.XPO.VoucherDetail;
+using VoucherDetail = McREAD.Types.GeneratedTypes.XPO.VoucherDetail;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public class LiquidationVoucherDetailService
     {
@@ -90,10 +90,10 @@ namespace Enterprise.Controls
                                 //if prepayment voucher checked or already paid and check number is assigned
                                 if (liqRec.LinkedPrepayment.IsToBeValidated)
                                 {
-                                    liqRec.PPHeader.MarkValidated(Enterprise.Controls.Globals.LoggedPersonnel);
+                                    liqRec.PPHeader.MarkValidated(McREAD.Controls.Globals.LoggedPersonnel);
                                     liqRec.PPHeader.Reload();
 
-                                    Globals.UpdateSubsidiaryLedgers(liqRec.LinkedPrepayment.PrepaymentVoucher.VoucherId, Enterprise.Controls.Globals.LoggedPersonnel, IsForced: true);
+                                    Globals.UpdateSubsidiaryLedgers(liqRec.LinkedPrepayment.PrepaymentVoucher.VoucherId, McREAD.Controls.Globals.LoggedPersonnel, IsForced: true);
 
                                     TransactionLog transLog = new TransactionLog();
                                     // transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: String.Format("{0}  {1}", Convert.ToString(Convert.ToString(DocInfo.DocNo)), Convert.ToString(VoucherHead.Name), "Confirmed " + DocInfo.DocCode), action: "Confirm " + DocInfo.DocCode, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: VoucherHead.DocumentId);
@@ -105,10 +105,10 @@ namespace Enterprise.Controls
                                     if (liqRec.LinkedPrepayment.IsToBeCancelled)
                                     {
                                         //cancel the prepayment voucher
-                                        Enterprise.Controls.xfrmVoucher.CancelVoucher(liqRec.LinkedPrepayment.PrepaymentVoucher, $"Prepayment voucher was cancelled reason: {liqRec.LinkedPrepayment.Explanation}");
+                                        McREAD.Controls.xfrmVoucher.CancelVoucher(liqRec.LinkedPrepayment.PrepaymentVoucher, $"Prepayment voucher was cancelled reason: {liqRec.LinkedPrepayment.Explanation}");
                                         liqRec.PPHeader.Reload();
                                         liqRec.LinkedPrepayment.PrepaymentVoucher.Reload();
-                                        liqVoucher.VoucherInfo.DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
+                                        liqVoucher.VoucherInfo.DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
                                     }
                                 }
                             }
@@ -121,7 +121,7 @@ namespace Enterprise.Controls
                                     VoucherHeader liquidatedVoucher = VoucherHeader.GetByVoucherId(liqRec.LinkedLiquidation.LiquidationVoucher.VoucherId, session: session);
                                     if (liquidatedVoucher != null)
                                     {
-                                        Enterprise.Controls.xfrmVoucher.CancelVoucher(liquidatedVoucher, $"AP voucher was cancelled reason: {liqRec.LinkedLiquidation.Explanation}");
+                                        McREAD.Controls.xfrmVoucher.CancelVoucher(liquidatedVoucher, $"AP voucher was cancelled reason: {liqRec.LinkedLiquidation.Explanation}");
                                         liquidatedVoucher.Reload();
                                         continue;
                                     }
@@ -166,7 +166,7 @@ namespace Enterprise.Controls
                                 {
                                     if (!LiqJV.IsCancelled)
                                     {
-                                        Enterprise.Controls.xfrmVoucher.CancelVoucher(LiqJV, $"{voucherToBeLiquidatedDocInfo.DocNo} was cancelled, hence source reference {voucherToBeLiquidatedDocInfo.DocNo} is also cancelled");
+                                        McREAD.Controls.xfrmVoucher.CancelVoucher(LiqJV, $"{voucherToBeLiquidatedDocInfo.DocNo} was cancelled, hence source reference {voucherToBeLiquidatedDocInfo.DocNo} is also cancelled");
                                         LiqJV.Reload();
                                     }
                                 }
@@ -222,7 +222,7 @@ namespace Enterprise.Controls
                         if (rrDetail != null)
                         {
 
-                            if (liqVoucher.VoucherInfo.DocCode == Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode)
+                            if (liqVoucher.VoucherInfo.DocCode == McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode)
                             {
                                 //for liquidation of prepayment to supplier
                                 rrDetail.UpdateLiquidationDocumentIds(liquidationVoucher.DocumentId);
@@ -234,7 +234,7 @@ namespace Enterprise.Controls
                                     }
                                 }
                             }
-                            else if (liqVoucher.VoucherInfo.DocCode == Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode)
+                            else if (liqVoucher.VoucherInfo.DocCode == McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode)
                             {
                                 //for liquidation of accounts payable
                                 // rrDetail.UpdateAPDocumentIds(liquidationVoucher.DocumentId);
@@ -508,7 +508,7 @@ namespace Enterprise.Controls
                         //if prepayment voucher is cancelled, cancel the liquidation
                         if (voucherToBeLiquidated.IsCancelled)
                         {
-                            Enterprise.Controls.xfrmVoucher.CancelVoucher(jvHeader, $"{voucherToBeLiquidatedDocInfo.DocNo} was cancelled");
+                            McREAD.Controls.xfrmVoucher.CancelVoucher(jvHeader, $"{voucherToBeLiquidatedDocInfo.DocNo} was cancelled");
                             jvHeader.Reload();
                         }
 
@@ -650,7 +650,7 @@ namespace Enterprise.Controls
             {
                 if (record.PPHeader != null && !record.LinkedPrepayment.IsToBeCancelled)
                 {
-                    voucher.DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode;
+                    voucher.DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode;
                     voucher.ReferenceDocumentId = record.PPDocInfo.DocumentId;
                     voucher.ServiceDocumentId = record.RRDoc.DocumentId;
                     voucher.HostBranchId = (int)DocumentLog.GetByDocumentId((int)record.PPDocInfo.DocumentId).HostBranchId;
@@ -659,7 +659,7 @@ namespace Enterprise.Controls
                 }
                 else
                 {
-                    voucher.DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
+                    voucher.DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
                     if (record.PODocInfo != null)
                     {
                         voucher.ReferenceDocumentId = record.PODocInfo.DocumentId;
@@ -723,7 +723,7 @@ namespace Enterprise.Controls
 
                     if (voucherToBeLiquidated != null)
                     {
-                        voucher.DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode;
+                        voucher.DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode;
                         voucher.ReferenceDocumentId = voucherToBeLiquidated.DocumentId;
                         if (RRDoc != null)
                             voucher.ServiceDocumentId = RRDoc.DocumentId;
@@ -740,7 +740,7 @@ namespace Enterprise.Controls
                         PurchaseOrder poHeader = PurchaseOrder.GetByPurchaseOrderId(refPO.Id, session: session);
                         if (poHeader != null)
                         {
-                            voucher.DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
+                            voucher.DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
                             voucher.ReferenceDocumentId = poHeader.DocumentId;
                             voucher.HostBranchId = (int)context.HostBranchId;
                             voucher.IsValidate = true;
@@ -1133,8 +1133,8 @@ namespace Enterprise.Controls
             if (r is LiquidationRecord)
             {
                 voucher.DocCode = ((LiquidationRecord)(object)r).MotherVoucherId != null
-                    ? Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode
-                    : Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
+                    ? McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode
+                    : McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
 
                 voucher.ReferenceDocumentId = (r as LiquidationRecord).RRDoc.DocumentId;
             }
@@ -1159,8 +1159,8 @@ namespace Enterprise.Controls
             if (context is LiquidationRecord)
             {
                 voucher.DocCode = ((LiquidationRecord)(object)context).MotherVoucherId != null
-                    ? Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode
-                    : Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
+                    ? McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode
+                    : McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
 
                 voucher.ReferenceDocumentId = (context as LiquidationRecord).RRDoc.DocumentId;
             }
@@ -1412,7 +1412,7 @@ namespace Enterprise.Controls
                 {
                     list.Add(new TriggerAccount
                     {
-                        AccountId = Enterprise.Controls.Globals.CompanyAccountSetup.AccountsPayableId,
+                        AccountId = McREAD.Controls.Globals.CompanyAccountSetup.AccountsPayableId,
                         Rule = "SOURCE"
                     });
                 }
@@ -1570,7 +1570,7 @@ namespace Enterprise.Controls
     {
         bool TryGetAmount(string key, out decimal amount);
 
-        Enterprise.Types.IEntityReadOnly SubsidiarySource { get; }
+        McREAD.Types.IEntityReadOnly SubsidiarySource { get; }
 
         DateTime TransactionDate { get; }
 
@@ -1611,7 +1611,7 @@ namespace Enterprise.Controls
 
     }
 
-    public class VoucherContext : Enterprise.Controls.IVoucherContext
+    public class VoucherContext : McREAD.Controls.IVoucherContext
     {
         private readonly Dictionary<string, decimal> _amounts;
         private readonly List<object> _attachments = new List<object>();
@@ -1619,7 +1619,7 @@ namespace Enterprise.Controls
 
         public VoucherContext(
             DateTime transactionDate,
-            Enterprise.Types.IEntityReadOnly subsidiarySource,
+            McREAD.Types.IEntityReadOnly subsidiarySource,
             string particulars,
             string docReference)
         {
@@ -1644,7 +1644,7 @@ namespace Enterprise.Controls
 
         public DateTime TransactionDate { get; private set; }
 
-        Enterprise.Types.IEntityReadOnly SubsidiarySource { get; }
+        McREAD.Types.IEntityReadOnly SubsidiarySource { get; }
 
         public string Particulars { get; set; }
 
@@ -1851,7 +1851,7 @@ namespace Enterprise.Controls
 
             var context = new VoucherContext(
                 transactionDate: r.RRDoc.TransactionDate,
-                subsidiarySource: (Enterprise.Types.IEntityReadOnly)r.RRDoc,
+                subsidiarySource: (McREAD.Types.IEntityReadOnly)r.RRDoc,
                 particulars: particulars,
                 docReference: docReference
             );
@@ -1865,12 +1865,12 @@ namespace Enterprise.Controls
                 context.Attach(new EntityRef(entity: "MotherVoucher", id: (int)r.MotherVoucherId));
 
                 context.IsForLiquidation = true;
-                context.DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode;
+                context.DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.GeneralJournalDocumentCode;
             }
             else
             {
                 context.IsForLiquidation = true;
-                context.DocCode = Enterprise.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
+                context.DocCode = McREAD.Types.Generated.XPO.HelperClasses.DocumentTypeCodes.AccountsPayableDocumentCode;
             }
 
             context.HostBranchId = r.PPHeader != null

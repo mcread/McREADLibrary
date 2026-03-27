@@ -5,7 +5,7 @@ using System.Text;
 using System.ComponentModel;
 using DevExpress.Xpo;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     [ToolboxItem(true)]
     public class xpDataViewStockInventory : DevExpress.Xpo.XPDataView
@@ -34,7 +34,7 @@ namespace Enterprise.Controls.DerivedClasses
 
                 this.Properties.Clear();
                 // this.PopulateProperties(new Session().GetClassInfo(typeof(CashRegisterTransactionDetail)));
-                McREAD.Utilities.Database.CFunctions.PopulateProperties(this, McREAD.Utilities.Database.CFunctions.GetViewSchema("StockInventoryView", sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+                McREAD.Utilities.Database.CFunctions.PopulateProperties(this, McREAD.Utilities.Database.CFunctions.GetViewSchema("StockInventoryView", sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
                 LoadData();
             }
         }

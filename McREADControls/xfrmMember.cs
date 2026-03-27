@@ -6,10 +6,10 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xfrmMember : DevExpress.XtraEditors.XtraForm     {
         public xfrmMember()
@@ -36,7 +36,7 @@ namespace Enterprise.Controls
             this.xctlMember1.SaveContactPerson();
             this.xctlMember1.SaveMemberContactInfo();
             this.Member = this.xctlMember1.SaveMember();
-            Enterprise.Controls.Globals.MemberLookUpRefresh();
+            McREAD.Controls.Globals.MemberLookUpRefresh();
 
             this.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.Close();

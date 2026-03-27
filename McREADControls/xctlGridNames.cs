@@ -8,14 +8,14 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Timekeeping;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Timekeeping;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraSplashScreen;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlGridNames : DevExpress.XtraEditors.XtraUserControl
     {
@@ -218,11 +218,11 @@ namespace Enterprise.Controls
 
         public void FillFromHRIS()
         {
-            if (Enterprise.Controls.Globals.DataSessions.SessionHRIS != null)
+            if (McREAD.Controls.Globals.DataSessions.SessionHRIS != null)
                 if (this.OfficeCode.Trim()=="")
-                    this.xpDataViewUsers.LoadData(EmployeeView.GetAllUsers(Enterprise.Controls.Globals.DataSessions.SessionHRIS));
+                    this.xpDataViewUsers.LoadData(EmployeeView.GetAllUsers(McREAD.Controls.Globals.DataSessions.SessionHRIS));
                 else
-                    this.xpDataViewUsers.LoadData(EmployeeView.GetUsersByOfficeCode(this.OfficeCode, Enterprise.Controls.Globals.DataSessions.SessionHRIS));
+                    this.xpDataViewUsers.LoadData(EmployeeView.GetUsersByOfficeCode(this.OfficeCode, McREAD.Controls.Globals.DataSessions.SessionHRIS));
             else
                 this.xpDataViewUsers.LoadData(EmployeeView.GetUsersByOfficeCode(this.OfficeCode));
         }
@@ -230,8 +230,8 @@ namespace Enterprise.Controls
         public void UpdateActiveStatus()
         {
             //
-            SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-            SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+            SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+            SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
             SplashScreenManager.Default.SetWaitFormCaption("Updating...");
             SplashScreenManager.Default.SetWaitFormDescription("Updating Active Status ...");
 
@@ -356,7 +356,7 @@ namespace Enterprise.Controls
 
         public void FillAllUsers()
         {
-            string strSQL = McREAD.Utilities.Database.CFunctions.GetViewDefinition(sqlConnection: Enterprise.Controls.Globals.DefaultSqlConnection, viewName: "DeviceUsersView");
+            string strSQL = McREAD.Utilities.Database.CFunctions.GetViewDefinition(sqlConnection: McREAD.Controls.Globals.DefaultSqlConnection, viewName: "DeviceUsersView");
           
             this.xpDataViewUsers.LoadData();
         }
@@ -375,7 +375,7 @@ namespace Enterprise.Controls
 
      public void DeleteLayout()
         {
-            McREAD.Utilities.CFunctions.DeleteLayoutFromXML(this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.DeleteLayoutFromXML(this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
         public void SaveLayout(string formName,bool isSaveToCommon = false)
         {
@@ -384,22 +384,22 @@ namespace Enterprise.Controls
         }
         public void SaveAppearanceLayout(bool isSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: isSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: isSaveToCommon);
         }
 
         public void RestoreAppearanceLayout(bool isRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: isRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: isRestoreFromCommon);
         }
 
         public void SavePrintAppearance(bool isSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: isSaveToCommon);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: isSaveToCommon);
 
         }
         public void RestorePrintAppearance(bool isRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: isRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: isRestoreFromCommon);
 
         }
 
@@ -452,8 +452,8 @@ namespace Enterprise.Controls
             for (int i = 0; i < selectedRows.Length; i++)
             {
                 DataViewRecord xpDataViewRow = gridView1.GetRow(selectedRows[i]) as DataViewRecord;
-                Enterprise.Controls.InheritedControls.xpDataViewHRISEmployee xpd = new InheritedControls.xpDataViewHRISEmployee();
-                xpd.LoadDataByECode((int)xpDataViewRow["User_Id"], Enterprise.Controls.Globals.DataSessions.SessionHRIS);
+                McREAD.Controls.InheritedControls.xpDataViewHRISEmployee xpd = new InheritedControls.xpDataViewHRISEmployee();
+                xpd.LoadDataByECode((int)xpDataViewRow["User_Id"], McREAD.Controls.Globals.DataSessions.SessionHRIS);
                 if (xpd.Count == 1)
                 {
                     Timekeeping_User user = Timekeeping_User.GetByUserId((int)xpDataViewRow["User_Id"]);
@@ -475,7 +475,7 @@ namespace Enterprise.Controls
             if (session == null)
                 session = new Session();
 
-            Enterprise.Controls.InheritedControls.xpDataViewHRISEmployee xpd = new InheritedControls.xpDataViewHRISEmployee();
+            McREAD.Controls.InheritedControls.xpDataViewHRISEmployee xpd = new InheritedControls.xpDataViewHRISEmployee();
             xpd.LoadDataByECode(UserId,session);
             if (xpd.Count == 1)
             {
@@ -497,7 +497,7 @@ namespace Enterprise.Controls
             if (session == null)
                 session = new Session();
 
-            Enterprise.Controls.InheritedControls.xpDataViewHRISEmployee xpd = new InheritedControls.xpDataViewHRISEmployee();
+            McREAD.Controls.InheritedControls.xpDataViewHRISEmployee xpd = new InheritedControls.xpDataViewHRISEmployee();
             xpd.LoadDataByECode(UserId,session);
             if (xpd.Count == 1)
             {
@@ -520,7 +520,7 @@ namespace Enterprise.Controls
                 if (user.User_Id > 0)
                 {
                     bool IsModified = false;
-                    var drEmp = Enterprise.Types.Generated.XPO.Timekeeping.Employee_tk.GetByEmployeeId(user.User_Id);
+                    var drEmp = McREAD.Types.Generated.XPO.Timekeeping.Employee_tk.GetByEmployeeId(user.User_Id);
                     if (drEmp == null)
                     {
                         drEmp = new Employee_tk();
@@ -570,7 +570,7 @@ namespace Enterprise.Controls
                 }
 
         }
-        public  static void UpdateUserInfo(Enterprise.Types.Generated.XPO.Timekeeping.Timekeeping_User user,XPDataView xpd, Session session=null)
+        public  static void UpdateUserInfo(McREAD.Types.Generated.XPO.Timekeeping.Timekeeping_User user,XPDataView xpd, Session session=null)
         {
             if (session == null)
                 session = new Session();
@@ -675,7 +675,7 @@ namespace Enterprise.Controls
 
         private void xctlGridNames_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.xpDataViewNames.Properties.Clear();
                 this.xpDataViewUsers.Properties.Clear();
@@ -686,8 +686,8 @@ namespace Enterprise.Controls
                 ////    conn.ConnectionString = Enterprise.Controls.Globals.ExternalDataSession.Connection.ConnectionString;
                 ////    conn.Open();
                 ////}
-                McREAD.Utilities.Database.CFunctions.PopulateProperties(this.xpDataViewNames, McREAD.Utilities.Database.CFunctions.GetViewSchema("DeviceUsersView", sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
-                McREAD.Utilities.Database.CFunctions.PopulateProperties(this.xpDataViewUsers, McREAD.Utilities.Database.CFunctions.GetViewSchema("DeviceUsersView", sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+                McREAD.Utilities.Database.CFunctions.PopulateProperties(this.xpDataViewNames, McREAD.Utilities.Database.CFunctions.GetViewSchema("DeviceUsersView", sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
+                McREAD.Utilities.Database.CFunctions.PopulateProperties(this.xpDataViewUsers, McREAD.Utilities.Database.CFunctions.GetViewSchema("DeviceUsersView", sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
                 //// LoadData(Enterprise.Controls.Globals.ExternalDataSession);
                 //this.gridControl1.DataSource = this.xpDataView1;
             }

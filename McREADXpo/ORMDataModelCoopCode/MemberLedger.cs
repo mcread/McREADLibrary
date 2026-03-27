@@ -7,9 +7,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Types.Generated.XPO.Coop
+namespace McREAD.Types.Generated.XPO.Coop
 {
 
     public partial class MemberLedger

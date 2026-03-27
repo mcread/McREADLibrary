@@ -7,9 +7,9 @@ using System.ComponentModel;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Linq;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Types.Generated.XPO.Enterprise
+namespace McREAD.Types.Generated.XPO.Enterprise
 {
 
     public partial class ReportDef

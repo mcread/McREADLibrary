@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlDataBrowser
     {
@@ -32,11 +32,11 @@
             DevExpress.XtraCharts.XYDiagram xyDiagram1 = new DevExpress.XtraCharts.XYDiagram();
             this.splitContainerControlRoot = new DevExpress.XtraEditors.SplitContainerControl();
             this.splitContainerControlGrid = new DevExpress.XtraEditors.SplitContainerControl();
-            this.mcGridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.vGridControl1 = new Enterprise.Controls.DerivedClasses.McVGridControl();
+            this.mcGridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.vGridControl1 = new McREAD.Controls.DerivedClasses.McVGridControl();
             this.splitContainerControlPivot = new DevExpress.XtraEditors.SplitContainerControl();
-            this.pivotGridControl1 = new Enterprise.Controls.DerivedClasses.McPivotGridControl();
+            this.pivotGridControl1 = new McREAD.Controls.DerivedClasses.McPivotGridControl();
             this.chartControl1 = new DevExpress.XtraCharts.ChartControl();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.viewTypeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -47,14 +47,14 @@
             this.dataSourceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItemReportHeader = new System.Windows.Forms.ToolStripMenuItem();
             this.reportNameToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.xpDataViewDataSource = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewDataSource = new McREAD.Controls.InheritedControls.XPDataView();
             this.popupMenu1 = new DevExpress.XtraBars.PopupMenu(this.components);
             this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
             this.barDockControlTop = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlBottom = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlLeft = new DevExpress.XtraBars.BarDockControl();
             this.barDockControlRight = new DevExpress.XtraBars.BarDockControl();
-            this.xpDataViewData = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewData = new McREAD.Controls.InheritedControls.XPDataView();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();

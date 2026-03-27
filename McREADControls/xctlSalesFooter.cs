@@ -8,9 +8,9 @@ using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraLayout;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlSalesFooter : Enterprise.Controls.DerivedClasses.McControl    {
+    public partial class xctlSalesFooter : McREAD.Controls.DerivedClasses.McControl    {
 
         // Declare the delegate (if using non-generic pattern).
         public delegate void OnAmountTenderedEventHandler(object sender, AmountTenderedEventArgs e);
@@ -342,9 +342,9 @@ namespace Enterprise.Controls
 
         private void xctlSalesFooter_Load(object sender, EventArgs e)
         {
-            if (Enterprise.Controls.Globals.LoggedCashier != null)
+            if (McREAD.Controls.Globals.LoggedCashier != null)
             {
-                this.CashierName = Enterprise.Controls.Globals.LoggedPersonnel.PersonName;
+                this.CashierName = McREAD.Controls.Globals.LoggedPersonnel.PersonName;
             }
         }
 

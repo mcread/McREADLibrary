@@ -6,17 +6,17 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Types.GeneratedTypes.XPO ;
 using McREAD.Utilities;
 
-namespace Enterprise.UI.Dialogs
+namespace McREAD.UI.Dialogs
 {
     public partial class xfrmPerson : DevExpress.XtraEditors.XtraForm
     {
         public xfrmPerson()
         {
             InitializeComponent();
-            if (!Enterprise.Controls.Globals.IsDoNotLoadLayout)
+            if (!McREAD.Controls.Globals.IsDoNotLoadLayout)
             {
                 this.xctlContact1.xctlNameInfo1.RestoreLayout(this.xctlContact1.Name);
                 this.xctlContact1.xctlContactInfo1.RestoreLayout(this.xctlContact1.Name);
@@ -64,8 +64,8 @@ namespace Enterprise.UI.Dialogs
                 {
                     try
                     {
-                        Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                        Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                        McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                        McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
 
 
                         xctlContact1.xctlContactInfo1.SaveContactInfo();
@@ -73,7 +73,7 @@ namespace Enterprise.UI.Dialogs
                             xctlContact1.xctlNameInfo1.contactInfoId = xctlContact1.xctlContactInfo1.contactInfo.ContactInfoId;
                         this.Person = xctlContact1.xctlNameInfo1.SaveAsPerson();
 
-                        Enterprise.Controls.Globals.PersonnelLookUpRefresh();
+                        McREAD.Controls.Globals.PersonnelLookUpRefresh();
 
                         if (xctlContact1.imageEditSignature.EditValue != null)
                         {
@@ -96,16 +96,16 @@ namespace Enterprise.UI.Dialogs
                         this.Person.Reload();
                         this.DialogResult = System.Windows.Forms.DialogResult.OK;
                         this.Close();
-                        Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                        Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                        McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                        McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
 
 
                     }
                     catch (Exception err)
                     {
-                        Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                        Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                        Enterprise.Controls.Globals.LogError(err);
+                        McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                        McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                        McREAD.Controls.Globals.LogError(err);
                         MessageBox.Show(err.Message);
 
                     }
@@ -113,7 +113,7 @@ namespace Enterprise.UI.Dialogs
             }
             catch (Exception err)
             {
-                Enterprise.Controls.Globals.LogError(err);
+                McREAD.Controls.Globals.LogError(err);
                 MessageBox.Show(err.Message);
             }
    

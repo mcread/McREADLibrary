@@ -1,11 +1,11 @@
-﻿using Enterprise.Types.GeneratedTypes.XPO;
+﻿using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Types
+namespace McREAD.Types
 {
     public class EntityInfo
     {

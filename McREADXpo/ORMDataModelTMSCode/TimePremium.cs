@@ -2,7 +2,7 @@
 using System;
 using System.Collections;
 
-namespace Enterprise.Types.Generated.XPO.Timekeeping
+namespace McREAD.Types.Generated.XPO.Timekeeping
 {
 
     public partial class TimePremium

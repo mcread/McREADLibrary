@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Reports
+﻿namespace McREAD.Reports
 {
 
 
@@ -14,7 +14,7 @@
     }
 }
 
-namespace Enterprise.Reports.AccountingDatasetTableAdapters
+namespace McREAD.Reports.AccountingDatasetTableAdapters
 {
 
 

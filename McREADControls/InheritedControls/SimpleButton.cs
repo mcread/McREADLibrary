@@ -8,9 +8,9 @@ using DevExpress.LookAndFeel;
 using System.Text;
 using DevExpress.Xpo;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class SimpleButton : DevExpress.XtraEditors.SimpleButton
     {
@@ -174,7 +174,7 @@ namespace Enterprise.Controls
 
         public void SaveButtonDefs(string instanceName, int pageId)
         {
-            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(pageId));
+            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(pageId));
             if (this.StockInventoryId > 0)
             {
                 StockInventory = StockInventory.GetByInventoryId((int)this.StockInventoryId);
@@ -188,7 +188,7 @@ namespace Enterprise.Controls
                     btn = new ButtonAssignment();
                     btn.CompoundKey1.ButtonName = this.Name;
                     btn.CompoundKey1.InstanceName = instanceName;
-                    btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                    btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                     btn.CompoundKey1.PageId = Convert.ToInt32(pageId);
                 }
 
@@ -218,7 +218,7 @@ namespace Enterprise.Controls
                     btn = new ButtonAssignment();
                     btn.CompoundKey1.ButtonName = this.Name;
                     btn.CompoundKey1.InstanceName = instanceName;
-                    btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                    btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                     btn.CompoundKey1.PageId = Convert.ToInt32(pageId);
                 }
 
@@ -240,7 +240,7 @@ namespace Enterprise.Controls
                     btn = new ButtonAssignment();
                     btn.CompoundKey1.ButtonName = this.Name;
                     btn.CompoundKey1.InstanceName = instanceName;
-                    btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                    btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                     btn.CompoundKey1.PageId = Convert.ToInt32(pageId);
                 }
                 btn.IsPageGroup = this.IsPageGroup;
@@ -251,14 +251,14 @@ namespace Enterprise.Controls
                 btn.Save();
                 btn.Session.CommitTransaction();
 
-                btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName("account00", instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.DestinationPageId));
+                btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName("account00", instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.DestinationPageId));
 
                 if (btn == null)
                 {
                     btn = new ButtonAssignment();
                     btn.CompoundKey1.ButtonName = "account00";
                     btn.CompoundKey1.InstanceName = instanceName;
-                    btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                    btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                     btn.CompoundKey1.PageId = Convert.ToInt32(this.DestinationPageId);
                 }
                 btn.IsPageGroup = this.IsPageGroup;
@@ -359,13 +359,13 @@ namespace Enterprise.Controls
 
         public void SaveButtonDefs(int pageId, int stockClassId, string className, string instanceName)
         {
-            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
+            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
             if (btn == null)
             {
                 btn = new ButtonAssignment();
                 btn.CompoundKey1.ButtonName = this.Name;
                 btn.CompoundKey1.InstanceName = instanceName;
-                btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                 btn.CompoundKey1.PageId = Convert.ToInt32(this.PageId);
 
             }
@@ -381,14 +381,14 @@ namespace Enterprise.Controls
 
         public void SetAsOtherStocks(string instanceName, int pageId)
         {
-            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(pageId));
+            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(pageId));
             if (btn == null)
             {
                 btn = new ButtonAssignment();
                 btn.CompoundKey1.ButtonName = this.Name;
                 btn.CompoundKey1.InstanceName = instanceName;
                 btn.CompoundKey1.PageId = pageId;
-                btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             }
             btn.StockInventoryId = 0;
             btn.ShortDescription = "Other Stock";
@@ -397,13 +397,13 @@ namespace Enterprise.Controls
         }
         public void SetAsOtherAccount(string instanceName)
         {
-            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
+            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
             if (btn == null)
             {
                 btn = new ButtonAssignment();
                 btn.CompoundKey1.ButtonName = this.Name;
                 btn.CompoundKey1.InstanceName = instanceName;
-                btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                 btn.CompoundKey1.PageId = Convert.ToInt32(this.PageId);
 
             }
@@ -417,7 +417,7 @@ namespace Enterprise.Controls
         {
             //ButtonAssignment ButtonAssignment = null;
             //  int? lastPageId = Convert.ToInt32(LastPageId);
-            ButtonAssignment = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(pageId));
+            ButtonAssignment = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(pageId));
             if (ButtonAssignment != null)
             {
                 // if (btn.PageId > lastPageId)
@@ -776,7 +776,7 @@ namespace Enterprise.Controls
             if (IsAllButtons)
             {
 
-                XPCollection btns = ButtonAssignment.GetByPageId(pageId, instanceName, (int)Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                XPCollection btns = ButtonAssignment.GetByPageId(pageId, instanceName, (int)McREAD.Controls.Globals.DefaultBranch.BranchId);
                if (btns!=null)
                 if (btns.Count > 0)
                 {
@@ -802,7 +802,7 @@ namespace Enterprise.Controls
             {
                 if (MessageBox.Show("About to Clear Assignment", "Clear Button Definition", MessageBoxButtons.OKCancel) == DialogResult.OK)
                 {
-                    ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(pageId));
+                    ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(pageId));
                     if (btn != null)
                     {
                         if (btn.IsPageGroup)
@@ -833,14 +833,14 @@ namespace Enterprise.Controls
       
         public void SetButtonBackColor(Color bcolor ,string instanceName)
         {
-            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
+            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
             if (btn == null)
             {
                 btn = new ButtonAssignment();
                 btn.CompoundKey1.ButtonName = this.Name;
                 btn.CompoundKey1.InstanceName = instanceName;
                 btn.CompoundKey1.PageId = Convert.ToInt32(this.PageId);
-                btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             }
             this.LookAndFeel.UseDefaultLookAndFeel = false;
             this.Appearance.BackColor = bcolor;
@@ -852,14 +852,14 @@ namespace Enterprise.Controls
 
         public void SetButtonBackColor2(Color bcolor, string instanceName)
         {
-            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
+            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
             if (btn == null)
             {
                 btn = new ButtonAssignment();
                 btn.CompoundKey1.ButtonName = this.Name;
                 btn.CompoundKey1.InstanceName = instanceName;
                 btn.CompoundKey1.PageId = Convert.ToInt32(this.PageId);
-                btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             }
 
             this.LookAndFeel.UseDefaultLookAndFeel = false;
@@ -905,14 +905,14 @@ namespace Enterprise.Controls
         }
         public void SetFont(Font font, string instanceName, Color fColor)
         {
-            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
+            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
             if (btn == null)
             {
                 btn = new ButtonAssignment();
                 btn.CompoundKey1.ButtonName = this.Name;
                 btn.CompoundKey1.InstanceName = instanceName;
                 btn.CompoundKey1.PageId = Convert.ToInt32(this.PageId);
-                btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             }
 
             if (btn != null)
@@ -963,14 +963,14 @@ namespace Enterprise.Controls
 
 
             this.Appearance.Font = new Font(headerFont.Name, currentHeaderSize, headerFont.Style, headerFont.Unit);
-            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
+            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
             if (btn == null)
             {
                 btn = new ButtonAssignment();
                 btn.CompoundKey1.ButtonName = this.Name;
                 btn.CompoundKey1.InstanceName = instanceName;
                 btn.CompoundKey1.PageId = Convert.ToInt32(this.PageId);
-                btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             }
             TypeConverter converter = TypeDescriptor.GetConverter(typeof(Font));
             // Saving Font object as a string
@@ -984,14 +984,14 @@ namespace Enterprise.Controls
 
         public void ChangeCaption(string caption, string instanceName)
         {
-            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, Enterprise.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
+            ButtonAssignment btn = ButtonAssignment.GetByButtonByNameAndBranchIdAndPageIdAndInstanceName(this.Name.ToString(), instanceName, McREAD.Controls.Globals.DefaultBranch.BranchId, Convert.ToInt32(this.PageId));
             if (btn == null)
             {
                 btn = new ButtonAssignment();
                 btn.CompoundKey1.ButtonName = this.Name;
                 btn.CompoundKey1.InstanceName = instanceName;
                 btn.CompoundKey1.PageId = Convert.ToInt32(this.PageId);
-                btn.CompoundKey1.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                btn.CompoundKey1.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             }
 
             if (btn != null)

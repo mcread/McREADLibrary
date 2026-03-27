@@ -8,9 +8,9 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.Enterprise;
+using McREAD.Types.Generated.XPO.Enterprise;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     public partial class LookUpEditBranch : DevExpress.XtraEditors.LookUpEdit
     {

@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class PurchaseRequest : IEntityReadOnly
     {
@@ -39,7 +39,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
 
         public byte Approve(Personnel approvingPersonnel, DateTime approvalDate, bool IsDoNotChangeTransactionDate = false, DocumentType docType = null)
         {
-            int actionTakenId = Convert.ToInt32(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+            int actionTakenId = Convert.ToInt32(McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
             if (docType == null)
             {
                 var docLog = DocumentLog.GetByDocumentId(this.DocumentId);
@@ -49,7 +49,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
 
             DocumentLog doc = DocumentLog.GetByDocumentId(this.DocumentId);
 
-            var docTakenLog = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, session: this.Session);
+            var docTakenLog = McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.IsNotActionTakenYet(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, session: this.Session);
 
             if (docTakenLog==null)
             {
@@ -90,11 +90,11 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                     }
                 }
 
-                Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, approvalDate);
+                McREAD.Types.GeneratedTypes.XPO.DocumentActionLog.LogDocumentAction(approvingPersonnel.PersonnelId, this.DocumentId, actionTakenId, approvalDate);
                 //this.NumberOfApprovingPersonnel = Convert.ToInt16(docType.NumberOfApprovingPersonnel);
                 // var PRStatus = Enterprise.Types.GeneratedTypes.XPO.DocumentActionLog.IsActionTaken(this.DocumentId, actionTakenId, docType.NumberOfApprovingPersonnel);
                
-                this.PRStatus = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Approved);
+                this.PRStatus = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Approved);
 
                 this.Save();
                 this.Reload();

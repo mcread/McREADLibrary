@@ -1,4 +1,4 @@
-﻿using Enterprise.Types.GeneratedTypes.XPO;
+﻿using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Runtime.Serialization;
 using System.ServiceModel;
 using System.Text;
 
-namespace Enterprise.DataService
+namespace McREAD.DataService
 {
     // NOTE: You can use the "Rename" command on the "Refactor" menu to change the interface name "IPersonnelService" in both code and config file together.
     [ServiceContract(SessionMode = SessionMode.Required, CallbackContract = typeof(IPersonnelCallback))]

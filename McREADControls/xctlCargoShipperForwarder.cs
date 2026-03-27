@@ -6,15 +6,15 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors;
-using Enterprise.Controls.Helpers;
-using Enterprise.Controls.DerivedClasses;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Controls.Helpers;
+using McREAD.Controls.DerivedClasses;
+using McREAD.Types.Generated.XPO.Database;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlCargoShipperForwarder : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlCargoShipperForwarder : McREAD.Controls.DerivedClasses.McControl
     {
         // Declare the delegate (if using non-generic pattern).
         public delegate void OnComputeFreightCostEventHandler(object sender, EventArgs e);
@@ -41,7 +41,7 @@ namespace Enterprise.Controls
 
         public decimal FreightOutCost
         { get; set; }
-        public Enterprise.Types.GeneratedTypes.XPO.Provider Shipper
+        public McREAD.Types.GeneratedTypes.XPO.Provider Shipper
         {
             get;
             set;
@@ -103,7 +103,7 @@ namespace Enterprise.Controls
         private Controls.Forms.xfrmVoucherEntry2 xfrm;
         private void simpleButtonDetails_Click(object sender, EventArgs e)
         {
-            xfrm = new Forms.xfrmVoucherEntry2(Enterprise.Controls.DocumentTypeCodes.AccountsPayableDocumentCode);
+            xfrm = new Forms.xfrmVoucherEntry2(McREAD.Controls.DocumentTypeCodes.AccountsPayableDocumentCode);
             xfrm.xctlVoucherHeader21.SetDefaultNameClass("Supplier");
             //xfrm.DefaultNameClass = "Supplier";
             if (this.lookUpEditShipper.EditValue != null)
@@ -138,9 +138,9 @@ namespace Enterprise.Controls
 
         private void xctlCargoShipperForwarder_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
-                Enterprise.Controls.Globals.ProviderClass = "S";
+                McREAD.Controls.Globals.ProviderClass = "S";
                 this.lookUpEditShipper.Properties.DataSource = Globals.ProviderLookUp;
             }
         }
@@ -172,7 +172,7 @@ namespace Enterprise.Controls
             SearchLookUpEdit lok = sender as SearchLookUpEdit;
             if (lok.EditValue != null)
             {
-                Shipper = Enterprise.Types.GeneratedTypes.XPO.Provider.GetByProviderId(Convert.ToInt32(lok.EditValue));
+                Shipper = McREAD.Types.GeneratedTypes.XPO.Provider.GetByProviderId(Convert.ToInt32(lok.EditValue));
 
             }
         }
@@ -184,14 +184,14 @@ namespace Enterprise.Controls
             this.lookUpEdiVoucherNumber.Enabled = chk.Checked;
             if (chk.Checked && xpDataViewDocumentInfo.Count == 0)
             {
-                LoadDocInfo($"'{Enterprise.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode}','{Enterprise.Controls.DocumentTypeCodes.GeneralJournalDocumentCode}'");
+                LoadDocInfo($"'{McREAD.Controls.DocumentTypeCodes.PettyCashVoucherDocumentCode}','{McREAD.Controls.DocumentTypeCodes.GeneralJournalDocumentCode}'");
             }
         }
 
 
         public void LoadDocInfo(string docCode)
         {
-            this.xpDataViewDocumentInfo.WhereClause = $"HostBranchId={Enterprise.Controls.Globals.DefaultBranch.BranchId} AND DocCode IN ('" + docCode + "')"; 
+            this.xpDataViewDocumentInfo.WhereClause = $"HostBranchId={McREAD.Controls.Globals.DefaultBranch.BranchId} AND DocCode IN ('" + docCode + "')"; 
             this.xpDataViewDocumentInfo.LoadData();
         }
 

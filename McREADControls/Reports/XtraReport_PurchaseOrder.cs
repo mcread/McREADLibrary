@@ -4,7 +4,7 @@ using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
 
-namespace Enterprise.Controls.Reports
+namespace McREAD.Controls.Reports
 {
     public partial class XtraReport_PurchaseOrder : DevExpress.XtraReports.UI.XtraReport
     {

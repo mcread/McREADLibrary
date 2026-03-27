@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xdlgStock
     {
@@ -41,18 +41,18 @@
             this.textEditPartNumber = new DevExpress.XtraEditors.TextEdit();
             this.lookUpEditStockClass = new DevExpress.XtraEditors.SearchLookUpEdit();
             this.stockClassBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.searchLookUpEdit1View = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.lookUpEditStockCategory = new DevExpress.XtraEditors.SearchLookUpEdit();
             this.stockCategoryBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.textEditSpecs = new DevExpress.XtraEditors.MemoEdit();
             this.textEditDescription = new DevExpress.XtraEditors.MemoEdit();
-            this.lookUpEditStockBrand = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.xpDataViewStockBrand = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colBrandName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colBrandId = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.lookUpEditStockBrand = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.xpDataViewStockBrand = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colBrandName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colBrandId = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem7 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -64,13 +64,13 @@
             this.layoutControlItemUoM = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemStockBrand = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemModel = new DevExpress.XtraLayout.LayoutControlItem();
-            this.stockClassTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockClassTableAdapter();
+            this.stockClassTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockClassTableAdapter();
             this.layoutControlItem5 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
             this.enterpriseDatasetBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.stockCategoryTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockCategoryTableAdapter();
+            this.stockCategoryTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockCategoryTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController1.Controller)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.printingSystem1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ribbonControl1)).BeginInit();
@@ -231,7 +231,7 @@
             // xpCollectionUoM
             // 
             this.xpCollectionUoM.BindingBehavior = DevExpress.Xpo.CollectionBindingBehavior.AllowNone;
-            this.xpCollectionUoM.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.MeasurementUnit);
+            this.xpCollectionUoM.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.MeasurementUnit);
             this.xpCollectionUoM.Session = this.session1;
             // 
             // textEditDesc

@@ -15,11 +15,11 @@ using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraReports.UI;
 using DevExpress.XtraGrid.Columns;
 using System.Windows.Forms;
-using Enterprise.Controls.Forms.Helpers;
+using McREAD.Controls.Forms.Helpers;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-using Enterprise.Controls.Interfaces;
+using McREAD.Controls.Interfaces;
 using System.IO;
 using McREAD.Utilities;
 using DevExpress.Utils;
@@ -39,7 +39,7 @@ using DevExpress.CodeParser;
 using DevExpress.Utils.Drawing;
 
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
 
     public class McGridView : DevExpress.XtraGrid.Views.Grid.GridView, IGridView
@@ -472,18 +472,18 @@ namespace Enterprise.Controls.DerivedClasses
         public string SaveLayout(bool IsSaveToCommon = false, string name = null, string viewName = null, string folderPath = "")
         {
             string retValue = "";
-            retValue = McREAD.Utilities.CFunctions.SaveLayoutToXML(name != null ? name : this.Name, this, viewName: viewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon, FolderPath: folderPath);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            retValue = McREAD.Utilities.CFunctions.SaveLayoutToXML(name != null ? name : this.Name, this, viewName: viewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon, FolderPath: folderPath);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name != null ? name : this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             McGridView grd = this;
             grd.SaveOtherAttributes(name != null ? name : this.Name, "IsVariableDisplayFormat");
             return retValue;
         }
         public void SaveLayout(string parentName, string settingsFolder = null, bool IsSaveToCommon = false, string RootFolder = "", string FilePath = "")
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(name:parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name:parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name:parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(name:parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(name:parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(name:parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             McGridView grd = this;
             grd.SaveOtherAttributes(name: parentName + this.Name, "IsVariableDisplayFormat");
         }
@@ -506,13 +506,13 @@ namespace Enterprise.Controls.DerivedClasses
         {
 
             bool retValue = false;
-            if (!Enterprise.Controls.Globals.IsDoNotLoadLayout)
+            if (!McREAD.Controls.Globals.IsDoNotLoadLayout)
             {
                 ParentFormName = parentName;
                 // McREAD.Utilities.CFunctions.RestoreLayoutFromXML(parentName + this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-                retValue =  this.RestoreLayoutFromXML(name:parentName + this.Name, viewName: viewName, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon, RootFolder: RootFolder);
-                McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(name:parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-                McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name:parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                retValue =  this.RestoreLayoutFromXML(name:parentName + this.Name, viewName: viewName, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon, RootFolder: RootFolder);
+                McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(name:parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(name:parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
                 McGridView grd = this;
                 grd.LoadOtherAttributes(parentName + this.Name, "IsVariableDisplayFormat");
             }
@@ -700,12 +700,12 @@ namespace Enterprise.Controls.DerivedClasses
 
         public void SaveAppearance(bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         public void SavePrintAppearance(bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(this.Name, this, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(this.Name, this, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         public void PrintPreview()
@@ -720,7 +720,7 @@ namespace Enterprise.Controls.DerivedClasses
             //if (IsLayoutChanged)
             // Enterprise.Controls.Report.Helpers.ReportHelper.InitReport(report);
             if (this.ReportName != null)
-                ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             //OpenFileDialog dlg = new OpenFileDialog();
             //dlg.DefaultExt = "repx";
             //dlg.ShowDialog();
@@ -743,7 +743,7 @@ namespace Enterprise.Controls.DerivedClasses
             if (IsLayoutChanged)
                 ReportHelper.InitReport(report);
             if (this.ReportName != null)
-                ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             //OpenFileDialog dlg = new OpenFileDialog();
             //dlg.DefaultExt = "repx";
             //dlg.ShowDialog();
@@ -763,7 +763,7 @@ namespace Enterprise.Controls.DerivedClasses
             Reports.XtraReport1 report = new Reports.XtraReport1(this);
             report.Name = this.ReportName;
             if (this.ReportName != null)
-                IsReportExist = ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                IsReportExist = ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             //if (IsLayoutChanged)
 
@@ -782,7 +782,7 @@ namespace Enterprise.Controls.DerivedClasses
 
             designTool.ShowDesignerDialog();
             if (this.ReportName != null)
-                McREAD.Utilities.CFunctions.SaveReportLayout(this.ReportName, report, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveReportLayout(this.ReportName, report, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
         public void DesignReport(XtraForm xfrm)
@@ -795,7 +795,7 @@ namespace Enterprise.Controls.DerivedClasses
             else
             {
                 if (this.ReportName != null)
-                    ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                    ReportHelper.RestoreReportLayout(ref report, this.ReportName, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             }
 
             //ReportPrintTool printTool = new ReportPrintTool(report);
@@ -803,7 +803,7 @@ namespace Enterprise.Controls.DerivedClasses
             ReportDesignTool designTool = new ReportDesignTool(report);
             designTool.ShowDesignerDialog();
             if (this.ReportName != null)
-                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, report, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveReportLayout(this.Name, report, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
         public void DesignGrid()
         {
@@ -1000,7 +1000,7 @@ namespace Enterprise.Controls.DerivedClasses
 
                     if (e.HitInfo.InColumnPanel)
                     {
-                        if (Enterprise.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)))
+                        if (McREAD.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)))
                         {
                             if (ParentFormName != null)
                                 if (subMenuRestoreFromBranches.Items.Count == 0 || subMenuSaveToBranches.Items.Count == 0)
@@ -1180,7 +1180,7 @@ namespace Enterprise.Controls.DerivedClasses
                         // subMenuLayout.Items.Add(new DXMenuItem("Allowed Access Roles", setAllowedAccessRoles));
                         subMenuLayout.Items.Add(subMenuHorizontalAlignment);
                         subMenuLayout.Items.Add(subMenuVerticalAlignment);
-                        if (Enterprise.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)))
+                        if (McREAD.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)))
                         {
 
                             if (ParentFormName != null)
@@ -1207,7 +1207,7 @@ namespace Enterprise.Controls.DerivedClasses
                     pv.Tag = this;
                     e.Menu.Items.Add(pv);
 
-                    if (Enterprise.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)))
+                    if (McREAD.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)))
                     {
                         e.Menu.Items.Add(new DXMenuItem("Design Grid", designGrid));
                     }
@@ -1279,7 +1279,7 @@ namespace Enterprise.Controls.DerivedClasses
             // FormHelper.InputBox("Layout Title", "Enter Layout Title:", ref title);
             OpenFileDialog openFileDialog = McREAD.Utilities.CFunctions.OpenFile(dlgTitle: "Restore Layout", dlgFilter: "XML Files|*.xml");
             if (openFileDialog != null)
-                RestoreLayout(parentName: ParentFormName, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: true, FilePath: openFileDialog.FileName);
+                RestoreLayout(parentName: ParentFormName, settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: true, FilePath: openFileDialog.FileName);
 
             //this.RestoreLayout(name: title, filePath);
         }
@@ -1743,7 +1743,7 @@ namespace Enterprise.Controls.DerivedClasses
         private void setAllowedUsers()
         {
             subMenuUsers.Items.Clear();
-            foreach (Enterprise.Types.GeneratedTypes.XPO.Personnel user in FormHelper.ProgramUsers)
+            foreach (McREAD.Types.GeneratedTypes.XPO.Personnel user in FormHelper.ProgramUsers)
             {
                 if (gHitInfo.Column != null)
                 {
@@ -1757,7 +1757,7 @@ namespace Enterprise.Controls.DerivedClasses
         private void setAllowedAccessRoles()
         {
             subMenuRoles.Items.Clear();
-            foreach (Enterprise.Types.Generated.XPO.Enterprise.AccessRole role in FormHelper.ProgramRoles)
+            foreach (McREAD.Types.Generated.XPO.Enterprise.AccessRole role in FormHelper.ProgramRoles)
             {
                 // DXMenuItem dxColumnCellFont = new DXMenuItem("Set Column Cell Font", setColumnCellFont);
                 if (gHitInfo.Column != null)

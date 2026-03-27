@@ -4,12 +4,12 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraRichEdit.Model;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.ATT2000;
+using McREAD.Types.Generated.XPO.ATT2000;
 
-namespace Enterprise.Types.Generated.XPO.Timekeeping
+namespace McREAD.Types.Generated.XPO.Timekeeping
 {
 
     public partial class ShiftSchedule

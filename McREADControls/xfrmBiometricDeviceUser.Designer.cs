@@ -1,4 +1,4 @@
-﻿namespace Enterprise.UI.Dialogs
+﻿namespace McREAD.UI.Dialogs
 {
     partial class xfrmBiometricDeviceUser
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xfrmBiometricDeviceUser));
-            this.xctlContact1 = new Enterprise.Controls.xctlContact();
+            this.xctlContact1 = new McREAD.Controls.xctlContact();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
             this.textEditUserId = new DevExpress.XtraEditors.TextEdit();

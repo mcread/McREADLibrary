@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Controls.Helpers;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlContact : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlContact : McREAD.Controls.DerivedClasses.McControl
     { 
         public xctlContact()
         {
@@ -31,12 +31,12 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(string frmName, bool IsRestoreFromCommon = false)
         {
-           this.layoutControl.RestoreLayoutFromXML(frmName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+           this.layoutControl.RestoreLayoutFromXML(frmName, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
         public void SaveLayout(string frmName, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
 
@@ -45,7 +45,7 @@ namespace Enterprise.Controls
             if (!Globals.IsInDesignMode())
             {
                 this.xctlContactInfo1.LoadRefs();
-                this.lookUpEditHomeBranch.Properties.DataSource = Enterprise.Controls.Globals.BranchLookUp;
+                this.lookUpEditHomeBranch.Properties.DataSource = McREAD.Controls.Globals.BranchLookUp;
             }
         }
 

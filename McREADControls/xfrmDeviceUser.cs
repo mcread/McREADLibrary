@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xfrmDeviceUser : Forms.xfrmBaseForm
     {

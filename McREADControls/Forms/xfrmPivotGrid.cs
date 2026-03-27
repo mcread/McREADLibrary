@@ -8,17 +8,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Enterprise.Controls;
+using McREAD.Controls;
 using DevExpress.XtraBars;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
 using DevExpress.LookAndFeel;
 using McREAD.Utilities.Database;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
-    public partial class xfrmPivotGrid : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xfrmPivotGrid : McREAD.Controls.Forms.xfrmBaseForm
     {
 
         public string FormName
@@ -29,9 +29,9 @@ namespace Enterprise.Controls.Forms
         public xfrmPivotGrid()
         {
             InitializeComponent();
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
-                this.InnerPageFooter = "Printed by : " + Enterprise.Controls.Globals.LoggedPersonnel.Username;
+                this.InnerPageFooter = "Printed by : " + McREAD.Controls.Globals.LoggedPersonnel.Username;
                 this.InnerPageFooterAlignment = StringAlignment.Near;
             }
         }
@@ -39,9 +39,9 @@ namespace Enterprise.Controls.Forms
         public xfrmPivotGrid(string ViewName)
         {
             InitializeComponent();
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
-                this.InnerPageFooter = "Printed by : " + Enterprise.Controls.Globals.LoggedPersonnel.Username;
+                this.InnerPageFooter = "Printed by : " + McREAD.Controls.Globals.LoggedPersonnel.Username;
                 this.InnerPageFooterAlignment = StringAlignment.Near;
 
                 this.xpDataViewDataSource.ViewName = ViewName;
@@ -51,7 +51,7 @@ namespace Enterprise.Controls.Forms
 
         private void xfrmPivotGrid_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 SelectedData tbl = McREAD.Utilities.Database.CFunctions.GetDatabaseObjects() as SelectedData;
                 this.xpDataViewDatabaseObjects.LoadData(tbl);
@@ -63,7 +63,7 @@ namespace Enterprise.Controls.Forms
             BarEditItem itm = sender as BarEditItem;
             if (itm.EditValue!=null)
             {
-                McREAD.Utilities.Database.CFunctions.PopulateProperties(this.xpDataViewDataSource, McREAD.Utilities.Database.CFunctions.GetViewSchema(itm.EditValue.ToString(), sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+                McREAD.Utilities.Database.CFunctions.PopulateProperties(this.xpDataViewDataSource, McREAD.Utilities.Database.CFunctions.GetViewSchema(itm.EditValue.ToString(), sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
                 this.xpDataViewDataSource.ViewName = itm.EditValue.ToString();
                 this.xpDataViewDataSource.LoadData();
             }
@@ -75,7 +75,7 @@ namespace Enterprise.Controls.Forms
 
             if (itm.EditValue!=null)
             {
-                McREAD.Utilities.Database.CFunctions.PopulateProperties(this.xpDataViewDataSource, McREAD.Utilities.Database.CFunctions.GetViewSchema(itm.EditValue.ToString(), sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+                McREAD.Utilities.Database.CFunctions.PopulateProperties(this.xpDataViewDataSource, McREAD.Utilities.Database.CFunctions.GetViewSchema(itm.EditValue.ToString(), sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
                 this.xpDataViewDataSource.ViewName = itm.EditValue.ToString();
                 this.xpDataViewDataSource.LoadData();
                 this.pivotGridControl1.DataSource = this.xpDataViewDataSource;
@@ -135,14 +135,14 @@ namespace Enterprise.Controls.Forms
 
         public void SaveLayout(string formName, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName+this.xpDataViewDataSource.ViewName, this.pivotGridControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName+this.xpDataViewDataSource.ViewName, this.pivotGridControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + formName + this.xpDataViewDataSource.ViewName, this);
 
         }
         public void RestoreLayout(string formName, bool IsRestoreFromCommon=false)
         {
-           this.pivotGridControl1.RestoreLayoutFromXML(name:formName + this.xpDataViewDataSource.ViewName, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+           this.pivotGridControl1.RestoreLayoutFromXML(name:formName + this.xpDataViewDataSource.ViewName, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + formName + this.xpDataViewDataSource.ViewName, this);
 
@@ -152,7 +152,7 @@ namespace Enterprise.Controls.Forms
         {
             this.xpDataViewDataSource.ViewName = ((BarEditItem)sender).EditValue != null ? ((BarEditItem)sender).EditValue.ToString() : null;
             if (this.xpDataViewDataSource.ViewName != null)
-                this.xpDataViewDataSource.PopulateXPDataViewProperties(McREAD.Utilities.Database.CFunctions.GetViewSchema(this.xpDataViewDataSource.ViewName, sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+                this.xpDataViewDataSource.PopulateXPDataViewProperties(McREAD.Utilities.Database.CFunctions.GetViewSchema(this.xpDataViewDataSource.ViewName, sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
         }
 
         private void xfrmPivotGrid_OnSaveLayoutToCommonEvent(object sender, EventArgs e)

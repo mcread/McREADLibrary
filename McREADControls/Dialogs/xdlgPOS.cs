@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xdlgPOS : McREAD.Utilities.xtraForm
     {
@@ -33,7 +33,7 @@ namespace Enterprise.Controls.Dialogs
 
         private void xdlgPOS_OnKeyboardInputActivatedEvent(object sender, McREAD.Utilities.KeyboardInputEventArgs e)
         {
-            Enterprise.Controls.Globals.ProcessKeyboardInput(e.KeyboardStringValue, ref sender, xctlPOS1: this.xctlPOS1);
+            McREAD.Controls.Globals.ProcessKeyboardInput(e.KeyboardStringValue, ref sender, xctlPOS1: this.xctlPOS1);
 
         }
 

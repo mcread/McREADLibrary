@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgMenuItem
     {
@@ -30,19 +30,19 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgMenuItem));
             this.textEditButtonName = new DevExpress.XtraEditors.TextEdit();
-            this.mcLayoutControl1 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.mcLayoutControl1 = new McREAD.Controls.DerivedClasses.McLayoutControl();
             this.simpleButton_Icon = new DevExpress.XtraEditors.SimpleButton();
-            this.mcSearchLookUpEditMethods = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView2 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.mcSearchLookUpEditAssemblyName = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.mcSearchLookUpEditMethods = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView2 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.mcSearchLookUpEditAssemblyName = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
             this.imageListBoxControl1 = new DevExpress.XtraEditors.ImageListBoxControl();
             this.textEditCaption = new DevExpress.XtraEditors.TextEdit();
-            this.mcSearchLookUpEditFunctionName = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.mcSearchLookUpEditViewName = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.xpDataViewDataSource = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcSearchLookUpEdit2View = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.mcSearchLookUpEditFunctionName = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
+            this.mcSearchLookUpEditViewName = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.xpDataViewDataSource = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcSearchLookUpEdit2View = new McREAD.Controls.DerivedClasses.McGridView();
             this.textEditTitle = new DevExpress.XtraEditors.TextEdit();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItemTitle = new DevExpress.XtraLayout.LayoutControlItem();
@@ -251,7 +251,7 @@
             // 
             // simpleButton_Icon
             // 
-            this.simpleButton_Icon.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.wraptext_32x32;
+            this.simpleButton_Icon.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.wraptext_32x32;
             this.simpleButton_Icon.Location = new System.Drawing.Point(697, 12);
             this.simpleButton_Icon.Name = "simpleButton_Icon";
             this.simpleButton_Icon.Size = new System.Drawing.Size(87, 36);
@@ -601,8 +601,8 @@
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Name = "xdlgMenuItem";
             this.Text = "xdlgMenuItem";
-            this.OnSaveLayoutToCommonEvent += new Enterprise.Controls.Forms.xfrmBaseForm.OnSaveLayoutToCommonEventHandler(this.xdlgMenuItem_OnSaveLayoutToCommonEvent);
-            this.OnRestoreLayoutFromCommonEvent += new Enterprise.Controls.Forms.xfrmBaseForm.OnRestoreLayoutFromCommonEventHandler(this.xdlgMenuItem_OnRestoreLayoutFromCommonEvent);
+            this.OnSaveLayoutToCommonEvent += new McREAD.Controls.Forms.xfrmBaseForm.OnSaveLayoutToCommonEventHandler(this.xdlgMenuItem_OnSaveLayoutToCommonEvent);
+            this.OnRestoreLayoutFromCommonEvent += new McREAD.Controls.Forms.xfrmBaseForm.OnRestoreLayoutFromCommonEventHandler(this.xdlgMenuItem_OnRestoreLayoutFromCommonEvent);
             this.OnRestoreLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnRestoreLayoutActivatedEventHandler(this.xdlgMenuItem_OnRestoreLayoutActivatedEvent);
             this.OnSaveLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnSaveLayoutActivatedEventHandler(this.xdlgMenuItem_OnSaveLayoutActivatedEvent);
             this.OnAcceptActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnAcceptActivatedEventHandler(this.xdlgMenuItem_OnAcceptActivatedEvent);

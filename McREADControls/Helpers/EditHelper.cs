@@ -1,6 +1,6 @@
 ﻿using DevExpress.XtraEditors;
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
     public static class EditHelper
     {

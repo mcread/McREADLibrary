@@ -6,7 +6,7 @@ using DevExpress.XtraReports.UI;
 using DevExpress.XtraGrid.Views.Grid;
 
 
-namespace Enterprise.Reports.Accounting
+namespace McREAD.Reports.Accounting
 {
     public partial class XtraReport1 : DevExpress.XtraReports.UI.XtraReport
     {

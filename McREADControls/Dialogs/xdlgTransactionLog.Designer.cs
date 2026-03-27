@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgTransactionLog
     {
@@ -510,8 +510,8 @@
             this.Name = "xdlgTransactionLog";
             this.ReportName = "DocumentLog";
             this.Text = "xdlgTransactionLog";
-            this.OnSaveLayoutToCommonEvent += new Enterprise.Controls.Forms.xfrmBaseForm.OnSaveLayoutToCommonEventHandler(this.xdlgTransactionLog_OnSaveLayoutToCommonEvent);
-            this.OnRestoreLayoutFromCommonEvent += new Enterprise.Controls.Forms.xfrmBaseForm.OnRestoreLayoutFromCommonEventHandler(this.xdlgTransactionLog_OnRestoreLayoutFromCommonEvent);
+            this.OnSaveLayoutToCommonEvent += new McREAD.Controls.Forms.xfrmBaseForm.OnSaveLayoutToCommonEventHandler(this.xdlgTransactionLog_OnSaveLayoutToCommonEvent);
+            this.OnRestoreLayoutFromCommonEvent += new McREAD.Controls.Forms.xfrmBaseForm.OnRestoreLayoutFromCommonEventHandler(this.xdlgTransactionLog_OnRestoreLayoutFromCommonEvent);
             this.OnRestoreLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnRestoreLayoutActivatedEventHandler(this.xdlgTransactionLog_OnRestoreLayoutActivatedEvent);
             this.OnRefreshDataActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnRefreshDataActivatedEventHandler(this.xdlgTransactionLog_OnRefreshDataActivatedEvent);
             this.OnSaveLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnSaveLayoutActivatedEventHandler(this.xdlgTransactionLog_OnSaveLayoutActivatedEvent);

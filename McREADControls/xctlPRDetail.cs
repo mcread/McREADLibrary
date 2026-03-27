@@ -6,8 +6,8 @@ using DevExpress.Xpo.DB ;
 using DevExpress.Xpo ;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraEditors;
-using xp = Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.GeneratedTypes.XPO;
+using xp = McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraGrid;
 using DevExpress.Utils.Menu;
 using System.Xml;
@@ -15,13 +15,13 @@ using McREAD.Utilities;
 using Microsoft.VisualBasic.FileIO;
 using DevExpress.Data.Filtering;
 using DevExpress.XtraSplashScreen;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 using System.Drawing;
 using System.Collections;
 using DevExpress.XtraEditors.Repository;
 using System.Runtime.InteropServices.WindowsRuntime;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlPRDetail : DevExpress.XtraEditors.XtraUserControl
     {
@@ -297,7 +297,7 @@ namespace Enterprise.Controls
 
         public void LoadRef()
         {
-            this.WhereClause = " WarehouseId=" + Enterprise.Controls.Globals.DefaultBranch.WarehouseId;
+            this.WhereClause = " WarehouseId=" + McREAD.Controls.Globals.DefaultBranch.WarehouseId;
 
             //string serverName = Enterprise.Controls.Properties.Settings.Default.ServerName;
             //string dbName = Enterprise.Controls.Properties.Settings.Default.dbName;
@@ -343,10 +343,10 @@ namespace Enterprise.Controls
         private void LoadGenericStocks()
         {
             string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewGenericStocks) + " FROM StockGenericDescriptionView ";
-            if (Enterprise.Controls.Globals.StockNamingConventionPrefix != null)
+            if (McREAD.Controls.Globals.StockNamingConventionPrefix != null)
             {
                 //strSQL += " ORDER BY StockGenericDescriptionBy" + Enterprise.Controls.Globals.StockNamingConventionPrefix.Trim();
-                this.repositoryItemSearchLookUpEditGenericDescription.DisplayMember = "StockGenericDescriptionBy" + Enterprise.Controls.Globals.StockNamingConventionPrefix.Trim();
+                this.repositoryItemSearchLookUpEditGenericDescription.DisplayMember = "StockGenericDescriptionBy" + McREAD.Controls.Globals.StockNamingConventionPrefix.Trim();
             }
             //      else
             //          strSQL += "ORDER BY StockGenericDescription ";
@@ -423,8 +423,8 @@ namespace Enterprise.Controls
                     {
                         drs["StockGenericDescriptionId"] = Convert.ToInt32(dr["StockGenericDescriptionId"]);
 
-                        if (Enterprise.Controls.Globals.StockNamingConventionPrefix != null)
-                            drs["Description"] = Convert.ToString(dr["StockGenericDescriptionBy" + Enterprise.Controls.Globals.StockNamingConventionPrefix.Trim()]);
+                        if (McREAD.Controls.Globals.StockNamingConventionPrefix != null)
+                            drs["Description"] = Convert.ToString(dr["StockGenericDescriptionBy" + McREAD.Controls.Globals.StockNamingConventionPrefix.Trim()]);
                         else
                         {
                             if (!Convert.IsDBNull(dr["Description"]))
@@ -936,20 +936,20 @@ namespace Enterprise.Controls
 
         private void xctlPRDetail_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.repositoryItemSearchLookUpEditCustomer.DataSource = Globals.CustomerLookUp;
                 this.repositoryItemSearchLookUpEditProvider.DataSource = Globals.ProviderLookUp;
                 AddIsModifiedColumn();
                 LoadCostCenter();
 
-                measurementUnitTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                packageTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.pRStockDetailsViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockGenericDescriptionViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockInventoryLookUpTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.stockViewByDescriptionTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.pRStockDetailsByGenericDescriptionViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                measurementUnitTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                packageTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.pRStockDetailsViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockGenericDescriptionViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockInventoryLookUpTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.stockViewByDescriptionTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.pRStockDetailsByGenericDescriptionViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
             }
             //this.RestoreLayout();
@@ -1127,9 +1127,9 @@ namespace Enterprise.Controls
                                 }
                             case "DeliveryDetail":
                                 {
-                                    Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
+                                    McREAD.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
                                     if (!Convert.IsDBNull(item))
-                                        fd = Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
+                                        fd = McREAD.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
                                     if (fd != null)
                                         fd.Delete();
                                     break;
@@ -1302,9 +1302,9 @@ namespace Enterprise.Controls
                                 }
                             case "DeliveryDetail":
                                 {
-                                    Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
+                                    McREAD.Types.GeneratedTypes.XPO.DeliveryDetail fd = null;
                                     if (!Convert.IsDBNull(item))
-                                        fd = Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
+                                        fd = McREAD.Types.GeneratedTypes.XPO.DeliveryDetail.GetByDeliveryDetailId(Convert.ToInt32(item), session: session);
                                     if (fd != null)
                                         fd.Delete();
                                     break;
@@ -1501,7 +1501,7 @@ namespace Enterprise.Controls
         private void repositoryItemSearchLookUpEditStock_AddNewValue(object sender, DevExpress.XtraEditors.Controls.AddNewValueEventArgs e)
         {
 
-            xdlgStock xdlgStock = new Enterprise.Controls.xdlgStock();
+            xdlgStock xdlgStock = new McREAD.Controls.xdlgStock();
             xdlgStock.IsDefineGenericDescriptionOnly = true;
             xdlgStock.ShowDialog();
             if (xdlgStock.DialogResult == System.Windows.Forms.DialogResult.OK)
@@ -1575,18 +1575,18 @@ namespace Enterprise.Controls
         private void repositoryItemSearchLookUpEditGenericDescription_Popup(object sender, EventArgs e)
         {
             GridView view = (sender as SearchLookUpEdit).Properties.View;
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name + this.repositoryItemSearchLookUpEditGenericDescription.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name + this.repositoryItemSearchLookUpEditGenericDescription.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
         private void repositoryItemSearchLookUpEditGenericDescription_CloseUp(object sender, DevExpress.XtraEditors.Controls.CloseUpEventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
 
                 GridView view = (sender as SearchLookUpEdit).Properties.View;
                 view.FindFilterText = null;
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.repositoryItemSearchLookUpEditGenericDescription.Name, view, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.repositoryItemSearchLookUpEditGenericDescription.Name, view, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
             }
 
@@ -1594,16 +1594,16 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(string frmName, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(frmName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
         public void SaveLayout(string formName, bool IsSaveToCommon = false)
         {
             this.gridView1.FindFilterText = null;
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(formName + this.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         private bool IsPrimaryKeyInserted = false;
@@ -1641,7 +1641,7 @@ namespace Enterprise.Controls
 
         private void repositoryItemSearchLookUpEditInventory_CloseUp(object sender, DevExpress.XtraEditors.Controls.CloseUpEventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 GridView view = (sender as SearchLookUpEdit).Properties.View;
                 view.FindFilterText = null;
@@ -1657,7 +1657,7 @@ namespace Enterprise.Controls
 
         private void repositoryItemSearchLookUpEditStockId_CloseUp(object sender, DevExpress.XtraEditors.Controls.CloseUpEventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 GridView view = (sender as SearchLookUpEdit).Properties.View;
                 view.FindFilterText = null;

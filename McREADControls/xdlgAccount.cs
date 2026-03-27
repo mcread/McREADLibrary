@@ -8,11 +8,11 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xdlgAccount : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgAccount : McREAD.Controls.Forms.xfrmBaseForm
     {
         public xdlgAccount()
         {
@@ -38,7 +38,7 @@ namespace Enterprise.Controls
             // TODO: This line of code loads data into the 'enterpriseDataset.ProviderView' table. You can move, or remove it, as needed.
             // this.providerViewTableAdapter.Fill(this.enterpriseDataset.ProviderView);
             // TODO: This line of code loads data into the 'enterpriseDataset.ChartOfAccount' table. You can move, or remove it, as needed.
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             this.xpDataViewChartOfAccount1.LoadData();
             
         }
@@ -91,7 +91,7 @@ namespace Enterprise.Controls
 
         private void xdlgAccount_OnSaveLayoutActivatedEvent(object sender, EventArgs e)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

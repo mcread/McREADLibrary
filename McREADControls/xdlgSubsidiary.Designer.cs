@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xdlgSubsidiary
     {
@@ -32,7 +32,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgSubsidiary));
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
             this.SubsidiaryAccountViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colSubsidiaryAccountId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colSubsidiaryAccountName = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -259,7 +259,7 @@
             // 
             this.iClose.Caption = "Close";
             this.iClose.Id = 1;
-            this.iClose.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._075b_UpFolder_32x32_72;
+            this.iClose.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._075b_UpFolder_32x32_72;
             this.iClose.Name = "iClose";
             this.iClose.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iClose_ItemClick);
             // 
@@ -268,7 +268,7 @@
             this.iSelect.Caption = "Select SubsidiaryAccount";
             this.iSelect.Enabled = false;
             this.iSelect.Id = 2;
-            this.iSelect.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_72;
+            this.iSelect.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_72;
             this.iSelect.Name = "iSelect";
             this.iSelect.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iSelect_ItemClick);
             // 

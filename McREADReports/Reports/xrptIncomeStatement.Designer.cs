@@ -1,5 +1,5 @@
 ﻿
-namespace Enterprise.Reports.Accounting
+namespace McREAD.Reports.Accounting
 {
     partial class xrptIncomeStatement
     {
@@ -64,8 +64,8 @@ namespace Enterprise.Reports.Accounting
             this.NetIncomeLoss = new DevExpress.XtraReports.UI.CalculatedField();
             this.TotalIncome = new DevExpress.XtraReports.UI.CalculatedField();
             this.TotalExpenses = new DevExpress.XtraReports.UI.CalculatedField();
-            this.accountingDataset1 = new Enterprise.Reports.AccountingDataset();
-            this.aRTradeRegisterViewTableAdapter = new Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter();
+            this.accountingDataset1 = new McREAD.Reports.AccountingDataset();
+            this.aRTradeRegisterViewTableAdapter = new McREAD.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter();
             this.topMarginBand1 = new DevExpress.XtraReports.UI.TopMarginBand();
             this.bottomMarginBand1 = new DevExpress.XtraReports.UI.BottomMarginBand();
             this.SubBand1 = new DevExpress.XtraReports.UI.SubBand();
@@ -763,8 +763,8 @@ namespace Enterprise.Reports.Accounting
         private DevExpress.XtraReports.UI.CalculatedField NetIncomeLoss;
         private DevExpress.XtraReports.UI.CalculatedField TotalIncome;
         private DevExpress.XtraReports.UI.CalculatedField TotalExpenses;
-        private Enterprise.Reports.AccountingDataset accountingDataset1;
-        private Enterprise.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter aRTradeRegisterViewTableAdapter;
+        private McREAD.Reports.AccountingDataset accountingDataset1;
+        private McREAD.Reports.AccountingDatasetTableAdapters.ARTradeRegisterViewTableAdapter aRTradeRegisterViewTableAdapter;
         private DevExpress.XtraReports.UI.TopMarginBand topMarginBand1;
         private DevExpress.XtraReports.UI.BottomMarginBand bottomMarginBand1;
         private DevExpress.XtraReports.UI.XRPictureBox xrPictureBox1;

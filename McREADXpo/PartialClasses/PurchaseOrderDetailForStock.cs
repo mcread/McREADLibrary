@@ -5,7 +5,7 @@ using System.Text;
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class PurchaseOrderDetailForStock
     {
@@ -77,18 +77,18 @@ namespace Enterprise.Types.GeneratedTypes.XPO
         {
             
             if (this.Quantity > 0 && this.QuantityServed == this.Quantity)
-                this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
             else if (this.Quantity > 0 && this.QuantityServed > 0 && this.Quantity < this.QuantityServed)
-                this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
             else if (this.Quantity > 0 && this.QuantityServed == 0)
-                this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+                this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
 
             if (this.PackedQty > 0 && this.PackedQtyServed == this.PackedQty)
-                this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Served);
+                this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Served);
             else if (this.PackedQty > 0 && this.PackedQtyServed > 0 && this.PackedQty < this.PackedQtyServed)
-                this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Partial);
+                this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Partial);
             else if (this.PackedQty > 0 && this.PackedQtyServed == 0)
-                this.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+                this.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
 
             if (isSave)
             {

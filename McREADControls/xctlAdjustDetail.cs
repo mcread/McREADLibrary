@@ -9,13 +9,13 @@ using DevExpress.Data.Filtering;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using System.Collections;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlAdjustDetail : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlAdjustDetail : McREAD.Controls.DerivedClasses.McControl
     {
         private stockItem _StockItem;
         private int _LastInventoryId;
@@ -229,14 +229,14 @@ namespace Enterprise.Controls
 
         public void SaveLayout(string nameSpace)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(nameSpace + "-" + fname, this.repositoryItemSearchLookUpEdit1View, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(nameSpace + "-" + this.Name.ToString(), this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(nameSpace + "-" + fname, this.repositoryItemSearchLookUpEdit1View, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(nameSpace + "-" + this.Name.ToString(), this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
 
         public void RestoreLayout(string nameSpace)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(nameSpace + fname, this.repositoryItemSearchLookUpEdit1View, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(nameSpace + "-" + this.Name.ToString(), this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(nameSpace + fname, this.repositoryItemSearchLookUpEdit1View, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(nameSpace + "-" + this.Name.ToString(), this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
 
         }
@@ -397,7 +397,7 @@ namespace Enterprise.Controls
                         voucherHeader.Save();
 
                         CompanyAccountingSetup accSetup = null;
-                        accSetup = Enterprise.Controls.Globals.CompanyAccountSetup;
+                        accSetup = McREAD.Controls.Globals.CompanyAccountSetup;
 
                         VoucherDetail voucherDetail = new VoucherDetail();
                         voucherDetail.VoucherId = voucherHeader.VoucherId;

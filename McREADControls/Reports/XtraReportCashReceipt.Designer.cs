@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Reports
+﻿namespace McREAD.Controls.Reports
 {
     partial class XtraReportCashReceipt
     {
@@ -86,8 +86,8 @@
             this.MiddleInitial = new DevExpress.XtraReports.UI.CalculatedField();
             this.topMarginBand1 = new DevExpress.XtraReports.UI.TopMarginBand();
             this.bottomMarginBand1 = new DevExpress.XtraReports.UI.BottomMarginBand();
-            this.enterpriseDataset1 = new Enterprise.Controls.EnterpriseDataset();
-            this.packageTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter();
+            this.enterpriseDataset1 = new McREAD.Controls.EnterpriseDataset();
+            this.packageTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.enterpriseDataset1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 

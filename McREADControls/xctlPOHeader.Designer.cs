@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlPOHeader
     {
@@ -20,8 +20,8 @@
         private DerivedClasses.McGridColumn mcGridColumn9;
         private DerivedClasses.McGridColumn mcGridColumn10;
         private EnterpriseDataset enterpriseDataset;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.ProviderTableAdapter providerTableAdapter;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter personnelTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.ProviderTableAdapter providerTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter personnelTableAdapter;
         public System.Windows.Forms.BindingSource providerBindingSource;
         public System.Windows.Forms.BindingSource personnelBindingSource;
         private System.Windows.Forms.BindingSource purchaseRequestBindingSource;

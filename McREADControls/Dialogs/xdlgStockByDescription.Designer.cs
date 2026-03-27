@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgStockByDescription
     {
@@ -31,7 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgStockByDescription));
             DevExpress.XtraPrinting.Drawing.Watermark watermark1 = new DevExpress.XtraPrinting.Drawing.Watermark();
             this.gridControl1 = new DevExpress.XtraGrid.GridControl();
-            this.xpDataViewStockByDescription1 = new Enterprise.Controls.InheritedControls.xpDataViewStockByDescription();
+            this.xpDataViewStockByDescription1 = new McREAD.Controls.InheritedControls.xpDataViewStockByDescription();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colStockId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colDescription = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -39,7 +39,7 @@
             this.colStockGenericDescriptionId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colStockBrandId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.splitContainerControl1 = new DevExpress.XtraEditors.SplitContainerControl();
-            this.mcLayoutControl1 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.mcLayoutControl1 = new McREAD.Controls.DerivedClasses.McLayoutControl();
             this.textEditSearch = new DevExpress.XtraEditors.TextEdit();
             this.Root = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItemSearch = new DevExpress.XtraLayout.LayoutControlItem();

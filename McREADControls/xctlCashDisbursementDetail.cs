@@ -4,11 +4,11 @@ using System.Collections;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 using System.Drawing;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlCashDisbursementDetail : DevExpress.XtraEditors.XtraUserControl
     {
@@ -40,7 +40,7 @@ namespace Enterprise.Controls
         private bool IsCheckIssuanceActivated = false;
         private Bank xBank;
         private bool hasSubsidiary = false;
-        private Enterprise.Controls.xctlAccountDetails xctlAccDtls = new xctlAccountDetails();
+        private McREAD.Controls.xctlAccountDetails xctlAccDtls = new xctlAccountDetails();
         private bool Flipflop = false;
 
         public Bank bank
@@ -124,7 +124,7 @@ namespace Enterprise.Controls
 
         private void xctlAccountDetails_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.xpDataViewChartOfAccount1.LoadData();
               //  chartOfAccountTableAdapter.FillByCashReceiptItemOnly(enterpriseDataset.ChartOfAccount);

@@ -4,10 +4,10 @@ using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
-using xp = Enterprise.Types.GeneratedTypes.XPO;
+using xp = McREAD.Types.GeneratedTypes.XPO;
 using System.Threading.Tasks;
 
-namespace Enterprise.Types.Generated.XPO.Enterprise
+namespace McREAD.Types.Generated.XPO.Enterprise
 
 {
 

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.DerivedClasses
+﻿namespace McREAD.Controls.DerivedClasses
 {
     partial class McDataControl
     {

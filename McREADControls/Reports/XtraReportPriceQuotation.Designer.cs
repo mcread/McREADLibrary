@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Reports
+﻿namespace McREAD.Controls.Reports
 {
     partial class XtraReportPriceQuotation
     {
@@ -81,8 +81,8 @@
             this.Box1 = new DevExpress.XtraReports.UI.XRCrossBandBox();
             this.Box2 = new DevExpress.XtraReports.UI.XRCrossBandBox();
             this.Box3 = new DevExpress.XtraReports.UI.XRCrossBandBox();
-            this.enterpriseDataset1 = new Enterprise.Controls.EnterpriseDataset();
-            this.packageTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter();
+            this.enterpriseDataset1 = new McREAD.Controls.EnterpriseDataset();
+            this.packageTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.enterpriseDataset1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 

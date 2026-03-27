@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlDeviceUser
     {
@@ -40,31 +40,31 @@
             this.layoutControlItemRestDay2 = new DevExpress.XtraLayout.LayoutControlItem();
             this.radioGroupGender = new DevExpress.XtraEditors.RadioGroup();
             this.layoutControlItemGender = new DevExpress.XtraLayout.LayoutControlItem();
-            this.xpDataViewOffice = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.xpDataViewDepartment = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.xpDataViewDivision = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.xpDataViewSection = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.xpDataViewJobPosition = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.xpDataViewShiftSchedule = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcSearchLookUpEditOffice = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridViewOffice = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.lookUpEditSection = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridViewSection = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.lookUpEditDepartment = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridViewDepartment = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.lookUpEditDivision = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridViewDivision = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colOfficeName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colOfficeCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDepartmentName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDepartmentId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDivisionName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDivisionId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSectionName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSectionId = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.xpDataViewOffice = new McREAD.Controls.InheritedControls.XPDataView();
+            this.xpDataViewDepartment = new McREAD.Controls.InheritedControls.XPDataView();
+            this.xpDataViewDivision = new McREAD.Controls.InheritedControls.XPDataView();
+            this.xpDataViewSection = new McREAD.Controls.InheritedControls.XPDataView();
+            this.xpDataViewJobPosition = new McREAD.Controls.InheritedControls.XPDataView();
+            this.xpDataViewShiftSchedule = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcSearchLookUpEditOffice = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridViewOffice = new McREAD.Controls.DerivedClasses.McGridView();
+            this.lookUpEditSection = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridViewSection = new McREAD.Controls.DerivedClasses.McGridView();
+            this.lookUpEditDepartment = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridViewDepartment = new McREAD.Controls.DerivedClasses.McGridView();
+            this.lookUpEditDivision = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridViewDivision = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colOfficeName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colOfficeCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDepartmentName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDepartmentId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDivisionName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDivisionId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSectionName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSectionId = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.layoutControlItemJobPosition = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lookUpEditJobTitle = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.lookUpEditJobTitle = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
             this.pictureEditPhoto = new DevExpress.XtraEditors.PictureEdit();
             this.layoutControlItemPhoto = new DevExpress.XtraLayout.LayoutControlItem();
             this.textEditUserName = new DevExpress.XtraEditors.TextEdit();
@@ -75,10 +75,10 @@
             this.layoutControlItemIsActive = new DevExpress.XtraLayout.LayoutControlItem();
             this.lookUpEditPersonnelType = new DevExpress.XtraEditors.LookUpEdit();
             this.layoutControlItemPersonnelType = new DevExpress.XtraLayout.LayoutControlItem();
-            this.xpDataViewPersonnelType = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewPersonnelType = new McREAD.Controls.InheritedControls.XPDataView();
             this.layoutControlItemShiftCode = new DevExpress.XtraLayout.LayoutControlItem();
-            this.mcSearchLookUpEditShiftCode = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.mcSearchLookUpEditShiftCode = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
             this.layoutControl.SuspendLayout();

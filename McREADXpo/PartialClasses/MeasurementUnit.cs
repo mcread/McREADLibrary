@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using DevExpress.Xpo ;
 using DevExpress.Data.Filtering ;
-using Enterprise.Types.Generated.XPO;
+using McREAD.Types.Generated.XPO;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class MeasurementUnit
     {
@@ -44,7 +44,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
             if (session == null)
                  { if (XpoDefault.Session == null) session = new Session(); else session=XpoDefault.Session;}
 
-          MeasurementUnit uom   =  Enterprise.Types.GeneratedTypes.XPO.MeasurementUnit.GetByUoM(MeasurementUnit.Trim(), session);
+          MeasurementUnit uom   =  McREAD.Types.GeneratedTypes.XPO.MeasurementUnit.GetByUoM(MeasurementUnit.Trim(), session);
 
            // XPCollection MeasurementUnits = new XPCollection(session, typeof(MeasurementUnit), CriteriaOperator.Parse(" UnitOfMeasure='" + MeasurementUnit + "'"));
            

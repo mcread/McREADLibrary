@@ -10,16 +10,16 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xdlgPOItems : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgPOItems : McREAD.Controls.Forms.xfrmBaseForm
     {
 
         public int[] SelectedPOItems;
         public xdlgPOItems()
         {
             InitializeComponent();
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.iOK.Visibility = DevExpress.XtraBars.BarItemVisibility.Always;
                // this.RestoreLayout(this.Name);
@@ -30,10 +30,10 @@ namespace Enterprise.Controls.Dialogs
 
         public int LoadPOItems(int providerId, Byte statusId)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 string strSQL = "SELECT " +
-      McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewPOItems) + " FROM PurchaseOrderDetailsView Where HostBranchId= " + Enterprise.Controls.Globals.DefaultBranch.BranchId;
+      McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewPOItems) + " FROM PurchaseOrderDetailsView Where HostBranchId= " + McREAD.Controls.Globals.DefaultBranch.BranchId;
                 strSQL += " AND ProviderId=" + providerId;
                 //  strSQL += " AND StatusId <> " + statusId.ToString();
                 SelectedData viewData = new Session().ExecuteQuery(strSQL);
@@ -72,23 +72,23 @@ namespace Enterprise.Controls.Dialogs
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + formName, this);
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutFromXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
         }
         public void SaveLayout(string formName)
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + formName, this);
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
         public void DeleteLayout(string formName)
         {
-            McREAD.Utilities.CFunctions.DeleteLayoutFromXML(formName, this.mcGridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.DeleteLayoutFromXML(formName, this.mcGridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

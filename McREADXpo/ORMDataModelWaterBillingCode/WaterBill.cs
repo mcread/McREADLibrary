@@ -2,7 +2,7 @@ using System;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using DevExpress.Data.Filtering;
-namespace Enterprise.Types.GeneratedTypes.XPO.Billing
+namespace McREAD.Types.GeneratedTypes.XPO.Billing
 {
     public partial class Bill
     {

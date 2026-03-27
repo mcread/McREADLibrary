@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Reports
+﻿namespace McREAD.Controls.Reports
 {
     partial class xrptVoucher
     {
@@ -409,8 +409,8 @@
             this.calculatedField3 = new DevExpress.XtraReports.UI.CalculatedField();
             this.calculatedField4 = new DevExpress.XtraReports.UI.CalculatedField();
             this.sqlDataSource2 = new DevExpress.DataAccess.Sql.SqlDataSource(this.components);
-            this.enterpriseDataset1 = new Enterprise.Controls.EnterpriseDataset();
-            this.voucherDetailViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.VoucherDetailViewTableAdapter();
+            this.enterpriseDataset1 = new McREAD.Controls.EnterpriseDataset();
+            this.voucherDetailViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.VoucherDetailViewTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.xrRichText2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.enterpriseDataset1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();

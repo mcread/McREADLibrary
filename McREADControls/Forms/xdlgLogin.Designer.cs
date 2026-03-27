@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Forms
+﻿namespace McREAD.Controls.Forms
 {
     partial class xdlgLogin
     {
@@ -85,7 +85,7 @@
             // 
             // checkEditMemorizedPassword
             // 
-            this.checkEditMemorizedPassword.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", global::Enterprise.Controls.Properties.Settings.Default, "IsKeepUsernamePassword", true, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged));
+            this.checkEditMemorizedPassword.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", global::McREAD.Controls.Properties.Settings.Default, "IsKeepUsernamePassword", true, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged));
             this.checkEditMemorizedPassword.Location = new System.Drawing.Point(12, 114);
             this.checkEditMemorizedPassword.Name = "checkEditMemorizedPassword";
             this.checkEditMemorizedPassword.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));

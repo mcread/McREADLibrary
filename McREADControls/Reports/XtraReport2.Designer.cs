@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Reports
+﻿namespace McREAD.Controls.Reports
 {
     partial class xrptStockSubReport
     {
@@ -31,9 +31,9 @@
             this.TopMargin = new DevExpress.XtraReports.UI.TopMarginBand();
             this.BottomMargin = new DevExpress.XtraReports.UI.BottomMarginBand();
             this.Detail = new DevExpress.XtraReports.UI.DetailBand();
-            this.enterpriseDataset1 = new Enterprise.Controls.EnterpriseDataset();
-            this.packageTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter();
-            this.stockTableAdapter1 = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockTableAdapter();
+            this.enterpriseDataset1 = new McREAD.Controls.EnterpriseDataset();
+            this.packageTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PackageTableAdapter();
+            this.stockTableAdapter1 = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockTableAdapter();
             this.xrLabel1 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel2 = new DevExpress.XtraReports.UI.XRLabel();
             this.ClassId = new DevExpress.XtraReports.Parameters.Parameter();

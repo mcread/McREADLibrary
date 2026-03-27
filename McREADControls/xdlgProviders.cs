@@ -7,13 +7,13 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraGrid.Views.Grid;
 
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xdlgProviders : DevExpress.XtraEditors.XtraForm
     {
@@ -68,13 +68,13 @@ namespace Enterprise.Controls
         }
         private void xdlgProvidersNames_Load(object sender, EventArgs e)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            Enterprise.Controls.Globals.ProviderClass = "GS";
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Controls.Globals.ProviderClass = "GS";
             if (ProviderIdList == null)
                 this.gridControl1.DataSource = Globals.ProviderLookUp;
             else
             {
-                this.gridControl1.DataSource = Provider.GetProviderLookupByBranchIdAndProviderIdList((int)Enterprise.Controls.Globals.DefaultBranch.BranchId, this.ProviderIdList);
+                this.gridControl1.DataSource = Provider.GetProviderLookupByBranchIdAndProviderIdList((int)McREAD.Controls.Globals.DefaultBranch.BranchId, this.ProviderIdList);
 
             }
             if (IsSetup)
@@ -181,7 +181,7 @@ namespace Enterprise.Controls
 
         private void iSaveLayout_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

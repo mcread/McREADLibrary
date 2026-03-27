@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgStockClass
     {
@@ -31,11 +31,11 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgStockClass));
             DevExpress.XtraPrinting.Drawing.Watermark watermark1 = new DevExpress.XtraPrinting.Drawing.Watermark();
-            this.gridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
+            this.gridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
             this.xpDataViewStockClass = new DevExpress.Xpo.XPDataView(this.components);
-            this.gridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colStockClassId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colClassName = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.gridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colStockClassId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colClassName = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.iSelect = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
@@ -334,11 +334,11 @@
 
         #endregion
 
-        private Enterprise.Controls.DerivedClasses.McGridControl gridControl1;
-        private Enterprise.Controls.DerivedClasses.McGridView gridView1;
+        private McREAD.Controls.DerivedClasses.McGridControl gridControl1;
+        private McREAD.Controls.DerivedClasses.McGridView gridView1;
         private DevExpress.Xpo.XPDataView xpDataViewStockClass;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colStockClassId;
-        private Enterprise.Controls.DerivedClasses.McGridColumn colClassName;
+        private McREAD.Controls.DerivedClasses.McGridColumn colStockClassId;
+        private McREAD.Controls.DerivedClasses.McGridColumn colClassName;
         private DevExpress.XtraBars.BarButtonItem iSelect;
     }
 }

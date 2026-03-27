@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Types.Generated.XPO.HelperClasses
+namespace McREAD.Types.Generated.XPO.HelperClasses
 {
     public static class IDUpdateRetrieveExtensions
     {

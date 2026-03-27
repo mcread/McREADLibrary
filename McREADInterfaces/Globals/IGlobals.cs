@@ -1,9 +1,9 @@
 using DevExpress.Xpo;
 using DevExpress.Xpo.Metadata;
-using Enterprise.Types.Generated.XPO.Coop;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.HelperClasses;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -38,7 +38,7 @@ namespace McREAD.Interfaces.Globals
 
 
         #region "Permisions"
-        Enterprise.Types.GeneratedTypes.XPO.UserPermission UserPermission { get; set; }
+        McREAD.Types.GeneratedTypes.XPO.UserPermission UserPermission { get; set; }
 
         bool GrantAuthority(Personnel askingPersonnel, string action, out Personnel grantingPersonnel);
         bool CanApproveCR();
@@ -79,7 +79,7 @@ namespace McREAD.Interfaces.Globals
 
         #region "Payroll"
 
-        Enterprise.Types.Generated.XPO.Enterprise.Payroll.User LoggedUser { get; set; }
+        McREAD.Types.Generated.XPO.Enterprise.Payroll.User LoggedUser { get; set; }
 
         string PMSUpdatesFolder { get; set; }
 
@@ -117,7 +117,7 @@ namespace McREAD.Interfaces.Globals
         int? DefaultAccountsReceivableTradeConfigId { get; set; }
         bool IsDoNotChangeTransactionDate { get; set; }
         bool IsSuppressShowingOfVoucherSignature { get; set; }
-        Enterprise.Types.GeneratedTypes.XPO.CompanyAccountingSetup CompanyAccountSetup { get; set; }
+        McREAD.Types.GeneratedTypes.XPO.CompanyAccountingSetup CompanyAccountSetup { get; set; }
         Cashier LoggedCashier { get; set; }
         bool IsApprovalByAmountAllowed { get; set; }
 
@@ -299,7 +299,7 @@ namespace McREAD.Interfaces.Globals
         string SendSMS(string txtMessage = null, string phoneNo = null);
         void ChangePassword();
         bool DetectModem();
-        Enterprise.Types.EntityInfo GetEntityInfo<THeader>(THeader stockHeader, Session session = null);
+        McREAD.Types.EntityInfo GetEntityInfo<THeader>(THeader stockHeader, Session session = null);
         void CopyToDataSet<T>(string viewName, string whereClause, ref T dataSet, UnitOfWork session = null) where T : DataSet, new();
         System.Threading.Tasks.Task CopyToDataSetAsync<T>(string viewName, T dataSet, string whereClause = null, UnitOfWork session = null) where T : DataSet, new();
         string DefaultLayoutConfigFolder { get; set; }
@@ -388,9 +388,9 @@ namespace McREAD.Interfaces.Globals
     public interface ITimekeeping
     {
         #region "Timekeeping"
-        Enterprise.Types.Generated.XPO.Timekeeping.TimekeepingSession ActiveTimekeepingSession { get; set; }
+        McREAD.Types.Generated.XPO.Timekeeping.TimekeepingSession ActiveTimekeepingSession { get; set; }
         bool IsAutoUpdateBiometricUserUponTimeDataDownload { get; set; }
-        Enterprise.Types.Generated.XPO.Timekeeping.ShiftSchedule RegularShift { get; set; }
+        McREAD.Types.Generated.XPO.Timekeeping.ShiftSchedule RegularShift { get; set; }
         string[] RestDays { get; set; }
         int MinimumOverTime { get; set; }
         string RegularShiftCode { get; set; }

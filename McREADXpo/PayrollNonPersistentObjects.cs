@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
-namespace Enterprise.Types.Generated.XPO.Enterprise.NonPersistent
+namespace McREAD.Types.Generated.XPO.Enterprise.NonPersistent
 {
     #region PayrollNonPersistentObjects
 

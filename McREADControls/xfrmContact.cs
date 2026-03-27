@@ -6,9 +6,9 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Types.GeneratedTypes.XPO ;
 
-namespace Enterprise.UI.Dialogs
+namespace McREAD.UI.Dialogs
 {
     public partial class xfrmContact : DevExpress.XtraEditors.XtraForm
     {
@@ -55,7 +55,7 @@ namespace Enterprise.UI.Dialogs
                 this.Contact.ProviderId = HomeProviderId;
                 this.Contact.CustomerId = HomeCustomerId;
                 this.Contact.Save();
-                Enterprise.Controls.Globals.ContactLookUpRefresh();
+                McREAD.Controls.Globals.ContactLookUpRefresh();
 
                 this.DialogResult = System.Windows.Forms.DialogResult.OK;
                 this.Close();

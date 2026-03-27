@@ -11,7 +11,7 @@ using System.ServiceModel;
 //using System.ServiceModel.Web;
 using System.Runtime.Serialization;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     /// <summary>
     /// Created: january 3, 2017 12:43

@@ -1,6 +1,6 @@
 ﻿using DevExpress.XtraPrinting;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,7 +10,7 @@ using System.Net.Mail;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Controls.Reports
+namespace McREAD.Controls.Reports
 {
     public class MyCommandHandler : ICommandHandler
     {
@@ -55,7 +55,7 @@ namespace Enterprise.Controls.Reports
                 DocumentTitle = DocLog.DocumentTitle.Trim();
 
             if (sourceBranch == null)
-                sourceBranch = Enterprise.Controls.Globals.DefaultBranch;
+                sourceBranch = McREAD.Controls.Globals.DefaultBranch;
 
             MemoryStream mem = new MemoryStream();
             control.PrintingSystem.ExportToPdf(mem);
@@ -73,11 +73,11 @@ namespace Enterprise.Controls.Reports
             ContactInfo contactInfo = null;
             string mailFrom = string.Empty;
 
-            Enterprise.Controls.Dialogs.xfrmMailDialog xfrm = new Controls.Dialogs.xfrmMailDialog();
+            McREAD.Controls.Dialogs.xfrmMailDialog xfrm = new Controls.Dialogs.xfrmMailDialog();
 
-            if (Enterprise.Controls.Globals.LoggedPersonnel.ContactInfoId != null)
-                if (Enterprise.Controls.Globals.LoggedPersonnel.ContactInfoId > 0)
-                    contactInfo = ContactInfo.GetByContactInfoId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.ContactInfoId));
+            if (McREAD.Controls.Globals.LoggedPersonnel.ContactInfoId != null)
+                if (McREAD.Controls.Globals.LoggedPersonnel.ContactInfoId > 0)
+                    contactInfo = ContactInfo.GetByContactInfoId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.ContactInfoId));
 
             if (contactInfo != null)
             {
@@ -98,7 +98,7 @@ namespace Enterprise.Controls.Reports
                 }
             }
 
-            xfrm.LoadEmailValues(MailFrom: mailFrom, MailPassword: string.Empty, MailTo: string.Empty, Subject: Enterprise.Controls.Globals.DefaultCompany.CompanyCode.Trim() + " - " + FileName.ToString().Trim(), (contactName != null ? contactName : string.Empty) + " Please download attached  " + DocumentTitle + " in PDF format", attach: att);
+            xfrm.LoadEmailValues(MailFrom: mailFrom, MailPassword: string.Empty, MailTo: string.Empty, Subject: McREAD.Controls.Globals.DefaultCompany.CompanyCode.Trim() + " - " + FileName.ToString().Trim(), (contactName != null ? contactName : string.Empty) + " Please download attached  " + DocumentTitle + " in PDF format", attach: att);
 
             //xfrm.LoadEmailValues("edmcread@gmail.com", "CyberGene123##", "edmcread@hotmail.com", Enterprise.Controls.Globals.DefaultCompany.CompanyCode.Trim() + poDoc.BranchDocNo.Trim(),( contactName!=null? contactName.Text:string.Empty) + " Please download attached Purchase Order in PDF format", att);
 

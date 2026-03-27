@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.Timekeeping;
+using McREAD.Types.Generated.XPO.Timekeeping;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     public partial class xpDataViewHRIS_Employee : DevExpress.Xpo.XPDataView
     {

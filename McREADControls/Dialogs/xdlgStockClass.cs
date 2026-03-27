@@ -8,12 +8,12 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.Enterprise;
+using McREAD.Types.Generated.XPO.Enterprise;
 using DevExpress.XtraGrid;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraGrid.Views.Grid;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     public partial class xdlgStockClass : McREAD.Utilities.xfrmBaseForm
     {
@@ -174,7 +174,7 @@ namespace Enterprise.Controls.Dialogs
         public void SaveLayout()
         {
             McREAD.Utilities.RegistryTools.SaveAllSettings(Application.CompanyName + "." + Application.ProductName+this.Name, this);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
@@ -182,7 +182,7 @@ namespace Enterprise.Controls.Dialogs
         public void RestoreLayout()
         {
             McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\"  + this.Name, this);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
 
         }
@@ -193,7 +193,7 @@ namespace Enterprise.Controls.Dialogs
             {
                 this.StockClassId = Convert.ToInt32(dr["StockClassId"]);
                 this.ClassName = dr["ClassName"].ToString();
-                Enterprise.Types.GeneratedTypes.XPO.StockClass stockClass = new Types.GeneratedTypes.XPO.StockClass();
+                McREAD.Types.GeneratedTypes.XPO.StockClass stockClass = new Types.GeneratedTypes.XPO.StockClass();
                 stockClass = new Session().GetObjectByKey(stockClass.ClassInfo, this.StockClassId) as Types.GeneratedTypes.XPO.StockClass;
                 // this.barStaticItem1.Caption = this.ClassName;
                 this.iSelect.Enabled = true;
@@ -222,7 +222,7 @@ namespace Enterprise.Controls.Dialogs
             {
                 this.StockClassId = Convert.ToInt32(dr["StockClassId"]);
                 this.ClassName = dr["ClassName"].ToString();
-                Enterprise.Types.GeneratedTypes.XPO.StockClass stockClass = new Types.GeneratedTypes.XPO.StockClass();
+                McREAD.Types.GeneratedTypes.XPO.StockClass stockClass = new Types.GeneratedTypes.XPO.StockClass();
                 stockClass = new Session().GetObjectByKey(stockClass.ClassInfo, this.StockClassId) as Types.GeneratedTypes.XPO.StockClass;
                 // this.barStaticItem1.Caption = this.ClassName;
                 this.iSelect.Enabled = true;

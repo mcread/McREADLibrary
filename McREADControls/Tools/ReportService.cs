@@ -10,14 +10,14 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-namespace Enterprise.Controls.Tools
+namespace McREAD.Controls.Tools
 {
     public static class ReportService
     {
         public static async void GenerateAccountingReports(ReportData data)
         {
             // 1. Resolve the client-specific DLL path (e.g., from config or client ID)
-            string clientDllPath = GetClientDllPath(Enterprise.Controls.Globals.DefaultCompany.CompanyCode);
+            string clientDllPath = GetClientDllPath(McREAD.Controls.Globals.DefaultCompany.CompanyCode);
 
             // 2. Load the assembly dynamically
             Assembly clientAssembly = Assembly.LoadFrom(clientDllPath);
@@ -39,7 +39,7 @@ namespace Enterprise.Controls.Tools
         public static async Task GenerateAccountingReportsAsync(ReportData data, TaskCompletionSource<bool> previewShownTcs = null)
         {
             // 1. Resolve the client-specific DLL path (e.g., from config or client ID)
-            string clientDllPath = GetClientDllPath(Enterprise.Controls.Globals.DefaultCompany.CompanyCode);
+            string clientDllPath = GetClientDllPath(McREAD.Controls.Globals.DefaultCompany.CompanyCode);
 
             // 2. Load the assembly dynamically
             Assembly clientAssembly = Assembly.LoadFrom(clientDllPath);
@@ -63,7 +63,7 @@ namespace Enterprise.Controls.Tools
         public static void GenerateInventoryReports(ReportData data)
         {
             // 1. Resolve the client-specific DLL path (e.g., from config or client ID)
-            string clientDllPath = GetClientDllPath(Enterprise.Controls.Globals.DefaultCompany.CompanyCode);
+            string clientDllPath = GetClientDllPath(McREAD.Controls.Globals.DefaultCompany.CompanyCode);
 
             // 2. Load the assembly dynamically
             Assembly clientAssembly = Assembly.LoadFrom(clientDllPath);
@@ -84,7 +84,7 @@ namespace Enterprise.Controls.Tools
         public static async Task GenerateInventoryReportsAsync(ReportData data, TaskCompletionSource<bool> previewShownTcs = null)
         {
             // 1. Resolve the client-specific DLL path (e.g., from config or client ID)
-            string clientDllPath = GetClientDllPath(Enterprise.Controls.Globals.DefaultCompany.CompanyCode);
+            string clientDllPath = GetClientDllPath(McREAD.Controls.Globals.DefaultCompany.CompanyCode);
 
             // 2. Load the assembly dynamically
             Assembly clientAssembly = Assembly.LoadFrom(clientDllPath);

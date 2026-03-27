@@ -1,4 +1,4 @@
-﻿namespace Enterprise.UI.Inventory
+﻿namespace McREAD.UI.Inventory
 {
     partial class xrptStockReceipt
     {

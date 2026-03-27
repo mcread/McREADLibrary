@@ -4,13 +4,13 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using McREAD.Utilities.Database;
     
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     public partial class xpDataViewCashReceiptHeader : DevExpress.Xpo.XPDataView
     {
@@ -45,7 +45,7 @@ namespace Enterprise.Controls.InheritedControls
                 if (WhereClause != null)
                     strSQL += " WHERE " + WhereClause;
 
-                if (!McREAD.Utilities.Database.CFunctions.IsSqlSyntaxValid(sqlQuery: strSQL, sqlConnection: Enterprise.Controls.Globals.DefaultSqlConnection))
+                if (!McREAD.Utilities.Database.CFunctions.IsSqlSyntaxValid(sqlQuery: strSQL, sqlConnection: McREAD.Controls.Globals.DefaultSqlConnection))
                 {
                     return;
                 }

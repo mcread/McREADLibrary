@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlQuotationHeader
     {
@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.providerBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
             this.dateEditRequiredDate = new DevExpress.XtraEditors.DateEdit();
             this.dateEditPriceValidityDate = new DevExpress.XtraEditors.DateEdit();
@@ -59,16 +59,16 @@
             this.layoutControlItemDueDate = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem8 = new DevExpress.XtraLayout.LayoutControlItem();
             this.personnelViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.providerTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ProviderTableAdapter();
-            this.personnelTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter();
-            this.purchaseRequestTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PurchaseRequestTableAdapter();
-            this.pRHeaderViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PRHeaderViewTableAdapter();
-            this.personnelViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PersonnelViewTableAdapter();
+            this.providerTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ProviderTableAdapter();
+            this.personnelTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter();
+            this.purchaseRequestTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PurchaseRequestTableAdapter();
+            this.pRHeaderViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PRHeaderViewTableAdapter();
+            this.personnelViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PersonnelViewTableAdapter();
             this.purchaseRequestBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.personnelBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.pQHeaderViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.PQHeaderViewTableAdapter();
+            this.pQHeaderViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.PQHeaderViewTableAdapter();
             this.stockQuotationBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.stockQuotationTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.StockQuotationTableAdapter();
+            this.stockQuotationTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.StockQuotationTableAdapter();
             this.layoutControlItem10 = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
             this.layoutControl.SuspendLayout();
@@ -683,8 +683,8 @@
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItemDueDate;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem7;
         private EnterpriseDataset enterpriseDataset;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.ProviderTableAdapter providerTableAdapter;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter personnelTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.ProviderTableAdapter providerTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.PersonnelTableAdapter personnelTableAdapter;
         public System.Windows.Forms.BindingSource providerBindingSource;
         public System.Windows.Forms.BindingSource personnelBindingSource;
         private DevExpress.XtraEditors.RadioGroup radiopGroupPaymentTerm;

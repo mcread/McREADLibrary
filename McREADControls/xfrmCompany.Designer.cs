@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xfrmCompany
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xfrmCompany));
-            this.xctlCompany1 = new Enterprise.Controls.xctlCompany();
+            this.xctlCompany1 = new McREAD.Controls.xctlCompany();
             this.ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
             this.ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             this.ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -103,7 +103,7 @@
             this.xctlCompany1.Name = "xctlCompany1";
             this.xctlCompany1.Size = new System.Drawing.Size(1166, 273);
             this.xctlCompany1.TabIndex = 0;
-            this.xctlCompany1.OnCompanyNameUpdatedEvent += new Enterprise.Controls.xctlCompany.OnCompanyNameUpdatedEventHandler(this.xctlCompany1_OnCompanyNameUpdatedEvent);
+            this.xctlCompany1.OnCompanyNameUpdatedEvent += new McREAD.Controls.xctlCompany.OnCompanyNameUpdatedEventHandler(this.xctlCompany1_OnCompanyNameUpdatedEvent);
             this.xctlCompany1.Load += new System.EventHandler(this.xctlCompany1_Load);
             // 
             // ribbonControl1
@@ -140,7 +140,7 @@
             this.iSave.Caption = "Save";
             this.iSave.Enabled = false;
             this.iSave.Id = 1;
-            this.iSave.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.FloppyDisk;
+            this.iSave.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.FloppyDisk;
             this.iSave.Name = "iSave";
             this.iSave.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iSave_ItemClick);
             // 
@@ -148,7 +148,7 @@
             // 
             this.iClose.Caption = "Close";
             this.iClose.Id = 2;
-            this.iClose.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources._075b_UpFolder_32x32_72;
+            this.iClose.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources._075b_UpFolder_32x32_72;
             this.iClose.Name = "iClose";
             this.iClose.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iClose_ItemClick);
             // 

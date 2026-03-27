@@ -1,7 +1,7 @@
 using System;
 using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
-namespace Enterprise.Types.Generated.XPO.Enterprise
+namespace McREAD.Types.Generated.XPO.Enterprise
 {
 
     public partial class JobPosition

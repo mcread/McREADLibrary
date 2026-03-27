@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Database;
 
 
 namespace McREAD.Interfaces.ParameterClasses

@@ -1,13 +1,13 @@
 ﻿using DevExpress.Data.Filtering;
 using DevExpress.Xpo;
-using Enterprise.Types.Generated.XPO.Timekeeping;
+using McREAD.Types.Generated.XPO.Timekeeping;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Types
+namespace McREAD.Types
 {
     public static class SerialNumberHelper
     {

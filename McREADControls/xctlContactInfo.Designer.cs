@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlContactInfo
     {
@@ -43,7 +43,7 @@
             this.textEditHouseStreet = new DevExpress.XtraEditors.TextEdit();
             this.lookUpEditProvince = new DevExpress.XtraEditors.LookUpEdit();
             this.provinceBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.LookUpEditTownCity = new DevExpress.XtraEditors.LookUpEdit();
             this.cityTownBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.lookUpEditBarangay = new DevExpress.XtraEditors.LookUpEdit();
@@ -51,9 +51,9 @@
             this.textEditFax = new DevExpress.XtraEditors.TextEdit();
             this.textEditPostalCode = new DevExpress.XtraEditors.TextEdit();
             this.textEditEmailPassword = new DevExpress.XtraEditors.TextEdit();
-            this.provinceTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ProvinceTableAdapter();
-            this.cityTownTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CityTownTableAdapter();
-            this.barangayTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.BarangayTableAdapter();
+            this.provinceTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ProvinceTableAdapter();
+            this.cityTownTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.CityTownTableAdapter();
+            this.barangayTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.BarangayTableAdapter();
             this.behaviorManager1 = new DevExpress.Utils.Behaviors.BehaviorManager(this.components);
             this.layoutControlItemPostalCode = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemEmailPassword = new DevExpress.XtraLayout.LayoutControlItem();

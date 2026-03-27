@@ -14,7 +14,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
 using System.Runtime.Serialization;
-namespace Enterprise.Types.Generated.XPO.Database
+namespace McREAD.Types.Generated.XPO.Database
 {
 
     [NonPersistent]

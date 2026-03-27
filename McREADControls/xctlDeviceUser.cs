@@ -13,16 +13,16 @@ using DevExpress.XtraLayout.Helpers;
 using DevExpress.XtraLayout;
 using DevExpress.Xpo;
 using McREAD.Utilities;
-using Enterprise.Types.Generated.XPO.Timekeeping;
-using Enterprise.Controls.Helpers;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Types.Generated.XPO.Timekeeping;
+using McREAD.Controls.Helpers;
+using McREAD.Controls.DerivedClasses;
 using DevExpress.XtraEditors.Popup;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlDeviceUser : DerivedClasses.McControl
     {
-        public Enterprise.Types.Generated.XPO.Timekeeping.Timekeeping_User UserSelected
+        public McREAD.Types.Generated.XPO.Timekeeping.Timekeeping_User UserSelected
         {
             get;
             set;
@@ -154,9 +154,9 @@ namespace Enterprise.Controls
 
                     this.lookUpEditPersonnelType.EditValue = Convert.ToString(UserSelected.PersonnelType);
 
-                if (Enterprise.Controls.Globals.PersonnelPhotoURL != null)
+                if (McREAD.Controls.Globals.PersonnelPhotoURL != null)
                 {
-                    string photoPath = @Enterprise.Controls.Globals.PersonnelPhotoURL + UserSelected.User_Id + ".jpg";
+                    string photoPath = McREAD.Controls.Globals.PersonnelPhotoURL + UserSelected.User_Id + ".jpg";
                     if (System.IO.File.Exists(photoPath))
                         this.pictureEditPhoto.LoadAsync(photoPath);
                     else
@@ -164,7 +164,7 @@ namespace Enterprise.Controls
                         if (UserSelected.Photo != null)
                             this.pictureEditPhoto.EditValue = UserSelected.Photo;
                         else
-                            this.pictureEditPhoto.EditValue = Enterprise.Controls.Properties.Resources.noimage;
+                            this.pictureEditPhoto.EditValue = McREAD.Controls.Properties.Resources.noimage;
                     }
                 }
                 else
@@ -178,7 +178,7 @@ namespace Enterprise.Controls
                             if (emp.Photo != null)
                                 this.pictureEditPhoto.EditValue = emp.Photo;
                             else
-                                this.pictureEditPhoto.EditValue = Enterprise.Controls.Properties.Resources.noimage;
+                                this.pictureEditPhoto.EditValue = McREAD.Controls.Properties.Resources.noimage;
                     }
                 }
 
@@ -186,7 +186,7 @@ namespace Enterprise.Controls
                 {
                     if (this.layoutControlItemOffice.Visibility == DevExpress.XtraLayout.Utils.LayoutVisibility.Always)
                     {
-                        var office = Enterprise.Types.Generated.XPO.Timekeeping.Office_tk.GetByDeviceDeptId((int)UserSelected.DeviceDeptId);
+                        var office = McREAD.Types.Generated.XPO.Timekeeping.Office_tk.GetByDeviceDeptId((int)UserSelected.DeviceDeptId);
                         if (office != null)
                         {
                             this.mcSearchLookUpEditOffice.EditValue = office.OfficeName;
@@ -232,7 +232,7 @@ namespace Enterprise.Controls
             RegistryTools.SaveChildSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
 
             // if (this.layoutControl1.IsModified)
-            this.layoutControl.SaveLayoutToXML(name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: isSaveToCommon);
+            this.layoutControl.SaveLayoutToXML(name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: isSaveToCommon);
             //this.xctlNameInfo1.SaveLayout(name, IsSaveToCommon: isSaveToCommon);
         }
 
@@ -240,7 +240,7 @@ namespace Enterprise.Controls
         {
             RegistryTools.LoadChildSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
 
-            this.layoutControl.RestoreLayoutFromXML(name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: isRestoreFromCommon);
+            this.layoutControl.RestoreLayoutFromXML(name, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: isRestoreFromCommon);
             //this.xctlNameInfo1.RestoreLayout(name, IsRestoreFromCommon: isRestoreFromCommon);
 
         }

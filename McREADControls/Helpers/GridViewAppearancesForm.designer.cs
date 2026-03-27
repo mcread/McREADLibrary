@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Forms.Helpers
+﻿namespace McREAD.Controls.Forms.Helpers
 {
     partial class GridViewApperancesForm
     {

@@ -1,6 +1,6 @@
-﻿using Enterprise.Controls.DerivedClasses;
+﻿using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     partial class xdlgExpiryDates
     {
@@ -47,11 +47,11 @@ namespace Enterprise.Controls.Dialogs
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemItemCount = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemExpiryDate = new DevExpress.XtraLayout.LayoutControlItem();
-            this.mcGridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colStockId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockInventoryId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSerialNumber = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.mcGridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colStockId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockInventoryId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSerialNumber = new McREAD.Controls.DerivedClasses.McGridColumn();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.printingSystem0)).BeginInit();

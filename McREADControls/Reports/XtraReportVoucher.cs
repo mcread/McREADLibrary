@@ -3,10 +3,10 @@ using System;
 using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Database;
 
-namespace Enterprise.Controls.Reports
+namespace McREAD.Controls.Reports
 {
 
     public partial class XtraReportVoucher : DevExpress.XtraReports.UI.XtraReport

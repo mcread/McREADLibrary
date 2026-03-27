@@ -8,14 +8,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xfrmOffice : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xfrmOffice : McREAD.Controls.Forms.xfrmBaseForm
     {
                
-        Enterprise.Types.Generated.XPO.Timekeeping.Office_tk officeSelected;
+        McREAD.Types.Generated.XPO.Timekeeping.Office_tk officeSelected;
 
-        public Enterprise.Types.Generated.XPO.Timekeeping.Office_tk OfficeSelected
+        public McREAD.Types.Generated.XPO.Timekeeping.Office_tk OfficeSelected
         {
             get { return officeSelected; }
             set
@@ -64,21 +64,21 @@ namespace Enterprise.Controls
             if (MessageBox.Show("About to save office info entry", "Office Information Entry", MessageBoxButtons.OKCancel) == DialogResult.OK)
             {
 
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
                 try
                 {
 
                     this.xctlOffice1.SaveOffice();
                     this.iSave.Enabled = false;
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.LogError(err);
 
                     if (err is System.Data.SqlClient.SqlException)
                     {

@@ -1,8 +1,8 @@
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo;
-using Enterprise.Types.Generated.XPO.Timekeeping;
+using McREAD.Types.Generated.XPO.Timekeeping;
 using System;
-namespace Enterprise.Types.Generated.XPO.Enterprise.Payroll
+namespace McREAD.Types.Generated.XPO.Enterprise.Payroll
 {
 
     public partial class IncomeSetup

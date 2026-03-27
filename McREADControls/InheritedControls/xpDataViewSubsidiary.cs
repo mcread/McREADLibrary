@@ -8,9 +8,9 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.Enterprise;
+using McREAD.Types.Generated.XPO.Enterprise;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     [ToolboxItem(true)]
     public partial class xpDataViewSubsidiary : DevExpress.Xpo.XPDataView
@@ -18,8 +18,8 @@ namespace Enterprise.Controls.InheritedControls
         Session session;
         public xpDataViewSubsidiary()
         {
-            if (Enterprise.Controls.Globals.DataSessions.SessionLocal != null)
-                session = Enterprise.Controls.Globals.DataSessions.SessionLocal;           
+            if (McREAD.Controls.Globals.DataSessions.SessionLocal != null)
+                session = McREAD.Controls.Globals.DataSessions.SessionLocal;           
             else
                 session = new Session();
 
@@ -33,7 +33,7 @@ namespace Enterprise.Controls.InheritedControls
             if (!this.IsInDesignMode())
             {
                 this.Properties.Clear();
-                McREAD.Utilities.Database.CFunctions.PopulateProperties(this, McREAD.Utilities.Database.CFunctions.GetViewSchema("SubsidiaryAccountView", sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+                McREAD.Utilities.Database.CFunctions.PopulateProperties(this, McREAD.Utilities.Database.CFunctions.GetViewSchema("SubsidiaryAccountView", sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
             }
         }
 

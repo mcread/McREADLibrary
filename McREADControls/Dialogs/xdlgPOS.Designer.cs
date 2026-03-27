@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Dialogs
+﻿namespace McREAD.Controls.Dialogs
 {
     partial class xdlgPOS
     {
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.xctlPOS1 = new Enterprise.Controls.Sales.xctlPOS();
+            this.xctlPOS1 = new McREAD.Controls.Sales.xctlPOS();
             this.SuspendLayout();
             // 
             // xctlPOS1
@@ -53,7 +53,7 @@
             this.xctlPOS1.strWhere = null;
             this.xctlPOS1.TabIndex = 0;
             this.xctlPOS1.XML_LayoutPath = null;
-            this.xctlPOS1.OnCommandPromptEditValueChangedEvent += new Enterprise.Controls.Sales.xctlPOS.OnCommandPromptEditValueChangedEventHandler(this.xctlPOS1_OnCommandPromptEditValueChangedEvent);
+            this.xctlPOS1.OnCommandPromptEditValueChangedEvent += new McREAD.Controls.Sales.xctlPOS.OnCommandPromptEditValueChangedEventHandler(this.xctlPOS1_OnCommandPromptEditValueChangedEvent);
             // 
             // xdlgPOS
             // 

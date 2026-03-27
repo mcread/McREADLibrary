@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
-using Enterprise.Controls.Helpers;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlAPNonTradeEntry : DevExpress.XtraEditors.XtraUserControl
     {
@@ -543,7 +543,7 @@ namespace Enterprise.Controls
                     {
                         APNonTrade.Reference = app.ReferenceDoc;
                     }
-                    APNonTrade.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                    APNonTrade.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                     APNonTrade.Save();
 
                     if (app.DocumentId != null)
@@ -623,7 +623,7 @@ namespace Enterprise.Controls
                                 vDetail.AccountsPayableConfigId = app.APConfig.AccountsPayableConfigId;
                                 vDetail.AccountsPayableNonTradeId = APNonTrade.AccountsPayableNonTradeId;
                                 vDetail.Save();
-                                Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars);
+                                McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars);
                             }
                         }
 
@@ -660,7 +660,7 @@ namespace Enterprise.Controls
                         voucherDetail.AccountsPayableNonTradeId = APNonTrade.AccountsPayableNonTradeId;
                         voucherDetail.AccountsPayableConfigId = app.APConfig.AccountsPayableConfigId;
                         voucherDetail.Save();
-                        Enterprise.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars);
+                        McREAD.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars);
 
                     }
 
@@ -670,7 +670,7 @@ namespace Enterprise.Controls
             }
             catch (Exception err)
             {
-                Enterprise.Controls.Globals.LogError(err);
+                McREAD.Controls.Globals.LogError(err);
                 MessageBox.Show(err.Message);
             }
         }
@@ -703,7 +703,7 @@ namespace Enterprise.Controls
             APTrade.Balance = APTrade.Amount;
             APTrade.DueDate = Convert.ToDateTime(dateEditDueDate.EditValue);
             APTrade.Reference = textEditReferenceDoc.EditValue.ToString();
-            APTrade.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            APTrade.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             APTrade.Save();
 
             var APTradeLedger = new AccountsPayableNonTradeLedger();
@@ -883,7 +883,7 @@ namespace Enterprise.Controls
                         app.ReferenceDoc = textEditReferenceDoc.EditValue.ToString();
                     app.APAccountId = Convert.ToInt32(lookUpEditAPAccountId.EditValue);
                     app.APConfig = apConfig;
-                    app.SessionUser = Enterprise.Controls.Globals.LoggedPersonnel;
+                    app.SessionUser = McREAD.Controls.Globals.LoggedPersonnel;
 
                     //app.Provider = Provider;
                     // apConfig = 
@@ -1057,7 +1057,7 @@ namespace Enterprise.Controls
                     {
                         APNonTrade.Reference = app.ReferenceDoc;
                     }
-                    APNonTrade.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                    APNonTrade.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                     APNonTrade.Save();
 
                     if (app.DocumentId != null)
@@ -1144,7 +1144,7 @@ namespace Enterprise.Controls
                                 vDetail.AccountsPayableConfigId = app.APConfig.AccountsPayableConfigId;
                                 vDetail.AccountsPayableNonTradeId = APNonTrade.AccountsPayableNonTradeId;
                                 vDetail.Save();
-                                Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars);
+                                McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars);
                             }
                         }
 
@@ -1186,7 +1186,7 @@ namespace Enterprise.Controls
                         voucherDetail.AccountsPayableNonTradeId = APNonTrade.AccountsPayableNonTradeId;
                         voucherDetail.AccountsPayableConfigId = app.APConfig.AccountsPayableConfigId;
                         voucherDetail.Save();
-                        Enterprise.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars);
+                        McREAD.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars);
 
                     }
 
@@ -1196,7 +1196,7 @@ namespace Enterprise.Controls
             }
             catch (Exception err)
             {
-                Enterprise.Controls.Globals.LogError(err);
+                McREAD.Controls.Globals.LogError(err);
                 MessageBox.Show(err.Message);
             }
         }
@@ -1307,7 +1307,7 @@ namespace Enterprise.Controls
 
         public void LoadRef()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.xpDataViewAPConfig1.LoadData();
 
@@ -1344,23 +1344,23 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(XtraForm frm, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frm, ref this.layoutControlAPNTEntry, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frm, ref this.layoutControlAPNTEntry, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
         public void RestoreLayout(string frmName, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControlAPNTEntry, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControlAPNTEntry, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlEntityType1.RestoreLayout(frmName);
         }
         public void SaveLayout(string frmName)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControlAPNTEntry, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControlAPNTEntry, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             this.xctlEntityType1.SaveLayout(frmName);
         }
 
         public void SaveLayout(XtraForm frm)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControlAPNTEntry, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControlAPNTEntry, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

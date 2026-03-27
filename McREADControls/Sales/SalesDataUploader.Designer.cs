@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Sales
+﻿namespace McREAD.Controls.Sales
 {
     partial class SalesDataUploader
     {

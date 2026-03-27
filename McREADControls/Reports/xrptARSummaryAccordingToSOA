@@ -4,7 +4,7 @@ using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
 
-namespace Enterprise.Controls.Reports
+namespace McREAD.Controls.Reports
 {
     public partial class xrptARSummaryAccordingToSOA : DevExpress.XtraReports.UI.XtraReport
     {

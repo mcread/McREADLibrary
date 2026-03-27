@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Forms
+﻿namespace McREAD.Controls.Forms
 {
     partial class xfrmVoucherEntry2
     {
@@ -40,12 +40,12 @@
             this.toolStripMenuItemPanel1 = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItemPanel2 = new System.Windows.Forms.ToolStripMenuItem();
             this.splitContainerControl1 = new DevExpress.XtraEditors.SplitContainerControl();
-            this.xctlVoucherHeader21 = new Enterprise.Controls.xctlVoucherHeader2();
+            this.xctlVoucherHeader21 = new McREAD.Controls.xctlVoucherHeader2();
             this.splitContainerControlAccountDetails = new DevExpress.XtraEditors.SplitContainerControl();
             this.splitContainerControl3 = new DevExpress.XtraEditors.SplitContainerControl();
-            this.tscrnAccountDialog1 = new Enterprise.Controls.tscrnAccountDialog();
-            this.xctlAccountDetails1 = new Enterprise.Controls.xctlAccountDetails();
-            this.xctlCheckInfo1 = new Enterprise.Controls.xctlCheckInfo();
+            this.tscrnAccountDialog1 = new McREAD.Controls.tscrnAccountDialog();
+            this.xctlAccountDetails1 = new McREAD.Controls.xctlAccountDetails();
+            this.xctlCheckInfo1 = new McREAD.Controls.xctlCheckInfo();
             this.iSaveValidate = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
@@ -341,11 +341,11 @@
             this.xctlVoucherHeader21.VoucherHeaderName = null;
             this.xctlVoucherHeader21.VoucherId = null;
             this.xctlVoucherHeader21.XML_LayoutPath = null;
-            this.xctlVoucherHeader21.OnTransactionDateChangedEvent += new Enterprise.Controls.xctlVoucherHeader2.OnTransactionDateChangedEventHandler(this.xctlVoucherHeader21_OnTransactionDateChangedEvent);
-            this.xctlVoucherHeader21.OnCustomerSelectedEvent += new Enterprise.Controls.xctlVoucherHeader2.OnCustomerSelectedEventHandler(this.xctlVoucherHeader21_OnCustomerSelectedEvent);
-            this.xctlVoucherHeader21.OnContactSelectedEvent += new Enterprise.Controls.xctlVoucherHeader2.OnContactSelectedEventHandler(this.xctlVoucherHeader21_OnContactSelectedEvent);
-            this.xctlVoucherHeader21.OnPersonnelSelectedEvent += new Enterprise.Controls.xctlVoucherHeader2.OnPersonnelSelectedEventHandler(this.xctlVoucherHeader21_OnPersonnelSelectedEvent);
-            this.xctlVoucherHeader21.OnProviderSelectedEvent += new Enterprise.Controls.xctlVoucherHeader2.OnProviderSelectedEventHandler(this.xctlVoucherHeader21_OnProviderSelectedEvent);
+            this.xctlVoucherHeader21.OnTransactionDateChangedEvent += new McREAD.Controls.xctlVoucherHeader2.OnTransactionDateChangedEventHandler(this.xctlVoucherHeader21_OnTransactionDateChangedEvent);
+            this.xctlVoucherHeader21.OnCustomerSelectedEvent += new McREAD.Controls.xctlVoucherHeader2.OnCustomerSelectedEventHandler(this.xctlVoucherHeader21_OnCustomerSelectedEvent);
+            this.xctlVoucherHeader21.OnContactSelectedEvent += new McREAD.Controls.xctlVoucherHeader2.OnContactSelectedEventHandler(this.xctlVoucherHeader21_OnContactSelectedEvent);
+            this.xctlVoucherHeader21.OnPersonnelSelectedEvent += new McREAD.Controls.xctlVoucherHeader2.OnPersonnelSelectedEventHandler(this.xctlVoucherHeader21_OnPersonnelSelectedEvent);
+            this.xctlVoucherHeader21.OnProviderSelectedEvent += new McREAD.Controls.xctlVoucherHeader2.OnProviderSelectedEventHandler(this.xctlVoucherHeader21_OnProviderSelectedEvent);
             // 
             // splitContainerControlAccountDetails
             // 
@@ -437,7 +437,7 @@
             0});
             this.tscrnAccountDialog1.TransactionId = 0;
             this.tscrnAccountDialog1.XML_LayoutPath = null;
-            this.tscrnAccountDialog1.OnAccountConfirmedUpdatedEvent += new Enterprise.Controls.tscrnAccountDialog.OnAccountConfirmedUpdatedEventHandler(this.tscrnAccountDialog1_OnAccountConfirmedUpdatedEvent);
+            this.tscrnAccountDialog1.OnAccountConfirmedUpdatedEvent += new McREAD.Controls.tscrnAccountDialog.OnAccountConfirmedUpdatedEventHandler(this.tscrnAccountDialog1_OnAccountConfirmedUpdatedEvent);
             this.tscrnAccountDialog1.Load += new System.EventHandler(this.tscrnAccountDialog1_Load);
             // 
             // xctlAccountDetails1
@@ -468,11 +468,11 @@
             this.xctlAccountDetails1.Size = new System.Drawing.Size(496, 154);
             this.xctlAccountDetails1.TabIndex = 0;
             this.xctlAccountDetails1.TotalAmount = 0D;
-            this.xctlAccountDetails1.OnVoucherDetailSavedEvent += new Enterprise.Controls.xctlAccountDetails.OnVoucherDetailSavedEventHandler(this.xctlAccountDetails1_OnVoucherDetailSavedEvent);
-            this.xctlAccountDetails1.OnCheckIssuanceDisabledEvent += new Enterprise.Controls.xctlAccountDetails.OnCheckIssuanceDisabledEventHandler(this.xctlAccountDetails1_OnCheckIssuanceDisabledEvent);
-            this.xctlAccountDetails1.OnCheckIssuanceEnabledEvent += new Enterprise.Controls.xctlAccountDetails.OnCheckIssuanceEnabledEventHandler(this.xctlAccountDetails1_OnCheckIssuanceEnabledEvent);
-            this.xctlAccountDetails1.OnBothSidesBalancedUpdatedEvent += new Enterprise.Controls.xctlAccountDetails.OnBothSidesBalancedUpdatedEventHandler(this.xctlCashReceiptDetails2_OnBothSidesBalancedUpdatedEvent);
-            this.xctlAccountDetails1.OnBothSidesNotBalancedUpdatedEvent += new Enterprise.Controls.xctlAccountDetails.OnBothSidesNotBalancedUpdatedEventHandler(this.xctlAccountDetails1_OnBothSidesNotBalancedUpdatedEvent);
+            this.xctlAccountDetails1.OnVoucherDetailSavedEvent += new McREAD.Controls.xctlAccountDetails.OnVoucherDetailSavedEventHandler(this.xctlAccountDetails1_OnVoucherDetailSavedEvent);
+            this.xctlAccountDetails1.OnCheckIssuanceDisabledEvent += new McREAD.Controls.xctlAccountDetails.OnCheckIssuanceDisabledEventHandler(this.xctlAccountDetails1_OnCheckIssuanceDisabledEvent);
+            this.xctlAccountDetails1.OnCheckIssuanceEnabledEvent += new McREAD.Controls.xctlAccountDetails.OnCheckIssuanceEnabledEventHandler(this.xctlAccountDetails1_OnCheckIssuanceEnabledEvent);
+            this.xctlAccountDetails1.OnBothSidesBalancedUpdatedEvent += new McREAD.Controls.xctlAccountDetails.OnBothSidesBalancedUpdatedEventHandler(this.xctlCashReceiptDetails2_OnBothSidesBalancedUpdatedEvent);
+            this.xctlAccountDetails1.OnBothSidesNotBalancedUpdatedEvent += new McREAD.Controls.xctlAccountDetails.OnBothSidesNotBalancedUpdatedEventHandler(this.xctlAccountDetails1_OnBothSidesNotBalancedUpdatedEvent);
             // 
             // xctlCheckInfo1
             // 

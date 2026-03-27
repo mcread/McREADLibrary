@@ -1,5 +1,5 @@
 ﻿using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -9,9 +9,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial  class xdlgOverRide : Enterprise.Controls.Forms.xdlgLogin
+    public partial  class xdlgOverRide : McREAD.Controls.Forms.xdlgLogin
     {
 
         public Personnel askingPersonnel
@@ -49,12 +49,12 @@ namespace Enterprise.Controls.Dialogs
         {
             XPCollection persList;// List<Personnel> persList;
        
-            Enterprise.Controls.Globals.System_MAC_Address = McREAD.Utilities.NetUtils.GetMACAddress();
+            McREAD.Controls.Globals.System_MAC_Address = McREAD.Utilities.NetUtils.GetMACAddress();
             //Enterprise.Controls.Globals.System_IP_Address = McREAD.Utilities.NetUtils.GetInternetIP();
             IPAddress ipAddress = McREAD.Utilities.NetUtils.GetActiveVPNIpAddress();
             if (ipAddress!=null)
             {
-                Enterprise.Controls.Globals.System_IP_Address = ipAddress.ToString();
+                McREAD.Controls.Globals.System_IP_Address = ipAddress.ToString();
 
             }
 
@@ -86,7 +86,7 @@ namespace Enterprise.Controls.Dialogs
                     if (this.textEditPassword.EditValue.ToString() == "McREAD")
                     {
                         Personnel.PersonnelType = 'M';
-                        Enterprise.Controls.Globals.IsConfigure = true;
+                        McREAD.Controls.Globals.IsConfigure = true;
                     }
                     if (this.textEditPassword.EditValue.ToString() == "McREADKidz")
                     {
@@ -96,9 +96,9 @@ namespace Enterprise.Controls.Dialogs
                     this.Personnel = Personnel;
 
 
-                    IsAllowed = (Personnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)) ||
-                       Personnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Supervisor)) ||
-                   Personnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Manager)));
+                    IsAllowed = (Personnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)) ||
+                       Personnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Supervisor)) ||
+                   Personnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Manager)));
 
 
 

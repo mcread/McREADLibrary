@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using DevExpress.XtraGrid.Views.Base;
 using Microsoft.Office.Interop.Word;
-using static Enterprise.Controls.Reports.XtraReport1;
+using static McREAD.Controls.Reports.XtraReport1;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     public partial class McGridColumn : DevExpress.XtraGrid.Columns.GridColumn 
     {

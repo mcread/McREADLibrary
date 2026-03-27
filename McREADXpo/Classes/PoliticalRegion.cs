@@ -9,7 +9,7 @@ using System.Reflection;
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
 
     public partial class PoliticalRegion

@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using Enterprise.Types.Generated.XPO.Enterprise.Housing;
+using McREAD.Types.Generated.XPO.Enterprise.Housing;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public class APParameter2
     {

@@ -3,9 +3,9 @@ using System;
 using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Controls.Reports
+namespace McREAD.Controls.Reports
 {
     public partial class XtraReportCashReceipt : DevExpress.XtraReports.UI.XtraReport
     {

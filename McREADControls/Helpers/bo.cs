@@ -5,7 +5,7 @@ using System.Linq.Expressions;
 using System.Linq;
 using System.Reflection;
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
     public class MyComplexObject {
         int age;

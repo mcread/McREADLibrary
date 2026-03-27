@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using DevExpress.XtraEditors;
 using McREAD.Utilities;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlCashFooter : DevExpress.XtraEditors.XtraUserControl
     {

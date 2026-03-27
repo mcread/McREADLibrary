@@ -6,9 +6,9 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 
 {
     public partial class xdlgBank : McREAD.Utilities.xfrmBaseForm
@@ -31,17 +31,17 @@ namespace Enterprise.Controls
 
         private void xdlgBank_Load(object sender, EventArgs e)
         {
-            Enterprise.Controls.Globals.ProviderClass = "S";
+            McREAD.Controls.Globals.ProviderClass = "S";
             this.lookUpEditProviderId.Properties.DisplayMember = "ProviderName";
-            this.lookUpEditProviderId.Properties.DataSource = Enterprise.Controls.Globals.ProviderLookUp;
+            this.lookUpEditProviderId.Properties.DataSource = McREAD.Controls.Globals.ProviderLookUp;
             this.lookUpEditProviderId.Properties.DisplayMember = "ProviderName";
             this.lookUpEditProviderId.Properties.ValueMember = "ProviderId";
             // this.searhEditLookUpAccountNames.Properties.DataSource = Enterprise.Controls.Globals.AccountNameLookUp;
-            this.searchEditLookUpAccountNames.Properties.DataSource = Enterprise.Controls.Globals.ChartOfAccountLookUp;
+            this.searchEditLookUpAccountNames.Properties.DataSource = McREAD.Controls.Globals.ChartOfAccountLookUp;
             this.searchEditLookUpAccountNames.Properties.DisplayMember = "AccountName";
             this.searchEditLookUpAccountNames.Properties.ValueMember = "AccountId";
 
-            this.lookUpEditBankCode.Properties.DataSource = Enterprise.Controls.Globals.BankCodeLookUp;
+            this.lookUpEditBankCode.Properties.DataSource = McREAD.Controls.Globals.BankCodeLookUp;
             this.lookUpEditBankCode.Properties.DisplayMember = "BankCode";
             this.lookUpEditBankCode.Properties.ValueMember = "BankCode";
             this.bsiUtil.Enabled = true;
@@ -82,18 +82,18 @@ namespace Enterprise.Controls
         public void RestoreLayout( bool IsRestoreFromCommon = false)
         {
             if (formAlias != null)
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formAlias, ref this.layoutControlBankInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(formAlias, ref this.layoutControlBankInfo, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             else
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref this.layoutControlBankInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon); 
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name, ref this.layoutControlBankInfo, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon); 
 
         }
 
         public void SaveLayout()
         {
             if (formAlias != null)
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(formAlias, this.layoutControlBankInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(formAlias, this.layoutControlBankInfo, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             else
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name, this.layoutControlBankInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name, this.layoutControlBankInfo, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
  
         }
 

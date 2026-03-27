@@ -1,7 +1,7 @@
 using System;
 using DevExpress.Xpo;
 
-namespace Enterprise.Types.Generated.XPO.Genealogy
+namespace McREAD.Types.Generated.XPO.Genealogy
 {
 
     public class Sibling : XPCustomObject

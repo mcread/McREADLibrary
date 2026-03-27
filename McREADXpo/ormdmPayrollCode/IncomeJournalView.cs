@@ -5,8 +5,8 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using Enterprise.Types.Generated.XPO.Timekeeping;
-namespace Enterprise.Types.Generated.XPO.Enterprise.Payroll
+using McREAD.Types.Generated.XPO.Timekeeping;
+namespace McREAD.Types.Generated.XPO.Enterprise.Payroll
 {
 
     public partial class IncomeJournalView

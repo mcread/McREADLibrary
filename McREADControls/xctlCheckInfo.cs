@@ -3,11 +3,11 @@ using DevExpress.Xpo;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraSpreadsheet.Import.Xls;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 //using McREAD.Forms ;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Utilities;
 using System;
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ using System.Drawing.Printing;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlCheckInfo : DevExpress.XtraEditors.XtraUserControl
     {
@@ -198,7 +198,7 @@ namespace Enterprise.Controls
 
         private void xctlCVHeader_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 bankTableAdapter1.Connection = Globals.DefaultSqlConnection;
                 bankCodesTableAdapter1.Connection = Globals.DefaultSqlConnection;
@@ -412,7 +412,7 @@ namespace Enterprise.Controls
                     transactionDescription += ", MainDocNo:" + docLog.DocNo.Trim();
                     transactionDescription += ", DocID#: " + docLog.DocumentId.ToString();
 
-                    transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: transactionDescription, action: action, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+                    transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: transactionDescription, action: action, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
                     //transactionDescription = "Change Created by from " + docLog.CreatedBy.ToString();
                     //transactionDescription += " to " + Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
@@ -578,7 +578,7 @@ namespace Enterprise.Controls
                 transactionDescription += ", Covered CVs: " + reference.Trim();
 
 
-                transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: transactionDescription, action: action, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+                transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: transactionDescription, action: action, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
 
                 transLog = null;
 
@@ -737,7 +737,7 @@ namespace Enterprise.Controls
                 transactionDescription += ", MainDocNo:" + docLog.DocNo.Trim();
                 transactionDescription += ", DocID#: " + docLog.DocumentId.ToString();
 
-                transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: transactionDescription, action: action, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+                transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), DateTime.Now, description: transactionDescription, action: action, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
 
                 //transactionDescription = "Change Created by from " + docLog.CreatedBy.ToString();
                 //transactionDescription += " to " + Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
@@ -1302,7 +1302,7 @@ namespace Enterprise.Controls
 
         private void lookUpEditBank_Properties_GetNotInListValue(object sender, GetNotInListValueEventArgs e)
         {
-            Enterprise.Types.GeneratedTypes.XPO.Bank bank = new Bank();
+            McREAD.Types.GeneratedTypes.XPO.Bank bank = new Bank();
             bank.BankName = e.Value.ToString();
             bank.Save();
             bank = null;
@@ -1316,7 +1316,7 @@ namespace Enterprise.Controls
 
         private void lookUpEditBankName_ProcessNewValue(object sender, ProcessNewValueEventArgs e)
         {
-            Enterprise.Types.GeneratedTypes.XPO.BankCodes bank = new BankCodes();
+            McREAD.Types.GeneratedTypes.XPO.BankCodes bank = new BankCodes();
 
             bank = bank.Load(e.DisplayValue.ToString());
             if (bank == null)
@@ -1352,21 +1352,21 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(XtraForm frm, bool IsRestoreFromCommon = false)
         {
-            this.layoutControlCheckInfo.RestoreLayout(frm.Name, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            this.layoutControlCheckInfo.RestoreLayout(frm.Name, settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
         public void RestoreLayout(string frmName, bool IsRestoreFromCommon = false)
         {
-            this.layoutControlCheckInfo.RestoreLayout(frmName, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            this.layoutControlCheckInfo.RestoreLayout(frmName, settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
         public void SaveLayout(string frmName, bool IsSaveToCommon = false)
         {
-            this.layoutControlCheckInfo.SaveLayout(frmName, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            this.layoutControlCheckInfo.SaveLayout(frmName, settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
         public void SaveLayout(XtraForm frm, bool IsSaveToCommon = false)
         {
-            this.layoutControlCheckInfo.SaveLayout(frm.Name, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            this.layoutControlCheckInfo.SaveLayout(frm.Name, settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
 
@@ -1395,7 +1395,7 @@ namespace Enterprise.Controls
             //base.ShowWaitForm();
 
             this.accountingDataset1.CashPosition.Rows.Clear();
-            this.cashPositionTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.cashPositionTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
 
             DataTable dt = this.cashPositionTableAdapter.GetDataByAccountId(Convert.ToInt32(bankSelected.AccountId));
             //  this.cashPositionTableAdapter.FillByAccountId(this.enterpriseReportsDataset., Convert.ToInt32(sndr.EditValue));
@@ -1405,9 +1405,9 @@ namespace Enterprise.Controls
 
 
                 // if (Convert.ToDateTime(item["CheckDate"]).Date > Convert.ToDateTime(item["TransactionDate"]).Date)
-                if (Convert.ToString(item["DocCode"]) != Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode)
+                if (Convert.ToString(item["DocCode"]) != McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode)
                     item["TransactionDate"] = item["TransDate"];
-                if (Convert.ToString(item["DocCode"]) == Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode)
+                if (Convert.ToString(item["DocCode"]) == McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode)
                     if (item["CheckDate"] != null)
                         if (!Convert.IsDBNull(item["CheckDate"]))
                         {
@@ -1425,7 +1425,7 @@ namespace Enterprise.Controls
 
                             }
                         }
-                if (Convert.ToString(item["DocCode"]) != Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode)
+                if (Convert.ToString(item["DocCode"]) != McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode)
                     if (item["CashMovementDate"] != null)
                         if (!Convert.IsDBNull(item["CashMovementDate"]))
                         {
@@ -1455,7 +1455,7 @@ namespace Enterprise.Controls
 
             //Bank bank = new Bank();
             Bank bank = Bank.GetBankByAccountId(Convert.ToInt32(bankSelected.AccountId));
-            this.checkWithNoVoucherTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+            this.checkWithNoVoucherTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
             this.accountingDataset1.CheckWithNoVoucher.Rows.Clear();
             this.checkWithNoVoucherTableAdapter.FillByBankId(this.accountingDataset1.CheckWithNoVoucher, bank.BankId);
             foreach (DataRow item in (this.accountingDataset1.CheckWithNoVoucher.Rows))

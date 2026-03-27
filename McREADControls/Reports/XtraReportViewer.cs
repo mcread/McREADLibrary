@@ -8,7 +8,7 @@ using System.Linq;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 
-namespace Enterprise.Controls.Reports
+namespace McREAD.Controls.Reports
 {
     public partial class XtraReportViewer : DevExpress.XtraEditors.XtraForm
     {

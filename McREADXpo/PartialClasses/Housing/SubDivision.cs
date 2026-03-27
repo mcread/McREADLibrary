@@ -7,7 +7,7 @@ using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using DevExpress.Data.Filtering;
 
-namespace Enterprise.Types.Generated.XPO.Enterprise.Housing
+namespace McREAD.Types.Generated.XPO.Enterprise.Housing
 {
     public partial class SubDivision
     {

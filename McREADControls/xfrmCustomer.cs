@@ -6,11 +6,11 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Types.GeneratedTypes.XPO ;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xfrmCustomer : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xfrmCustomer : McREAD.Controls.Forms.xfrmBaseForm
     {
         public xfrmCustomer()
         {
@@ -46,7 +46,7 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(bool IsRestoreFromCommon = false)
         {
-            if (!Enterprise.Controls.Globals.IsDoNotLoadLayout)
+            if (!McREAD.Controls.Globals.IsDoNotLoadLayout)
             {
                 McREAD.Utilities.RegistryTools.LoadAllSettings(Application.CompanyName + "\\" + Application.ProductName + "\\" + this.Name, this);
                 this.xctlCustomer1.RestoreLayout(this.Name.ToString());
@@ -79,7 +79,7 @@ namespace Enterprise.Controls
             this.xctlCustomer1.SaveContactPerson();
             this.xctlCustomer1.SaveCustomerContactInfo();
             this.Customer = this.xctlCustomer1.SaveCustomer(this.Tag as Personnel, IsEdit: IsEdit);
-            Enterprise.Controls.Globals.CustomerLookUpRefresh();
+            McREAD.Controls.Globals.CustomerLookUpRefresh();
             this.DialogResult = System.Windows.Forms.DialogResult.OK;
 
         }

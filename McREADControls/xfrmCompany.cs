@@ -6,11 +6,11 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Types.GeneratedTypes.XPO ;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xfrmCompany : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xfrmCompany : McREAD.Controls.Forms.xfrmBaseForm
     {
         public xfrmCompany()
         {
@@ -26,7 +26,7 @@ namespace Enterprise.Controls
         private void xfrmCompany_Load(object sender, EventArgs e)
         {
             this.xctlCompany1.RestoreLayout(this.Name.ToString());
-            this.xctlCompany1.DisplayCompany(Enterprise.Controls.Globals.DefaultBranch.CompanyId);
+            this.xctlCompany1.DisplayCompany(McREAD.Controls.Globals.DefaultBranch.CompanyId);
 
         }
 

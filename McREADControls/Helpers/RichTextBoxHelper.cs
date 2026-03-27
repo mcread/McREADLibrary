@@ -2,7 +2,7 @@
 using DevExpress.XtraRichEdit;
 
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
 	public class RichTextBoxHelper
 	{

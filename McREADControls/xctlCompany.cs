@@ -7,11 +7,11 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors.Controls;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlCompany : DevExpress.XtraEditors.XtraUserControl
     {
@@ -394,7 +394,7 @@ namespace Enterprise.Controls
 
         public void RestoreLayout(string frmName, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControlCompany, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControlCompany, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlContactInfo1.RestoreLayout(frmName, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlContactInfo2.RestoreLayout(frmName, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlNameInfo1.RestoreLayout(frmName, IsRestoreFromCommon: IsRestoreFromCommon);

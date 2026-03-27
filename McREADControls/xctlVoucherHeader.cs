@@ -1,6 +1,6 @@
 ﻿using System;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo ;
 using System.Xml;
@@ -9,14 +9,14 @@ using System.Windows.Forms;
 using System.Text;
 using DevExpress.Utils.Menu;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
-using Enterprise.Controls.DerivedClasses;
-using Enterprise.Controls.EnterpriseDatasetTableAdapters;
+using McREAD.Controls.DerivedClasses;
+using McREAD.Controls.EnterpriseDatasetTableAdapters;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlVoucherHeader : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlVoucherHeader : McREAD.Controls.DerivedClasses.McControl
     {
 
         Customer customer;
@@ -35,7 +35,7 @@ namespace Enterprise.Controls
             InitializeComponent();
            // this.layoutControl00.SetLayoutControlDefaultOptions();
            if (!this.IsInDesignMode())
-            hostBranchId = Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.BranchId);
+            hostBranchId = Convert.ToInt32(McREAD.Controls.Globals.DefaultBranch.BranchId);
 
         }
 
@@ -540,14 +540,14 @@ namespace Enterprise.Controls
             if (!this.IsInDesignMode())
             {
 
-                this.documentInfoViewTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.documentInfoViewTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
               
                 this.xpDataViewBranch1.LoadData();
-                loggedPersonnel = Enterprise.Controls.Globals.LoggedPersonnel;
+                loggedPersonnel = McREAD.Controls.Globals.LoggedPersonnel;
              //  if (loggedPersonnel != null)
-                    hostBranchId = Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                    hostBranchId = Convert.ToInt32(McREAD.Controls.Globals.DefaultBranch.BranchId);
                 //docType = new DocumentType();
-                if (Enterprise.Controls.Globals.LoggedPersonnel.AccountIsRoaming)
+                if (McREAD.Controls.Globals.LoggedPersonnel.AccountIsRoaming)
                 {
                     this.xpDataViewCostCenter1.WhereClause = "IsActive=1";
                 }
@@ -604,7 +604,7 @@ namespace Enterprise.Controls
 
         public void GetActiveBranchCompanyAccountingSetup()
         {
-            CompanyAccountingSetup = Enterprise.Controls.Globals.CompanyAccountSetup;
+            CompanyAccountingSetup = McREAD.Controls.Globals.CompanyAccountSetup;
 
             //XPCollection companies = new XPCollection(new Session(), typeof(Company));
             //foreach (Company company in companies)
@@ -623,7 +623,7 @@ namespace Enterprise.Controls
             doctype.DocCode = this.DocCode;
             BranchDocumentCounter branchDocCounter = new BranchDocumentCounter();
 
-            BranchDocumentCounter branchDoctype = branchDocCounter.GetByDocCodeAndBranchId(this.DocCode, Enterprise.Controls.Globals.DefaultBranch.BranchId);
+            BranchDocumentCounter branchDoctype = branchDocCounter.GetByDocCodeAndBranchId(this.DocCode, McREAD.Controls.Globals.DefaultBranch.BranchId);
 
             this.docType.DocCode = this.DocCode;
 
@@ -762,23 +762,23 @@ namespace Enterprise.Controls
 
             DocumentLog docLog = new DocumentLog(session);
             TransactionLog transLog = new TransactionLog(session);
-            Personnel pers = Enterprise.Controls.Globals.LoggedPersonnel;
+            Personnel pers = McREAD.Controls.Globals.LoggedPersonnel;
 
             // if (branchId == null || branchId == 0)
             //     branchId = Globals.DefaultBranch.BranchId;
 
             if (this.textEditDocReference.EditValue != null)
-                this.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, branchId: Convert.ToInt32(hostBranchId) == 0 || hostBranchId == null ? Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.BranchId) : Convert.ToInt32(hostBranchId), session, currentSeries, this.textEditDocReference.EditValue.ToString(), ForcedDocNo: forcedDocNo);
+                this.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, branchId: Convert.ToInt32(hostBranchId) == 0 || hostBranchId == null ? Convert.ToInt32(McREAD.Controls.Globals.DefaultBranch.BranchId) : Convert.ToInt32(hostBranchId), session, currentSeries, this.textEditDocReference.EditValue.ToString(), ForcedDocNo: forcedDocNo);
             else
             {
                 int currentSeries = 0;
                 if (forcedDocNo != null)
                     currentSeries = Convert.ToInt32(forcedDocNo.GetNumberPart());
-                this.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, branchId: Convert.ToInt32(hostBranchId) == 0 || hostBranchId == null ? Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.BranchId) : Convert.ToInt32(hostBranchId), session, currentSeries: currentSeries, ForcedDocNo: forcedDocNo, lastDocReference: ReferenceDoc1, DocReference2: referenceDoc2);
+                this.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, branchId: Convert.ToInt32(hostBranchId) == 0 || hostBranchId == null ? Convert.ToInt32(McREAD.Controls.Globals.DefaultBranch.BranchId) : Convert.ToInt32(hostBranchId), session, currentSeries: currentSeries, ForcedDocNo: forcedDocNo, lastDocReference: ReferenceDoc1, DocReference2: referenceDoc2);
             }
             if (transactionId == null || transactionId == 0)
             {
-                transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToString(docLog.DocNo) + "  " + Convert.ToString(this.TotalAmount), actionTaken, hostBranch: hostBranchId == Globals.DefaultBranch.BranchId ? Globals.DefaultBranch : Branch.GetByBranchId((int)hostBranchId), MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: this.DocumentId);
+                transLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToString(docLog.DocNo) + "  " + Convert.ToString(this.TotalAmount), actionTaken, hostBranch: hostBranchId == Globals.DefaultBranch.BranchId ? Globals.DefaultBranch : Branch.GetByBranchId((int)hostBranchId), MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: this.DocumentId);
                 this.TransactionId = transLog.TransactionId;
             }
             else
@@ -870,7 +870,7 @@ namespace Enterprise.Controls
                     VoucherHeader.Particulars = this.Particulars.Substring(0, Math.Min(this.Particulars.Length, Globals.VoucherHeaderParticularsLength) );
 
             VoucherHeader.Name = this.VoucherHeaderName;
-            VoucherHeader.PreparedBy = Enterprise.Controls.Globals.LoggedPersonnel.Username;
+            VoucherHeader.PreparedBy = McREAD.Controls.Globals.LoggedPersonnel.Username;
             VoucherHeader.VoucherNumber = docLog.DocNo;
             VoucherHeader.TransactionId = Convert.ToInt32(this.TransactionId);
             VoucherHeader.IsValidated = isValidated;
@@ -882,12 +882,12 @@ namespace Enterprise.Controls
                 if (Convert.ToInt32(this.CostCenterId) > 0)
                     VoucherHeader.CostCenterId = Convert.ToInt32(this.CostCenterId);
 
-            int docReferenceLength = (int)McREAD.Utilities.Database.CFunctions.GetMaxColumnLength("VoucherHeader", "DocReference", sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection) / 2;
+            int docReferenceLength = (int)McREAD.Utilities.Database.CFunctions.GetMaxColumnLength("VoucherHeader", "DocReference", sqlConn: McREAD.Controls.Globals.DefaultSqlConnection) / 2;
             if (this.DocReference != null)
                 VoucherHeader.DocReference = this.DocReference.Substring(0, Math.Min(this.DocReference.Length, docReferenceLength) - 1);
             VoucherHeader.TotalAmount = Convert.ToDecimal(this.TotalAmount);
             VoucherHeader.HostBranchId = hostBranchId;
-            VoucherHeader.StatusId = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Pending);
+            VoucherHeader.StatusId = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Pending);
             VoucherHeader.Save();
             VoucherHeader.Reload();
             this.VoucherId = VoucherHeader.VoucherId;
@@ -927,7 +927,7 @@ namespace Enterprise.Controls
 
             DocumentLog docLog = new DocumentLog(session);
             docLog = docLog.Load(Convert.ToInt32(this.VoucherHeader.DocumentId));
-            docLog.CreatedBy = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+            docLog.CreatedBy = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
             docLog.HostBranchId = hostBranchId;
             docLog.ReferenceDoc = ReferenceDoc1;
             docLog.ReferenceDoc2 = referenceDoc2;
@@ -937,7 +937,7 @@ namespace Enterprise.Controls
             // this.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(pers.PersonnelId), this.TransactionDate);
             if (transactionId == null)
             {
-                transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToString(docLog.DocNo) + "  " + Convert.ToString(this.TotalAmount), actionTaken, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+                transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToString(docLog.DocNo) + "  " + Convert.ToString(this.TotalAmount), actionTaken, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
                 this.TransactionId = transLog.TransactionId;
             }
             else
@@ -1026,7 +1026,7 @@ namespace Enterprise.Controls
                 VoucherHeader.Particulars = this.Particulars;
 
             VoucherHeader.Name = this.VoucherHeaderName;
-            VoucherHeader.PreparedBy = Enterprise.Controls.Globals.LoggedPersonnel.Username;
+            VoucherHeader.PreparedBy = McREAD.Controls.Globals.LoggedPersonnel.Username;
             VoucherHeader.VoucherNumber = docLog.DocNo;
             VoucherHeader.TransactionId = Convert.ToInt32(this.TransactionId);
             VoucherHeader.IsValidated = isValidated;
@@ -1487,7 +1487,7 @@ namespace Enterprise.Controls
             Personnel pers = this.Tag as Personnel;
             this.DocumentId = docLog.GetNextDocNo(docCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Globals.DefaultBranch.BranchId,lastDocReference:this.DocReference);
 
-            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToString(docLog.DocNo) + "  " + Convert.ToString(this.TotalAmount), actionTaken, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address,documentId:this.DocumentId);
+            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToString(docLog.DocNo) + "  " + Convert.ToString(this.TotalAmount), actionTaken, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address,documentId:this.DocumentId);
             this.TransactionId = transLog.TransactionId;
 
 
@@ -1510,7 +1510,7 @@ namespace Enterprise.Controls
                 begBal.Remarks = this.Particulars;
 
             //begBal..Name = this.begBalName;
-            begBal.EncodedBy = Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId;
+            begBal.EncodedBy = McREAD.Controls.Globals.LoggedPersonnel.PersonnelId;
             begBal.Encoded = DateTime.Now;
             begBal.Reference = docLog.DocNo;
             //begBal.TransactionId = this.TransactionId;
@@ -1540,7 +1540,7 @@ namespace Enterprise.Controls
             if (begBal.Remarks != null)
                 voucherHeader.Particulars = begBal.Remarks;
 
-            voucherHeader.PreparedBy = Enterprise.Controls.Globals.LoggedPersonnel.Username;
+            voucherHeader.PreparedBy = McREAD.Controls.Globals.LoggedPersonnel.Username;
             voucherHeader.VoucherNumber = docLog.DocNo;
             voucherHeader.TransactionId = Convert.ToInt32(this.TransactionId);
             voucherHeader.IsValidated = false;
@@ -1571,7 +1571,7 @@ namespace Enterprise.Controls
                         this.layoutControlItemPersonnel.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
                         this.layoutControlItemContact.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
                         this.layoutControlItemMember.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
-                        Enterprise.Controls.Globals.ProviderClass = "GS";
+                        McREAD.Controls.Globals.ProviderClass = "GS";
                         this.lookUpEditProvider.Properties.DataSource = Globals.ProviderLookUp;
                         break;
                     case "Customer":
@@ -1668,8 +1668,8 @@ namespace Enterprise.Controls
             {
                 if (xfrm.Provider != null)
                 {
-                    Enterprise.Controls.Globals.ProviderLookUpRefresh();
-                    this.lookUpEditProvider.Properties.DataSource = Enterprise.Controls.Globals.ProviderLookUp;
+                    McREAD.Controls.Globals.ProviderLookUpRefresh();
+                    this.lookUpEditProvider.Properties.DataSource = McREAD.Controls.Globals.ProviderLookUp;
                     //this.xpDataViewProviders1.LoadData();
                     //this.lookUpEditProvider.Properties.DataSource = this.xpDataViewProviders1;
                     this.lookUpEditProvider.EditValue = Convert.ToInt32(xfrm.Provider.ProviderId);
@@ -1687,8 +1687,8 @@ namespace Enterprise.Controls
             {
                 if (xfrm.Customer != null)
                 {
-                         Enterprise.Controls.Globals.CustomerLookUpRefresh();
-               this.lookUpEditCustomer.Properties.DataSource = Enterprise.Controls.Globals.CustomerLookUp;
+                         McREAD.Controls.Globals.CustomerLookUpRefresh();
+               this.lookUpEditCustomer.Properties.DataSource = McREAD.Controls.Globals.CustomerLookUp;
                     //this.xpDataViewCustomer1.LoadData();
                     //this.lookUpEditCustomer.Properties.DataSource = this.xpDataViewCustomer1;
                     this.lookUpEditCustomer.EditValue = xfrm.Customer.CustomerId;
@@ -1699,15 +1699,15 @@ namespace Enterprise.Controls
 
         private void lookUpEditContact_DoubleClick(object sender, EventArgs e)
         {
-            Enterprise.UI.Dialogs.xfrmContact xfrm = new UI.Dialogs.xfrmContact();
+            McREAD.UI.Dialogs.xfrmContact xfrm = new UI.Dialogs.xfrmContact();
             xfrm.Tag = this.Tag;
             xfrm.ShowDialog();
             if (xfrm.DialogResult == System.Windows.Forms.DialogResult.OK)
             {
                 if (xfrm.Contact != null)
                 {
-                    Enterprise.Controls.Globals.ContactLookUpRefresh();
-                    this.lookUpEditContact.Properties.DataSource = Enterprise.Controls.Globals.ContactLookUp;
+                    McREAD.Controls.Globals.ContactLookUpRefresh();
+                    this.lookUpEditContact.Properties.DataSource = McREAD.Controls.Globals.ContactLookUp;
                     //this.xpDataViewContact1.LoadData();
                     //this.lookUpEditContact.Properties.DataSource = this.xpDataViewContact1;
                     this.lookUpEditContact.EditValue = xfrm.Contact.ContactId;
@@ -1718,16 +1718,16 @@ namespace Enterprise.Controls
 
         private void lookUpEditPersonnel_DoubleClick(object sender, EventArgs e)
         {
-            Enterprise.UI.Dialogs.xfrmPerson xfrm = new UI.Dialogs.xfrmPerson();
+            McREAD.UI.Dialogs.xfrmPerson xfrm = new UI.Dialogs.xfrmPerson();
             xfrm.Tag = this.Tag;
             xfrm.ShowDialog();
             if (xfrm.DialogResult == System.Windows.Forms.DialogResult.OK)
             {
                 if (xfrm.Person != null)
                 {
-                    Enterprise.Controls.Globals.PersonnelLookUpRefresh();
+                    McREAD.Controls.Globals.PersonnelLookUpRefresh();
 
-                    this.lookUpEditPersonnel.Properties.DataSource = Enterprise.Controls.Globals.PersonnelLookUp;
+                    this.lookUpEditPersonnel.Properties.DataSource = McREAD.Controls.Globals.PersonnelLookUp;
                     //this.xpDataViewPersonnel1.LoadData();
                     //this.lookUpEditPersonnel.Properties.DataSource = this.xpDataViewPersonnel1;
                     this.lookUpEditPersonnel.EditValue = xfrm.Person.PersonnelId;
@@ -1751,7 +1751,7 @@ namespace Enterprise.Controls
             Personnel pers = this.Tag as Personnel;
             // this.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(pers.PersonnelId), this.TransactionDate);
 
-            transLog.GetTransactionLogId(Convert.ToInt32(Enterprise.Controls.Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToString(docLog.DocNo) + "  " + Convert.ToString(this.TotalAmount), actionTaken, hostBranch: Enterprise.Controls.Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
+            transLog.GetTransactionLogId(Convert.ToInt32(McREAD.Controls.Globals.LoggedPersonnel.PersonnelId), this.TransactionDate, Convert.ToString(docLog.DocNo) + "  " + Convert.ToString(this.TotalAmount), actionTaken, hostBranch: McREAD.Controls.Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: docLog.DocumentId);
             this.TransactionId = transLog.TransactionId;
 
             ////VoucherHeader voucherHeader = new VoucherHeader();
@@ -1815,8 +1815,8 @@ namespace Enterprise.Controls
                 {
                     CostCenter costcenter = new CostCenter();
                     costcenter.CostCenterName = e.DisplayValue.ToString();
-                    costcenter.CompanyId = Enterprise.Controls.Globals.DefaultBranch.CompanyId;
-                    costcenter.BranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                    costcenter.CompanyId = McREAD.Controls.Globals.DefaultBranch.CompanyId;
+                    costcenter.BranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                     costcenter.IsActive = true;
                     costcenter.Save();
                     this.lookUpEditCostCenter.EditValue = costcenter.CostCenterId;
@@ -1873,9 +1873,9 @@ namespace Enterprise.Controls
             
             var ly = this.layoutControl00 as DevExpress.XtraLayout.LayoutControl;
             ly.OptionsCustomizationForm.ShowPropertyGrid = true;
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frm, ref ly, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frm, ref ly, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             this.xctlNameType1.RestoreLayout(frm.Name);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frm.Name,   this.layoutControl00, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frm.Name,   this.layoutControl00, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             RegistryTools.LoadChildSettings(Application.CompanyName + "\\" + Application.ProductName, this);
 
         }
@@ -1885,8 +1885,8 @@ namespace Enterprise.Controls
 
             var ly = this.layoutControl00 as DevExpress.XtraLayout.LayoutControl;
             ly.OptionsCustomizationForm.ShowPropertyGrid = true;
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName + this.Name, ref ly, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, ly, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName + this.Name, ref ly, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, ly, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlNameType1.RestoreLayout(frmName + this.Name, IsRestoreFromCommon: IsRestoreFromCommon);
             RegistryTools.LoadChildSettings(Application.CompanyName + "\\" + Application.ProductName, this);
 
@@ -1898,8 +1898,8 @@ namespace Enterprise.Controls
 
             var ly = this.layoutControl00 as DevExpress.XtraLayout.LayoutControl;
             
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName + this.Name, this.layoutControl00, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frmName+ this.Name, ly, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName + this.Name, this.layoutControl00, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frmName+ this.Name, ly, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
              this.xctlNameType1.SaveLayout(frmName+ this.Name, IsSaveToCommon: IsSaveToCommon);
        }
         public void SaveLayout(XtraForm frm, bool IsSaveToCommon = false)
@@ -1909,8 +1909,8 @@ namespace Enterprise.Controls
 
             var ly = this.layoutControl00 as DevExpress.XtraLayout.LayoutControl;
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControl00, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frm.Name, ly, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControl00, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frm.Name, ly, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
              this.xctlNameType1.SaveLayout(frm, IsSaveToCommon: IsSaveToCommon);
 
         }
@@ -2280,8 +2280,8 @@ namespace Enterprise.Controls
             {
                 if (xfrm.Member != null)
                 {
-                    Enterprise.Controls.Globals.MemberLookUpRefresh();
-                    this.lookUpEditMember.Properties.DataSource = Enterprise.Controls.Globals.MemberLookUp;
+                    McREAD.Controls.Globals.MemberLookUpRefresh();
+                    this.lookUpEditMember.Properties.DataSource = McREAD.Controls.Globals.MemberLookUp;
                     //this.xpDataViewMembers1.LoadData();
                     //this.lookUpEditMember.Properties.DataSource = this.xpDataViewMembers1;
                     this.lookUpEditMember.EditValue = Convert.ToInt32(xfrm.Member.MemberId);

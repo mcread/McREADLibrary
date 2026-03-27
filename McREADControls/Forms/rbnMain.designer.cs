@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Forms
+﻿namespace McREAD.Controls.Forms
 {
     partial class rbnMain
     {
@@ -87,7 +87,7 @@
             this.ribbonPageManagement = new DevExpress.XtraBars.Ribbon.RibbonPage();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip();
             this.changeBackgroundToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.splashScreenManager1 = new DevExpress.XtraSplashScreen.SplashScreenManager(this, typeof(global::Enterprise.Controls.Forms.WaitForm1), true, true);
+            this.splashScreenManager1 = new DevExpress.XtraSplashScreen.SplashScreenManager(this, typeof(global::McREAD.Controls.Forms.WaitForm1), true, true);
             this.iBranch = new DevExpress.XtraBars.BarEditItem();
             this.panelControl1 = new DevExpress.XtraEditors.PanelControl();
             ((System.ComponentModel.ISupportInitialize)(this.navBarControl)).BeginInit();

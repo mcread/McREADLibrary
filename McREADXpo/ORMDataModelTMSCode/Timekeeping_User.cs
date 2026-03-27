@@ -7,7 +7,7 @@ using System.ComponentModel;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using System.Reflection;
-namespace Enterprise.Types.Generated.XPO.Timekeeping
+namespace McREAD.Types.Generated.XPO.Timekeeping
 {
 
     public partial class Timekeeping_User

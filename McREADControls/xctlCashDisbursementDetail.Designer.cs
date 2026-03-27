@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlCashDisbursementDetail
     {
@@ -43,12 +43,12 @@
             this.enterTotalPaymentToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.removeItemFromListToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.enterpriseDatasetBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.colAccountCode = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colAccountId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.repositoryItemSearchLookUpEditAccountId = new DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit();
-            this.xpDataViewChartOfAccount1 = new Enterprise.Controls.InheritedControls.xpDataViewChartOfAccount();
+            this.xpDataViewChartOfAccount1 = new McREAD.Controls.InheritedControls.xpDataViewChartOfAccount();
             this.repositoryItemSearchLookUpEdit1View = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.gridColumn1 = new DevExpress.XtraGrid.Columns.GridColumn();
             this.gridColumn2 = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -72,7 +72,7 @@
             this.repositoryItemTextEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();
             this.chartOfAccountBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.accountTransactionDetailBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.chartOfAccountTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ChartOfAccountTableAdapter();
+            this.chartOfAccountTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ChartOfAccountTableAdapter();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolStripSplitButton1 = new System.Windows.Forms.ToolStripSplitButton();
@@ -666,7 +666,7 @@
 
         private System.Windows.Forms.BindingSource accountTransactionDetailBindingSource;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositoryItemLookUpEditAccountId;
-        private Enterprise.Controls.EnterpriseDatasetTableAdapters.ChartOfAccountTableAdapter chartOfAccountTableAdapter;
+        private McREAD.Controls.EnterpriseDatasetTableAdapters.ChartOfAccountTableAdapter chartOfAccountTableAdapter;
         private DevExpress.XtraEditors.Repository.RepositoryItemCalcEdit repositoryItemCalcEdit1;
         private System.Windows.Forms.BindingSource enterpriseDatasetBindingSource;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;

@@ -5,7 +5,7 @@ using DevExpress.XtraEditors.Registrator;
 using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraEditors.ViewInfo;
 using DevExpress.XtraGrid.Views.Base;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,7 +13,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     [UserRepositoryItem("RegisterMcSearchLookUpEdit")]
     public class RepositoryItemMcSearchLookUpEdit : RepositoryItemSearchLookUpEdit

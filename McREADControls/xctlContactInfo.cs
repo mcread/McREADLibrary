@@ -8,17 +8,17 @@ using System.Text;
 using System.Windows.Forms;
 using System.Configuration;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Utilities;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB ;
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo.Metadata;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlContactInfo : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlContactInfo : McREAD.Controls.DerivedClasses.McControl
     {
         public xctlContactInfo()
         {
@@ -159,8 +159,8 @@ namespace Enterprise.Controls
 
         public ContactInfo SaveContactInfo(int? customerId=null,int? providerId=null)
         {
-            Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-            Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+            McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+            McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
             try
             {
 
@@ -225,14 +225,14 @@ namespace Enterprise.Controls
 
 
 
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
             }
             catch (Exception err)
             {
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                Enterprise.Controls.Globals.LogError(err);
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                McREAD.Controls.Globals.LogError(err);
 
                 if (err is System.Data.SqlClient.SqlException)
                 {
@@ -627,7 +627,7 @@ namespace Enterprise.Controls
 
            // McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControlContactInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             this.layoutControl.RestoreLayout(frmName + this.Name, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
         public new void SaveLayout(string frmName, bool IsSaveToCommon = false)
@@ -637,13 +637,13 @@ namespace Enterprise.Controls
 
             //McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControlContactInfo, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             this.layoutControl.SaveLayout(frmName + this.Name, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frmName + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frmName + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
 
         public void SaveLayout(XtraForm frm, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
 

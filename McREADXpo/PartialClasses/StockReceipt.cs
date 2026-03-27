@@ -5,10 +5,10 @@ using System.Text;
 using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.HelperClasses;
+using McREAD.Types.Generated.XPO.HelperClasses;
 
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class StockReceipt : IEntityReadOnly
     {
@@ -64,7 +64,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                 {
                     this.Remarks = "*** CANCELLED: Reason:" + strReason + "..." + this.Remarks;
                     this.IsCancelled = true;
-                    this.Status = Convert.ToByte(Enterprise.Types.Enum.DocumentStatusActionTaken.Cancelled);
+                    this.Status = Convert.ToByte(McREAD.Types.Enum.DocumentStatusActionTaken.Cancelled);
 
                     this.Save();
                     this.Reload();

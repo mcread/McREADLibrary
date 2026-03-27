@@ -13,7 +13,7 @@ using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-namespace Enterprise.Types.Generated.XPO.Payroll
+namespace McREAD.Types.Generated.XPO.Payroll
 {
 
     public partial class PHICorig : XPLiteObject

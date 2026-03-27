@@ -4,7 +4,7 @@ using System.Collections;
 using System.ComponentModel;
 using DevExpress.XtraReports.UI;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class xrptBarcode : DevExpress.XtraReports.UI.XtraReport
     {

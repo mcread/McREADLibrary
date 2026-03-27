@@ -12,7 +12,7 @@ using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraEditors;
 using DevExpress.DataAccess.DataFederation;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlCashReceiptDocument : DerivedClasses.McControl
     {

@@ -3,9 +3,9 @@ using System.Drawing;
 using System.Collections;
 using System.ComponentModel;
 using DevExpress.XtraReports.UI;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class xrptSOA : DevExpress.XtraReports.UI.XtraReport
     {

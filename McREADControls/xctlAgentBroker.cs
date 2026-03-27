@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlAgentBroker : Enterprise.Controls.xctlContact
+    public partial class xctlAgentBroker : McREAD.Controls.xctlContact
     {
         public xctlAgentBroker()
         {

@@ -9,9 +9,9 @@ using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraBars;
 using System.ComponentModel.DataAnnotations;
-using Enterprise.Types.Generated.XPO;
+using McREAD.Types.Generated.XPO;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlGrid : DevExpress.XtraEditors.XtraUserControl
     {

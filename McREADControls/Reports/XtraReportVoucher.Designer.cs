@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Reports
+﻿namespace McREAD.Controls.Reports
 {
     partial class XtraReportVoucher
     {

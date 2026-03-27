@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Forms 
+﻿namespace McREAD.Controls.Forms 
 {
     partial class xfrmUserCredential
     {
@@ -200,7 +200,7 @@
             // 
             // xpView1
             // 
-            this.xpView1.ObjectType = typeof(Enterprise.Types.Generated.XPO.Enterprise.AccessRole);
+            this.xpView1.ObjectType = typeof(McREAD.Types.Generated.XPO.Enterprise.AccessRole);
             this.xpView1.Properties.AddRange(new DevExpress.Xpo.ViewProperty[] {
             new DevExpress.Xpo.ViewProperty("AccessRoleId", DevExpress.Xpo.SortDirection.None, "[AccessRoleId]", false, true),
             new DevExpress.Xpo.ViewProperty("Description", DevExpress.Xpo.SortDirection.None, "[Description]", false, true),

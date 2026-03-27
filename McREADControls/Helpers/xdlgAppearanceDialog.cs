@@ -11,9 +11,9 @@ using DevExpress.XtraEditors;
 using DevExpress.Utils;
 
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
-    public partial class xdlgAppearanceDialog : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgAppearanceDialog : McREAD.Controls.Forms.xfrmBaseForm
     {
         public xdlgAppearanceDialog()
         {

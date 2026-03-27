@@ -7,16 +7,16 @@ using System.Linq;
 using System.Text;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using McREAD.Utilities;
 using System.Windows.Forms;
 using DevExpress.XtraSplashScreen;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.BarCodes;
 using DevExpress.Spreadsheet;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class DataImportControl : UserControl
     {
@@ -88,8 +88,8 @@ namespace Enterprise.Controls
                 //Enterprise.Types.Generated.XPO.Enterprise.PoliticalRegion region = null;
                 //XPCollection warehouses = Warehouse.GetAllWarehouses();
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing ChartOfAccount list.. ");
 
                 foreach (var item in items)
@@ -117,7 +117,7 @@ namespace Enterprise.Controls
                                     case "accountfamilyname":
                                         if (!Convert.IsDBNull(value))
                                         {
-                                            ChartOfAccount.AccountFamilyName = Enterprise.Types.GeneratedTypes.XPO.AccountFamily.AddIfNotExist(Convert.ToString(value)).AccountFamilyName;
+                                            ChartOfAccount.AccountFamilyName = McREAD.Types.GeneratedTypes.XPO.AccountFamily.AddIfNotExist(Convert.ToString(value)).AccountFamilyName;
 
                                             //if (family != null)
                                             //{
@@ -129,7 +129,7 @@ namespace Enterprise.Controls
                                     case "accountclassname":
                                         if (!Convert.IsDBNull(value))
                                         {
-                                            ChartOfAccount.AccountClassName = Enterprise.Types.GeneratedTypes.XPO.AccountClass.AddIfNotExist(Convert.ToString(value)).AccountClassName;
+                                            ChartOfAccount.AccountClassName = McREAD.Types.GeneratedTypes.XPO.AccountClass.AddIfNotExist(Convert.ToString(value)).AccountClassName;
                                             //if (province != null)
                                             //{
                                             //    province.RegionID = region.RegionID;
@@ -163,7 +163,7 @@ namespace Enterprise.Controls
                     }
                     catch (Exception err)
                     {
-                        Enterprise.Controls.Globals.LogError(err);
+                        McREAD.Controls.Globals.LogError(err);
                         // MessageBox.Show(err.Message);
                         // SplashScreenManager.CloseForm(false);
                         continue;
@@ -196,8 +196,8 @@ namespace Enterprise.Controls
 
                 //this.progressBarControl1.InitProgressBarControl((int)ite
                 //     ms.Count)
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing suppliers... ");
                 //SplashScreenManager.Default.SetWaitFormDescription("Transferring enrollment template ...");
                 foreach (var item in items)
@@ -373,12 +373,12 @@ namespace Enterprise.Controls
                 Stock stockItem = null;
                 XPCollection warehouses = Warehouse.GetAllWarehouses();
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing Stock Definition.. ");
 
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
                 try
                 {
 
@@ -640,14 +640,14 @@ namespace Enterprise.Controls
                     }
 
 
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.LogError(err);
 
                     MessageBox.Show(err.Message);
                 }
@@ -699,12 +699,12 @@ namespace Enterprise.Controls
                 //Controls.xctlAREntry xctlAREntry1 = new xctlAREntry();
                 //xctlAREntry1.LoadRef();
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing Stocks... ");
 
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
                 try
                 {
                     for (int i = startRow; i < endRow; i++)
@@ -951,14 +951,14 @@ namespace Enterprise.Controls
 
                     }
 
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.LogError(err);
 
                     MessageBox.Show("TRANSACTION ABORTED: " + err.Message);
                 }
@@ -985,7 +985,7 @@ namespace Enterprise.Controls
             //ExcelQueryFactory excelFile;
             XPDataView productsView = new XPDataView();
             Session session = new Session();
-            McREAD.Utilities.Database.CFunctions.PopulateProperties(productsView, McREAD.Utilities.Database.CFunctions.GetViewSchema("KIS_ProductsView", sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection));
+            McREAD.Utilities.Database.CFunctions.PopulateProperties(productsView, McREAD.Utilities.Database.CFunctions.GetViewSchema("KIS_ProductsView", sqlConn: McREAD.Controls.Globals.DefaultSqlConnection));
             string strSQL = "SELECT " + McREAD.Utilities.MoreFunctions.GetFields(productsView) + " FROM KIS_ProductsView ORDER by stockcode ";
             //if (WhereClause != null)
             //    strSQL += " WHERE " + WhereClause;
@@ -1005,8 +1005,8 @@ namespace Enterprise.Controls
             Stock stockItem = null;
             XPCollection warehouses = Warehouse.GetAllWarehouses();
 
-            SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-            SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+            SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+            SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
             SplashScreenManager.Default.SetWaitFormCaption("Importing Stock Definition.. ");
 
             foreach (DataViewRecord item in productsView)
@@ -1102,7 +1102,7 @@ namespace Enterprise.Controls
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.LogError(err);
                     MessageBox.Show(err.Message);
                     // SplashScreenManager.CloseForm(false);
                     continue;
@@ -1137,8 +1137,8 @@ namespace Enterprise.Controls
 
                 //this.progressBarControl1.InitProgressBarControl((int)ite
                 //     ms.Count)
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing suppliers... ");
                 //SplashScreenManager.Default.SetWaitFormDescription("Transferring enrollment template ...");
                 foreach (var item in items)
@@ -1328,12 +1328,12 @@ namespace Enterprise.Controls
                 //Controls.xctlAREntry xctlAREntry1 = new xctlAREntry();
                 //xctlAREntry1.LoadRef();
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing customers... ");
 
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
                 try
                 {
                     for (int i = startRow; i < endRow ; i++)
@@ -1557,14 +1557,14 @@ namespace Enterprise.Controls
 
                     }
 
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.LogError(err);
 
                     MessageBox.Show("TRANSACTION ABORTED: " + err.Message);
                 }
@@ -1585,7 +1585,7 @@ namespace Enterprise.Controls
 
         private void parseSJ(Customer customer, Row dataRow, int columnCount, Row fieldName)
         {
-            Enterprise.Controls.ARParameter arp = new Enterprise.Controls.ARParameter();
+            McREAD.Controls.ARParameter arp = new McREAD.Controls.ARParameter();
             arp.CustomerId = customer.CustomerId;
             decimal debitAmount = 0;
             decimal creditAmount = 0;
@@ -1676,7 +1676,7 @@ namespace Enterprise.Controls
             //arp.ProviderId = this.xctlDRHeader1.ProviderId;
             // arp.ReferenceDoc = Convert.ToString(dataRow["ref"]);
             //arp.ReferenceDoc2 = this.xctlDRHeader1.Document.ReferenceDoc;
-            arp.ARAccountId = Convert.ToInt32(Enterprise.Controls.Globals.CompanyAccountSetup.AccountsReceivableTradeId);
+            arp.ARAccountId = Convert.ToInt32(McREAD.Controls.Globals.CompanyAccountSetup.AccountsReceivableTradeId);
 
             //if (this.xctlDRHeader1.Delivery.AR_VoucherId != null)
             //{
@@ -1696,7 +1696,7 @@ namespace Enterprise.Controls
             // arp.TransactionDate = Convert.ToDateTime(dataRow["TrsDate"]); // this.xctlDRHeader1.Delivery.DeliveryDate;
             //arp.ReferenceDoc = this.xctlDRHeader1.ReferenceDoc;
 
-            arp.SessionUser = Enterprise.Controls.Globals.LoggedPersonnel as Personnel;
+            arp.SessionUser = McREAD.Controls.Globals.LoggedPersonnel as Personnel;
             //if (this.xctlDRHeader1.checkEditIsFreightChargeOnly.Checked)
             //{
             //    arp.TotalAmount = Convert.ToDouble(arp.FreightInAmount);
@@ -1708,8 +1708,8 @@ namespace Enterprise.Controls
             arp.Remarks = "";// xctlDRHeader1.Delivery.Remarks;
             arp.Particulars = "Sales Journal copied from Peachtree Customer Ledger";
 
-            Enterprise.Controls.xctlAREntry arx = new Controls.xctlAREntry();
-            arx.arConfig = AccountsReceivableConfig.GetByAccountsReceivableConfigId((int)Enterprise.Controls.Globals.DefaultAccountsReceivableTradeConfigId);
+            McREAD.Controls.xctlAREntry arx = new Controls.xctlAREntry();
+            arx.arConfig = AccountsReceivableConfig.GetByAccountsReceivableConfigId((int)McREAD.Controls.Globals.DefaultAccountsReceivableTradeConfigId);
             arp.ARConfig = arx.arConfig;
             ////if (arp.BranchId != null || arp.PersonnelId != null)
             ////    if (arp.BranchId > 0 || arp.PersonnelId > 0)
@@ -1734,7 +1734,7 @@ namespace Enterprise.Controls
 
         private void parseCRJ(Customer customer, Row dataRow, int columnCount, Row fieldName)
         {
-            Enterprise.Controls.CRParameter arp = new Enterprise.Controls.CRParameter();
+            McREAD.Controls.CRParameter arp = new McREAD.Controls.CRParameter();
             arp.CustomerId = customer.CustomerId;
             decimal debitAmount = 0;
             decimal creditAmount = 0;
@@ -1843,7 +1843,7 @@ namespace Enterprise.Controls
             // arp.TransactionDate = Convert.ToDateTime(dataRow["TrsDate"]); // this.xctlDRHeader1.Delivery.DeliveryDate;
             //arp.ReferenceDoc = this.xctlDRHeader1.ReferenceDoc;
 
-            arp.SessionUser = Enterprise.Controls.Globals.LoggedPersonnel as Personnel;
+            arp.SessionUser = McREAD.Controls.Globals.LoggedPersonnel as Personnel;
             //if (this.xctlDRHeader1.checkEditIsFreightChargeOnly.Checked)
             //{
             //    arp.TotalAmount = Convert.ToDouble(arp.FreightInAmount);
@@ -1855,8 +1855,8 @@ namespace Enterprise.Controls
             arp.Remarks = "";// xctlDRHeader1.Delivery.Remarks;
             arp.Particulars = "Payment Journal copied from Peachtree Customer Ledger";
 
-            Enterprise.Controls.xctlAREntry arx = new Controls.xctlAREntry();
-            arx.arConfig = AccountsReceivableConfig.GetByAccountsReceivableConfigId((int)Enterprise.Controls.Globals.DefaultAccountsReceivableTradeConfigId);
+            McREAD.Controls.xctlAREntry arx = new Controls.xctlAREntry();
+            arx.arConfig = AccountsReceivableConfig.GetByAccountsReceivableConfigId((int)McREAD.Controls.Globals.DefaultAccountsReceivableTradeConfigId);
             arp.ARConfig = arx.arConfig;
             ////if (arp.BranchId != null || arp.PersonnelId != null)
             ////    if (arp.BranchId > 0 || arp.PersonnelId > 0)
@@ -1897,8 +1897,8 @@ namespace Enterprise.Controls
                 Personnel personnel = null;
                 ContactInfo contactInfo = null;
 
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing Personnel.. ");
 
                 foreach (var item in items)
@@ -2066,8 +2066,8 @@ namespace Enterprise.Controls
 
                 //this.progressBarControl1.InitProgressBarControl((int)ite
                 //     ms.Count)
-                SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-                SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+                SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+                SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
                 SplashScreenManager.Default.SetWaitFormCaption("Importing Payables to suppliers... ");
                 //SplashScreenManager.Default.SetWaitFormDescription("Transferring enrollment template ...");
                 foreach (var item in items)
@@ -2138,7 +2138,7 @@ namespace Enterprise.Controls
                         if (provider != null)
                         {
                             app.IsBeginningBalance = false;
-                            app.APAccountId = Enterprise.Controls.Globals.CompanyAccountSetup.PurchasesTradeId;
+                            app.APAccountId = McREAD.Controls.Globals.CompanyAccountSetup.PurchasesTradeId;
                             app.APConfig = AccountsPayableConfig.GetByDebitAccountId(Convert.ToInt32(app.APAccountId));
                             int? liquidationVoucherId;
                             apCtl.SaveAPTradeEntry(liquidationVoucherId: out liquidationVoucherId,app: app);
@@ -2320,8 +2320,8 @@ namespace Enterprise.Controls
 
             xpDataViewPOHeader.LoadData(resultSet);
 
-            SplashScreenManager.ShowForm(typeof(Enterprise.Controls.Forms.WaitForm1));
-            SplashScreenManager.Default.SendCommand(Enterprise.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
+            SplashScreenManager.ShowForm(typeof(McREAD.Controls.Forms.WaitForm1));
+            SplashScreenManager.Default.SendCommand(McREAD.Controls.Forms.WaitForm1.WaitFormCommand.SetTypeToLine, null);
             SplashScreenManager.Default.SetWaitFormCaption("Importing Purchase Orders... ");
 
 
@@ -2329,7 +2329,7 @@ namespace Enterprise.Controls
             poHeader.DocCode = "PO";
             xctlPOStockDetail poDtl = new xctlPOStockDetail();
 
-            Enterprise.Types.GeneratedTypes.XPO.PurchaseOrder PO;
+            McREAD.Types.GeneratedTypes.XPO.PurchaseOrder PO;
 
             foreach (DataViewRecord record in xpDataViewPOHeader)
             {

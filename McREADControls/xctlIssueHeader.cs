@@ -7,14 +7,14 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.Xpo.DB;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlIssueHeader : DevExpress.XtraEditors.XtraUserControl
     {
@@ -289,7 +289,7 @@ namespace Enterprise.Controls
 
         public void LoadWarehouse()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
                 this.xpDataViewWarehouse1.LoadData();
         }
 
@@ -626,8 +626,8 @@ namespace Enterprise.Controls
                 this.StockIssuance.IssueToName = this.IssueToName;
                 this.StockIssuance.DocumentId = this.Document.GetNextDocNo(this.DocCode, Globals.LoggedPersonnel.PersonnelId, this.TransactionDate, Globals.DefaultBranch.BranchId, XpoDefault.Session, 0, Convert.ToString(this.textEditReferenceDoc.EditValue), Convert.ToString(this.textEditReferenceDoc2.EditValue));
 
-                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.IssueToName), "Issuance-Entry", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: StockIssuance.DocumentId);
-                this.StockIssuance.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+                this.TransactionLog.GetTransactionLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), this.Document.DocNo + ", " + Convert.ToString(this.IssueToName), "Issuance-Entry", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: StockIssuance.DocumentId);
+                this.StockIssuance.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
                 this.StockIssuance.TransactionId = this.TransactionLog.TransactionId;
             }
 
@@ -683,7 +683,7 @@ namespace Enterprise.Controls
 
         private void xctlIssueHeader_Load(object sender, EventArgs e)
         {
-            this.DocCode = Enterprise.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode;
+            this.DocCode = McREAD.Controls.DocumentTypeCodes.WithdrawalSlipDocumentCode;
             this.dateEditTransactionDate.EditValue = DateTime.Now;
             if (!this.IsInDesignMode())
             {
@@ -697,7 +697,7 @@ namespace Enterprise.Controls
             //FormHelper.RestoreChildControlSettings(this);
             RegistryTools.LoadChildSettings(Application.CompanyName + "\\" + Application.ProductName, this);
 
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(rootLayoutControlName + this.Name.ToString(), ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(rootLayoutControlName + this.Name.ToString(), ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
 
@@ -706,7 +706,7 @@ namespace Enterprise.Controls
             FormHelper.SaveChildControlSettings(this);
             RegistryTools.SaveChildSettings(Application.CompanyName + "\\" + Application.ProductName, this);
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(rootLayoutControlName + this.Name.ToString(), this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(rootLayoutControlName + this.Name.ToString(), this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
 
         }
@@ -721,11 +721,11 @@ namespace Enterprise.Controls
 
         public void LoadRef()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.xpDataViewWarehouse1.LoadData();
-                this.xpCollectionIssueType = new XPCollection(new Session(), typeof(Enterprise.Types.GeneratedTypes.XPO.StockIssuanceType));
-                this.xpCollectionPersonnel = new XPCollection(new Session(), typeof(Enterprise.Types.GeneratedTypes.XPO.Personnel));
+                this.xpCollectionIssueType = new XPCollection(new Session(), typeof(McREAD.Types.GeneratedTypes.XPO.StockIssuanceType));
+                this.xpCollectionPersonnel = new XPCollection(new Session(), typeof(McREAD.Types.GeneratedTypes.XPO.Personnel));
                 this.LoadSalesPersons();
                 this.LoadIssuanceHeader();
                 this.xpDataViewSalesHeader.session = new Session();
@@ -787,13 +787,13 @@ namespace Enterprise.Controls
             voucherHeader.PersonnelId = xctlIssueHeader1.StockIssuance.PersonnelId;
             voucherHeader.ContactId = xctlIssueHeader1.StockIssuance.ContactId;
             voucherHeader.ProviderId = xctlIssueHeader1.StockIssuance.ProviderId;
-            voucherHeader.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            voucherHeader.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             voucherHeader.Name = xctlIssueHeader1.IssueToName;
             voucherHeader.DatePrepared = DateTime.Now;
             voucherHeader.Particulars = "Stock Issuance";
             voucherHeader.IsValidated = true;
             voucherHeader.IsCancelled = false;
-            voucherHeader.PreparedBy = Enterprise.Controls.Globals.LoggedPersonnel.PersonName;
+            voucherHeader.PreparedBy = McREAD.Controls.Globals.LoggedPersonnel.PersonName;
             voucherHeader.Save();
 
             VoucherDetail voucherDetail = new VoucherDetail();
@@ -825,7 +825,7 @@ namespace Enterprise.Controls
             voucherDetail.VoucherDetailId = 0;
             voucherDetail.Debit = 0;
             voucherDetail.Credit = Math.Abs(Convert.ToDecimal(xctlIssueDetail1.TotalCost));
-            voucherDetail.AccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.MerchandiseInventoryId;
+            voucherDetail.AccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.MerchandiseInventoryId;
             voucherDetail.Save();
 
         }
@@ -976,7 +976,7 @@ namespace Enterprise.Controls
         public Customer Customer { get; private set; }
         public Contact Contact { get; private set; }
         public Personnel Personnel { get; private set; }
-        public Enterprise.Types.Generated.XPO.Coop.Member Member { get; private set; }
+        public McREAD.Types.Generated.XPO.Coop.Member Member { get; private set; }
         public Provider Provider { get; private set; }
         public SubsidiaryAccount Subsidiary { get; private set; }
 
@@ -1243,7 +1243,7 @@ namespace Enterprise.Controls
                 if (lok.EditValue != null)
                 {
                     if (arg == null)
-                        arg = new Enterprise.Controls.CustomerHeaderEventArgs();
+                        arg = new McREAD.Controls.CustomerHeaderEventArgs();
                     arg.SalesHeader = SalesHeader.GetBySalesHeaderId(Convert.ToInt32(lok.EditValue));
                     arg.WarehouseId = this.WarehouseID;
 

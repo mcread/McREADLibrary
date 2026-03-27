@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class rdlgAccountNames
     {
@@ -75,7 +75,7 @@
             // 
             // xpView1
             // 
-            this.xpView1.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.ChartOfAccount);
+            this.xpView1.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.ChartOfAccount);
             this.xpView1.Properties.AddRange(new DevExpress.Xpo.ViewProperty[] {
             new DevExpress.Xpo.ViewProperty("AccountId", DevExpress.Xpo.SortDirection.None, "[AccountId]", false, true),
             new DevExpress.Xpo.ViewProperty("AccountCode", DevExpress.Xpo.SortDirection.None, "[AccountCode]", false, true),
@@ -282,7 +282,7 @@
             // 
             this.iSelect.Caption = "Select";
             this.iSelect.Id = 1;
-            this.iSelect.LargeGlyph = global::Enterprise.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_72;
+            this.iSelect.LargeGlyph = global::McREAD.Controls.Properties.Resources._109_AllAnnotations_Default_32x32_72;
             this.iSelect.Name = "iSelect";
             this.iSelect.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iSelect_ItemClick);
             // 
@@ -290,7 +290,7 @@
             // 
             this.iClose.Caption = "Close";
             this.iClose.Id = 2;
-            this.iClose.LargeGlyph = global::Enterprise.Controls.Properties.Resources._112_ArrowReturnLeft_Blue_24x24_72;
+            this.iClose.LargeGlyph = global::McREAD.Controls.Properties.Resources._112_ArrowReturnLeft_Blue_24x24_72;
             this.iClose.Name = "iClose";
             this.iClose.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iClose_ItemClick);
             // 

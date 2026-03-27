@@ -1,14 +1,14 @@
 ﻿//Test
 using System;
 using System.Collections.Generic;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlChartOfAccount : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlChartOfAccount : McREAD.Controls.DerivedClasses.McControl
     {
         public xctlChartOfAccount()
         {
@@ -27,14 +27,14 @@ namespace Enterprise.Controls
 
         private void loadRef()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.xpDataViewAccountClass1.LoadData();
                 this.xpDataViewAccountFamily1.LoadData();
                 // this.xpDataViewChartOfAccount1.PopulateProperties();
                 this.xpDataViewChartOfAccount1.LoadData();
                 this.xpDataViewCReportPart1.LoadData();
-                this.checkedComboBoxEditBranches.Properties.DataSource = Enterprise.Controls.Globals.BranchLookUp;
+                this.checkedComboBoxEditBranches.Properties.DataSource = McREAD.Controls.Globals.BranchLookUp;
                 // accountClassTableAdapter.Fill(enterpriseDataset.AccountClass);
                 // accountFamilyTableAdapter.Fill(enterpriseDataset.AccountFamily);
                 // chartOfAccountTableAdapter.Fill(enterpriseDataset.ChartOfAccount);
@@ -44,7 +44,7 @@ namespace Enterprise.Controls
 
         private void xctlChartOfAccount_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 if (Globals.IsUseClient)
                 {
@@ -72,7 +72,7 @@ namespace Enterprise.Controls
                     spinEditSortOrder.Enabled = false;
                 }
 
-                if (Enterprise.Controls.Globals.BranchLookUp.Count > 1)
+                if (McREAD.Controls.Globals.BranchLookUp.Count > 1)
                     this.layoutControlItemBranches.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Always;
                 else
                     this.layoutControlItemBranches.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
@@ -604,13 +604,13 @@ namespace Enterprise.Controls
 
         public new void SaveLayout(string frmName, bool IsSaveToCommon = false)
         {
-                McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName+this.Name, this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName+this.Name, this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
           
         }
 
         public new void RestoreLayout(string frmName, bool IsRestoreFromCommon = false)
         {
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName+this.Name, ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName+this.Name, ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
 

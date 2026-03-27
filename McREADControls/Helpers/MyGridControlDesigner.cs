@@ -8,7 +8,7 @@ using System.Windows.Forms;
 using DevExpress.XtraGrid.Design;
 using DevExpress.XtraGrid;
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
     //public class MyGridControlDesigner : GridControlDesigner
     //{

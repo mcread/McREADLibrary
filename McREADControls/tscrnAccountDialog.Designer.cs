@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class tscrnAccountDialog
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.account50 = new Enterprise.Controls.SimpleButton();
+            this.account50 = new McREAD.Controls.SimpleButton();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.assignProductToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.clearToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -47,28 +47,28 @@
             this.saveLayoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.restoreDefaultLayoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addPartnerAccountToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.account51 = new Enterprise.Controls.SimpleButton();
-            this.account52 = new Enterprise.Controls.SimpleButton();
-            this.account53 = new Enterprise.Controls.SimpleButton();
-            this.account33 = new Enterprise.Controls.SimpleButton();
-            this.account32 = new Enterprise.Controls.SimpleButton();
-            this.account31 = new Enterprise.Controls.SimpleButton();
-            this.account30 = new Enterprise.Controls.SimpleButton();
-            this.account23 = new Enterprise.Controls.SimpleButton();
-            this.account22 = new Enterprise.Controls.SimpleButton();
-            this.account21 = new Enterprise.Controls.SimpleButton();
-            this.account20 = new Enterprise.Controls.SimpleButton();
-            this.account13 = new Enterprise.Controls.SimpleButton();
-            this.account12 = new Enterprise.Controls.SimpleButton();
-            this.account11 = new Enterprise.Controls.SimpleButton();
-            this.account10 = new Enterprise.Controls.SimpleButton();
-            this.account03 = new Enterprise.Controls.SimpleButton();
-            this.account02 = new Enterprise.Controls.SimpleButton();
-            this.account01 = new Enterprise.Controls.SimpleButton();
-            this.account40 = new Enterprise.Controls.SimpleButton();
-            this.account43 = new Enterprise.Controls.SimpleButton();
-            this.account42 = new Enterprise.Controls.SimpleButton();
-            this.account41 = new Enterprise.Controls.SimpleButton();
+            this.account51 = new McREAD.Controls.SimpleButton();
+            this.account52 = new McREAD.Controls.SimpleButton();
+            this.account53 = new McREAD.Controls.SimpleButton();
+            this.account33 = new McREAD.Controls.SimpleButton();
+            this.account32 = new McREAD.Controls.SimpleButton();
+            this.account31 = new McREAD.Controls.SimpleButton();
+            this.account30 = new McREAD.Controls.SimpleButton();
+            this.account23 = new McREAD.Controls.SimpleButton();
+            this.account22 = new McREAD.Controls.SimpleButton();
+            this.account21 = new McREAD.Controls.SimpleButton();
+            this.account20 = new McREAD.Controls.SimpleButton();
+            this.account13 = new McREAD.Controls.SimpleButton();
+            this.account12 = new McREAD.Controls.SimpleButton();
+            this.account11 = new McREAD.Controls.SimpleButton();
+            this.account10 = new McREAD.Controls.SimpleButton();
+            this.account03 = new McREAD.Controls.SimpleButton();
+            this.account02 = new McREAD.Controls.SimpleButton();
+            this.account01 = new McREAD.Controls.SimpleButton();
+            this.account40 = new McREAD.Controls.SimpleButton();
+            this.account43 = new McREAD.Controls.SimpleButton();
+            this.account42 = new McREAD.Controls.SimpleButton();
+            this.account41 = new McREAD.Controls.SimpleButton();
             this.layoutControlItem50 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem51 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem52 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -92,7 +92,7 @@
             this.layoutControlItem43 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem42 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem41 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.account00 = new Enterprise.Controls.SimpleButton();
+            this.account00 = new McREAD.Controls.SimpleButton();
             this.layoutControlItem00 = new DevExpress.XtraLayout.LayoutControlItem();
             this.changeCaptionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
@@ -1784,7 +1784,7 @@
             // 
             // account00
             // 
-            this.account00.AccessRoleAllowed = Enterprise.Controls.AccessRoles.Accounting;
+            this.account00.AccessRoleAllowed = McREAD.Controls.AccessRoles.Accounting;
             this.account00.Account = null;
             this.account00.AccountId = null;
             this.account00.Amount = new decimal(new int[] {

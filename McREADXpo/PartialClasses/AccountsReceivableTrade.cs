@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
-using Enterprise.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.Database;
 using DevExpress.Utils.MVVM.Services;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class AccountsReceivableTrade
     {

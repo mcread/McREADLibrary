@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
 
     public partial class DataSource

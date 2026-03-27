@@ -6,13 +6,13 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.Xpo;
 using DevExpress.XtraEditors;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraGrid.Views.Grid;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xdlgMembers : Form
     {
@@ -60,12 +60,12 @@ namespace Enterprise.Controls
 
         private void xdlgMembers_Load(object sender, EventArgs e)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
             if (MemberIdList == null)
                 this.gridControl1.DataSource = Globals.MemberLookUp;
             else
             {
-                this.gridControl1.DataSource = Member.GetMemberLookupByBranchIdAndMemberIdList((int)Enterprise.Controls.Globals.DefaultBranch.BranchId, this.MemberIdList);
+                this.gridControl1.DataSource = Member.GetMemberLookupByBranchIdAndMemberIdList((int)McREAD.Controls.Globals.DefaultBranch.BranchId, this.MemberIdList);
 
             }
             if (IsSetup)
@@ -168,7 +168,7 @@ namespace Enterprise.Controls
 
         private void iSaveLayout_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
     }

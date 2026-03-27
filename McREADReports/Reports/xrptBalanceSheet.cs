@@ -6,7 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Globalization;
 
-namespace Enterprise.Reports.Accounting
+namespace McREAD.Reports.Accounting
 {
     public partial class xrptBalanceSheet : DevExpress.XtraReports.UI.XtraReport
     {

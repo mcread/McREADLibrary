@@ -3,10 +3,10 @@ using System.Drawing;
 using System.Collections;
 using System.ComponentModel;
 using DevExpress.XtraReports.UI;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 //using Remotion.Mixins.Definitions;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class xrptChargeInvoice : McREAD.Utilities.McXtraReport
     {
@@ -38,10 +38,10 @@ namespace Enterprise.Reports
             this.DataSource = obj;
         }
 
-        private Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter stockReceiptDetailViewTableAdapter;
-        private Enterprise.Reports.InventoryDataset inventoryDataset1 = null;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter stockReceiptHeaderViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter stockReceiptDetailViewTableAdapter;
+        private McREAD.Reports.InventoryDataset inventoryDataset1 = null;
+        private McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter stockReceiptHeaderViewTableAdapter;
 
         private void xrLabelPreparedBy_BeforePrint(object sender, CancelEventArgs e)
         {

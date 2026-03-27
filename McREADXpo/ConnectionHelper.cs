@@ -8,7 +8,7 @@ using System.Reflection;
 using DevExpress.Xpo.Metadata.Helpers;
 using System.Collections;
 
-namespace Enterprise.Types
+namespace McREAD.Types
 {
     public static class TypesHelper
     {

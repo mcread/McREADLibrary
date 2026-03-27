@@ -1,7 +1,7 @@
 ﻿using DevExpress.Web.Internal.XmlProcessor;
 using DevExpress.Xpo;
 using DevExpress.XtraPrinting;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.Utilities;
 using System;
 using System.Collections.Generic;
@@ -20,7 +20,7 @@ using System.Net.Mime;
 using DevExpress.Pdf;
 using static DevExpress.Skins.SolidColorHelper;
 using DevExpress.XtraEditors.Repository;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 using DevExpress.XtraGrid.Views.WinExplorer.ViewInfo;
 using System.Diagnostics;
 using System.Collections;
@@ -28,9 +28,9 @@ using System.Security.Cryptography;
 using DevExpress.Utils.Filtering;
 using System.Web;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xdlgDocumentMedia : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgDocumentMedia : McREAD.Controls.Forms.xfrmBaseForm
     {
 
         public byte[] documentData
@@ -250,23 +250,23 @@ namespace Enterprise.Controls.Dialogs
 
             if (IsContinue)
             {
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
                 try
                 {
                     //Session session = new Session();
 
                     SaveAttachments(session);
 
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
 
                 }
                 catch (Exception err)
                 {
-                    Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                    Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                    Enterprise.Controls.Globals.LogError(err);
+                    McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                    McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                    McREAD.Controls.Globals.LogError(err);
 
                     if (err is System.Data.SqlClient.SqlException)
                     {

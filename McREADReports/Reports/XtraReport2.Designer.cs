@@ -1,4 +1,4 @@
-﻿namespace Enterprise.UI.Inventory
+﻿namespace McREAD.UI.Inventory
 {
     partial class XtraReport2
     {
@@ -109,7 +109,7 @@
             // 
             // objectDataSource1
             // 
-            this.objectDataSource1.DataSource = typeof(Enterprise.Types.Generated.XPO.Enterprise.StockIssuanceDetailView);
+            this.objectDataSource1.DataSource = typeof(McREAD.Types.Generated.XPO.Enterprise.StockIssuanceDetailView);
             this.objectDataSource1.Name = "objectDataSource1";
             // 
             // pageHeaderBand1

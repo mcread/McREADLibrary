@@ -1,7 +1,7 @@
 ﻿using System.Collections;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.Generated.XPO.PersonalData;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.Generated.XPO.PersonalData;
 using DevExpress.Xpo;
 using System.Collections.Generic;
 using System;

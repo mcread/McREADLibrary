@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Enterprise.Reports.Properties {
+namespace McREAD.Reports.Properties {
     using System;
     
     

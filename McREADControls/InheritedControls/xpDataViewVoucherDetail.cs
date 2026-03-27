@@ -8,7 +8,7 @@ using McREAD.Utilities.Database;
 using DevExpress.Xpo.DB;
 using DevExpress.Xpo;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     [ToolboxItem(true)]
     public partial class xpDataViewVoucherDetail : DevExpress.Xpo.XPDataView

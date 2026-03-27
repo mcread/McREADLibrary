@@ -1,7 +1,7 @@
 ﻿using DevExpress.Xpo.DB;
 using DevExpress.XtraEditors;
-using Enterprise.Controls.DerivedClasses;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.DerivedClasses;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
 using System;
 using System.Collections.Generic;
@@ -14,9 +14,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
-    public partial class xdlgMenuItem : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgMenuItem : McREAD.Controls.Forms.xfrmBaseForm
     {
         public xdlgMenuItem()
         {
@@ -25,7 +25,7 @@ namespace Enterprise.Controls.Dialogs
 
         private void xdlgMenuItem_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.imageListBoxControl1.DataSource = DevExpress.Images.ImageResourceCache.Default;
                 var loadedAssemblies = AppDomain.CurrentDomain.GetAssemblies();

@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Types.Generated.XPO.Timekeeping
+namespace McREAD.Types.Generated.XPO.Timekeeping
 {
 
     public partial class Employee_tk

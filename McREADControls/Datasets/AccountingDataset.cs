@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Datasets
+﻿namespace McREAD.Controls.Datasets
 {
 
 
@@ -14,7 +14,7 @@
     }
 }
 
-namespace Enterprise.Controls.Datasets.AccountingDatasetTableAdapters
+namespace McREAD.Controls.Datasets.AccountingDatasetTableAdapters
 {
 
 

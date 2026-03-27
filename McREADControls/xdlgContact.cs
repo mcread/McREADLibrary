@@ -7,14 +7,14 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.Xpo;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraGrid.Views.Grid;
 
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xdlgContacts : DevExpress.XtraEditors.XtraForm
     {
@@ -75,7 +75,7 @@ namespace Enterprise.Controls
                 this.gridControl1.DataSource = Globals.ContactLookUp;
             else
             {
-                this.gridControl1.DataSource = Contact.GetContactLookupByBranchIdAndContactIdList((int)Enterprise.Controls.Globals.DefaultBranch.BranchId, this.ContactIdList);
+                this.gridControl1.DataSource = Contact.GetContactLookupByBranchIdAndContactIdList((int)McREAD.Controls.Globals.DefaultBranch.BranchId, this.ContactIdList);
 
             }
             if (IsSetup)
@@ -202,13 +202,13 @@ namespace Enterprise.Controls
 
         private void iSaveLayout_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(this.Name + this.gridView1.Name, this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 
         private void iNewContact_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            Enterprise.UI.Dialogs.xfrmContact xfrm = new UI.Dialogs.xfrmContact();
+            McREAD.UI.Dialogs.xfrmContact xfrm = new UI.Dialogs.xfrmContact();
             xfrm.Tag = this.Tag;
             xfrm.ShowDialog();
             if (xfrm.DialogResult == System.Windows.Forms.DialogResult.OK)

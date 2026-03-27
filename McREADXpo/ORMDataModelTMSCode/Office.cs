@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Types.Generated.XPO.Timekeeping
+namespace McREAD.Types.Generated.XPO.Timekeeping
 {
 
     public partial class Office_tk

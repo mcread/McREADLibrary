@@ -2,7 +2,7 @@
 using System.Windows.Forms;
 using DevExpress.XtraGrid.Views.Grid;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
 	public class McGridHandler : DevExpress.XtraGrid.Views.Grid.Handler.GridHandler {
 		public McGridHandler(DevExpress.XtraGrid.Views.Grid.GridView gridView) : base(gridView) {}

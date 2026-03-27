@@ -10,17 +10,17 @@ using System.Threading.Tasks;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.GeneratedTypes.XPO ;
+using McREAD.Types.GeneratedTypes.XPO ;
 using DevExpress.XtraEditors.Controls ;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.XtraGrid.Views.Grid;
 using McREAD.Utilities;
 using System.Windows.Forms;
 using DevExpress.Utils.Menu;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlPRHeader : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlPRHeader : McREAD.Controls.DerivedClasses.McControl
     {
         // Declare the delegate (if using non-generic pattern).
         public delegate void OnPRHeaderUpdatedEventHandler(object sender, EventArgs e);
@@ -228,7 +228,7 @@ namespace Enterprise.Controls
                 if (PRHeader == null)
                     PRHeader = PurchaseRequest.GetByPurchaseRequestId(this.PurchaseRequestId, session);
 
-                Task<int> task = transLog.GetTransLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), "PR-Edit", "PR-Edit", hostBranch: Globals.DefaultBranch, MACAddress: Enterprise.Controls.Globals.System_MAC_Address, documentId: PRHeader.DocumentId);
+                Task<int> task = transLog.GetTransLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), "PR-Edit", "PR-Edit", hostBranch: Globals.DefaultBranch, MACAddress: McREAD.Controls.Globals.System_MAC_Address, documentId: PRHeader.DocumentId);
                 
                 // task.Start();
                 // task.Wait();
@@ -240,7 +240,7 @@ namespace Enterprise.Controls
                 PRHeader.TransactionDate = Convert.ToDateTime(this.dateEditTransactionDate.EditValue);
 
                 PRHeader.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(PRHeader.TransactionDate), Convert.ToInt32(Globals.DefaultBranch.BranchId), null, currentSeries);
-                transLog.GetTransactionLogId(personnelId:Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId),transactionDate: Convert.ToDateTime(this.dateEditTransactionDate.EditValue),description: "PR-Entry",action: "PR-Entry", hostBranch: Globals.DefaultBranch, documentId: PRHeader.DocumentId,MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+                transLog.GetTransactionLogId(personnelId:Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId),transactionDate: Convert.ToDateTime(this.dateEditTransactionDate.EditValue),description: "PR-Entry",action: "PR-Entry", hostBranch: Globals.DefaultBranch, documentId: PRHeader.DocumentId,MACAddress: McREAD.Controls.Globals.System_MAC_Address);
                 //task.Start();
                 // task.Wait();
             }
@@ -267,7 +267,7 @@ namespace Enterprise.Controls
             // purchaseRequest.CustomerId = Convert.ToInt32(this.lookUpEditCustomer.EditValue);
           //  purchaseRequest.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
 
-            PRHeader.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            PRHeader.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             PRHeader.Save();
             PRHeader.Reload();
             this.DocumentId = Convert.ToInt32(PRHeader.DocumentId);
@@ -275,7 +275,7 @@ namespace Enterprise.Controls
         }
 
 
-        public Enterprise.Types.GeneratedTypes.XPO.PurchaseRequest SavePRHeader(ref Dictionary<int, XPCustomObject> prDict, Session session )
+        public McREAD.Types.GeneratedTypes.XPO.PurchaseRequest SavePRHeader(ref Dictionary<int, XPCustomObject> prDict, Session session )
         {
 
             DocumentLog docLog = new DocumentLog();
@@ -284,8 +284,8 @@ namespace Enterprise.Controls
 
             if (this.PurchaseRequestId > 0)
             {
-                PRHeader = Enterprise.Types.GeneratedTypes.XPO.PurchaseRequest.GetByPurchaseRequestId(this.PurchaseRequestId);
-                Task<int> task = transLog.GetTransLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), "PR-Edit", "PR-Edit", hostBranch: Globals.DefaultBranch, documentId: PRHeader.DocumentId, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+                PRHeader = McREAD.Types.GeneratedTypes.XPO.PurchaseRequest.GetByPurchaseRequestId(this.PurchaseRequestId);
+                Task<int> task = transLog.GetTransLogId(Convert.ToInt32(this.comboBoxEditPersonnel.EditValue), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), "PR-Edit", "PR-Edit", hostBranch: Globals.DefaultBranch, documentId: PRHeader.DocumentId, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
 
             }
             else
@@ -294,7 +294,7 @@ namespace Enterprise.Controls
                 PRHeader.TransactionDate = Convert.ToDateTime(this.dateEditTransactionDate.EditValue);
                 PRHeader.DocumentId = docLog.GetNextDocNo(this.DocCode, Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(PRHeader.TransactionDate), Convert.ToInt32(Globals.DefaultBranch.BranchId), null, currentSeries);
 
-                Task<int> task = transLog.GetTransLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), "PR-Entry", "PR-Entry", hostBranch: Globals.DefaultBranch, documentId: PRHeader.DocumentId, MACAddress: Enterprise.Controls.Globals.System_MAC_Address);
+                Task<int> task = transLog.GetTransLogId(Convert.ToInt32(Globals.LoggedPersonnel.PersonnelId), Convert.ToDateTime(this.dateEditTransactionDate.EditValue), "PR-Entry", "PR-Entry", hostBranch: Globals.DefaultBranch, documentId: PRHeader.DocumentId, MACAddress: McREAD.Controls.Globals.System_MAC_Address);
 
             }
 
@@ -315,7 +315,7 @@ namespace Enterprise.Controls
             PRHeader.PRStatus = 1;
             // purchaseRequest.ProviderId = Convert.ToInt32(this.lookUpEditProvider.EditValue);
             // purchaseRequest.CustomerId = Convert.ToInt32(this.lookUpEditCustomer.EditValue);
-            PRHeader.HostBranchId = Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            PRHeader.HostBranchId = McREAD.Controls.Globals.DefaultBranch.BranchId;
             PRHeader.Save();
             PRHeader.Reload();
             this.DocumentId = Convert.ToInt32(PRHeader.DocumentId);
@@ -350,7 +350,7 @@ namespace Enterprise.Controls
 
 
             string strSQL = "SELECT " +
-            McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewPRHeaderView) + " FROM PRHeaderView Where HostBranchId=" + Enterprise.Controls.Globals.DefaultBranch.BranchId;
+            McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewPRHeaderView) + " FROM PRHeaderView Where HostBranchId=" + McREAD.Controls.Globals.DefaultBranch.BranchId;
             SelectedData viewData = new Session().ExecuteQuery(strSQL);
             this.xpDataViewPRHeaderView.LoadData(viewData);
             viewData = null;
@@ -401,17 +401,17 @@ namespace Enterprise.Controls
 
         private void xctlPRHeader_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 this.DocCode = "PR";
                 //LoadRef();
                 this.ParentFormName = this.Name;
                // this.xctlEntityType1.SetDefaultNameClass("");
-                this.lookUpEditCustomer.Properties.DataSource = Enterprise.Controls.Globals.CustomerLookUp;
-                this.lookUpEditProvider.Properties.DataSource = Enterprise.Controls.Globals.ProviderLookUp;
+                this.lookUpEditCustomer.Properties.DataSource = McREAD.Controls.Globals.CustomerLookUp;
+                this.lookUpEditProvider.Properties.DataSource = McREAD.Controls.Globals.ProviderLookUp;
                 GetNextDocNo();
-                this.purchaseRequestTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
-                this.personnelTableAdapter.Connection = Enterprise.Controls.Globals.DefaultSqlConnection;
+                this.purchaseRequestTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
+                this.personnelTableAdapter.Connection = McREAD.Controls.Globals.DefaultSqlConnection;
             }
             //this.RestoreLayout();
         }
@@ -470,7 +470,7 @@ namespace Enterprise.Controls
             //base.RestoreLayout(frmName);
             //this.xctlEntityType1.RestoreLayout(frmName + this.Name, IsRestoreFromCommon: IsRestoreFromCommon);
             this.layoutControl.RestoreLayout(frmName + this.Name, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
 
 
@@ -481,7 +481,7 @@ namespace Enterprise.Controls
             //base.RestoreLayout(frmName);
             //this.xctlEntityType1.RestoreLayout(ParentFormName + this.Name, IsRestoreFromCommon: IsRestoreFromCommon);
             this.layoutControl.RestoreLayout(ParentFormName + this.Name, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(ParentFormName + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(ParentFormName + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
 
         private void SaveLayout(object sender, EventArgs e)
@@ -496,7 +496,7 @@ namespace Enterprise.Controls
                 this.layoutControl.SaveLayout(ParentFormName + this.Name, IsSaveToCommon: IsSaveToCommon);
               //  McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(ParentFormName + this.Name, this.xctlEntityType1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
-                McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(ParentFormName + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(ParentFormName + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             }
         }
 
@@ -508,7 +508,7 @@ namespace Enterprise.Controls
             this.gridView1.FindFilterText = null;
             //this.xctlEntityType1.SaveLayout(frmName + this.Name, IsSaveToCommon: IsSaveToCommon);
             this.layoutControl.SaveLayout(frmName + this.Name, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frmName + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frmName + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         private void comboBoxEditPersonnel_CloseUp(object sender, CloseUpEventArgs e)

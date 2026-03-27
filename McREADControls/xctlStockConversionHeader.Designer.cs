@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlStockConversionHeader
     {
@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.lookUpEditWarehouse = new DevExpress.XtraEditors.LookUpEdit();
-            this.xpDataViewWarehouse1 = new Enterprise.Controls.InheritedControls.xpDataViewWarehouse();
+            this.xpDataViewWarehouse1 = new McREAD.Controls.InheritedControls.xpDataViewWarehouse();
             this.checkEditDoNotUpdateInventory = new DevExpress.XtraEditors.CheckEdit();
             this.lookUpEditIssuedBy = new DevExpress.XtraEditors.LookUpEdit();
             this.xpCollectionPersonnel = new DevExpress.Xpo.XPCollection(this.components);
@@ -43,8 +43,8 @@
             this.layoutControlItemTransactionDate = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemWarehouse = new DevExpress.XtraLayout.LayoutControlItem();
             this.xpCollectionIssueType = new DevExpress.Xpo.XPCollection(this.components);
-            this.textEditDocNo = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
+            this.textEditDocNo = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
             this.layoutControl.SuspendLayout();
@@ -181,7 +181,7 @@
             // 
             // xpCollectionPersonnel
             // 
-            this.xpCollectionPersonnel.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.Personnel);
+            this.xpCollectionPersonnel.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.Personnel);
             // 
             // dateEditTransactionDate
             // 
@@ -277,7 +277,7 @@
             // xpCollectionIssueType
             // 
             this.xpCollectionIssueType.BindingBehavior = DevExpress.Xpo.CollectionBindingBehavior.AllowNone;
-            this.xpCollectionIssueType.ObjectType = typeof(Enterprise.Types.GeneratedTypes.XPO.StockIssuanceType);
+            this.xpCollectionIssueType.ObjectType = typeof(McREAD.Types.GeneratedTypes.XPO.StockIssuanceType);
             // 
             // textEditDocNo
             // 

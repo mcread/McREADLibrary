@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 
 namespace McREAD.Interfaces.ParameterClasses
 {

@@ -1,11 +1,11 @@
 ﻿using DevExpress.XtraReports.UI;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
 
-namespace Enterprise.Reports
+namespace McREAD.Reports
 {
     public partial class xrptDR : DevExpress.XtraReports.UI.XtraReport
     {
@@ -32,17 +32,17 @@ namespace Enterprise.Reports
             this.DataSource = obj;
         }
 
-        private Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter stockReceiptDetailViewTableAdapter;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter stockReceiptHeaderViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter stockReceiptDetailViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter stockReceiptHeaderViewTableAdapter;
 
         public void LoadData(int? DocumentId)
         {
 
-            documentInfoViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();// InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();
-            stockReceiptDetailViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter();// InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter();
-            inventoryDataset1 = new Enterprise.Reports.InventoryDataset(); // InventoryDataset();
-            stockReceiptHeaderViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter();// InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter();
+            documentInfoViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();// InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter();
+            stockReceiptDetailViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter();// InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter();
+            inventoryDataset1 = new McREAD.Reports.InventoryDataset(); // InventoryDataset();
+            stockReceiptHeaderViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter();// InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter();
 
             this.documentInfoViewTableAdapter.FillByDocumentId(this.inventoryDataset1.DocumentInfoView, Convert.ToInt32(DocumentId));
             this.stockReceiptHeaderViewTableAdapter.FillByDocumentId(this.inventoryDataset1.StockReceiptHeaderView, DocumentId);

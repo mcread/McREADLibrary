@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xctlCargoShipperForwarder
     {
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.xctlEntityType1 = new Enterprise.Controls.xctlEntityType();
+            this.xctlEntityType1 = new McREAD.Controls.xctlEntityType();
             this.simpleButtonBillingDetails = new DevExpress.XtraEditors.SimpleButton();
             this.textEditFreightDocRef = new DevExpress.XtraEditors.TextEdit();
             this.calcEditFreightOutCost = new DevExpress.XtraEditors.CalcEdit();
@@ -39,21 +39,21 @@
             this.textEditReferenceDoc = new DevExpress.XtraEditors.TextEdit();
             this.textEditRemarks = new DevExpress.XtraEditors.TextEdit();
             this.checkEditIsDoNotChargeAsPayable = new DevExpress.XtraEditors.CheckEdit();
-            this.lookUpEdiVoucherNumber = new Enterprise.Controls.DerivedClasses.McSearchLookUpEdit();
-            this.xpDataViewDocumentInfo = new Enterprise.Controls.InheritedControls.XPDataView();
-            this.mcSearchLookUpEdit1View = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colDocCode = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colTransactionDate = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocumentTitle = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colDocumentId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPersonName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colReferenceDoc = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colReferenceDoc2 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colCreated = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colCompanyAddress2 = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colMainDocNO = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colHostBranchId = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.lookUpEdiVoucherNumber = new McREAD.Controls.DerivedClasses.McSearchLookUpEdit();
+            this.xpDataViewDocumentInfo = new McREAD.Controls.InheritedControls.XPDataView();
+            this.mcSearchLookUpEdit1View = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colDocCode = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colTransactionDate = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocNo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocumentTitle = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colDocumentId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPersonName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colReferenceDoc = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colReferenceDoc2 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colCreated = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colCompanyAddress2 = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colMainDocNO = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colHostBranchId = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.layoutControlItemEntityType = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemBillingDetails = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemFreightDocReferenece = new DevExpress.XtraLayout.LayoutControlItem();
@@ -64,7 +64,7 @@
             this.layoutControlItemRemarks = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemDoNotChargeAsAP = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemVoucherNumber = new DevExpress.XtraLayout.LayoutControlItem();
-            this.xctlEntityType2 = new Enterprise.Controls.xctlEntityType();
+            this.xctlEntityType2 = new McREAD.Controls.xctlEntityType();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();
             this.layoutControl.SuspendLayout();
@@ -691,7 +691,7 @@
             this.xctlEntityType2.VoucherHeaderName = null;
             this.xctlEntityType2.WhereClause = null;
             this.xctlEntityType2.XML_LayoutPath = null;
-            this.xctlEntityType2.OnEntityTypeChangedEvent += new Enterprise.Controls.xctlEntityType.OnEntityTypeChangedEventHandler(this.xctlEntityType2_OnEntityTypeChangedEvent);
+            this.xctlEntityType2.OnEntityTypeChangedEvent += new McREAD.Controls.xctlEntityType.OnEntityTypeChangedEventHandler(this.xctlEntityType2_OnEntityTypeChangedEvent);
             // 
             // layoutControlItem1
             // 

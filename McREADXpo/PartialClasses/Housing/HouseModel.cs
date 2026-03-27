@@ -5,7 +5,7 @@ using System.Text;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 
-namespace Enterprise.Types.Generated.XPO.Enterprise.Housing
+namespace McREAD.Types.Generated.XPO.Enterprise.Housing
 {
     public partial class HouseModel
     {

@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls
+﻿namespace McREAD.Controls
 {
     partial class xfrmVoucher
     {
@@ -31,26 +31,26 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xfrmVoucher));
             this.layoutControl1 = new DevExpress.XtraLayout.LayoutControl();
             this.splitContainerControl1 = new DevExpress.XtraEditors.SplitContainerControl();
-            this.xctlVoucherHeader1 = new Enterprise.Controls.xctlVoucherHeader();
+            this.xctlVoucherHeader1 = new McREAD.Controls.xctlVoucherHeader();
             this.splitContainerControl2 = new DevExpress.XtraEditors.SplitContainerControl();
-            this.xctlAccountDetails1 = new Enterprise.Controls.xctlAccountDetails();
+            this.xctlAccountDetails1 = new McREAD.Controls.xctlAccountDetails();
             this.layoutControl2 = new DevExpress.XtraLayout.LayoutControl();
-            this.xctlCVFooter1 = new Enterprise.Controls.xctlCheckInfo();
+            this.xctlCVFooter1 = new McREAD.Controls.xctlCheckInfo();
             this.layoutControlGroupCheckDetails = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlGroup2 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlGroup3 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem4 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.voucherHeaderViewTableAdapter1 = new Enterprise.Controls.EnterpriseDatasetTableAdapters.VoucherHeaderViewTableAdapter();
-            this.voucherDetailViewTableAdapter1 = new Enterprise.Controls.EnterpriseDatasetTableAdapters.VoucherDetailViewTableAdapter();
-            this.enterpriseDataset1 = new Enterprise.Controls.EnterpriseDataset();
+            this.voucherHeaderViewTableAdapter1 = new McREAD.Controls.EnterpriseDatasetTableAdapters.VoucherHeaderViewTableAdapter();
+            this.voucherDetailViewTableAdapter1 = new McREAD.Controls.EnterpriseDatasetTableAdapters.VoucherDetailViewTableAdapter();
+            this.enterpriseDataset1 = new McREAD.Controls.EnterpriseDataset();
             this.bindingSource1 = new System.Windows.Forms.BindingSource();
             this.bindingSource2 = new System.Windows.Forms.BindingSource();
-            this.cashReceiptViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CashReceiptViewTableAdapter();
-            this.cashReceiptTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CashReceiptTableAdapter();
-            this.cashReceiptDetailTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CashReceiptDetailTableAdapter();
-            this.managersViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ManagersViewTableAdapter();
+            this.cashReceiptViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.CashReceiptViewTableAdapter();
+            this.cashReceiptTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.CashReceiptTableAdapter();
+            this.cashReceiptDetailTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.CashReceiptDetailTableAdapter();
+            this.managersViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ManagersViewTableAdapter();
             this.iGetAllUnpaidPayables = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
@@ -340,11 +340,11 @@
             this.xctlAccountDetails1.Size = new System.Drawing.Size(907, 197);
             this.xctlAccountDetails1.TabIndex = 5;
             this.xctlAccountDetails1.TotalAmount = 0D;
-            this.xctlAccountDetails1.OnVoucherDetailSavedEvent += new Enterprise.Controls.xctlAccountDetails.OnVoucherDetailSavedEventHandler(this.xctlAccountDetails21_OnVoucherDetailSavedEvent);
-            this.xctlAccountDetails1.OnCheckIssuanceDisabledEvent += new Enterprise.Controls.xctlAccountDetails.OnCheckIssuanceDisabledEventHandler(this.xctlAccountDetails21_OnCheckIssuanceDisabledEvent);
-            this.xctlAccountDetails1.OnCheckIssuanceEnabledEvent += new Enterprise.Controls.xctlAccountDetails.OnCheckIssuanceEnabledEventHandler(this.xctlAccountDetails21_OnCheckIssuanceEnabledEvent);
-            this.xctlAccountDetails1.OnBothSidesBalancedUpdatedEvent += new Enterprise.Controls.xctlAccountDetails.OnBothSidesBalancedUpdatedEventHandler(this.xctlAccountDetails21_OnBothSidesBalancedUpdatedEvent);
-            this.xctlAccountDetails1.OnBothSidesNotBalancedUpdatedEvent += new Enterprise.Controls.xctlAccountDetails.OnBothSidesNotBalancedUpdatedEventHandler(this.xctlAccountDetails21_OnBothSidesNotBalancedUpdatedEvent);
+            this.xctlAccountDetails1.OnVoucherDetailSavedEvent += new McREAD.Controls.xctlAccountDetails.OnVoucherDetailSavedEventHandler(this.xctlAccountDetails21_OnVoucherDetailSavedEvent);
+            this.xctlAccountDetails1.OnCheckIssuanceDisabledEvent += new McREAD.Controls.xctlAccountDetails.OnCheckIssuanceDisabledEventHandler(this.xctlAccountDetails21_OnCheckIssuanceDisabledEvent);
+            this.xctlAccountDetails1.OnCheckIssuanceEnabledEvent += new McREAD.Controls.xctlAccountDetails.OnCheckIssuanceEnabledEventHandler(this.xctlAccountDetails21_OnCheckIssuanceEnabledEvent);
+            this.xctlAccountDetails1.OnBothSidesBalancedUpdatedEvent += new McREAD.Controls.xctlAccountDetails.OnBothSidesBalancedUpdatedEventHandler(this.xctlAccountDetails21_OnBothSidesBalancedUpdatedEvent);
+            this.xctlAccountDetails1.OnBothSidesNotBalancedUpdatedEvent += new McREAD.Controls.xctlAccountDetails.OnBothSidesNotBalancedUpdatedEventHandler(this.xctlAccountDetails21_OnBothSidesNotBalancedUpdatedEvent);
             // 
             // layoutControl2
             // 
@@ -393,7 +393,7 @@
             this.xctlCVFooter1.VoucherDetailId = 0;
             this.xctlCVFooter1.VoucherHeaderName = null;
             this.xctlCVFooter1.VoucherId = 0;
-            this.xctlCVFooter1.OnCheckSavedEvent += new Enterprise.Controls.xctlCheckInfo.OnCheckSavedEventHandler(this.xctlCVFooter1_OnCheckSavedEvent);
+            this.xctlCVFooter1.OnCheckSavedEvent += new McREAD.Controls.xctlCheckInfo.OnCheckSavedEventHandler(this.xctlCVFooter1_OnCheckSavedEvent);
             // 
             // layoutControlGroupCheckDetails
             // 

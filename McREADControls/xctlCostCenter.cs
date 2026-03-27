@@ -1,4 +1,4 @@
-﻿using Enterprise.Types.GeneratedTypes.XPO;
+﻿using McREAD.Types.GeneratedTypes.XPO;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,9 +9,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
-    public partial class xctlCostCenter : Enterprise.Controls.DerivedClasses.McControl
+    public partial class xctlCostCenter : McREAD.Controls.DerivedClasses.McControl
     {
         public xctlCostCenter()
         {
@@ -106,7 +106,7 @@ namespace Enterprise.Controls
         {
             this.components = new System.ComponentModel.Container();
             this.emptySpaceItem1 = new DevExpress.XtraLayout.EmptySpaceItem();
-            this.xpDataViewCostCenter = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewCostCenter = new McREAD.Controls.InheritedControls.XPDataView();
             this.textEditCostCenterName = new DevExpress.XtraEditors.TextEdit();
             this.layoutControlItemCostCenter = new DevExpress.XtraLayout.LayoutControlItem();
             this.behaviorManager1 = new DevExpress.Utils.Behaviors.BehaviorManager(this.components);
@@ -114,7 +114,7 @@ namespace Enterprise.Controls
             this.layoutControlItemParentCostCenter = new DevExpress.XtraLayout.LayoutControlItem();
             this.checkEditIsActive = new DevExpress.XtraEditors.CheckEdit();
             this.layoutControlItemIsActive = new DevExpress.XtraLayout.LayoutControlItem();
-            this.xctlEntityType1 = new Enterprise.Controls.xctlEntityType();
+            this.xctlEntityType1 = new McREAD.Controls.xctlEntityType();
             this.layoutControlItemEntityType = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)(this.Root)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl)).BeginInit();

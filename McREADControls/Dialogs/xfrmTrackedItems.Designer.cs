@@ -1,6 +1,6 @@
-﻿using Enterprise.Controls.DerivedClasses;
+﻿using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls.Dialogs
+namespace McREAD.Controls.Dialogs
 {
     partial class xfrmTrackedItems
     {
@@ -45,33 +45,33 @@ namespace Enterprise.Controls.Dialogs
             this.layoutControlItemUoM = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemProvider = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemRRNo = new DevExpress.XtraLayout.LayoutControlItem();
-            this.mcGridControl1 = new Enterprise.Controls.DerivedClasses.McGridControl();
+            this.mcGridControl1 = new McREAD.Controls.DerivedClasses.McGridControl();
             this.xpDataView1 = new DevExpress.Xpo.XPDataView(this.components);
-            this.mcGridView1 = new Enterprise.Controls.DerivedClasses.McGridView();
-            this.colItemTrackingId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemDescription = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemTransactionDescription = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSerialNumber = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemStatus = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockReceiptDetailId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockInventoryId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemLocation = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colUnitCost = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colFreightCost = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colProviderName = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colProviderId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockBeginningBalanceDetailId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockConversionInDetailId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colStockConversionOutDetailId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colItemStatusId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSalesReturnDetailId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPONo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colPRNo = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colSourceBranchId = new Enterprise.Controls.DerivedClasses.McGridColumn();
-            this.colUnitOfMeasure = new Enterprise.Controls.DerivedClasses.McGridColumn();
+            this.mcGridView1 = new McREAD.Controls.DerivedClasses.McGridView();
+            this.colItemTrackingId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemDescription = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemTransactionDescription = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSerialNumber = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemStatus = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockReceiptDetailId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockInventoryId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemLocation = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colUnitCost = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colFreightCost = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colProviderName = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colProviderId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockBeginningBalanceDetailId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockConversionInDetailId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colStockConversionOutDetailId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colItemStatusId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSalesReturnDetailId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPONo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colPRNo = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colSourceBranchId = new McREAD.Controls.DerivedClasses.McGridColumn();
+            this.colUnitOfMeasure = new McREAD.Controls.DerivedClasses.McGridColumn();
             this.iViewTraceLedger = new DevExpress.XtraBars.BarButtonItem();
             this.iChangeItemStatus = new DevExpress.XtraBars.BarButtonItem();
-            this.xpDataViewItemStatus = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.xpDataViewItemStatus = new McREAD.Controls.InheritedControls.XPDataView();
             this.barEditItemChangeStatus = new DevExpress.XtraBars.BarEditItem();
             this.repositoryItemLookUpEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
             this.barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
@@ -768,8 +768,8 @@ namespace Enterprise.Controls.Dialogs
             // 
             this.iChangeItemStatus.Caption = "Change Status";
             this.iChangeItemStatus.Id = 16;
-            this.iChangeItemStatus.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.editdatasource_16x16;
-            this.iChangeItemStatus.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.editdatasource_32x32;
+            this.iChangeItemStatus.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.editdatasource_16x16;
+            this.iChangeItemStatus.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.editdatasource_32x32;
             this.iChangeItemStatus.Name = "iChangeItemStatus";
             this.iChangeItemStatus.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iChangeItemStatus_ItemClick);
             // 
@@ -788,8 +788,8 @@ namespace Enterprise.Controls.Dialogs
             this.barEditItemChangeStatus.Edit = this.repositoryItemLookUpEdit1;
             this.barEditItemChangeStatus.EditWidth = 125;
             this.barEditItemChangeStatus.Id = 17;
-            this.barEditItemChangeStatus.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.bocountry_16x16;
-            this.barEditItemChangeStatus.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.bocountry_32x32;
+            this.barEditItemChangeStatus.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.bocountry_16x16;
+            this.barEditItemChangeStatus.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.bocountry_32x32;
             this.barEditItemChangeStatus.Name = "barEditItemChangeStatus";
             toolTipItem1.Text = "Double click to change item status";
             superToolTip1.Items.Add(toolTipItem1);
@@ -816,8 +816,8 @@ namespace Enterprise.Controls.Dialogs
             // 
             this.iClearFilterCriteria.Caption = "Clear Filter Criteria";
             this.iClearFilterCriteria.Id = 19;
-            this.iClearFilterCriteria.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.clear_16x16;
-            this.iClearFilterCriteria.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.clear_32x32;
+            this.iClearFilterCriteria.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.clear_16x16;
+            this.iClearFilterCriteria.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.clear_32x32;
             this.iClearFilterCriteria.Name = "iClearFilterCriteria";
             this.iClearFilterCriteria.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.iClearFilterCriteria_ItemClick);
             // 
@@ -840,8 +840,8 @@ namespace Enterprise.Controls.Dialogs
             this.iEditMode.Caption = "Alter Data";
             this.iEditMode.Edit = this.repositoryItemCheckEditIsEditMode;
             this.iEditMode.Id = 26;
-            this.iEditMode.ImageOptions.Image = global::Enterprise.Controls.Properties.Resources.spellcheck_16x16;
-            this.iEditMode.ImageOptions.LargeImage = global::Enterprise.Controls.Properties.Resources.spellcheck_32x32;
+            this.iEditMode.ImageOptions.Image = global::McREAD.Controls.Properties.Resources.spellcheck_16x16;
+            this.iEditMode.ImageOptions.LargeImage = global::McREAD.Controls.Properties.Resources.spellcheck_32x32;
             this.iEditMode.Name = "iEditMode";
             this.iEditMode.EditValueChanged += new System.EventHandler(this.iEditMode_EditValueChanged);
             // 

@@ -3,8 +3,8 @@ using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
 using System.Collections.Generic;
 using System.ComponentModel;
-using Enterprise.Types.GeneratedTypes.XPO;
-namespace Enterprise.Types.Generated.XPO.Timekeeping
+using McREAD.Types.GeneratedTypes.XPO;
+namespace McREAD.Types.Generated.XPO.Timekeeping
 {
 
     public partial class VerificationMode

@@ -5,7 +5,7 @@ using DevExpress.XtraReports.UI;
 using System.Collections.Generic;
 using DevExpress.Xpo;
 
-namespace Enterprise.Controls.Helpers
+namespace McREAD.Controls.Helpers
 {
     public class ReportBuilderHelper {
         List<DataSourceDefinition> dsd;

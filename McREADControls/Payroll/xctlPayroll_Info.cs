@@ -9,12 +9,12 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 //using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Enterprise.Payroll;
+using McREAD.Types.Generated.XPO.Enterprise.Payroll;
 using McREAD.Utilities;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using DevExpress.Xpo;
 
-namespace Enterprise.Controls.Payroll
+namespace McREAD.Controls.Payroll
 {
     public partial class xctlPayroll_Info : DerivedClasses.McControl
     {

@@ -8,17 +8,17 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.Xpo;
 using DevExpress.XtraGrid.Views.Grid;
 using McREAD.Utilities;
-using Enterprise.Controls;
-using Enterprise.Controls.Helpers;
-using Enterprise.Controls.Tools;
+using McREAD.Controls;
+using McREAD.Controls.Helpers;
+using McREAD.Controls.Tools;
 
-namespace Enterprise.Controls.Forms
+namespace McREAD.Controls.Forms
 {
-    public partial class xfrmVoucherEntry2 : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xfrmVoucherEntry2 : McREAD.Controls.Forms.xfrmBaseForm
     {
         public xfrmVoucherEntry2()
         {
@@ -116,7 +116,7 @@ namespace Enterprise.Controls.Forms
         {
             // this.xctlAccountDetails1.ClearPaymentItems();
             // this.xctlCashReceiptDetails2.ClearPaymentItems();
-            Enterprise.Controls.xfrmVoucher.CustomerSelectedEventHandler(ref this.xctlVoucherHeader21, ref xctlAccountDetails1);
+            McREAD.Controls.xfrmVoucher.CustomerSelectedEventHandler(ref this.xctlVoucherHeader21, ref xctlAccountDetails1);
 
 
 
@@ -129,7 +129,7 @@ namespace Enterprise.Controls.Forms
             this.SaveLayout(this.Name.ToString());
             this.Close();
         }
-        private bool IsValidate = Enterprise.Controls.Globals.CanApproveCR();
+        private bool IsValidate = McREAD.Controls.Globals.CanApproveCR();
 
         //public void SetDefaultPaymentForm(string payForm)
         //{
@@ -149,7 +149,7 @@ namespace Enterprise.Controls.Forms
                         {
                             //  this.xctlAccountDetails1.AddPaymentItem((int)Enterprise.Controls.Globals.CompanyAccountSetup.CashOnHandId,(decimal)this.xctlAccountDetails1.colDebit.SummaryItem.SummaryValue, remarks: this.xctlVoucherHeader21.Particulars);
 
-                            this.xctlVoucherHeader21.Tag = Enterprise.Controls.Globals.LoggedPersonnel;
+                            this.xctlVoucherHeader21.Tag = McREAD.Controls.Globals.LoggedPersonnel;
                             this.xctlVoucherHeader21.GetActiveBranchCompanyAccountingSetup();
                             if (this.xctlVoucherHeader21.Particulars == null)
                                 this.xctlVoucherHeader21.Particulars = "Expenses Entry";
@@ -180,9 +180,9 @@ namespace Enterprise.Controls.Forms
                             //else
                             //this.xctlAccountDetails1.saveVoucherDetail((voucherHeader, Convert.ToDecimal(this.xctlAccountDetails1.colDebit.SummaryItem.SummaryValue), Convert.ToInt32(this.xctlVoucherHeader21.CreditAccountId), this.xctlVoucherHeader21.JournalHeader);
 
-                            voucherHeader.MarkValidated(Enterprise.Controls.Globals.LoggedPersonnel, DateTime.Now);
+                            voucherHeader.MarkValidated(McREAD.Controls.Globals.LoggedPersonnel, DateTime.Now);
 
-                            using (Enterprise.Controls.xctlAccountDetails xdtls = new Controls.xctlAccountDetails() { Tag = this.Tag as Personnel })
+                            using (McREAD.Controls.xctlAccountDetails xdtls = new Controls.xctlAccountDetails() { Tag = this.Tag as Personnel })
                             {
                                 xdtls.LoadEntries(Convert.ToInt32(voucherHeader.VoucherId));
                                 xdtls.UpdateSubsidiaryLedgers(ref voucherHeader, session: session);
@@ -203,10 +203,10 @@ namespace Enterprise.Controls.Forms
 
 
                             if (!IsByPassCashRegister)
-                                if (Enterprise.Controls.Globals.LoggedCashier != null)
+                                if (McREAD.Controls.Globals.LoggedCashier != null)
                                 {
 
-                                    Enterprise.Controls.Globals.CashRegisterCashOUT(cashRegisterId: (int)Enterprise.Controls.Globals.DefaultBranch.CashRegisterId, CashOutAmount: Convert.ToDecimal(this.xctlAccountDetails1.colDebit.SummaryItem.SummaryValue), voucherHeader: voucherHeader);
+                                    McREAD.Controls.Globals.CashRegisterCashOUT(cashRegisterId: (int)McREAD.Controls.Globals.DefaultBranch.CashRegisterId, CashOutAmount: Convert.ToDecimal(this.xctlAccountDetails1.colDebit.SummaryItem.SummaryValue), voucherHeader: voucherHeader);
                                     //CashRegister cashRegister = CashRegister.GetByCashRegisterId(Convert.ToInt32(Enterprise.Controls.Globals.DefaultBranch.CashRegisterId), session);
                                     //if (cashRegister.IsOpen)
                                     //{
@@ -314,7 +314,7 @@ namespace Enterprise.Controls.Forms
 
         private void xctlVoucherHeader21_OnPersonnelSelectedEvent(object sender, EventArgs e)
         {
-            Enterprise.Controls.xfrmVoucher.PersonnelSelectedEventHandler(ref this.xctlVoucherHeader21, ref this.xctlAccountDetails1);
+            McREAD.Controls.xfrmVoucher.PersonnelSelectedEventHandler(ref this.xctlVoucherHeader21, ref this.xctlAccountDetails1);
 
             this.xctlAccountDetails1.Enabled = true;
 
@@ -322,7 +322,7 @@ namespace Enterprise.Controls.Forms
 
         private void xctlVoucherHeader21_OnContactSelectedEvent(object sender, EventArgs e)
         {
-            Enterprise.Controls.xfrmVoucher.ContactSelectedEventHandler(ref this.xctlVoucherHeader21, ref this.xctlAccountDetails1);
+            McREAD.Controls.xfrmVoucher.ContactSelectedEventHandler(ref this.xctlVoucherHeader21, ref this.xctlAccountDetails1);
             this.xctlAccountDetails1.Enabled = true;
 
         }
@@ -340,10 +340,10 @@ namespace Enterprise.Controls.Forms
             //this.xctlCheckInfo1.layoutControlItemPayee.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
             this.xctlVoucherHeader21.ClearEntries();
             this.xctlVoucherHeader21.layoutControlItemDocNo.Text = "Voucher No.";
-            this.xctlVoucherHeader21.DocCode = Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
+            this.xctlVoucherHeader21.DocCode = McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
             this.xctlVoucherHeader21.GetNextDocNo();
             //this.xctlAccountDetails1.AccountingSetup = new CompanyAccountingSetup();
-            this.xctlAccountDetails1.AccountingSetup = Enterprise.Controls.Globals.CompanyAccountSetup;
+            this.xctlAccountDetails1.AccountingSetup = McREAD.Controls.Globals.CompanyAccountSetup;
             this.tscrnAccountDialog1.ClearEntries();
             this.xctlAccountDetails1.ClearItems();
             //this.xctlCashReceiptDetails2.ClearPaymentItems();
@@ -515,7 +515,7 @@ namespace Enterprise.Controls.Forms
 
         private void xctlVoucherHeader21_OnProviderSelectedEvent(object sender, EventArgs e)
         {
-            Enterprise.Controls.xfrmVoucher.ProviderSelecteEventHandler(ref this.xctlVoucherHeader21, ref this.xctlAccountDetails1);
+            McREAD.Controls.xfrmVoucher.ProviderSelecteEventHandler(ref this.xctlVoucherHeader21, ref this.xctlAccountDetails1);
             this.xctlAccountDetails1.Enabled = true;
         }
 
@@ -544,13 +544,13 @@ namespace Enterprise.Controls.Forms
 
             this.xctlVoucherHeader21.layoutControlItemDocNo.Text = "Voucher No.";
             if (this.xctlVoucherHeader21.DocCode == null)
-                this.xctlVoucherHeader21.DocCode = Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
+                this.xctlVoucherHeader21.DocCode = McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode;
             this.xctlVoucherHeader21.GetNextDocNo();
             //this.xctlAccountDetails1.ChangeCaption("Expense Item/s");
             //s.xctlAccountDetails1.colDebit.Caption = "Amount";
             this.xctlAccountDetails1.colCredit.Visible = true;
             this.xctlAccountDetails1.colDebit.Visible = true;
-            this.xctlAccountDetails1.AccountingSetup = Enterprise.Controls.Globals.CompanyAccountSetup;
+            this.xctlAccountDetails1.AccountingSetup = McREAD.Controls.Globals.CompanyAccountSetup;
             //this.xctlAccountDetails1.AccountingSetup = this.xctlAccountDetails1.AccountingSetup.Load(this.xctlVoucherHeader21.Company.CompanyId);
             this.xctlAccountDetails1.Tag = this.Tag;
             this.tscrnAccountDialog1.LoadRef(this.formName);
@@ -616,7 +616,7 @@ namespace Enterprise.Controls.Forms
         {
             //this.layoutControlGroupCVFooter.Expanded = true;
             this.splitContainerControlAccountDetails.PanelVisibility = SplitPanelVisibility.Both;
-            if (this.xctlAccountDetails1.bank.AccountType == "CHECKING" && (this.xctlVoucherHeader21.DocCode == Enterprise.Controls.DocumentTypeCodes.CheckVoucherDocumentCode || this.xctlVoucherHeader21.DocCode == "FT"))
+            if (this.xctlAccountDetails1.bank.AccountType == "CHECKING" && (this.xctlVoucherHeader21.DocCode == McREAD.Controls.DocumentTypeCodes.CheckVoucherDocumentCode || this.xctlVoucherHeader21.DocCode == "FT"))
             {
                 this.splitContainerControlAccountDetails.PanelVisibility = DevExpress.XtraEditors.SplitPanelVisibility.Both;
                 if (this.xctlVoucherHeader21.VoucherHeader != null)
@@ -658,7 +658,7 @@ namespace Enterprise.Controls.Forms
 
         private void xctlAccountDetails1_OnVoucherDetailSavedEvent(object sender, EventArgs e)
         {
-           Enterprise.Controls.xfrmVoucher.VoucherDetailsSavedEventHandler(e);
+           McREAD.Controls.xfrmVoucher.VoucherDetailsSavedEventHandler(e);
         }
 
         private void xctlAccountDetails1_OnCheckIssuanceDisabledEvent(object sender, EventArgs e)

@@ -8,8 +8,8 @@ using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
-using Enterprise.Types.Generated.XPO.Enterprise;
-namespace Enterprise.Controls.InheritedControls
+using McREAD.Types.Generated.XPO.Enterprise;
+namespace McREAD.Controls.InheritedControls
 {
     public partial class xpDataViewBranch : DevExpress.Xpo.XPDataView
     {

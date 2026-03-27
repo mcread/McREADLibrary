@@ -8,11 +8,11 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using DevExpress.Xpo;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.GeneratedTypes.XPO;
 using DevExpress.XtraEditors.Controls;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlProvider : DevExpress.XtraEditors.XtraUserControl
     {
@@ -328,7 +328,7 @@ namespace Enterprise.Controls
             this.xctlContactInfo2.RestoreLayout(name, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlNameInfo1.RestoreLayout(name, IsRestoreFromCommon: IsRestoreFromCommon);
             this.xctlNameInfo2.RestoreLayout(name, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name, ref this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(name, ref this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         
         }
 
@@ -338,7 +338,7 @@ namespace Enterprise.Controls
             this.xctlContactInfo2.SaveLayout(name);
             this.xctlNameInfo1.SaveLayout(name);
             this.xctlNameInfo2.SaveLayout(name);
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(name, this.layoutControl1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(name, this.layoutControl1, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
 
         }
 

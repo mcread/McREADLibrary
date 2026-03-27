@@ -5,10 +5,10 @@ using DevExpress.Web.Internal.XmlProcessor;
 using DevExpress.Xpo;
 using DevExpress.XtraEditors;
 using DevExpress.XtraRichEdit.Commands.Internal;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Coop;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Coop;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Types.GeneratedTypes.XPO;
 using McREAD.GlobalClasses;
 using McREAD.Utilities;
 using McREAD.Utilities.Helpers;
@@ -16,10 +16,10 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
-using VoucherDetail = Enterprise.Types.GeneratedTypes.XPO.VoucherDetail;
-using VoucherHeader = Enterprise.Types.GeneratedTypes.XPO.VoucherHeader;
+using VoucherDetail = McREAD.Types.GeneratedTypes.XPO.VoucherDetail;
+using VoucherHeader = McREAD.Types.GeneratedTypes.XPO.VoucherHeader;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlAPEntry : DevExpress.XtraEditors.XtraUserControl
     {
@@ -370,7 +370,7 @@ namespace Enterprise.Controls
 
                 app.APAccountId = Convert.ToInt32(lookUpEditAPAccountId.EditValue);
                 app.APConfig = apConfig;
-                app.SessionUser = Enterprise.Controls.Globals.LoggedPersonnel;
+                app.SessionUser = McREAD.Controls.Globals.LoggedPersonnel;
 
                 if (mcSearchLookUpEditCostCenter.EditValue != null)
                     if (!string.IsNullOrEmpty(mcSearchLookUpEditCostCenter.EditValue.ToString()))
@@ -389,7 +389,7 @@ namespace Enterprise.Controls
 
             XPCollection apTrades = null;
             if (!app.IsDoNotCheckForDuplicates)
-                if (AccountsPayableTrade.IsExist(app.ReferenceDoc, out apTrades, hostBranchId: (app.HostBranchId == null ? Enterprise.Controls.Globals.DefaultBranch.BranchId : (int)app.HostBranchId), session: session, providerId: app.ProviderId, customerId: app.CustomerId, contactId: app.ContactId, personnelId: app.PersonnelId, memberId: app.MemberId, branchId: app.BranchId, subsidiaryAccountId: app.SubsidiaryAccountId, clientId: app.ClientId, costCenterId: app.CostCenterId))
+                if (AccountsPayableTrade.IsExist(app.ReferenceDoc, out apTrades, hostBranchId: (app.HostBranchId == null ? McREAD.Controls.Globals.DefaultBranch.BranchId : (int)app.HostBranchId), session: session, providerId: app.ProviderId, customerId: app.CustomerId, contactId: app.ContactId, personnelId: app.PersonnelId, memberId: app.MemberId, branchId: app.BranchId, subsidiaryAccountId: app.SubsidiaryAccountId, clientId: app.ClientId, costCenterId: app.CostCenterId))
                 {
                     if (!IsEdit)
                     {
@@ -447,8 +447,8 @@ namespace Enterprise.Controls
 
                 xctlVoucherHeader ctlVoucherHeader1 = new xctlVoucherHeader();
                 VoucherHeader voucherHeader = null;
-                ctlVoucherHeader1.DocCode = Enterprise.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
-                ctlVoucherHeader1.hostBranchId = app.HostBranchId == null ? Enterprise.Controls.Globals.DefaultBranch.BranchId : (int)app.HostBranchId;
+                ctlVoucherHeader1.DocCode = McREAD.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
+                ctlVoucherHeader1.hostBranchId = app.HostBranchId == null ? McREAD.Controls.Globals.DefaultBranch.BranchId : (int)app.HostBranchId;
 
                 if (app.CostCenterId != null)
                     ctlVoucherHeader1.CostCenterId = app.CostCenterId;
@@ -485,7 +485,7 @@ namespace Enterprise.Controls
                 {
                     ctlVoucherHeader1.MemberId = app.MemberId;
 
-                    var entity = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(app.MemberId), session: session);
+                    var entity = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(app.MemberId), session: session);
                     ctlVoucherHeader1.VoucherHeaderName = entity.MemberName;
                 }
 
@@ -549,7 +549,7 @@ namespace Enterprise.Controls
                         {
                             if (!ctlVoucherHeader1.VoucherHeader.IsCancelled)
                             {
-                                Enterprise.Controls.xfrmVoucher.CancelVoucher(ctlVoucherHeader1.VoucherHeader, "A/P amount reduced to zero");
+                                McREAD.Controls.xfrmVoucher.CancelVoucher(ctlVoucherHeader1.VoucherHeader, "A/P amount reduced to zero");
                                 ctlVoucherHeader1.VoucherHeader.Reload();
                             }
 
@@ -640,7 +640,7 @@ namespace Enterprise.Controls
                     {
                         APTrade.Reference = app.ReferenceDoc;
                     }
-                    APTrade.HostBranchId = app.HostBranchId == null ? Enterprise.Controls.Globals.DefaultBranch.BranchId : (int)app.HostBranchId;
+                    APTrade.HostBranchId = app.HostBranchId == null ? McREAD.Controls.Globals.DefaultBranch.BranchId : (int)app.HostBranchId;
 
 
                     APTrade.Save();
@@ -710,7 +710,7 @@ namespace Enterprise.Controls
                     APTradeLedger.AccountId = app.APAccountId;
                     if (app.ReferenceDoc != null)
                     {
-                        int docReferenceLength = (int)McREAD.Utilities.Database.CFunctions.GetMaxColumnLength("AccountsPayableTradeLedger", "ReferenceDoc", sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection) / 2;
+                        int docReferenceLength = (int)McREAD.Utilities.Database.CFunctions.GetMaxColumnLength("AccountsPayableTradeLedger", "ReferenceDoc", sqlConn: McREAD.Controls.Globals.DefaultSqlConnection) / 2;
 
                         APTradeLedger.ReferenceDoc = APTrade.Reference.Trim().Substring(0, Math.Min(APTrade.Reference.Trim().Length, docReferenceLength) - 1);
 
@@ -719,7 +719,7 @@ namespace Enterprise.Controls
                     }
                     if (app.Particulars != null)
                     {
-                        int remarksLength = (int)McREAD.Utilities.Database.CFunctions.GetMaxColumnLength("AccountsPayableTradeLedger", "Remarks", sqlConn: Enterprise.Controls.Globals.DefaultSqlConnection) / 2;
+                        int remarksLength = (int)McREAD.Utilities.Database.CFunctions.GetMaxColumnLength("AccountsPayableTradeLedger", "Remarks", sqlConn: McREAD.Controls.Globals.DefaultSqlConnection) / 2;
                         if (app.Particulars.Length > 0)
                             APTradeLedger.Remarks = app.Particulars.Substring(0, Math.Min(app.Particulars.Length, remarksLength) - 1);
 
@@ -807,7 +807,7 @@ namespace Enterprise.Controls
 
                                 vDetail.Reload();
 
-                                Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
                                 continue;
                             }
 
@@ -861,7 +861,7 @@ namespace Enterprise.Controls
 
                                 vDetail.Reload();
 
-                                Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
                                 continue;
                             }
 
@@ -899,7 +899,7 @@ namespace Enterprise.Controls
 
                                         vDetail.Reload();
 
-                                        Enterprise.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateOtherLedgers(ref voucherHeader, vDetail, app.ReferenceDoc, app.Particulars, session: session);
 
                                         APTrade = APTrade.UpdateLiquidationVoucherDetailIds(vDetail.VoucherDetailId);
                                         APTradeLedger.VoucherDetailId = vDetail.VoucherDetailId;
@@ -1110,27 +1110,27 @@ namespace Enterprise.Controls
                             voucherDetail.Reload();
 
                             if (voucherHeader.ProviderId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                             if (voucherHeader.CustomerId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdateCustomerLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateCustomerLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                             if (voucherHeader.ContactId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdateContactLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateContactLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                             if (voucherHeader.PersonnelId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdatePersonnelLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdatePersonnelLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                             if (voucherHeader.MemberId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdateMemberLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateMemberLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                             if (voucherHeader.BranchId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdateBranchLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateBranchLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                             if (voucherHeader.SubsidiaryAccountId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdateSubsidiaryAccountLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateSubsidiaryAccountLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                             if (voucherHeader.ClientId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdateClientLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateClientLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                             if (voucherHeader.DepartmentId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdateDepartmentLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateDepartmentLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                             if (voucherHeader.DivisionId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdateDivisionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateDivisionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                             if (voucherHeader.SectionId != null)
-                                Enterprise.Controls.xctlAccountDetails.UpdateSectionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                McREAD.Controls.xctlAccountDetails.UpdateSectionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
 
                         }
 
@@ -1178,21 +1178,21 @@ namespace Enterprise.Controls
                                 voucherDetail.Reload();
 
                                 if (voucherHeader.ProviderId != null)
-                                    Enterprise.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                    McREAD.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                 if (voucherHeader.CustomerId != null)
-                                    Enterprise.Controls.xctlAccountDetails.UpdateCustomerLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                    McREAD.Controls.xctlAccountDetails.UpdateCustomerLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                 if (voucherHeader.ContactId != null)
-                                    Enterprise.Controls.xctlAccountDetails.UpdateContactLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                    McREAD.Controls.xctlAccountDetails.UpdateContactLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                 if (voucherHeader.PersonnelId != null)
-                                    Enterprise.Controls.xctlAccountDetails.UpdatePersonnelLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                    McREAD.Controls.xctlAccountDetails.UpdatePersonnelLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                 if (voucherHeader.MemberId != null)
-                                    Enterprise.Controls.xctlAccountDetails.UpdateMemberLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                    McREAD.Controls.xctlAccountDetails.UpdateMemberLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                 if (voucherHeader.BranchId != null)
-                                    Enterprise.Controls.xctlAccountDetails.UpdateBranchLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                    McREAD.Controls.xctlAccountDetails.UpdateBranchLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                 if (voucherHeader.SubsidiaryAccountId != null)
-                                    Enterprise.Controls.xctlAccountDetails.UpdateSubsidiaryAccountLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                    McREAD.Controls.xctlAccountDetails.UpdateSubsidiaryAccountLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                 if (voucherHeader.ClientId != null)
-                                    Enterprise.Controls.xctlAccountDetails.UpdateClientLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                    McREAD.Controls.xctlAccountDetails.UpdateClientLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
 
                                 //Save JVLiquadation
                                 var jvLiquidation = new JV_Liquidation(session);
@@ -1257,27 +1257,27 @@ namespace Enterprise.Controls
                                     voucherDetail.Reload();
 
                                     if (voucherHeader.ProviderId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.CustomerId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateCustomerLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateCustomerLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.ContactId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateContactLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateContactLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.PersonnelId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdatePersonnelLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdatePersonnelLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.MemberId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateMemberLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateMemberLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.BranchId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateBranchLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateBranchLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.SubsidiaryAccountId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateSubsidiaryAccountLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateSubsidiaryAccountLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.ClientId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateClientLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateClientLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.DepartmentId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateDepartmentLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateDepartmentLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.DivisionId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateDivisionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateDivisionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.SectionId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateSectionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateSectionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
 
                                     #endregion "A/P for Advances  to Supplier Payable Balance"
 
@@ -1328,27 +1328,27 @@ namespace Enterprise.Controls
                                     voucherDetail.Reload();
 
                                     if (voucherHeader.ProviderId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateProviderLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.CustomerId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateCustomerLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateCustomerLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.ContactId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateContactLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateContactLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.PersonnelId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdatePersonnelLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdatePersonnelLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.MemberId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateMemberLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateMemberLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.BranchId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateBranchLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateBranchLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.SubsidiaryAccountId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateSubsidiaryAccountLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateSubsidiaryAccountLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.ClientId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateClientLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateClientLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.DepartmentId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateDepartmentLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateDepartmentLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.DivisionId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateDivisionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateDivisionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
                                     if (voucherHeader.SectionId != null)
-                                        Enterprise.Controls.xctlAccountDetails.UpdateSectionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
+                                        McREAD.Controls.xctlAccountDetails.UpdateSectionLedger(ref voucherHeader, voucherDetail, app.ReferenceDoc, app.Particulars, session: session);
 
                                     #endregion
                                 }
@@ -1360,7 +1360,7 @@ namespace Enterprise.Controls
                             {
                                 var voucher = new McREAD.GlobalClasses.cVoucher();
 
-                                voucher.DocCode = Enterprise.Controls.DocumentTypeCodes.GeneralJournalDocumentCode;
+                                voucher.DocCode = McREAD.Controls.DocumentTypeCodes.GeneralJournalDocumentCode;
 
                                 voucher.HostBranchId = (int)VoucherHeader.GetByDocumentId(app.LiquidationAccountDetails.APAccount.DocumentId, session: session).HostBranchId;
 
@@ -1609,7 +1609,7 @@ namespace Enterprise.Controls
 
                 app.APAccountId = Convert.ToInt32(lookUpEditAPAccountId.EditValue);
                 app.APConfig = apConfig;
-                app.SessionUser = Enterprise.Controls.Globals.LoggedPersonnel;
+                app.SessionUser = McREAD.Controls.Globals.LoggedPersonnel;
 
                 if (mcSearchLookUpEditCostCenter.EditValue != null)
                     if (!string.IsNullOrEmpty(mcSearchLookUpEditCostCenter.EditValue.ToString()))
@@ -1626,8 +1626,8 @@ namespace Enterprise.Controls
 
             var voucher = new McREAD.GlobalClasses.cVoucher();
 
-            voucher.DocCode = Enterprise.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
-            voucher.HostBranchId= app.HostBranchId == null ? Enterprise.Controls.Globals.DefaultBranch.BranchId : (int)app.HostBranchId;
+            voucher.DocCode = McREAD.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
+            voucher.HostBranchId= app.HostBranchId == null ? McREAD.Controls.Globals.DefaultBranch.BranchId : (int)app.HostBranchId;
             if (app.DocumentId != null)
             {
                 IsEdit = true;
@@ -1640,7 +1640,7 @@ namespace Enterprise.Controls
             XPCollection apTrades = null;
 
             if (!app.IsDoNotCheckForDuplicates)
-                if (AccountsPayableTrade.IsExist(app.ReferenceDoc, out apTrades, hostBranchId: (app.HostBranchId == null ? Enterprise.Controls.Globals.DefaultBranch.BranchId : (int)app.HostBranchId), session: session, providerId: app.ProviderId, customerId: app.CustomerId, contactId: app.ContactId, personnelId: app.PersonnelId, memberId: app.MemberId, branchId: app.BranchId, subsidiaryAccountId: app.SubsidiaryAccountId, clientId: app.ClientId, costCenterId: app.CostCenterId))
+                if (AccountsPayableTrade.IsExist(app.ReferenceDoc, out apTrades, hostBranchId: (app.HostBranchId == null ? McREAD.Controls.Globals.DefaultBranch.BranchId : (int)app.HostBranchId), session: session, providerId: app.ProviderId, customerId: app.CustomerId, contactId: app.ContactId, personnelId: app.PersonnelId, memberId: app.MemberId, branchId: app.BranchId, subsidiaryAccountId: app.SubsidiaryAccountId, clientId: app.ClientId, costCenterId: app.CostCenterId))
                 {
                     if (!IsEdit)
                     {
@@ -2833,7 +2833,7 @@ namespace Enterprise.Controls
             bool isInserted = false;  //identifier
             bool isSameAccount = false;
 
-            voucher.DocCode = Enterprise.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
+            voucher.DocCode = McREAD.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
 
 
             if (app.CostCenterId != null)
@@ -2957,7 +2957,7 @@ namespace Enterprise.Controls
                             {
                                 isAPDebitAccountExist = true;
 
-                                if (Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId == app.APConfig.DebitAccountId)
+                                if (McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId == app.APConfig.DebitAccountId)
                                 {
                                     isFreightInAccountExist = true;
                                 }
@@ -2969,7 +2969,7 @@ namespace Enterprise.Controls
                             {
                                 isAPCreditAccountExist = true;
 
-                                if (Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId == app.APConfig.CreditAccountId)
+                                if (McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId == app.APConfig.CreditAccountId)
                                     isFreightInAccountAPExist = true;
 
                                 continue;
@@ -2987,18 +2987,18 @@ namespace Enterprise.Controls
                         }
                          
 
-                        if (Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId != null)
+                        if (McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId != null)
                         {
-                            if (vDetail.AccountId == Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId)
+                            if (vDetail.AccountId == McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId)
                             {
                                 isFreightInAccountAPExist = true;
                                 continue;
                             }
                         }
 
-                        if (Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId != null)
+                        if (McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId != null)
                         {
-                            if (vDetail.AccountId == Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId)
+                            if (vDetail.AccountId == McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId)
                             {
                                 isFreightInAccountExist = true;
                                 continue;
@@ -3055,9 +3055,9 @@ namespace Enterprise.Controls
                         //vDetailPoco = new McREAD.GlobalClasses.cVoucherDetail();
                         vDetailPoco = XpoMapper<VoucherDetail, McREAD.GlobalClasses.cVoucherDetail>.Map(source: vDetail);
 
-                        if (Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId != null)
+                        if (McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId != null)
                         {
-                            if (vDetail.AccountId == Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId)
+                            if (vDetail.AccountId == McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId)
                             {
                                 //vDetailPoco.VoucherId = voucherHeader.VoucherId;
 
@@ -3998,7 +3998,7 @@ namespace Enterprise.Controls
                     }
 
                     //add Freight Handling Charges entry, if not exist
-                    if (Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId != null)
+                    if (McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId != null)
                     {
                         if (app.FreightInAmount > 0 && !isFreightInAccountExist)
                         {
@@ -4076,7 +4076,7 @@ namespace Enterprise.Controls
                             vDetailPoco.Credit = 0;
                             vDetailPoco.Debit = Convert.ToDecimal(app.FreightInAmount);
 
-                            vDetailPoco.AccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId;
+                            vDetailPoco.AccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId;
 
                             voucher.Detail.TryAddWithoutDuplicates(vDetailPoco);
 
@@ -4084,7 +4084,7 @@ namespace Enterprise.Controls
                     }
 
                     //add Freight Handling Payable entry, if not exist
-                    if (Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId != null)
+                    if (McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId != null)
                     {
                         if (app.FreightInAmount > 0 && !isFreightInAccountAPExist)
                         {
@@ -4164,7 +4164,7 @@ namespace Enterprise.Controls
 
                             vDetailPoco.Credit = Convert.ToDecimal(app.FreightInAmount);
 
-                            vDetailPoco.AccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId;
+                            vDetailPoco.AccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId;
 
                             voucher.Detail.TryAddWithoutDuplicates(vDetailPoco);
 
@@ -4422,7 +4422,7 @@ namespace Enterprise.Controls
                             }
                         #endregion "Entity Assignments"
 
-                        debitDtl.AccountId = (int)Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId;
+                        debitDtl.AccountId = (int)McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingChargesId;
                         debitDtl.Debit = Convert.ToDecimal(app.FreightInAmount);
 
                         debitDtl.TransactionDate = app.TransactionDate;
@@ -4435,7 +4435,7 @@ namespace Enterprise.Controls
                     vDetailPoco = new McREAD.GlobalClasses.cVoucherDetail();
 
                     //creditDtl.VoucherId = app.VoucherId;
-                    vDetailPoco.AccountId = (int)(int)Enterprise.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId;
+                    vDetailPoco.AccountId = (int)(int)McREAD.Controls.Globals.CompanyAccountSetup.FreightHandlingPayableId;
                     vDetailPoco.Credit = Convert.ToDecimal(app.FreightInAmount);
 
                     #region "Entity Assignments"
@@ -4639,7 +4639,7 @@ namespace Enterprise.Controls
             this.xpDataViewProvider1.LoadData();
             this.xpDataViewPersonnel1.LoadData();
             this.xpDataViewAPConfig1.LoadData();
-            this.DocCode = Enterprise.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
+            this.DocCode = McREAD.Controls.DocumentTypeCodes.AccountsPayableDocumentCode;
             // providerTableAdapter.Fill(enterpriseDataset.Provider);
             // accountsPayableConfigTableAdapter.Fill(enterpriseDataset.AccountsPayableConfig);
 
@@ -4677,7 +4677,7 @@ namespace Enterprise.Controls
             apConfig = new AccountsPayableConfig();
             apConfig = AccountsPayableConfig.GetByDebitAccountId(Convert.ToInt32(lok.EditValue));
             if (Provider!=null)
-                currentAPTrade = AccountsPayableTrade.GetUnPaidByProviderIdAndAccountId(Provider.ProviderId, Convert.ToInt32(apConfig.DebitAccountId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                currentAPTrade = AccountsPayableTrade.GetUnPaidByProviderIdAndAccountId(Provider.ProviderId, Convert.ToInt32(apConfig.DebitAccountId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
         }
 
 
@@ -4728,24 +4728,24 @@ namespace Enterprise.Controls
         }
         public void RestoreLayout(XtraForm frm, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frm, ref this.layoutControlAPEntry, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frm, ref this.layoutControlAPEntry, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
         }
         public void RestoreLayout(string frmName, bool IsRestoreFromCommon = false)
         {
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControlAPEntry, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frmName, ref this.layoutControlAPEntry, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
                
             this.xctlNameType1.RestoreLayout(frmName, IsRestoreFromCommon: IsRestoreFromCommon);
         }
         public void SaveLayout(string frmName, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControlAPEntry, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName, this.layoutControlAPEntry, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             this.xctlNameType1.SaveLayout(frmName, IsSaveToCommon: IsSaveToCommon);
         }
 
         public void SaveLayout(XtraForm frm, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControlAPEntry, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, this.layoutControlAPEntry, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
     
@@ -4793,7 +4793,7 @@ namespace Enterprise.Controls
                             foreach (AccountsPayableConfig item in xpCollectionAPConfig)
                             {
                                 // CurrentAPTrade = new AccountsPayableTrade();
-                                APTradeList = AccountsPayableTrade.GetByBranchIdAndAccountId(Branch.BranchId, Convert.ToInt32(item.CreditAccountId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                APTradeList = AccountsPayableTrade.GetByBranchIdAndAccountId(Branch.BranchId, Convert.ToInt32(item.CreditAccountId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                                 apConfig = item;
                                 lookUpEditAPAccountId.Enabled = false;
                             }
@@ -4882,7 +4882,7 @@ namespace Enterprise.Controls
                             foreach (AccountsPayableConfig item in xpCollectionAPConfig)
                             {
                                 // CurrentAPTrade = new AccountsPayableTrade();
-                                APTradeList = AccountsPayableTrade.GetAccountsPayablesTradeByCustomerIdAndAccountId(Customer.CustomerId, Convert.ToInt32(item.CreditAccountId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                APTradeList = AccountsPayableTrade.GetAccountsPayablesTradeByCustomerIdAndAccountId(Customer.CustomerId, Convert.ToInt32(item.CreditAccountId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                                 apConfig = item;
                                 lookUpEditAPAccountId.Enabled = false;
                             }
@@ -5012,7 +5012,7 @@ namespace Enterprise.Controls
                             foreach (AccountsPayableConfig item in xpCollectionAPConfig)
                             {
                                 // CurrentAPTrade = new AccountsPayableTrade();
-                                APTradeList = AccountsPayableTrade.GetByProviderIdAndAccountId(Provider.ProviderId, Convert.ToInt32(item.CreditAccountId), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId);
+                                APTradeList = AccountsPayableTrade.GetByProviderIdAndAccountId(Provider.ProviderId, Convert.ToInt32(item.CreditAccountId), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId);
                                 apConfig = item;
                                 lookUpEditAPAccountId.Enabled = false;
                             }

@@ -8,13 +8,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Enterprise.Types.Generated.XPO.Enterprise.Payroll;
+using McREAD.Types.Generated.XPO.Enterprise.Payroll;
 using DevExpress.XtraEditors;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls.Payroll
+namespace McREAD.Controls.Payroll
 {
-    public partial class xdlgDeductionEntry : Enterprise.Controls.Forms.xfrmBaseForm
+    public partial class xdlgDeductionEntry : McREAD.Controls.Forms.xfrmBaseForm
     {
         public int EmployeeId { get; set; }
         public int Payroll_Id { get; set; }  
@@ -33,8 +33,8 @@ namespace Enterprise.Controls.Payroll
         private void xdlgIncomeEntry_OnAcceptActivatedEvent(object sender, EventArgs e)
         {
 
-            Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
-            Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = true;
+            McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitBeginTransaction();
+            McREAD.Controls.Globals.ExplicitTransactionIsInProgress = true;
             try
             {
                 Session session = new Session();
@@ -56,14 +56,14 @@ namespace Enterprise.Controls.Payroll
                 income.Reload();
 
 
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitCommitTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
             }
             catch (Exception err)
             {
-                Enterprise.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
-                Enterprise.Controls.Globals.ExplicitTransactionIsInProgress = false;
-                Enterprise.Controls.Globals.LogError(err);
+                McREAD.Controls.Globals.DefaultDatabaseConnectionProvider.ExplicitRollbackTransaction();
+                McREAD.Controls.Globals.ExplicitTransactionIsInProgress = false;
+                McREAD.Controls.Globals.LogError(err);
 
                 if (err is System.Data.SqlClient.SqlException)
                 {
@@ -111,12 +111,12 @@ namespace Enterprise.Controls.Payroll
 
         public void SaveLayout(bool isSaveToCommon = false)
         {
-            this.mcLayoutControl1.SaveLayout(parentName: this.Name, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: isSaveToCommon);
+            this.mcLayoutControl1.SaveLayout(parentName: this.Name, settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: isSaveToCommon);
         }
 
         public void RestoreLayout(bool isRestoreFromCommon = false)
         {
-            this.mcLayoutControl1.RestoreLayout(this.Name, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: isRestoreFromCommon);
+            this.mcLayoutControl1.RestoreLayout(this.Name, settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: isRestoreFromCommon);
         }
 
         private void mcLayoutControl1_PopupMenuShowing(object sender, DevExpress.XtraLayout.PopupMenuShowingEventArgs e)

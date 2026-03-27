@@ -6,7 +6,7 @@ using DevExpress.Xpo;
 using DevExpress.Xpo.DB;
 using DevExpress.Data.Filtering;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public partial class Personnel
     {
@@ -336,11 +336,11 @@ namespace Enterprise.Types.GeneratedTypes.XPO
 
             return xpd;
         }
-        public static Enterprise.Types.GeneratedTypes.XPO.UserPermission GetUserPermission(int personnelId, Session session = null)
+        public static McREAD.Types.GeneratedTypes.XPO.UserPermission GetUserPermission(int personnelId, Session session = null)
         {
             if (session == null)
             { if (XpoDefault.Session == null) session = new Session(); else session = XpoDefault.Session; }
-            Enterprise.Types.GeneratedTypes.XPO.UserPermission userPermission = (Enterprise.Types.GeneratedTypes.XPO.UserPermission)session.GetObjectByKey(typeof(Enterprise.Types.GeneratedTypes.XPO.UserPermission), personnelId);
+            McREAD.Types.GeneratedTypes.XPO.UserPermission userPermission = (McREAD.Types.GeneratedTypes.XPO.UserPermission)session.GetObjectByKey(typeof(McREAD.Types.GeneratedTypes.XPO.UserPermission), personnelId);
             if (userPermission == null)
             {
                 userPermission = new GeneratedTypes.XPO.UserPermission(session);

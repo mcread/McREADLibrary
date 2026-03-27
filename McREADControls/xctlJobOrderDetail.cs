@@ -9,16 +9,16 @@ using System.Windows.Forms;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo ;
 using DevExpress.Utils.Menu;
-using Enterprise.Types.GeneratedTypes.XPO ;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO ;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.Xpo.DB;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
-using Enterprise.Types.Generated.XPO.Database;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.Helpers;
+using McREAD.Types.Generated.XPO.Database;
+using McREAD.Controls.DerivedClasses;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
 
     public partial class xctlJobOrderDetail : DevExpress.XtraEditors.XtraUserControl
@@ -316,7 +316,7 @@ namespace Enterprise.Controls
 
                 stockInventory = new StockInventory();
                 package = new Package();
-                if (Enterprise.Controls.Globals.CompanyAccountSetup.SalesDiscountsId == 0)
+                if (McREAD.Controls.Globals.CompanyAccountSetup.SalesDiscountsId == 0)
                     this.colDiscount.Visible = false;
             }
             this.gridView1.OptionsSelection.MultiSelect = true;
@@ -353,7 +353,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                 case "InventoryId":
                     {
 
-                        var sellingPrice = SellingPrice.GetSpecialPrice(StockInventoryId: Convert.ToInt32(e.Value), hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId, Customer: CurrentCustomer, Member: CurrentMember, Branch: CurrentBranch, Contact: CurrentContact, Personnel: CurrentPersonnel, Provider: CurrentProvider, Client: CurrentClient);
+                        var sellingPrice = SellingPrice.GetSpecialPrice(StockInventoryId: Convert.ToInt32(e.Value), hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId, Customer: CurrentCustomer, Member: CurrentMember, Branch: CurrentBranch, Contact: CurrentContact, Personnel: CurrentPersonnel, Provider: CurrentProvider, Client: CurrentClient);
 
                         if (stock == null)
                         {
@@ -403,7 +403,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                             gridView1.SetRowCellValue(e.RowHandle, gridView1.Columns["TotalCost"], Convert.ToDecimal(Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["UnitCost"])) * Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["Quantity"]))));
                             gridView1.SetRowCellValue(e.RowHandle, gridView1.Columns["NetPrice"], Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["UnitCost"])) - Convert.ToDecimal(Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["Discount"]))));
 
-                            Enterprise.Controls.Globals.ComputePrice(currentRow);
+                            McREAD.Controls.Globals.ComputePrice(currentRow);
                         }
                     }
                     break;
@@ -428,7 +428,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                                 gridView1.SetRowCellValue(e.RowHandle, gridView1.Columns["TotalCost"], Convert.ToDecimal(Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["UnitCost"])) * Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["Quantity"]))));
                                 gridView1.SetRowCellValue(e.RowHandle, gridView1.Columns["NetPrice"], Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["TotalPrice"])) - Convert.ToDecimal(Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["Discount"]))));
 
-                                Enterprise.Controls.Globals.ComputePrice(currentRow);
+                                McREAD.Controls.Globals.ComputePrice(currentRow);
                             }
 
                         }
@@ -445,7 +445,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                                 gridView1.SetRowCellValue(e.RowHandle, gridView1.Columns["TotalCost"], Convert.ToDecimal(Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["UnitCost"])) * Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["Quantity"]))));
                                 gridView1.SetRowCellValue(e.RowHandle, gridView1.Columns["NetPrice"], Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["TotalPrice"])) - Convert.ToDecimal(Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["Discount"]))));
 
-                                Enterprise.Controls.Globals.ComputePrice(currentRow);
+                                McREAD.Controls.Globals.ComputePrice(currentRow);
                             }
 
                         }
@@ -459,7 +459,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                             gridView1.SetRowCellValue(e.RowHandle, gridView1.Columns["NetPrice"], Convert.ToDecimal(gridView1.GetRowCellValue(e.RowHandle, gridView1.Columns["TotalPrice"])) - Convert.ToDecimal(Convert.ToDecimal(e.Value)));
                         }
 
-                        Enterprise.Controls.Globals.ComputePrice(currentRow);
+                        McREAD.Controls.Globals.ComputePrice(currentRow);
                     }
                     break;
                 case "TotalPrice":
@@ -489,7 +489,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                             var isTax = Convert.ToBoolean(value);
 
                         }
-                        Enterprise.Controls.Globals.ComputePrice(currentRow);
+                        McREAD.Controls.Globals.ComputePrice(currentRow);
                         if (!IsNullQty)
                         {
                             gridView1.PostEditor();
@@ -510,7 +510,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
 
                         }
 
-                        Enterprise.Controls.Globals.ComputePrice(currentRow);
+                        McREAD.Controls.Globals.ComputePrice(currentRow);
                         if (!IsNullQty)
                         {
                             gridView1.PostEditor();
@@ -522,7 +522,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
             }
 
             currentRow = gridView1.GetFocusedDataRow();
-            Enterprise.Controls.Globals.ComputePrice(currentRow);
+            McREAD.Controls.Globals.ComputePrice(currentRow);
 
         }
 
@@ -546,13 +546,13 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                 {
                     if (!unitPriceIsTaxIncluded)
                     {
-                        VAT_OutputAmount = Math.Round((decimal)unitPrice * (decimal)Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                        VAT_OutputAmount = Math.Round((decimal)unitPrice * (decimal)McREAD.Controls.Globals.VAT_OutputRate, 2);
                         unitPriceTaxExcluded = (decimal)unitPrice;
                         unitPriceTaxIncluded = Math.Round((decimal)unitPrice + (decimal)VAT_OutputAmount, 2);
                     }
                     else
                     {
-                        VAT_OutputAmount = Math.Round((decimal)unitPrice - ((decimal)unitPrice * ((decimal)1 + (decimal)Enterprise.Controls.Globals.VAT_OutputRate)), 2);
+                        VAT_OutputAmount = Math.Round((decimal)unitPrice - ((decimal)unitPrice * ((decimal)1 + (decimal)McREAD.Controls.Globals.VAT_OutputRate)), 2);
                         unitPriceTaxExcluded = (decimal)unitPrice - VAT_OutputAmount;
                         unitPriceTaxIncluded = Convert.ToDecimal(unitPrice);
                         TotalSalesTaxAmount = Math.Round(VAT_OutputAmount * qty, 2);
@@ -585,7 +585,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
             this.TotalPrice = Convert.ToDouble(colTotalPrice.SummaryItem.SummaryValue);
             if (IsGiveDiscount)
             {
-                this.Discount = ComputeDiscount((decimal)Enterprise.Controls.Globals.DiscountRate);
+                this.Discount = ComputeDiscount((decimal)McREAD.Controls.Globals.DiscountRate);
 
             }
             this.TotalPriceTaxIncluded = Convert.ToDouble(colTotalPriceTaxIncluded.SummaryItem.SummaryValue);
@@ -726,7 +726,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                             voucherHeader.PreparedBy = seller.FirstName;
                             voucherHeader.Save();
 
-                            CompanyAccountingSetup accSetup = Enterprise.Controls.Globals.CompanyAccountSetup;
+                            CompanyAccountingSetup accSetup = McREAD.Controls.Globals.CompanyAccountSetup;
                             // accSetup = accSetup.Load(Convert.ToInt32(CompanyId));
 
                             VoucherDetail voucherDetail = new VoucherDetail();
@@ -968,11 +968,11 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                 else
                     salesDetail.StockDescription = stock.Description;
                 salesDetail.IP_Address = Convert.ToString(drStock["IP_Address"]);
-                salesDetail.MAC_Address = Enterprise.Controls.Globals.System_MAC_Address;
+                salesDetail.MAC_Address = McREAD.Controls.Globals.System_MAC_Address;
 
                 salesDetail.MachineName = Convert.ToString(drStock["MachineName"]);
 
-                if (Enterprise.Controls.Globals.IsFrontEndForFood)
+                if (McREAD.Controls.Globals.IsFrontEndForFood)
                 {
                     if (!Convert.IsDBNull(drStock["IsSelected"]))
                         salesDetail.IsTakeOut = Convert.ToBoolean(drStock["IsSelected"]);
@@ -1007,7 +1007,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
 
                             if (stock.IsItemTracked)
                             {
-                                Enterprise.Controls.Globals.UpdateItemTracking(stock: stock, stockInventory: StockInventory.GetByInventoryId((int)stockMovementLedger.StockInventoryId), Convert.ToString(drStock["SerialNumbers"]), salesHeader, salesDetail, Enterprise.Controls.Globals.ItemStatus.Sold, stockMovementLedgerId: stockMovementLedger.StockMovementId);
+                                McREAD.Controls.Globals.UpdateItemTracking(stock: stock, stockInventory: StockInventory.GetByInventoryId((int)stockMovementLedger.StockInventoryId), Convert.ToString(drStock["SerialNumbers"]), salesHeader, salesDetail, McREAD.Controls.Globals.ItemStatus.Sold, stockMovementLedgerId: stockMovementLedger.StockMovementId);
                             }
                         }
                     }
@@ -1020,7 +1020,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                     SellingPrice.SetSpecialPrice(StockInventoryId: salesDetail.InventoryId,
                         sellingPrice: salesDetail.UnitPrice,
                         IsNotVATinclusive: true, DocumentId: salesHeader.DocumentId,
-                        hostBranchId: Enterprise.Controls.Globals.DefaultBranch.BranchId,
+                        hostBranchId: McREAD.Controls.Globals.DefaultBranch.BranchId,
                          CustomerId: salesHeader.CustomerId, MemberId: salesHeader.MemberId,
                          BranchId: salesHeader.BranchId, ContactId: salesHeader.ContactId,
                          PersonnelId: salesHeader.PersonnelId, ProviderId: salesHeader.ProviderId);
@@ -1071,7 +1071,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
 
                             if (stock.IsItemTracked)
                             {
-                                Enterprise.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), salesHeader, salesDetail, Enterprise.Controls.Globals.ItemStatus.Sold);
+                                McREAD.Controls.Globals.UpdateItemTracking(stock, stockInventory, Convert.ToString(drStock["SerialNumbers"]), salesHeader, salesDetail, McREAD.Controls.Globals.ItemStatus.Sold);
                             }
 
                         }
@@ -1569,7 +1569,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                 else
                     salesDetail.StockDescription = stock.Description;
                 salesDetail.IP_Address = Convert.ToString(drStock["IP_Address"]);
-                salesDetail.MAC_Address = Enterprise.Controls.Globals.System_MAC_Address;
+                salesDetail.MAC_Address = McREAD.Controls.Globals.System_MAC_Address;
                 salesDetail.MachineName = Convert.ToString(drStock["MachineName"]);
 
                 if (Globals.IsFrontEndForFood)
@@ -1656,7 +1656,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
 
                             if (stock.IsItemTracked)
                             {
-                                Enterprise.Controls.Globals.UpdateItemTracking(stock: stock, stockInventory: StockInventory.GetByInventoryId((int)stockMovementLedger.StockInventoryId), Convert.ToString(drStock["SerialNumbers"]), salesHeader, salesDetail, Enterprise.Controls.Globals.ItemStatus.Sold, stockMovementLedgerId: stockMovementLedger.StockMovementId);
+                                McREAD.Controls.Globals.UpdateItemTracking(stock: stock, stockInventory: StockInventory.GetByInventoryId((int)stockMovementLedger.StockInventoryId), Convert.ToString(drStock["SerialNumbers"]), salesHeader, salesDetail, McREAD.Controls.Globals.ItemStatus.Sold, stockMovementLedgerId: stockMovementLedger.StockMovementId);
                             }
                         }
                     }
@@ -1977,7 +1977,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                 dr["UnitOfMeasure"] = salesDetail.UnitOfMeasure;
                 dr["TotalPriceTaxIncluded"] = salesDetail.TotalPriceTaxIncluded;
                 dr["TotalPriceTaxExcluded"] = salesDetail.TotalPriceTaxExcluded;
-                if (Enterprise.Controls.Globals.IsFrontEndForFood)
+                if (McREAD.Controls.Globals.IsFrontEndForFood)
                 {
                     dr["IsSelected"] = salesDetail.IsTakeOut;
                 }
@@ -2014,8 +2014,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                 }
 
                // dr["TotalPrice"] = qty * unitPrice;
-                dr["Discount"] = 0; Enterprise.Controls.Globals.ComputeCost(ref dr);
-                Enterprise.Controls.Globals.ComputePrice(dr);
+                dr["Discount"] = 0; McREAD.Controls.Globals.ComputeCost(ref dr);
+                McREAD.Controls.Globals.ComputePrice(dr);
 
                 this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
 
@@ -2153,8 +2153,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
 
                     // dr["StockDescription"]=salesDetail.StockDescription;
 
-                    Enterprise.Controls.Globals.ComputeCost(ref dr);
-                    Enterprise.Controls.Globals.ComputePrice(dr);
+                    McREAD.Controls.Globals.ComputeCost(ref dr);
+                    McREAD.Controls.Globals.ComputePrice(dr);
 
                     this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
                 }
@@ -2302,8 +2302,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
 
                     // dr["StockDescription"]=salesDetail.StockDescription;
 
-                    Enterprise.Controls.Globals.ComputeCost(ref dr);
-                    Enterprise.Controls.Globals.ComputePrice(dr);
+                    McREAD.Controls.Globals.ComputeCost(ref dr);
+                    McREAD.Controls.Globals.ComputePrice(dr);
 
                     this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
                 }
@@ -2422,8 +2422,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
 
             }
 
-            Enterprise.Controls.Globals.ComputeCost(ref dr);
-            Enterprise.Controls.Globals.ComputePrice(dr);
+            McREAD.Controls.Globals.ComputeCost(ref dr);
+            McREAD.Controls.Globals.ComputePrice(dr);
 
             this.enterpriseDataset.StockTransactionDetail.Rows.Add(dr);
             this.enterpriseDataset.StockTransactionDetail.AcceptChanges();
@@ -2469,7 +2469,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
             decimal vatAmount = 0;
             if (!IsNotVATable)
             {
-                vatAmount = Math.Round(unitPrice * Enterprise.Controls.Globals.VAT_OutputRate, 2);
+                vatAmount = Math.Round(unitPrice * McREAD.Controls.Globals.VAT_OutputRate, 2);
                 dr["UnitPrice"] = Math.Round(unitPrice - vatAmount, 2);
                 dr["VAT_OutputAmount"] = vatAmount;
             }
@@ -2517,8 +2517,8 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
 
             }
 
-            Enterprise.Controls.Globals.ComputeCost(ref dr);
-            Enterprise.Controls.Globals.ComputePrice(dr);
+            McREAD.Controls.Globals.ComputeCost(ref dr);
+            McREAD.Controls.Globals.ComputePrice(dr);
 
             this.enterpriseDataset.StockTransactionDetail1.Rows.Add(dr);
 
@@ -2547,7 +2547,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                             var serialNumbers = gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
                             decimal freightCost = 0;
 
-                            serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
+                            serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
 
                             gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"], serialNumbers);
                             gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["Quantity"], itemCount);
@@ -2628,7 +2628,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                     var serialNumbers = gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
                     decimal freightCost = 0;
 
-                    serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
+                    serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
 
                     gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"], serialNumbers);
                     gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["Quantity"], itemCount);
@@ -2803,12 +2803,12 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
         public void RestoreLayout(string nameSpace, bool IsRestoreFromCommon = false)
         {
             this.ParentName = nameSpace;
-            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(nameSpace + this.Name.ToString(), this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreLayoutFromXML(nameSpace + this.Name.ToString(), this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
         }
 
         public void SaveLayout(string nameSpace, bool IsSaveToCommon = false)
         {
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(nameSpace + this.Name.ToString(), this.gridView1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(nameSpace + this.Name.ToString(), this.gridView1, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         public void ChangeGridViewEmptyBackColor(Color color, Color color2)
@@ -2921,7 +2921,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
 
         private void GetInventorySaleItem(int orderNumber, int? stockClassId = null, int? stockCategoryId = null, int? stockFamilyId = null)
         {
-            xdlgStockInventory dlg = new Enterprise.Controls.xdlgStockInventory();
+            xdlgStockInventory dlg = new McREAD.Controls.xdlgStockInventory();
             dlg.WarehouseId = Globals.DefaultBranch.WarehouseId;
             if (stockClassId != null)
                 dlg.StockClassId = stockClassId;
@@ -2949,7 +2949,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                         var serialNumbers = ""; // gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
                         decimal freightCost = 0;
 
-                        ActiveButton.SerialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(ActiveButton.Stock, ActiveButton.StockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
+                        ActiveButton.SerialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(ActiveButton.Stock, ActiveButton.StockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
 
                         //gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"], serialNumbers);
                         ActiveButton.Quantity = itemCount;
@@ -3095,7 +3095,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
         private void xctlSalesDetail_Load(object sender, EventArgs e)
         {
             this.gridControl1.SetDefaultOptions(this, this.gridView1);
-            if (Enterprise.Controls.Globals.IsFrontEndForFood)
+            if (McREAD.Controls.Globals.IsFrontEndForFood)
                 this.colIsSelected.Visible = true;
             else
                 this.colIsSelected.Visible = false;
@@ -3113,7 +3113,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
 
         private void gridView1_PopupMenuShowing(object sender, PopupMenuShowingEventArgs e)
         {
-            Enterprise.Controls.DerivedClasses.McGridView view = sender as Enterprise.Controls.DerivedClasses.McGridView;
+            McREAD.Controls.DerivedClasses.McGridView view = sender as McREAD.Controls.DerivedClasses.McGridView;
             //if (e.HitInfo.InDataRow)
             // {
             if (e.Menu != null)
@@ -3131,7 +3131,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
         private void repositoryItemSearchLookUpEdit1_CloseUp(object sender, DevExpress.XtraEditors.Controls.CloseUpEventArgs e)
         {
             SearchLookUpEdit grd = sender as SearchLookUpEdit;
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
                 grd.SaveGridLayout(this.Name);
         }
 
@@ -3203,7 +3203,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                             int itemCount = 0;
                             var serialNumbers = gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
                             decimal freightCost = 0;
-                            serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
+                            serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
 
                             gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"], serialNumbers);
                             gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["Quantity"], itemCount);
@@ -3227,7 +3227,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
             if (Convert.ToDecimal(calc.EditValue) == 0)
             {
                 DataRow currentRow = gridView1.GetFocusedDataRow() as DataRow;
-                Enterprise.Controls.Globals.ComputePrice(currentRow);
+                McREAD.Controls.Globals.ComputePrice(currentRow);
 
             }
         }
@@ -3246,7 +3246,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                         var serialNumbers = gridView1.GetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"]) as string;
 
                         decimal freightCost = 0;
-                        serialNumbers = Enterprise.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
+                        serialNumbers = McREAD.Controls.Globals.GetSerialNumbersFromItemTracking(stock, stockInventory.StockInventoryId, serialNumbers, out itemCount, out unitPrice, out unitCost, out freightCost);
 
                         gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["SerialNumbers"], serialNumbers);
                         gridView1.SetRowCellValue(gridView1.FocusedRowHandle, gridView1.Columns["Quantity"], itemCount);
@@ -3329,7 +3329,7 @@ McREAD.Utilities.MoreFunctions.GetFields(this.xpDataViewStockInventoryLookup) + 
                         if (IsDecreaseUnitPriceIfNoReceiptRequired)
                         {
                             var isUnitPriceWithTax = gridView1.GetRowCellValue(i, "UnitPriceIsTaxIncluded");
-                            var unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)Enterprise.Controls.Globals.VAT_OutputRate)));
+                            var unitPriceTaxExcluded = ((decimal)unitPrice / (1 + ((decimal)McREAD.Controls.Globals.VAT_OutputRate)));
                             gridView1.SetRowCellValue(i, "IsTaxIncluded", this.IsTaxInclude);
                             gridView1.SetRowCellValue(i, "UnitPriceTaxIncluded", false);
                             gridView1.SetRowCellValue(i, "RetailPrice", unitPrice);

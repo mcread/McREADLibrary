@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Enterprise.Types.GeneratedTypes.XPO
+namespace McREAD.Types.GeneratedTypes.XPO
 {
     public static class EntityHelper
     {
@@ -121,7 +121,7 @@ namespace Enterprise.Types.GeneratedTypes.XPO
                 }
                 else if (memberId != null)
                 {
-                    entityName = Enterprise.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(memberId), session).MemberName;
+                    entityName = McREAD.Types.Generated.XPO.Coop.Member.GetByMemberId(Convert.ToInt32(memberId), session).MemberName;
                 }
             }
             catch (Exception ex)

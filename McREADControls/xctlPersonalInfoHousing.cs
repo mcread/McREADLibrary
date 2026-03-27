@@ -16,13 +16,13 @@ using DevExpress.Xpo.DB;
 using Excel=Microsoft.Office.Interop.Excel;
 using Word=Microsoft.Office.Interop.Word;
 using DevExpress.Data.Filtering;
-using Enterprise.Types.Generated.XPO.PersonalData;
-using Enterprise.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.PersonalData;
+using McREAD.Types.GeneratedTypes.XPO;
 //using Enterprise.Types.GeneratedTypes.XPO.Housing;
-using housing=Enterprise.Types.Generated.XPO.Enterprise.Housing;
+using housing=McREAD.Types.Generated.XPO.Enterprise.Housing;
 using McREAD.Utilities;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlPersonalInfoHousing : DevExpress.XtraEditors.XtraUserControl
     {
@@ -575,7 +575,7 @@ namespace Enterprise.Controls
         {
           //  var accSetup = new Types.GeneratedTypes.XPO.CompanyAccountingSetup();
          //   accSetup = accSetup.Load(Convert.ToInt32(global::Enterprise.Controls.Properties.Settings.Default.DefaultCompanyId));
-            var arp = new Enterprise.Controls.ARParameter();
+            var arp = new McREAD.Controls.ARParameter();
             arp.CustomerId = Convert.ToInt32(CustomerId);
             //arp.ARAccountId = accSetup.AccountsReceivableNonTradeId;
             arp.DebitAccountId = HouseModel.AccountsReceivableAccountId;
@@ -585,7 +585,7 @@ namespace Enterprise.Controls
                 arp.TransactionDate = Convert.ToDateTime(dateEditTransactionDate.EditValue);
 
             arp.ReferenceDoc = this.lookUpEditHouseUnit.Text;
-            arp.SessionUser = this.Tag as Enterprise.Types.GeneratedTypes.XPO.Personnel;
+            arp.SessionUser = this.Tag as McREAD.Types.GeneratedTypes.XPO.Personnel;
             arp.TotalAmount = Convert.ToDouble(this.calcEditLoanAmount.EditValue);
             //if (this.lookUpEditContact.EditValue != null)
             //    arp.ContactId = Convert.ToInt32(this.lookUpEditContact.EditValue);
@@ -602,7 +602,7 @@ namespace Enterprise.Controls
         {
            // var accSetup = new Types.GeneratedTypes.XPO.CompanyAccountingSetup();
            // accSetup = accSetup.Load(Convert.ToInt32(global::Enterprise.Controls.Properties.Settings.Default.DefaultCompanyId));
-            var arp = new Enterprise.Controls.ARParameter();
+            var arp = new McREAD.Controls.ARParameter();
             arp.CustomerId = Convert.ToInt32(CustomerId);
             //arp.ARAccountId = accSetup.AccountsReceivableNonTradeId;
             arp.DebitAccountId = HouseModel.EquityReceivableAccountId;
@@ -613,7 +613,7 @@ namespace Enterprise.Controls
 
             arp.ReferenceDoc = this.lookUpEditHouseUnit.Text;
 
-            arp.SessionUser = this.Tag as Enterprise.Types.GeneratedTypes.XPO.Personnel;
+            arp.SessionUser = this.Tag as McREAD.Types.GeneratedTypes.XPO.Personnel;
             arp.TotalAmount = Convert.ToDouble(this.calcEditEquityAmount.EditValue);
             //if (this.lookUpEditContact.EditValue != null)
             //    arp.ContactId = Convert.ToInt32(this.lookUpEditContact.EditValue);
@@ -629,8 +629,8 @@ namespace Enterprise.Controls
         public void PostToARNonTrade(int customer)
         {
             var accSetup = new Types.GeneratedTypes.XPO.CompanyAccountingSetup();
-            accSetup = Enterprise.Controls.Globals.CompanyAccountSetup;
-            var arp = new Enterprise.Controls.ARParameter();
+            accSetup = McREAD.Controls.Globals.CompanyAccountSetup;
+            var arp = new McREAD.Controls.ARParameter();
             arp.CustomerId = Convert.ToInt32(CustomerId);
             //arp.ARAccountId = accSetup.AccountsReceivableNonTradeId;
             arp.DebitAccountId = accSetup.AccountsReceivableNonTradeId;
@@ -639,7 +639,7 @@ namespace Enterprise.Controls
                 arp.TransactionDate = Convert.ToDateTime(dateEditTransactionDate.EditValue);
 
             arp.ReferenceDoc = this.lookUpEditHouseUnit.Text;
-            arp.SessionUser = this.Tag as Enterprise.Types.GeneratedTypes.XPO.Personnel;
+            arp.SessionUser = this.Tag as McREAD.Types.GeneratedTypes.XPO.Personnel;
             arp.TotalAmount = Convert.ToDouble(this.calcEditEquityAmount.EditValue);
             if (this.lookUpEditContact.EditValue != null)
                 arp.ContactId = Convert.ToInt32(this.lookUpEditContact.EditValue);
@@ -697,7 +697,7 @@ namespace Enterprise.Controls
             frmCV.xctlVoucherHeader1.CustomerId = CustomerId;
             frmCV.xctlVoucherHeader1.TransactionDate = Convert.ToDateTime(dateEditTransactionDate.EditValue);
             frmCV.xctlVoucherHeader1.TotalAmount = Convert.ToDouble(this.calcEditPackagePrice.EditValue);
-            frmCV.xctlVoucherHeader1.Tag = this.Tag as Enterprise.Types.GeneratedTypes.XPO.Personnel;
+            frmCV.xctlVoucherHeader1.Tag = this.Tag as McREAD.Types.GeneratedTypes.XPO.Personnel;
             frmCV.xctlVoucherHeader1.PutParticulars("To post equity receivable for real estate unit situated  in " + subDivision.SubDivisionName + ", Block: " + house.BlockNo.ToString() + ", LotNo: " + house.LotNo + ", House Model: " + houseModel.HouseModelName + ", Title No: " + house.TitleNo);
 
             frmCV.xctlAccountDetails1.AddDebitItem(HouseModel.AccountsReceivableAccountId, Convert.ToDecimal(this.calcEditLoanAmount.EditValue), financingInstitutionCustomer.CustomerName, customerId: Convert.ToInt32(this.lookUpEditFinancingInstitution.EditValue));
@@ -761,7 +761,7 @@ namespace Enterprise.Controls
 
                     arp.ReferenceDoc = subDivision.SubDivisionName + "-P" + house.PhaseNo.ToString() + "-B" + house.BlockNo.ToString() + "-L" + house.LotNo.ToString() + "-" + houseModel.HouseModelName;
 
-                    arp.SessionUser = Enterprise.Controls.Globals.LoggedPersonnel;
+                    arp.SessionUser = McREAD.Controls.Globals.LoggedPersonnel;
                     arp.TotalAmount = Convert.ToDouble(this.calcEditCommissionAmount.EditValue);
                     //if (this.lookUpEditContact.EditValue != null)
                     //    arp.ContactId = Convert.ToInt32(this.lookUpEditContact.EditValue);
@@ -918,7 +918,7 @@ namespace Enterprise.Controls
 
 
                             frmCV.xctlVoucherHeader1.TotalAmount = adjustment;
-                            frmCV.xctlVoucherHeader1.Tag = this.Tag as Enterprise.Types.GeneratedTypes.XPO.Personnel;
+                            frmCV.xctlVoucherHeader1.Tag = this.Tag as McREAD.Types.GeneratedTypes.XPO.Personnel;
 
                             frmCV.xctlVoucherHeader1.PutParticulars("To take adjustment for real estate unit situated  in " + subDivision.SubDivisionName + ", Block: " + house.BlockNo.ToString() + ", LotNo: " + house.LotNo + ", House Model: " + houseModel.HouseModelName + ", Title No: " + house.TitleNo);
 
@@ -1259,7 +1259,7 @@ namespace Enterprise.Controls
                     this.housingUnitsViewTableAdapter.FillBySubdivisionId(this.enterpriseDataset.HousingUnitsView, Convert.ToInt32(house.SubdivisionId));
                     this.lookUpEditSubDivision.EditValue = house.SubdivisionId;
                     this.lookUpEditHouseUnit.EditValue = house.HousingUnitId;
-                    if (Enterprise.Controls.Globals.LoggedPersonnel.PersonnelType != 'M')
+                    if (McREAD.Controls.Globals.LoggedPersonnel.PersonnelType != 'M')
                         this.lookUpEditHouseUnit.Properties.ReadOnly = true;
 
                     this.textEditHouseModel.EditValue = house.HouseModelId;
@@ -1388,15 +1388,15 @@ namespace Enterprise.Controls
 
                 bool IsExist = false;
                 if (xlsxFile == null)
-                    if (Enterprise.Controls.Properties.Settings.Default.InfoSheetFilePath != null)
-                        IsExist = System.IO.File.Exists(Enterprise.Controls.Properties.Settings.Default.InfoSheetFilePath.ToString());
+                    if (McREAD.Controls.Properties.Settings.Default.InfoSheetFilePath != null)
+                        IsExist = System.IO.File.Exists(McREAD.Controls.Properties.Settings.Default.InfoSheetFilePath.ToString());
                 if (IsExist)
-                    xlsxFile = global::Enterprise.Controls.Properties.Settings.Default.InfoSheetFilePath.ToString();
+                    xlsxFile = global::McREAD.Controls.Properties.Settings.Default.InfoSheetFilePath.ToString();
                 else
                 {
                     xlsxFile = McREAD.Utilities.VBFunctions.OpenFile("Source Information Sheet", "Excel Files|*.xlsx").FileName;
-                    Enterprise.Controls.Properties.Settings.Default.InfoSheetFilePath = xlsxFile;
-                    Enterprise.Controls.Properties.Settings.Default.Save();
+                    McREAD.Controls.Properties.Settings.Default.InfoSheetFilePath = xlsxFile;
+                    McREAD.Controls.Properties.Settings.Default.Save();
                 }
                 
                 Biodata persData;
@@ -1833,7 +1833,7 @@ namespace Enterprise.Controls
                     lineNumber = 37;
                     if (persData.Dependent1Id != null)
                     {
-                        Enterprise.Types.NameInfo name1 = new Enterprise.Types.NameInfo();
+                        McREAD.Types.NameInfo name1 = new McREAD.Types.NameInfo();
                         Dependent dep1 = (Dependent)session.GetObjectByKey(typeof(Dependent), Convert.ToInt32(persData.Dependent1Id));
                         if (dep1 != null)
                         {
@@ -1850,7 +1850,7 @@ namespace Enterprise.Controls
                     lineNumber++;
                     if (persData.Dependent2Id != null)
                     {
-                        Enterprise.Types.NameInfo name1 = new Enterprise.Types.NameInfo();
+                        McREAD.Types.NameInfo name1 = new McREAD.Types.NameInfo();
                         Dependent dep1 = (Dependent)session.GetObjectByKey(typeof(Dependent), Convert.ToInt32(persData.Dependent2Id));
                         if (dep1 != null)
                         {
@@ -1867,7 +1867,7 @@ namespace Enterprise.Controls
                     lineNumber++;
                     if (persData.Dependent3Id != null)
                     {
-                        Enterprise.Types.NameInfo name1 = new Enterprise.Types.NameInfo();
+                        McREAD.Types.NameInfo name1 = new McREAD.Types.NameInfo();
                         Dependent dep1 = (Dependent)session.GetObjectByKey(typeof(Dependent), Convert.ToInt32(persData.Dependent3Id));
                         if (dep1 != null)
                         {
@@ -1884,7 +1884,7 @@ namespace Enterprise.Controls
                     lineNumber++;
                     if (persData.Dependent4Id != null)
                     {
-                        Enterprise.Types.NameInfo name1 = new Enterprise.Types.NameInfo();
+                        McREAD.Types.NameInfo name1 = new McREAD.Types.NameInfo();
                         Dependent dep1 = (Dependent)session.GetObjectByKey(typeof(Dependent), Convert.ToInt32(persData.Dependent4Id));
                         if (dep1 != null)
                         {
@@ -1902,7 +1902,7 @@ namespace Enterprise.Controls
                     lineNumber++;
                     if (persData.Dependent5Id != null)
                     {
-                        Enterprise.Types.NameInfo name1 = new Enterprise.Types.NameInfo();
+                        McREAD.Types.NameInfo name1 = new McREAD.Types.NameInfo();
                         Dependent dep1 = (Dependent)session.GetObjectByKey(typeof(Dependent), Convert.ToInt32(persData.Dependent5Id));
                         if (dep1 != null)
                         {
@@ -2293,10 +2293,10 @@ namespace Enterprise.Controls
             catch (Exception err)
             {
                 string userName = "";
-                if (Enterprise.Controls.Globals.LoggedPersonnel != null)
+                if (McREAD.Controls.Globals.LoggedPersonnel != null)
                 {
-                    userName = Enterprise.Controls.Globals.LoggedPersonnel.Username;
-                    Enterprise.Controls.Globals.LogError(err, userName);
+                    userName = McREAD.Controls.Globals.LoggedPersonnel.Username;
+                    McREAD.Controls.Globals.LogError(err, userName);
                 }
                 MessageBox.Show(err.Message);
             }
@@ -2304,15 +2304,15 @@ namespace Enterprise.Controls
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            Enterprise.Types.NameInfo nameInfo1 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo2 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo3 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo4 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo5 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo6 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo7 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo8 = new Enterprise.Types.NameInfo();
-            Enterprise.Types.NameInfo nameInfo9 = new Enterprise.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo1 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo2 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo3 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo4 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo5 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo6 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo7 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo8 = new McREAD.Types.NameInfo();
+            McREAD.Types.NameInfo nameInfo9 = new McREAD.Types.NameInfo();
             DevExpress.Xpo.DataViewProperty dataViewProperty1 = new DevExpress.Xpo.DataViewProperty();
             DevExpress.Xpo.DataViewProperty dataViewProperty2 = new DevExpress.Xpo.DataViewProperty();
             DevExpress.Xpo.DataViewProperty dataViewProperty3 = new DevExpress.Xpo.DataViewProperty();
@@ -2343,8 +2343,8 @@ namespace Enterprise.Controls
             this.radioGroupSex = new DevExpress.XtraEditors.RadioGroup();
             this.radioGroupCivilStatus = new DevExpress.XtraEditors.RadioGroup();
             this.dateEditBirthDate = new DevExpress.XtraEditors.DateEdit();
-            this.xctlContactInfoApplicant = new Enterprise.Controls.xctlContactInfo();
-            this.xctlNameInfoApplicant = new Enterprise.Controls.xctlNameInfo();
+            this.xctlContactInfoApplicant = new McREAD.Controls.xctlContactInfo();
+            this.xctlNameInfoApplicant = new McREAD.Controls.xctlNameInfo();
             this.layoutControlGroup9 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem22 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem29 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -2374,7 +2374,7 @@ namespace Enterprise.Controls
             this.textEditApplicantTIN = new DevExpress.XtraEditors.TextEdit();
             this.textEditApplicantOccupation = new DevExpress.XtraEditors.TextEdit();
             this.spinEditLengthOfStay = new DevExpress.XtraEditors.SpinEdit();
-            this.xctlContactInfoEmployer = new Enterprise.Controls.xctlContactInfo();
+            this.xctlContactInfoEmployer = new McREAD.Controls.xctlContactInfo();
             this.textEditEmployerOrBusinessName = new DevExpress.XtraEditors.TextEdit();
             this.dateEditCTCIssueDate = new DevExpress.XtraEditors.DateEdit();
             this.layoutControlGroup2 = new DevExpress.XtraLayout.LayoutControlGroup();
@@ -2403,15 +2403,15 @@ namespace Enterprise.Controls
             this.textEditSpouseDesignation = new DevExpress.XtraEditors.TextEdit();
             this.calcEditSpouseOtherIncome = new DevExpress.XtraEditors.CalcEdit();
             this.textEditSpouseCitizenship = new DevExpress.XtraEditors.TextEdit();
-            this.xctlContactInfoSpouse = new Enterprise.Controls.xctlContactInfo();
+            this.xctlContactInfoSpouse = new McREAD.Controls.xctlContactInfo();
             this.calcEditSpouseSalary = new DevExpress.XtraEditors.CalcEdit();
             this.textEditSpouseTIN = new DevExpress.XtraEditors.TextEdit();
             this.textEditSpouseBirthPlace = new DevExpress.XtraEditors.TextEdit();
             this.textEditSpouseOccupation = new DevExpress.XtraEditors.TextEdit();
-            this.xctlContactInfoSpouseEmployerOrBusinessContactInfo = new Enterprise.Controls.xctlContactInfo();
+            this.xctlContactInfoSpouseEmployerOrBusinessContactInfo = new McREAD.Controls.xctlContactInfo();
             this.textEditSpouseEmployerOrBusinessName = new DevExpress.XtraEditors.TextEdit();
             this.dateEditSpouseDateOfBirth = new DevExpress.XtraEditors.DateEdit();
-            this.xctlNameInfoSpouse = new Enterprise.Controls.xctlNameInfo();
+            this.xctlNameInfoSpouse = new McREAD.Controls.xctlNameInfo();
             this.layoutControlGroup11 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem35 = new DevExpress.XtraLayout.LayoutControlItem();
             this.emptySpaceItem12 = new DevExpress.XtraLayout.EmptySpaceItem();
@@ -2428,11 +2428,11 @@ namespace Enterprise.Controls
             this.layoutControlItemSpouseTIN = new DevExpress.XtraLayout.LayoutControlItem();
             this.xtraTabPage8 = new DevExpress.XtraTab.XtraTabPage();
             this.layoutControlDependents = new DevExpress.XtraLayout.LayoutControl();
-            this.xctlNameInfoDependent5 = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfoDependent4 = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfoDependent1 = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfoDependent2 = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfoDependent3 = new Enterprise.Controls.xctlNameInfo();
+            this.xctlNameInfoDependent5 = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfoDependent4 = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfoDependent1 = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfoDependent2 = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfoDependent3 = new McREAD.Controls.xctlNameInfo();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlGroupDependent1 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem18 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -2447,8 +2447,8 @@ namespace Enterprise.Controls
             this.layoutControlItem39 = new DevExpress.XtraLayout.LayoutControlItem();
             this.xtraTabPage5 = new DevExpress.XtraTab.XtraTabPage();
             this.layoutControlParentInfo = new DevExpress.XtraLayout.LayoutControl();
-            this.xctlNameInfoMother = new Enterprise.Controls.xctlNameInfo();
-            this.xctlNameInfoFather = new Enterprise.Controls.xctlNameInfo();
+            this.xctlNameInfoMother = new McREAD.Controls.xctlNameInfo();
+            this.xctlNameInfoFather = new McREAD.Controls.xctlNameInfo();
             this.layoutControlGroup10 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItemFather = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItemMother = new DevExpress.XtraLayout.LayoutControlItem();
@@ -2533,7 +2533,7 @@ namespace Enterprise.Controls
             this.calcEditLoanAmount = new DevExpress.XtraEditors.CalcEdit();
             this.lookUpEditContact = new DevExpress.XtraEditors.LookUpEdit();
             this.contactViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.enterpriseDataset = new Enterprise.Controls.EnterpriseDataset();
+            this.enterpriseDataset = new McREAD.Controls.EnterpriseDataset();
             this.calcEditProcessingAmount = new DevExpress.XtraEditors.CalcEdit();
             this.lookUpEditSubDivision = new DevExpress.XtraEditors.LookUpEdit();
             this.xpDataViewSubDivision = new DevExpress.Xpo.XPDataView(this.components);
@@ -2592,7 +2592,7 @@ namespace Enterprise.Controls
             this.layoutControlCustomerContact = new DevExpress.XtraLayout.LayoutControl();
             this.textEditCustomerContactTitle = new DevExpress.XtraEditors.TextEdit();
             this.textEditCustomerContactName = new DevExpress.XtraEditors.TextEdit();
-            this.xctlContactInfoCustomerContact = new Enterprise.Controls.xctlContactInfo();
+            this.xctlContactInfoCustomerContact = new McREAD.Controls.xctlContactInfo();
             this.layoutControlGroup4 = new DevExpress.XtraLayout.LayoutControlGroup();
             this.layoutControlItem19 = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem20 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -2640,11 +2640,11 @@ namespace Enterprise.Controls
             this.customerViewBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.personalBankInfoBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.housingUnitBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.housingUnitTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.HousingUnitTableAdapter();
-            this.housingUnitsViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.HousingUnitsViewTableAdapter();
-            this.houseModelTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.HouseModelTableAdapter();
-            this.contactViewTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.ContactViewTableAdapter();
-            this.customerTableAdapter = new Enterprise.Controls.EnterpriseDatasetTableAdapters.CustomerTableAdapter();
+            this.housingUnitTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.HousingUnitTableAdapter();
+            this.housingUnitsViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.HousingUnitsViewTableAdapter();
+            this.houseModelTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.HouseModelTableAdapter();
+            this.contactViewTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.ContactViewTableAdapter();
+            this.customerTableAdapter = new McREAD.Controls.EnterpriseDatasetTableAdapters.CustomerTableAdapter();
             this.colHouseLocationModel = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colHousingUnitId = new DevExpress.XtraGrid.Columns.GridColumn();
             this.colCustomerName = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -6771,7 +6771,7 @@ namespace Enterprise.Controls
             // 
             // xpCollectionPersonalBankInfo
             // 
-            this.xpCollectionPersonalBankInfo.ObjectType = typeof(Enterprise.Types.Generated.XPO.PersonalData.PersonalBankInfo);
+            this.xpCollectionPersonalBankInfo.ObjectType = typeof(McREAD.Types.Generated.XPO.PersonalData.PersonalBankInfo);
             // 
             // dataSet1
             // 
@@ -7245,8 +7245,8 @@ namespace Enterprise.Controls
                 //else
                 {
                     xlsxFile = McREAD.Utilities.VBFunctions.OpenFile("Source Information Sheet", "Excel Files|*.xlsx").FileName;
-                    Enterprise.Controls.Properties.Settings.Default.InfoSheetFilePath = xlsxFile;
-                    Enterprise.Controls.Properties.Settings.Default.Save();
+                    McREAD.Controls.Properties.Settings.Default.InfoSheetFilePath = xlsxFile;
+                    McREAD.Controls.Properties.Settings.Default.Save();
                 }
 
                 Biodata persData;
@@ -7270,10 +7270,10 @@ namespace Enterprise.Controls
                         c1 = new McREAD.Utilities.CellInfo { Text = customer.FullNameWithMiddleInitial().ToUpper(), ColumnName = "C", RowIndex = lineNumber }; cells.Add(c1);
                     }
                     lineNumber = 8;
-                    Enterprise.Types.NameInfo spouse = null;
+                    McREAD.Types.NameInfo spouse = null;
                     if (persData.SpouseName != null)
                     {
-                        spouse = new Enterprise.Types.NameInfo();
+                        spouse = new McREAD.Types.NameInfo();
                         spouse.LastName = persData.SpouseLastName;
                         spouse.FirstName = persData.SpouseFirstName;
                         spouse.MiddleName = persData.SpouseMiddleName;
@@ -8035,10 +8035,10 @@ namespace Enterprise.Controls
             catch (Exception err)
             {
                 string userName = "";
-                if (Enterprise.Controls.Globals.LoggedPersonnel != null)
+                if (McREAD.Controls.Globals.LoggedPersonnel != null)
                 {
-                    userName = Enterprise.Controls.Globals.LoggedPersonnel.Username;
-                    Enterprise.Controls.Globals.LogError(err, userName);
+                    userName = McREAD.Controls.Globals.LoggedPersonnel.Username;
+                    McREAD.Controls.Globals.LogError(err, userName);
                 }
                 MessageBox.Show(err.Message);
             }
@@ -8075,10 +8075,10 @@ namespace Enterprise.Controls
                         c1 = new McREAD.Utilities.CellInfo { Text = customer.FullNameWithMiddleInitial().ToUpper(), ColumnName = "C", RowIndex = lineNumber }; cells.Add(c1);
                     }
                     lineNumber = 8;
-                    Enterprise.Types.NameInfo spouse = null;
+                    McREAD.Types.NameInfo spouse = null;
                     if (persData.SpouseName != null)
                     {
-                        spouse = new Enterprise.Types.NameInfo();
+                        spouse = new McREAD.Types.NameInfo();
                         spouse.LastName = persData.SpouseLastName;
                         spouse.FirstName = persData.SpouseFirstName;
                         spouse.MiddleName = persData.SpouseMiddleName;
@@ -8221,10 +8221,10 @@ namespace Enterprise.Controls
             catch (Exception err)
             {
                 string userName = "";
-                if (Enterprise.Controls.Globals.LoggedPersonnel != null)
+                if (McREAD.Controls.Globals.LoggedPersonnel != null)
                 {
-                    userName = Enterprise.Controls.Globals.LoggedPersonnel.Username;
-                    Enterprise.Controls.Globals.LogError(err, userName);
+                    userName = McREAD.Controls.Globals.LoggedPersonnel.Username;
+                    McREAD.Controls.Globals.LogError(err, userName);
                 }
                 MessageBox.Show(err.Message);
             }
@@ -8243,14 +8243,14 @@ namespace Enterprise.Controls
                 Customer customer = (Customer)session.GetObjectByKey(typeof(Customer), customerId);
 
                 if (TemplateFile == null)
-                    if (Enterprise.Controls.Properties.Settings.Default.ReservationContractTemplateFilePath != null)
-                        if (File.Exists(global::Enterprise.Controls.Properties.Settings.Default.ReservationContractTemplateFilePath.ToString()))
-                            TemplateFile = global::Enterprise.Controls.Properties.Settings.Default.ReservationContractTemplateFilePath.ToString();
+                    if (McREAD.Controls.Properties.Settings.Default.ReservationContractTemplateFilePath != null)
+                        if (File.Exists(global::McREAD.Controls.Properties.Settings.Default.ReservationContractTemplateFilePath.ToString()))
+                            TemplateFile = global::McREAD.Controls.Properties.Settings.Default.ReservationContractTemplateFilePath.ToString();
                         else
                         {
                             TemplateFile = McREAD.Utilities.VBFunctions.OpenFile("Source Reservation Contract Template", "Template Files|*.dotx").FileName;
-                            Enterprise.Controls.Properties.Settings.Default.ReservationContractTemplateFilePath = TemplateFile.ToString();
-                            Enterprise.Controls.Properties.Settings.Default.Save();
+                            McREAD.Controls.Properties.Settings.Default.ReservationContractTemplateFilePath = TemplateFile.ToString();
+                            McREAD.Controls.Properties.Settings.Default.Save();
                         }
 
 
@@ -8807,10 +8807,10 @@ namespace Enterprise.Controls
             catch (Exception err)
             {
                 string userName = "";
-                if (Enterprise.Controls.Globals.LoggedPersonnel != null)
+                if (McREAD.Controls.Globals.LoggedPersonnel != null)
                 {
-                    userName = Enterprise.Controls.Globals.LoggedPersonnel.Username;
-                    Enterprise.Controls.Globals.LogError(err, userName);
+                    userName = McREAD.Controls.Globals.LoggedPersonnel.Username;
+                    McREAD.Controls.Globals.LogError(err, userName);
                 }
                 MessageBox.Show(err.Message);
 
@@ -8830,14 +8830,14 @@ namespace Enterprise.Controls
                 Customer customer = (Customer)session.GetObjectByKey(typeof(Customer), customerId);
 
                 if (TemplateFile == null)
-                    if (Enterprise.Controls.Properties.Settings.Default.SalesContractTemplateFilePath != null)
-                        if (File.Exists(global::Enterprise.Controls.Properties.Settings.Default.SalesContractTemplateFilePath.ToString()))
-                            TemplateFile = global::Enterprise.Controls.Properties.Settings.Default.SalesContractTemplateFilePath.ToString();
+                    if (McREAD.Controls.Properties.Settings.Default.SalesContractTemplateFilePath != null)
+                        if (File.Exists(global::McREAD.Controls.Properties.Settings.Default.SalesContractTemplateFilePath.ToString()))
+                            TemplateFile = global::McREAD.Controls.Properties.Settings.Default.SalesContractTemplateFilePath.ToString();
                         else
                         {
                             TemplateFile = McREAD.Utilities.VBFunctions.OpenFile("Source House and Lot Sales Contract Template", "Template Files|*.dotx").FileName;
-                            Enterprise.Controls.Properties.Settings.Default.SalesContractTemplateFilePath = TemplateFile.ToString();
-                            Enterprise.Controls.Properties.Settings.Default.Save();
+                            McREAD.Controls.Properties.Settings.Default.SalesContractTemplateFilePath = TemplateFile.ToString();
+                            McREAD.Controls.Properties.Settings.Default.Save();
                         }
 
 
@@ -9422,10 +9422,10 @@ namespace Enterprise.Controls
             catch (Exception err)
             {
                 string userName = "";
-                if (Enterprise.Controls.Globals.LoggedPersonnel != null)
+                if (McREAD.Controls.Globals.LoggedPersonnel != null)
                 {
-                    userName = Enterprise.Controls.Globals.LoggedPersonnel.Username;
-                    Enterprise.Controls.Globals.LogError(err, userName);
+                    userName = McREAD.Controls.Globals.LoggedPersonnel.Username;
+                    McREAD.Controls.Globals.LogError(err, userName);
                 }
                 MessageBox.Show(err.Message);
 

@@ -4,21 +4,21 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DevExpress.XtraEditors;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.XtraLayout;
 using DevExpress.Xpo;
 using System.IO;
 using System.Windows.Forms;
 using System.Xml;
 using DevExpress.Utils.Menu;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
 using System.ComponentModel;
 using System.Windows.Forms.Design;
 using System.Drawing;
 
-namespace Enterprise.Controls.DerivedClasses
+namespace McREAD.Controls.DerivedClasses
 {
     [ToolboxItem(true)]
     //[Designer(typeof(ControlDesigner))]
@@ -120,7 +120,7 @@ namespace Enterprise.Controls.DerivedClasses
             {
                 e.Menu.Items.Add(new DXMenuItem("Toggle Item", ToggleItem_Click));
             }
-            if (Enterprise.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)))
+            if (McREAD.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)))
             {
                 if (ParentFormName != null)
                 {
@@ -204,8 +204,8 @@ namespace Enterprise.Controls.DerivedClasses
                         if (childControl != null)
                         {
                             var layout = childControl as LayoutControl;
-                            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(ParentFormName + this.Name, layout, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-                            layout.RestoreLayoutFromXML(ParentFormName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(ParentFormName + this.Name, layout, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                            layout.RestoreLayoutFromXML(ParentFormName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
                         }
 
                 }
@@ -228,13 +228,13 @@ namespace Enterprise.Controls.DerivedClasses
             {
                 foreach (var childControl in control.Controls)
                 {
-                    if (!Enterprise.Controls.Globals.IsDoNotLoadLayout)
+                    if (!McREAD.Controls.Globals.IsDoNotLoadLayout)
                         if (childControl is LayoutControl)
                             if (childControl != null)
                             {
                                 var layout = childControl as LayoutControl;
-                                layout.SaveLayoutToXML(ParentFormName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-                                McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(ParentFormName + this.Name + layout.Name, layout, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                                layout.SaveLayoutToXML(ParentFormName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                                McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(ParentFormName + this.Name + layout.Name, layout, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
                             }
                 }
             }
@@ -243,7 +243,7 @@ namespace Enterprise.Controls.DerivedClasses
 
         private void RestoreCommonLayout(object sender, EventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)Enterprise.Controls.AccessRoles.Admin)))
+            if (McREAD.Controls.Globals.IsConfigure || Globals.LoggedPersonnel.IsAllowed(Convert.ToString((int)McREAD.Controls.AccessRoles.Admin)))
             {
 
             }
@@ -330,17 +330,17 @@ namespace Enterprise.Controls.DerivedClasses
 
         public void SaveLayout(string parentName, string settingsFolder = null, bool IsSaveToCommon = false, string RootFolder = "", string FilePath = "")
         {
-            this.SaveLayoutToXML(parentName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            this.SaveLayoutToXML(parentName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             // McREAD.Utilities.CFunctions.SavePrintAppearanceLayoutToXML(parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
 
         public void RestoreLayout(string parentName, string settingsFolder = null, bool IsRestoreFromCommon = false, string RootFolder = "", string FilePath = "", bool IsRestoreDefault = false)
         {
 
-            this.RestoreLayoutFromXML(parentName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon, IsRestoreDefault: IsRestoreDefault);
+            this.RestoreLayoutFromXML(parentName + this.Name, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon, IsRestoreDefault: IsRestoreDefault);
             // McREAD.Utilities.CFunctions.RestorePrintAppearanceLayoutToXML(parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsRestoreToCommon: IsRestoreToCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(parentName + this.Name, this, HomeFolder: settingsFolder != null ? settingsFolder : McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             oldSize = this.Size;
         }
 
@@ -375,7 +375,7 @@ namespace Enterprise.Controls.DerivedClasses
                 if (layoutControl is LayoutControl)
                 {
                     if (this.ParentFormName != string.Empty)
-                        ((LayoutControl)layoutControl).RestoreAppearanceLayoutFromXML(this.ParentFormName, IsResetDefaults: true, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
+                        ((LayoutControl)layoutControl).RestoreAppearanceLayoutFromXML(this.ParentFormName, IsResetDefaults: true, HomeFolder: McREAD.Controls.Globals.SettingsFolder);
                 }
             }
         }

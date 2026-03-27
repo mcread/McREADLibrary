@@ -9,7 +9,7 @@
 using System;
 using DevExpress.Xpo;
 using DevExpress.Data.Filtering;
-namespace Enterprise.Types.Generated.XPO.PersonalData {
+namespace McREAD.Types.Generated.XPO.PersonalData {
 
 	[MapInheritance(MapInheritanceType.ParentTable)]
 	public partial class Person : Person2 {

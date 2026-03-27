@@ -7,8 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Enterprise.Types.GeneratedTypes.XPO;
-using Enterprise.Types.Generated.XPO.Coop;
+using McREAD.Types.GeneratedTypes.XPO;
+using McREAD.Types.Generated.XPO.Coop;
 using DevExpress.XtraEditors;
 using DevExpress.Xpo;
 using DevExpress.Utils.Menu;
@@ -16,15 +16,15 @@ using DevExpress.XtraGrid.Menu;
 using DevExpress.XtraEditors.Popup;
 using System.Xml;
 using DevExpress.XtraGrid.Views.Grid;
-using Enterprise.Controls.Helpers;
+using McREAD.Controls.Helpers;
 using McREAD.Utilities;
 using DevExpress.XtraRichEdit.Layout;
-using Enterprise.Controls.DerivedClasses;
+using McREAD.Controls.DerivedClasses;
 using Microsoft.Office.Interop.Excel;
 using Application = System.Windows.Forms.Application;
-using Enterprise.Types;
+using McREAD.Types;
 
-namespace Enterprise.Controls
+namespace McREAD.Controls
 {
     public partial class xctlEntityType : DerivedClasses.McControl, IEntityReadOnly
     {
@@ -746,8 +746,8 @@ namespace Enterprise.Controls
             {
                 if (xfrm.Provider != null)
                 {
-                    Enterprise.Controls.Globals.ProviderLookUpRefresh();
-                    this.lookUpEditSupplier.Properties.DataSource = Enterprise.Controls.Globals.ProviderLookUp;
+                    McREAD.Controls.Globals.ProviderLookUpRefresh();
+                    this.lookUpEditSupplier.Properties.DataSource = McREAD.Controls.Globals.ProviderLookUp;
                     //this.xpDataViewProviders1.LoadData();
                     //this.lookUpEditProvider.Properties.DataSource = this.xpDataViewProviders1;
                     this.lookUpEditSupplier.EditValue = Convert.ToInt32(xfrm.Provider.ProviderId);
@@ -765,8 +765,8 @@ namespace Enterprise.Controls
             {
                 if (xfrm.Customer != null)
                 {
-                    Enterprise.Controls.Globals.CustomerLookUpRefresh();
-                    this.lookUpEditCustomer.Properties.DataSource = Enterprise.Controls.Globals.CustomerLookUp;
+                    McREAD.Controls.Globals.CustomerLookUpRefresh();
+                    this.lookUpEditCustomer.Properties.DataSource = McREAD.Controls.Globals.CustomerLookUp;
                     //this.xpDataViewCustomer1.LoadData();
                     //this.lookUpEditCustomer.Properties.DataSource = this.xpDataViewCustomer1;
                     this.lookUpEditCustomer.EditValue = xfrm.Customer.CustomerId;
@@ -777,15 +777,15 @@ namespace Enterprise.Controls
 
         private void lookUpEditContact_DoubleClick(object sender, EventArgs e)
         {
-            Enterprise.UI.Dialogs.xfrmContact xfrm = new UI.Dialogs.xfrmContact();
+            McREAD.UI.Dialogs.xfrmContact xfrm = new UI.Dialogs.xfrmContact();
             xfrm.Tag = this.Tag;
             xfrm.ShowDialog();
             if (xfrm.DialogResult == System.Windows.Forms.DialogResult.OK)
             {
                 if (xfrm.Contact != null)
                 {
-                    Enterprise.Controls.Globals.ContactLookUpRefresh();
-                    this.lookUpEditContact.Properties.DataSource = Enterprise.Controls.Globals.ContactLookUp;
+                    McREAD.Controls.Globals.ContactLookUpRefresh();
+                    this.lookUpEditContact.Properties.DataSource = McREAD.Controls.Globals.ContactLookUp;
                     //this.xpDataViewContact1.LoadData();
                     //this.lookUpEditContact.Properties.DataSource = this.xpDataViewContact1;
                     this.lookUpEditContact.EditValue = xfrm.Contact.ContactId;
@@ -796,16 +796,16 @@ namespace Enterprise.Controls
 
         private void lookUpEditPersonnel_DoubleClick(object sender, EventArgs e)
         {
-            Enterprise.UI.Dialogs.xfrmPerson xfrm = new UI.Dialogs.xfrmPerson();
+            McREAD.UI.Dialogs.xfrmPerson xfrm = new UI.Dialogs.xfrmPerson();
             xfrm.Tag = this.Tag;
             xfrm.ShowDialog();
             if (xfrm.DialogResult == System.Windows.Forms.DialogResult.OK)
             {
                 if (xfrm.Person != null)
                 {
-                    Enterprise.Controls.Globals.PersonnelLookUpRefresh();
+                    McREAD.Controls.Globals.PersonnelLookUpRefresh();
 
-                    this.lookUpEditPersonnel.Properties.DataSource = Enterprise.Controls.Globals.PersonnelLookUp;
+                    this.lookUpEditPersonnel.Properties.DataSource = McREAD.Controls.Globals.PersonnelLookUp;
                     //this.xpDataViewPersonnel1.LoadData();
                     //this.lookUpEditPersonnel.Properties.DataSource = this.xpDataViewPersonnel1;
                     this.lookUpEditPersonnel.EditValue = xfrm.Person.PersonnelId;
@@ -824,8 +824,8 @@ namespace Enterprise.Controls
             {
                 if (xfrm.Member != null)
                 {
-                    Enterprise.Controls.Globals.MemberLookUpRefresh();
-                    this.lookUpEditMember.Properties.DataSource = Enterprise.Controls.Globals.MemberLookUp;
+                    McREAD.Controls.Globals.MemberLookUpRefresh();
+                    this.lookUpEditMember.Properties.DataSource = McREAD.Controls.Globals.MemberLookUp;
                     //this.xpDataViewMembers1.LoadData();
                     //this.lookUpEditMember.Properties.DataSource = this.xpDataViewMembers1;
                     this.lookUpEditMember.EditValue = Convert.ToInt32(xfrm.Member.MemberId);
@@ -842,7 +842,7 @@ namespace Enterprise.Controls
 
         private void lookUpEditProvider_CloseUp(object sender, DevExpress.XtraEditors.Controls.CloseUpEventArgs e)
         {
-            if (Enterprise.Controls.Globals.IsConfigure)
+            if (McREAD.Controls.Globals.IsConfigure)
             {
                 SearchLookUpEdit searchLookUp = (sender as SearchLookUpEdit);
                 searchLookUp.SaveGridLayout(this.Name);
@@ -952,7 +952,7 @@ namespace Enterprise.Controls
 
         private void SetNameClass()
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 IsCustomer = false;
                 IsContact = false;
@@ -982,7 +982,7 @@ namespace Enterprise.Controls
                             this.layoutControlItemDepartment.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
                             this.layoutControlItemDivision.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
                             this.layoutControlItemSection.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
-                            Enterprise.Controls.Globals.ProviderClass = "GS";
+                            McREAD.Controls.Globals.ProviderClass = "GS";
                             this.lookUpEditSupplier.Properties.DataSource = Globals.ProviderLookUp;
                             IsProvider = true;
                             break;
@@ -999,7 +999,7 @@ namespace Enterprise.Controls
                             this.layoutControlItemDepartment.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
                             this.layoutControlItemDivision.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
                             this.layoutControlItemSection.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
-                            Enterprise.Controls.Globals.ProviderClass = "GS";
+                            McREAD.Controls.Globals.ProviderClass = "GS";
                             this.lookUpEditSupplier.Properties.DataSource = Globals.ProviderLookUp;
                             IsProvider = true;
                             break;
@@ -1166,7 +1166,7 @@ namespace Enterprise.Controls
 
         private void radioGroupNameType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
                 if (this.layoutControlItemNameType.Visibility == DevExpress.XtraLayout.Utils.LayoutVisibility.Always)
                 {
@@ -1412,9 +1412,9 @@ namespace Enterprise.Controls
 
             var layoutCtrl = this.layoutControl as DevExpress.XtraLayout.LayoutControl;
             if (!IsDoNotRestoreLayout)
-                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frm.Name, ref layoutCtrl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+                McREAD.Utilities.CFunctions.RestoreLayoutFromXML(frm.Name, ref layoutCtrl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frm.Name, ctl: layoutCtrl, IsResetDefaults: false, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frm.Name, ctl: layoutCtrl, IsResetDefaults: false, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             oldSize = this.Size;
 
         }
@@ -1427,8 +1427,8 @@ namespace Enterprise.Controls
             //if (!IsDoNotRestoreLayout)
             //this.layoutControl.RestoreLayout(frmName + this.Name, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             //this.layoutControl.RestoreAppearanceLayoutFromXML(frmName + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            this.layoutControl.RestoreLayout(frmName + this.Name, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            this.layoutControl.RestoreLayout(frmName + this.Name, settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(frmName + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
 
             oldSize = this.Size;
 
@@ -1443,8 +1443,8 @@ namespace Enterprise.Controls
             // McREAD.Utilities.CFunctions.SaveLayoutToXML(frmName+this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder);
            // this.layoutControl.SaveLayout(frmName + this.Name, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
            // this.layoutControl.SaveAppearanceLayoutToXML(frmName + this.Name, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            this.layoutControl.SaveLayout(frmName + this.Name, settingsFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frmName + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            this.layoutControl.SaveLayout(frmName + this.Name, settingsFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frmName + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
         }
         public void SaveLayout(XtraForm frm, bool IsSaveToCommon)
         {
@@ -1452,8 +1452,8 @@ namespace Enterprise.Controls
 
             var layoutCtrl = this.layoutControl as DevExpress.XtraLayout.LayoutControl;
 
-            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, layoutCtrl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
-            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frm.Name, layoutCtrl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveLayoutToXML(frm, layoutCtrl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+            McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(frm.Name, layoutCtrl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
         }
 
@@ -1537,7 +1537,7 @@ namespace Enterprise.Controls
 
         private void xctlEntityType_Load(object sender, EventArgs e)
         {
-            if (!Enterprise.Controls.Globals.IsInDesignMode())
+            if (!McREAD.Controls.Globals.IsInDesignMode())
             {
 
                 if (Globals.IsUseMember)
@@ -1702,7 +1702,7 @@ namespace Enterprise.Controls
             //base.RestoreLayout(frmName);
             //this.xctlEntityType1.RestoreLayout(ParentFormName + this.Name, IsRestoreFromCommon: IsRestoreFromCommon);
             this.layoutControl.RestoreLayout(ParentFormName + this.Name, IsRestoreFromCommon: IsRestoreFromCommon);
-            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(ParentFormName + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
+            McREAD.Utilities.CFunctions.RestoreAppearanceLayoutFromXML(ParentFormName + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsRestoreFromCommon: IsRestoreFromCommon);
             oldSize = this.Size;
         }
 
@@ -1718,7 +1718,7 @@ namespace Enterprise.Controls
                 this.layoutControl.SaveLayout(ParentFormName + this.Name, IsSaveToCommon: IsSaveToCommon);
                 //  McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(ParentFormName + this.Name, this.xctlEntityType1, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
 
-                McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(ParentFormName + this.Name, this.layoutControl, HomeFolder: Enterprise.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
+                McREAD.Utilities.CFunctions.SaveAppearanceLayoutToXML(ParentFormName + this.Name, this.layoutControl, HomeFolder: McREAD.Controls.Globals.SettingsFolder, IsSaveToCommon: IsSaveToCommon);
             }
         }
 

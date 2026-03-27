@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using DevExpress.XtraGrid.Views.Base;
 
-namespace Enterprise.Controls.InheritedControls
+namespace McREAD.Controls.InheritedControls
 {
     public partial class GridColumn : DevExpress.XtraGrid.Columns.GridColumn 
     {

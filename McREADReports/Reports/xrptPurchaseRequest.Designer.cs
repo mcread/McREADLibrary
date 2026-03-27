@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Reports
+﻿namespace McREAD.Reports
 {
     partial class xrptPurchaseRequest
     {
@@ -239,7 +239,7 @@
             DevExpress.DataAccess.Sql.RelationColumnInfo relationColumnInfo2 = new DevExpress.DataAccess.Sql.RelationColumnInfo();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xrptPurchaseRequest));
             DevExpress.XtraReports.UI.XRWatermark xrWatermark1 = new DevExpress.XtraReports.UI.XRWatermark();
-            this.pRStockDetailsViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.PRStockDetailsViewTableAdapter();
+            this.pRStockDetailsViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.PRStockDetailsViewTableAdapter();
             this.Detail = new DevExpress.XtraReports.UI.DetailBand();
             this.xrTable1 = new DevExpress.XtraReports.UI.XRTable();
             this.xrTableRow1 = new DevExpress.XtraReports.UI.XRTableRow();
@@ -293,7 +293,7 @@
             this.xrLabelPreparedByName = new DevExpress.XtraReports.UI.XRLabel();
             this.detailReportBand1 = new DevExpress.XtraReports.UI.DetailReportBand();
             this.detailBand1 = new DevExpress.XtraReports.UI.DetailBand();
-            this.inventoryDataset2 = new Enterprise.Reports.InventoryDataset();
+            this.inventoryDataset2 = new McREAD.Reports.InventoryDataset();
             this.PageHeader = new DevExpress.XtraReports.UI.PageHeaderBand();
             this.xrPictureBoxCompanyLogo = new DevExpress.XtraReports.UI.XRPictureBox();
             this.xrLabelCompanyAddress = new DevExpress.XtraReports.UI.XRLabel();
@@ -324,7 +324,7 @@
             this.xrTableCell21 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell24 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell4 = new DevExpress.XtraReports.UI.XRTableCell();
-            this.stockReceiptDetailViewTableAdapter = new Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter();
+            this.stockReceiptDetailViewTableAdapter = new McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter();
             this.Title = new DevExpress.XtraReports.UI.XRControlStyle();
             this.DetailCaption1 = new DevExpress.XtraReports.UI.XRControlStyle();
             this.DetailData1 = new DevExpress.XtraReports.UI.XRControlStyle();
@@ -334,7 +334,7 @@
             this.GrandTotalBackground1 = new DevExpress.XtraReports.UI.XRControlStyle();
             this.PageInfo = new DevExpress.XtraReports.UI.XRControlStyle();
             this.sqlDataSource1 = new DevExpress.DataAccess.Sql.SqlDataSource(this.components);
-            this.inventoryDataset1 = new Enterprise.Reports.InventoryDataset();
+            this.inventoryDataset1 = new McREAD.Reports.InventoryDataset();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.inventoryDataset2)).BeginInit();
@@ -1823,7 +1823,7 @@
 
         #endregion
 
-        private Enterprise.Reports.InventoryDatasetTableAdapters.PRStockDetailsViewTableAdapter pRStockDetailsViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.PRStockDetailsViewTableAdapter pRStockDetailsViewTableAdapter;
         private DevExpress.XtraReports.UI.DetailBand Detail;
         private DevExpress.XtraReports.UI.XRTable xrTable1;
         private DevExpress.XtraReports.UI.XRTableRow xrTableRow1;
@@ -1876,7 +1876,7 @@
         private DevExpress.XtraReports.UI.XRLabel xrLabelPreparedByName;
         private DevExpress.XtraReports.UI.DetailReportBand detailReportBand1;
         private DevExpress.XtraReports.UI.DetailBand detailBand1;
-        private Enterprise.Reports.InventoryDataset inventoryDataset2;
+        private McREAD.Reports.InventoryDataset inventoryDataset2;
         private DevExpress.XtraReports.UI.PageHeaderBand PageHeader;
         private DevExpress.XtraReports.UI.XRPictureBox xrPictureBoxCompanyLogo;
         private DevExpress.XtraReports.UI.XRLabel xrLabelCompanyAddress;
@@ -1903,7 +1903,7 @@
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell21;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell24;
         private DevExpress.XtraReports.UI.XRTableCell xrTableCell4;
-        private Enterprise.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter stockReceiptDetailViewTableAdapter;
+        private McREAD.Reports.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter stockReceiptDetailViewTableAdapter;
         private DevExpress.XtraReports.UI.XRControlStyle Title;
         private DevExpress.XtraReports.UI.XRControlStyle DetailCaption1;
         private DevExpress.XtraReports.UI.XRControlStyle DetailData1;
@@ -1913,7 +1913,7 @@
         private DevExpress.XtraReports.UI.XRControlStyle GrandTotalBackground1;
         private DevExpress.XtraReports.UI.XRControlStyle PageInfo;
         private DevExpress.DataAccess.Sql.SqlDataSource sqlDataSource1;
-        private Enterprise.Reports.InventoryDataset inventoryDataset1;
+        private McREAD.Reports.InventoryDataset inventoryDataset1;
         private DevExpress.XtraReports.UI.XRLabel xrLabelApproveByName2;
         private DevExpress.XtraReports.UI.XRLabel xrLabelRequestedByName;
         private DevExpress.XtraReports.UI.XRLabel xrLabel4;

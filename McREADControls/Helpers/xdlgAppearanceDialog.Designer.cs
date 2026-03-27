@@ -1,4 +1,4 @@
-﻿namespace Enterprise.Controls.Helpers
+﻿namespace McREAD.Controls.Helpers
 {
     partial class xdlgAppearanceDialog
     {
