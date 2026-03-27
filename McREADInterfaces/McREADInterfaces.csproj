@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FD7109D8-B34E-4E26-9F98-5930DA5250AA}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>McREAD.Interfaces</RootNamespace>
+    <AssemblyName>McREADInterfaces</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Data.v24.2, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\DevExpress.Data.24.2.7\lib\net462\DevExpress.Data.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Utils.v24.2, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v24.2.UI, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpo.v24.2, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpo.v24.2.Extensions, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v24.2, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGrid.v24.2, Version=24.2.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="Enterprise.XPO.v24.2">
+      <HintPath>..\..\Enterprise\Enterprise.XPO\bin\Debug\Enterprise.XPO.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="McREADCSharpLib.v24.2">
+      <HintPath>..\McREADCSharpLIb\bin\Debug\McREADCSharpLib.v24.2.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DataTransferObjects\HotelResort\BookingDTO.cs" />
+    <Compile Include="DataTransferObjects\HotelResort\CashReceiptItemsViewDTO.cs" />
+    <Compile Include="DataTransferObjects\HotelResort\CateringDTO.cs" />
+    <Compile Include="DataTransferObjects\HotelResort\FoodDTO.cs" />
+    <Compile Include="DataTransferObjects\HotelResort\FoodSetDetailDTO.cs" />
+    <Compile Include="DataTransferObjects\HotelResort\FoodSetDTO.cs" />
+    <Compile Include="DataTransferObjects\HotelResort\GuestDTO.cs" />
+    <Compile Include="DataTransferObjects\HotelResort\RoomDTO.cs" />
+    <Compile Include="DataTransferObjects\HotelResort\RoomOccupancyViewDTO.cs" />
+    <Compile Include="DataTransferObjects\HotelResort\RoomStatusDTO.cs" />
+    <Compile Include="DataTransferObjects\HotelResort\RoomTypeDTO.cs" />
+    <Compile Include="EnterpriseTypes\IDocumentMedia.cs" />
+    <Compile Include="EnterpriseTypes\IDocumentType.cs" />
+    <Compile Include="Enum\StockinventoryMovementMode.cs" />
+    <Compile Include="Explicit.cs" />
+    <Compile Include="GenericClass.cs" />
+    <Compile Include="Globals\IAccountDialogEventArgs.cs" />
+    <Compile Include="Globals\IAccountUpdatedEventArgs.cs" />
+    <Compile Include="Globals\IAmountTenderedEventArgs.cs" />
+    <Compile Include="Globals\ICashAmountUpdatedEventArgs.cs" />
+    <Compile Include="Globals\ICommandPromptEditValueChangedEventArgs.cs" />
+    <Compile Include="Globals\IControlSettings.cs" />
+    <Compile Include="Globals\ICustomerHeaderEventArgs.cs" />
+    <Compile Include="Globals\IDataImport.cs" />
+    <Compile Include="Globals\IDataSources.cs" />
+    <Compile Include="Globals\IDocumentTypeCodes.cs" />
+    <Compile Include="Globals\IEntitySelectionDialogEventArgs.cs" />
+    <Compile Include="Globals\IFailedOperationEventArgs.cs" />
+    <Compile Include="Globals\IFileDetail.cs" />
+    <Compile Include="Globals\IGlobals.cs" />
+    <Compile Include="Globals\IListCountChangedEventArgs.cs" />
+    <Compile Include="Globals\IPaymentInfo.cs" />
+    <Compile Include="Globals\IProgressBarEventArgs.cs" />
+    <Compile Include="Globals\IPurchaseOrderPrepayment.cs" />
+    <Compile Include="Globals\ISalesItemUpdatedEventArgs.cs" />
+    <Compile Include="Globals\ISaveVoucherDetailsEventArgs.cs" />
+    <Compile Include="Globals\IStockOutEventArgs.cs" />
+    <Compile Include="Globals\IStockReturnItemSelectedEventArgs.cs" />
+    <Compile Include="Globals\ISuccessOperationEventArgs.cs" />
+    <Compile Include="Globals\ITotalsChangedEventArgs.cs" />
+    <Compile Include="Globals\IUpdateInventoryEventArgs.cs" />
+    <Compile Include="Globals\IUtils.cs" />
+    <Compile Include="IAccountingReports.cs" />
+    <Compile Include="IAccountingService.cs" />
+    <Compile Include="IBiometricDevice.cs" />
+    <Compile Include="IDataService.cs" />
+    <Compile Include="EnterpriseTypes\IDocument.cs" />
+    <Compile Include="IDocumentService.cs" />
+    <Compile Include="IEmailService.cs" />
+    <Compile Include="IGridView.cs" />
+    <Compile Include="IInventoryReports.cs" />
+    <Compile Include="IInventoryService.cs" />
+    <Compile Include="IPayrolllService.cs" />
+    <Compile Include="IPersonnelService.cs" />
+    <Compile Include="IReportService.cs" />
+    <Compile Include="ISalesService.cs" />
+    <Compile Include="ITimekeepingService.cs" />
+    <Compile Include="ParameterClasses\AccountTransactionDetails.cs" />
+    <Compile Include="ParameterClasses\APParameter.cs" />
+    <Compile Include="ParameterClasses\ARParameters.cs" />
+    <Compile Include="ParameterClasses\CRParameter.cs" />
+    <Compile Include="ParameterClasses\StockReceivingCostingInfo.cs" />
+    <Compile Include="ParameterClasses\StockReceivingCostingInfoByPO.cs" />
+    <Compile Include="ParameterClasses\StockReceivingCostingInfoBySalesInvoice.cs" />
+    <Compile Include="ParameterClasses\VoucherDetail.cs" />
+    <Compile Include="ParameterClasses\VoucherParameter.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReportData.cs" />
+    <Compile Include="xctl\IxctlAccountDetails.cs" />
+    <Compile Include="xctl\IxctlAdjustDetail.cs" />
+    <Compile Include="xctl\IxctlAdjustHeader.cs" />
+    <Compile Include="xctl\IxctlAPEntry.cs" />
+    <Compile Include="xctl\IxctlAPNonTradeEntry.cs" />
+    <Compile Include="xctl\IxctlAREntry.cs" />
+    <Compile Include="xctl\IxctlBranches.cs" />
+    <Compile Include="xctl\IxctlCargoShipperForwarder.cs" />
+    <Compile Include="xctl\IxctlCashCount.cs" />
+    <Compile Include="xctl\IxctlCashDisbursementDetail.cs" />
+    <Compile Include="xctl\IxctlCashReceiptDetail2.cs" />
+    <Compile Include="xctl\IxctlCashReceiptDocument.cs" />
+    <Compile Include="xctl\IxctlChargeToAccount.cs" />
+    <Compile Include="xctl\IxctlChartOfAccount.cs" />
+    <Compile Include="xctl\IxctlCheckInfo.cs" />
+    <Compile Include="xctl\IxctlCompany.cs" />
+    <Compile Include="xctl\IxctlContact.cs" />
+    <Compile Include="xctl\IxctlContactInfo.cs" />
+    <Compile Include="xctl\IxctlCostCenter.cs" />
+    <Compile Include="xctl\IxctlCustomer.cs" />
+    <Compile Include="xctl\IxctlCustomerHeader.cs" />
+    <Compile Include="xctl\IxctlDataBrowser.cs" />
+    <Compile Include="xctl\IxctlDepartments.cs" />
+    <Compile Include="xctl\IxctlDeviceUser.cs" />
+    <Compile Include="xctl\IxctlDivisions.cs" />
+    <Compile Include="xctl\IxctlDRHeader.cs" />
+    <Compile Include="xctl\IxctlEntityType.cs" />
+    <Compile Include="xctl\IxctlFormulationHeader.cs" />
+    <Compile Include="xctl\IxctlGridBiometricDevices.cs" />
+    <Compile Include="xctl\IxctlGridNames.cs" />
+    <Compile Include="xctl\IxctlGridOffices.cs" />
+    <Compile Include="xctl\IxctlIssueDetail.cs" />
+    <Compile Include="xctl\IxctlIssueHeader.cs" />
+    <Compile Include="xctl\IxctlJobOrderDetail.cs" />
+    <Compile Include="xctl\IxctlJobOrderHeader.cs" />
+    <Compile Include="xctl\IxctlMember.cs" />
+    <Compile Include="xctl\IxctlNameInfo.cs" />
+    <Compile Include="xctl\IxctlOffice.cs" />
+    <Compile Include="xctl\IxctlPersonalInfo.cs" />
+    <Compile Include="xctl\IxctlPersonalInfoHousing.cs" />
+    <Compile Include="xctl\IxctlPOHeader.cs" />
+    <Compile Include="xctl\IxctlPOStockDetail.cs" />
+    <Compile Include="xctl\IxctlPRDetail.cs" />
+    <Compile Include="xctl\IxctlPRHeader.cs" />
+    <Compile Include="xctl\IxctlProvider.cs" />
+    <Compile Include="xctl\IxctlQuotationHeader.cs" />
+    <Compile Include="xctl\IxctlRRHeader.cs" />
+    <Compile Include="xctl\IxctlSalesDetail.cs" />
+    <Compile Include="xctl\IxctlSalesFooter.cs" />
+    <Compile Include="xctl\IxctlSections.cs" />
+    <Compile Include="xctl\IxctlStockConversionHeader.cs" />
+    <Compile Include="xctl\IxctlStockQuotationDetail.cs" />
+    <Compile Include="xctl\IxctlStockTransactionDetail.cs" />
+    <Compile Include="xctl\IxctlSubscriberHeader.cs" />
+    <Compile Include="xctl\IxctlVoucherHeader.cs" />
+    <Compile Include="xctl\IxctlVoucherHeader2.cs" />
+    <Compile Include="xctl\IzctlJobOrderDetails.cs" />
+    <Compile Include="xctl\IzctlStockTransactionDetails.cs" />
+    <Compile Include="xdlg\IxdlgLogin.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="D:\McREAD\Projects\Payroll\Source\Service Interface\Payroll.ServiceContracts\Payroll.ServiceContracts.csproj">
+      <Project>{66aa1052-3c16-411a-9633-1ba28a8c2da9}</Project>
+      <Name>Payroll.ServiceContracts</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DataTransferObjects\Accounting\" />
+    <Folder Include="DataTransferObjects\Inventory\" />
+    <Folder Include="DataTransferObjects\Marketing\" />
+    <Folder Include="DataTransferObjects\Purchasing\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

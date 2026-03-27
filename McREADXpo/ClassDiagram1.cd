@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Enterprise.PayrollJournal" Collapsed="true">
+    <Position X="19.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AUIBFEAiIAEQIsAAFQAUgAAACCkAAAAAMQAmAEAAIAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PersonnelClass" Collapsed="true">
+    <Position X="7.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAEgAIAAAAAAAAIAAAAAAAAAAQAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CashRegisterTransactionDetail" Collapsed="true">
+    <Position X="12.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgAIABBgVAAICAAAQAAAAAAAAAAAABQCAECAwgAYA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.ExpiryStock" Collapsed="true">
+    <Position X="19.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAIAAAAAAAIQIAAAIAAAAAAEAAAQAAAQAAIAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.ChartOfAccount" Collapsed="true">
+    <Position X="14.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgDgABABwBAIAAEgAAQAAAAIgCAwIAAASIAIAACAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockReturnType" Collapsed="true">
+    <Position X="7.5" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAYAAAAAIAAAAAAAQAAAAAAAAAAAAAAAAAEAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockQuotation" Collapsed="true">
+    <Position X="0.5" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAAAIAAAAMIAABAAAYAAAAAAACCAAQAAIAQAAAAg=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PurchaseOrderDetailForService" Collapsed="true">
+    <Position X="16.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACACAgAAAggIABAAAAIAACAAAAiiAAAAAAgQAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockMovementLedger" Collapsed="true">
+    <Position X="21.5" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAGIoAtCRIFgQIJBECAAQAQEAAAAAAIAQYkoEyAEBCA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Stock" Collapsed="true">
+    <Position X="7.5" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACARsIQFCAkgoaAAUECAQgaIACASwBAEQEIIIgjhAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.JournalHeader" Collapsed="true">
+    <Position X="14.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAgAAIAAAIACACAQQAQEACAAAAEAAQAAMCAAAAI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PayrollRegister" Collapsed="true">
+    <Position X="0.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIBAAAoAAACAAAACBQACAAAAAAAAAAEACAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CReportPart" Collapsed="true">
+    <Position X="0.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAIAAAAAAAAAAAIgAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.ManhourJournal" Collapsed="true">
+    <Position X="9.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAQAtAAAAAAAAAACAAAAIAAQAAQAAgAAgA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.AccountsReceivableNonTrade" Collapsed="true">
+    <Position X="11" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gEABAAyAAAAAAKAAQCkCQCCAAAAAARkAAABQsCAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.AccountsPayable" Collapsed="true">
+    <Position X="9.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEABAAiIAAAIAKAABCkCQCCCQAAAASEAAABAsCAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Incentive" Collapsed="true">
+    <Position X="21.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAAEAgICAMAAQAAAAAAAAAAAAAAAAAACAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Department" Collapsed="true">
+    <Position X="0.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAFAAIAgIAAEAAAAAACAAAAAAAAAQAAAABRAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.DeductionAuthorization" Collapsed="true">
+    <Position X="11" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAAAAAABIAAQAsAAQAgAACQACABCAEAAEgIAABAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Warehouse" Collapsed="true">
+    <Position X="4" Y="12.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAABAAAAAAIAAACIAAAAAAAAAAAACBAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.IncomeSetup" Collapsed="true">
+    <Position X="4" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAABAABAEggAIAAEggAAAIBAACABIoAAAAQAAEACAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CustomerLedger" Collapsed="true">
+    <Position X="7.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kAAEBAgAFCgAAIAhAIAAQAAAEAAEEJgAAAAAUCAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.ClientCreditLimit" Collapsed="true">
+    <Position X="4" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAABIAAgAAAQAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.IncomeJournal" Collapsed="true">
+    <Position X="2.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAIAAAAsAAECAAAACACgAAAoAAAAAQAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PayrollPeriod" Collapsed="true">
+    <Position X="21.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAQAAAJAAAAAIAAEAAAAAAAAAAAAAABAEAEAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SalesOrderDetail" Collapsed="true">
+    <Position X="12.75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CACAAAAAZAAAAIAQAAAQEAAAAAAAAAAEQUAoACAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.DeductionSetup" Collapsed="true">
+    <Position X="18" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABIAAABoggYAJAgAAABIAKAACAIIAAAQAAFFUAAI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.DepositedItem" Collapsed="true">
+    <Position X="2.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAACAoAAAAAgKAAAAAAACACAACBACAAAQEgEAAAAEA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.sysdiagrams" Collapsed="true">
+    <Position X="12.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAASACAIAAAQAIAAAAAAAAgYAAAFAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CheckReceipt" Collapsed="true">
+    <Position X="19.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAAAEAAAIAAAAgACAAAARgAIAQQAGAAAAAAgIA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.InventoryExpiryDate" Collapsed="true">
+    <Position X="7.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAAAAEAAIAAAAAAAAAAQAABAAAAAQgAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SalesRebate" Collapsed="true">
+    <Position X="16.25" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AGCACAAAAAAEAIAACAAAAEAgAAAAEBwAAABIAAAAQKQ=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Division" Collapsed="true">
+    <Position X="4" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAJAAAAAIAAEAAAAEAAAAAAAAAAAIAQAAABBEA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TripTicket" Collapsed="true">
+    <Position X="4" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAhCgAJABIgJAAJRgBQAAAAAQAABgAhCBAAIABIIk=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.DocumentLog" Collapsed="true">
+    <Position X="5.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAgEAAKBgIQAAAAAQAAAIAAAAAUAAAAAMSARAAM=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.EmploymentLog" Collapsed="true">
+    <Position X="16.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAJAACgCABAAAIABAQgAQBAgIAAAAAAAAAAAAUACAAE=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.AccountsReceivableTradeLedger" Collapsed="true">
+    <Position X="16.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EACIAAAAAIAAiIBBAAAAQAAAEAAIAIAAAABAECAAAIA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CashReceipt" Collapsed="true">
+    <Position X="7.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAIgBBQAQEYCAgCEAQACAgBAAAZ0AAAgAMCAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.LeaveCredit" Collapsed="true">
+    <Position X="19.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAYBAAAJEAEAAQAAAAAAAAAAAAAAgAAAACIAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PackageType" Collapsed="true">
+    <Position X="16.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAIAAAAAAAAAAAAAAAAAAAAAAAAAEAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockCategory" Collapsed="true">
+    <Position X="9.25" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAAAAAAAAIAAAAAAAAAAACAAAAAAAEAAAABAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockIssuance" Collapsed="true">
+    <Position X="18" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAQAoBABAgAIAAAAEAQAAAAAAAABkAABAIECACAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PurchaseReturn" Collapsed="true">
+    <Position X="2.25" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgIAAAgEIABBCBAQQAEACAAAAEAAAAAMiCEEAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockGenericName" Collapsed="true">
+    <Position X="14.5" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEEAAAAAQAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.EmployeeBenefit" Collapsed="true">
+    <Position X="11" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAEAAAAAABIAAIABASgAACCAAAAAAIAAAAAQAAADAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CustomerCreditLimit" Collapsed="true">
+    <Position X="4" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABIAAAAAAQAAAAAAAABgAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PurchaseOrderDetailForStock" Collapsed="true">
+    <Position X="18" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAgEIABEAAAIAACAAAAACAAQAQIgYAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PurchaseQuotation" Collapsed="true">
+    <Position X="19.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAAgAAAAAAIAAAiAAQAAEAAAAAAEAAAAAMCAgAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TypeOfCustomer" Collapsed="true">
+    <Position X="7.5" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AkAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.AccountFamily" Collapsed="true">
+    <Position X="2.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAAACBAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.JobPosition" Collapsed="true">
+    <Position X="9.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAIAACAAAAAAgABAAAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Route" Collapsed="true">
+    <Position X="5.75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAAAAIAAAAAAAAEEACAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SalesPerson" Collapsed="true">
+    <Position X="14.5" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAEAAAAAAAIIAAAAAAAAAAAgAAAQAAAAAAAAgAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Manhour" Collapsed="true">
+    <Position X="7.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAQANAAAAAAEAAECAAAAIAAQAAQAAAAAgA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockFamily" Collapsed="true">
+    <Position X="12.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAICAAABEAAAAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Contact" Collapsed="true">
+    <Position X="18" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAAEAIAQAAAIBAjgEQAAAAAggAABkAAAAACABAAAg=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.VoucherDetail" Collapsed="true">
+    <Position X="21.5" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAIAYgBAIABhgEAAAAAECAAAJkAAAAAMCAAAAI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.LeaveLedger" Collapsed="true">
+    <Position X="21.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAAAABAAAIAAAAAQAAAAAAIAAAAEAAgAAAACgAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TaxCode" Collapsed="true">
+    <Position X="14.5" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAIgBIQAAAAAAAIAAAAAAAAAAAAAAAJAEAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.DocumentType" Collapsed="true">
+    <Position X="7.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAABAAKBgIAREEAAAAAAIAIAAAAAgBAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TypeOfStockIssuance" Collapsed="true">
+    <Position X="14.5" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAQAAAAAAgAIAAAAAAAAIAAAAAAAAAAAAIAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SalesReturnDetail" Collapsed="true">
+    <Position X="19.75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQACIAAAAAEgAIABAAgAIAAAAAACAAAEQggIgQAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TypeOfMake" Collapsed="true">
+    <Position X="11" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAIIAAAAAAAAAAAAAAAAAAAAAAAAAgAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CheckPrintSetting" Collapsed="true">
+    <Position X="18" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIgAAAIAwIAAgIgAAAgAABAACAgCogAAALAQAAACYAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.JournalDetail" Collapsed="true">
+    <Position X="11" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAIAAgAAIADBgEAAAAAECAAAJkAABAAIAAAAgA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.DeductionJournal" Collapsed="true">
+    <Position X="14.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAIAAAAsAAECAAAACACABDAAAAAAAAABAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CollectionTallyDetail" Collapsed="true">
+    <Position X="11" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAKAIAAAAAAANAAAAgAABgAAAKAQAEACAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PurchaseOrder" Collapsed="true">
+    <Position X="14.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgIAAAAAIAABCAAQAAGBAAAQCEQAAAAMCAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.DeliveryDetail" Collapsed="true">
+    <Position X="21.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IACCKAECQAIQAIAABAAAAAQAAAAAAAAEQAAIgAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SalesHeader" Collapsed="true">
+    <Position X="9.25" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAYAIhAAAAAAIAgBDEIQSAFAQEAABkCAQAgOCQBBQI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SecurityLog" Collapsed="true">
+    <Position X="0.5" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAABIAAAAAAIAEAAAAEQIAAAAAAAAAAAAQAABAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TypeOfMeasure" Collapsed="true">
+    <Position X="12.75" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAAAAAAAIAAAAAAAAAAAAAAAAAEAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CollectionTally" Collapsed="true">
+    <Position X="9.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAQiIACAAAAABIAAAAAAAAAAACEAAgACQA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Leave" Collapsed="true">
+    <Position X="18" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAABAAAgAIAAEAAQAAIAAAAAAAIAAAgAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SalesReturn" Collapsed="true">
+    <Position X="18" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAAQggIABACBAQQAEAAACABkAAgAAMCAEEAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SecurityTag" Collapsed="true">
+    <Position X="2.25" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAGIAAAAAEQAIAAAAAAAAAAAAAAQIACAACAAAAAQAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.EntityType" Collapsed="true">
+    <Position X="18" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAIAAAAAAAAIAAAAAABAAAAACAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Personnel">
+    <Position X="4" Y="7.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Properties" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AIAgAEABAAMAgOBAGiAQIQAEAggAAQACFQAAAADAAAg=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.ServiceQuotation" Collapsed="true">
+    <Position X="5.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAACAIAAAAkIAABAAAYAgAAAAAAAAAABAAgQAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Client" Collapsed="true">
+    <Position X="2.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQgAQBEAIAAhAAAAAAAAAAAAAAQQAQCCAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.ContactInfo" Collapsed="true">
+    <Position X="19.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAgAAAgCAAYIgAKCgEAAAAAAgIAAIAAAAAYEBEEAg=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Location" Collapsed="true">
+    <Position X="2.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAABABAAICIAAAAAAAAAAAAAAAAAAAAQBAAAABAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PackageDetail" Collapsed="true">
+    <Position X="14.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACCAAAAQAAAAIEAAAAAAAAAAAAAAABAAAAAhAAACAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CheckRegister" Collapsed="true">
+    <Position X="21.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAwQAAAIAMAIAIgABBAACAAIAQwAIRkQAGAAMSIAgAI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.JournalHeaderArchive" Collapsed="true">
+    <Position X="16.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAIAAAIACACAQQAQEACAAAAEAAAAAMCAAAAI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockReOrder" Collapsed="true">
+    <Position X="5.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAIAAAQAAAACAIAAAAAAQAAAAggAAAAAQAAIAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CustomerDiscount" Collapsed="true">
+    <Position X="5.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AkAAAEAAAAAAAIAAMAAAEAAAAAABAAAAAAAIAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Package" Collapsed="true">
+    <Position X="12.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IACAIAAARECAAYAAAAAABEBEEAAAAAEEQAIIACAMAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SalesDetail" Collapsed="true">
+    <Position X="7.5" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>KACCIAAIQAAwAICBBAAAICQEEAAAAEEMQlBIiQgAAIA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockClass" Collapsed="true">
+    <Position X="11" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAACAAIAAAAAAAAAAAAAQAAAAAAAAAAAACAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Collector" Collapsed="true">
+    <Position X="12.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQABAAiIAAAAAAAAAAACAAAAAAAAAAAAACAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Brand" Collapsed="true">
+    <Position X="2.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAIAAAAACAAAAAAAAAABAAAAAAAAQEAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.LocationType" Collapsed="true">
+    <Position X="4" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAACAAAAIAAAAAAAAAAAAIAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SubsidiaryAccount" Collapsed="true">
+    <Position X="9.25" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kACAAAABAggABIABEgAEGAAAEAAAAIAgAASAAEAAQAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.AccountingReportDetail" Collapsed="true">
+    <Position X="5.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAAAgAAAAgnABIAAAgAEACAIAAAAAAAAAiyAAAAIAEA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Employee" Collapsed="true">
+    <Position X="9.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>UIQAAAAUABIAg4gFCQgQQQyAAAIABQACICAAIAATCQI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockReceipt" Collapsed="true">
+    <Position X="2.25" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAwIAAAgCIABBAEAQAAAAEAAAAEAAEAAMCDAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TripTicketDetail" Collapsed="true">
+    <Position X="5.75" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACABIEAIAgIAABAAAAAAAAAAgAAAAAAAACEAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Employment" Collapsed="true">
+    <Position X="14.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAIABAQAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockIssuanceDetail" Collapsed="true">
+    <Position X="19.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CACCIAIBwAAgAYABAAAAIAAAAgAAAAAAQEAYgQAAACA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.ClientDiscount" Collapsed="true">
+    <Position X="5.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAEAAAAAAAIAAMAAAEQAAAAABAAAAAAAIAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CompanyAccountingSetup" Collapsed="true">
+    <Position X="16.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEASAACQgQIOgMAAIADgBDEgQAAAgwEAAAAA4ARAAGA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.AccountsReceivableTrade" Collapsed="true">
+    <Position X="14.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEBBAAyAQAAAiOAAACkCUCCKAAAAATkAAABwuCAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.MeasurementUnit" Collapsed="true">
+    <Position X="11" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAAAAAAAIAAAAAAAAAAAAAAAAAEAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockInventory" Collapsed="true">
+    <Position X="16.25" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAABERAEoAIAAAAAQIBCAAADACSAEYIxIAQAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.WageType" Collapsed="true">
+    <Position X="2.25" Y="12.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAAAAAAAAgAIAAAAgAAAIAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CashReceiptDetail" Collapsed="true">
+    <Position X="9.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAAAAAIAAACABQgCAABCAAAQAAAAEAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.StockReceiptDetail" Collapsed="true">
+    <Position X="5.75" Y="10.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CgCAIAAAQAAgAIABAAAAIAUAAAQAAAAEQMAIAQCAIAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.DeductionLedger" Collapsed="true">
+    <Position X="16.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAACAIAAAAsABAACCAAAAGAACAIAAgABAEHAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TypeOfFuel" Collapsed="true">
+    <Position X="9.25" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAIAAQAAAAAAAAAAAAAAAEAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Service" Collapsed="true">
+    <Position X="5.5" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAACAAAAAAgIAAAAAAAwAAAAAAIAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SalesOrder" Collapsed="true">
+    <Position X="11" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAGAgAAAAAAIAAACAEQAAEAAAAARkAAQAgMCAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Province" Collapsed="true">
+    <Position X="12.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAAAAQIAAAAgAAACAAAAIAAAAAAAAAABAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.LoanRegister" Collapsed="true">
+    <Position X="0.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>GpXE/UYhFEoBhYPaLgXAgkNoRNbOQZdwKBDBFiQAgUA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Delivery" Collapsed="true">
+    <Position X="19.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgCAAIQAIAAJAABQAQAAAAAgBwAAEAAABAAAEA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Company" Collapsed="true">
+    <Position X="14.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgQEAAAAIAgIAACAACQEACAAkAAAAAAkAQAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.AccountClass" Collapsed="true">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAACAAAABChAIAAAAAAAAIAAAACAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TransactionLog" Collapsed="true">
+    <Position X="16.25" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAIggIAAACAEAUIEAAAAAAACAQAAECAAAAQ=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.DeductionCategory" Collapsed="true">
+    <Position X="12.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAAAAIAAAAAAAAAAAAAAAAoAAAAAAAAACAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.JournalDetailArchive" Collapsed="true">
+    <Position X="12.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EACAAAAMAAIAgIADBAEAAAgAECAAANkAABAAIEARAgI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.SubsidiarySetup" Collapsed="true">
+    <Position X="11" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABEAAAAAAgCAIAAggAAEIACAIAAAAAAAAAABAIAQgA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TypeOfVehicle" Collapsed="true">
+    <Position X="16.25" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAAAAAAIAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Cashier" Collapsed="true">
+    <Position X="5.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABEAAIAAAAQAAAAAAAAAAAAAAAAAAAgCAQA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.AccountsReceivableNonTradeLedger" Collapsed="true">
+    <Position X="12.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EEAAAAAAAIAAiIBBAAAAAIAAEAAAAIEAAAAAUCAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.BeginningBalance" Collapsed="true">
+    <Position X="21.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kBAAAACMAooAhJBABgEGEAAAAAAAABkAAAQAMCAxAAI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CashForm" Collapsed="true">
+    <Position X="4" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAAICAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.AccountingReportHeader" Collapsed="true">
+    <Position X="7.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAkAAAAAAKAAAAAAQBAgAAAAAAAAQgACAEAQAEE=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.AccountingPeriod" Collapsed="true">
+    <Position X="4" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAEBAABAAIAAEAAAABAgAAAEAAAAAAAAAEAQAAE=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CashRegister" Collapsed="true">
+    <Position X="11" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABQWAAAAgKEAAIAAAAYAAAAIAEAAgAAAAEgAAAAHAEA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TrialBalanceHeaderArchive" Collapsed="true">
+    <Position X="0.5" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAgBAAGAAIAAECAAQBAsAAAAAAAAQAgAAEAAAAE=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PersonnelAction" Collapsed="true">
+    <Position X="5.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BABAAEAAAAAAAIAAAAAAAAAgAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.ProviderLedger" Collapsed="true">
+    <Position X="11" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kAAEAAgIFCgAAIAhBIAAQAAAEAAEEIAQAAAAECAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Customer" Collapsed="true">
+    <Position X="2.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EkAAEAQgAABgCIAABAAAAgAAQAAAARgQAAQCAAAIAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TrialBalanceDetail" Collapsed="true">
+    <Position X="19.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAABAAEAAoAgIABAgAAgAAAEAAAAIAAQAAIAAARAAI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Bank" Collapsed="true">
+    <Position X="18" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAICAgAAIAABwgAAAAABAgAAANAALSAAQAEAEA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.VoucherHeader" Collapsed="true">
+    <Position X="0.5" Y="12.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAgIAZAIAIAChDEUQIQEAKAAABkAAQEAMCAgAAI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CityTown" Collapsed="true">
+    <Position X="0.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAAAAIIAAABkBAAAAAAABAAABAAEAAEAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TrialBalanceHeader" Collapsed="true">
+    <Position X="21.5" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAgBAAGAAIAAECAAQBAsAAAAAAAAQAgAAEAAAAE=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.ClientLedger" Collapsed="true">
+    <Position X="7.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kAAEAAgAFSgAAIAhgIAAQAAAEQAEMIAAAAAAECAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TripFuelDetail" Collapsed="true">
+    <Position X="2.25" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAADABAAAAAQAIAAYAIBCAQAAQAACEAAEAAAAAAgBAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.IncomeCategory" Collapsed="true">
+    <Position X="0.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAAgAIAAAAAAAAIAAAAAAAoAAAAAAAAACAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Barangay" Collapsed="true">
+    <Position X="19.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAIIAQAAAAAAAAAAAAAAAAAAAASEBAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PurchaseRequestDetail" Collapsed="true">
+    <Position X="0.5" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACADAAAAAAgIAAAgAAAAAAAAAAAAAAQAAIgAAgAAE=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Deduction" Collapsed="true">
+    <Position X="9.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAQAEAAMAQAAAAAMAICAACAAAAAIAAAhAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Provider" Collapsed="true">
+    <Position X="9.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQIIABAAIAADCAAAAAEAAgACAAQAAQSBAAQAAQ=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PayrollGroup" Collapsed="true">
+    <Position X="18" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAECgAIAAAAAAAAIAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.InventoryCostingMethod" Collapsed="true">
+    <Position X="5.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAgAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.ContactLedger" Collapsed="true">
+    <Position X="21.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kAAAAAgAFCgIAIAhAIEARAAAEAAAEIEAAAAAECAAAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.MakeType" Collapsed="true">
+    <Position X="5.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAIIAAAAAAAAAAAAAAAAAAAAAAAAAgAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PurchaseReturnDetail" Collapsed="true">
+    <Position X="5.75" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgCIAAAAAEgAIABAAAAIAAAAAAAAAAESAgIgwAAEAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PayrollSession" Collapsed="true">
+    <Position X="2.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABAAAgIAAgAoQgAAAAABAgEAAAAAABAEIgAEAAAAE=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.PurchaseRequest" Collapsed="true">
+    <Position X="21.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAgAAAIAAAgAAQAAAAAAAAIEAAAAAMCAgAAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.CheckPayment" Collapsed="true">
+    <Position X="16.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAwQAAkIAMAAAIAABAEASACAAQgAIQEQAGAAMSACgAI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.BinsCategory" Collapsed="true">
+    <Position X="0.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgCIAAAAAAAAIAAAAAAAAAAAAAAAAABAA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Section" Collapsed="true">
+    <Position X="21.5" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAFAAIAiIgAEAAAAAAACAAAAAAAAAAAAAARAAM=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Vehicle" Collapsed="true">
+    <Position X="18" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACEBAIAgJAARAAAAQYAAAAAAICAEAAAACICQAE=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.VehicleDriver" Collapsed="true">
+    <Position X="19.75" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABBAAAJAABAAAgAAAAAAQAAIAAAAAAAECAAE=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.TrialBalanceArchive" Collapsed="true">
+    <Position X="18" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAABAAEAAoAgIABAgAAgAAAEAAAAIAAQAAIAAARAAI=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.EmployeePayrollSetup" Collapsed="true">
+    <Position X="12.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAgIAgABAFCCAOUCMIgAAAAgCAhAAFAIQCCAEIhiACA=</HashCode>
+      <FileName>Enterprise.PC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

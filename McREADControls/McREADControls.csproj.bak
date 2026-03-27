@@ -1,0 +1,2633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7F836472-99C3-4688-B673-28E6CA647757}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Enterprise.Controls</RootNamespace>
+    <AssemblyName>McREADControls</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.BonusSkins.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Charts.Designer.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Charts.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.CodeConverter.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.CodeParser.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.Desktop.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.DataAccess.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.DataAccess.v24.2.UI, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.DataVisualization.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Design.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Dialogs.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Docs.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Drawing.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Drawing.v24.2.Skia, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.ExpressApp.Chart.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.ExpressApp.Security.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.ExpressApp.Security.Xpo.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Images.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Map.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Office.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Pdf.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Pdf.v24.2.Drawing, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Pdf.v24.2.SkiaRenderer, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Persistent.Base.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Persistent.BaseImpl.EF6.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Persistent.BaseImpl.Xpo.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.PivotGrid.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Printing.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v24.2.Export, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Snap.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Snap.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Snap.v24.2.Extensions, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Sparkline.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.SpellChecker.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Spreadsheet.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.TreeMap.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Tutorials.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v24.2.UI, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Web.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.DemoBase.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Grid.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Grid.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Grid.v24.2.Extensions, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Layout.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.LayoutControl.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.PivotGrid.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Printing.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.PropertyGrid.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.ReportDesigner.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Ribbon.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.RichEdit.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Scheduler.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.SpellChecker.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Spreadsheet.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpo.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpo.v24.2.Extensions, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraBars.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v24.2.Extensions, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v24.2.UI, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v24.2.Web, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v24.2.Wizard, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraDiagram.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraDialogs.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v24.2.Design, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraGrid.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGrid.v24.2.Design, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\Program Files\DevExpress 24.2\Components\Bin\Framework\Design\DevExpress.XtraGrid.v24.2.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraLayout.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraMap.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraNavBar.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraPdfViewer.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraPivotGrid.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraPrinting.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v24.2.CodeCompletion, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v24.2.Design.Tool, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v24.2.Extensions, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v24.2.Service, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraRichEdit.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v24.2.Core, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v24.2.Core.Desktop, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v24.2.Extensions, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v24.2.GoogleCalendar, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v24.2.Microsoft365Calendar, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v24.2.Reporting, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraScheduler.v24.2.Reporting.Extensions, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraSpellChecker.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraSpreadsheet.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraTreeList.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraTreeMap.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraTreeMap.v24.2.UI, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraVerticalGrid.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraWizard.v24.2, Version=24.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="lcgsmSMSLib, Version=3.2.0.0, Culture=neutral, PublicKeyToken=fb745344826e18a3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\..\Program Files (x86)\Logiccode\Logiccode GSM SMS .Net Library\lcgsmSMSLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.OneNote, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Outlook, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Data.Entity.Design" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.DirectoryServices.Protocols" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="APParameter.cs" />
+    <Compile Include="APParameter2.cs" />
+    <Compile Include="ARParameters.cs" />
+    <Compile Include="Common.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Common.Designer.cs">
+      <DependentUpon>Common.cs</DependentUpon>
+    </Compile>
+    <Compile Include="cxtlToolButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="cxtlToolButton.Designer.cs">
+      <DependentUpon>cxtlToolButton.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DataImportControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DataImportControl.Designer.cs">
+      <DependentUpon>DataImportControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Datasets\AccountingDataset.cs">
+      <DependentUpon>AccountingDataset.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Datasets\AccountingDataset.Designer.cs">
+      <DependentUpon>AccountingDataset.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="DerivedClasses\McControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\McControl.Designer.cs">
+      <DependentUpon>McControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DerivedClasses\McDataControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\McDataControl.Designer.cs">
+      <DependentUpon>McDataControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DerivedClasses\McDataLayoutControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\McLayoutControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\McRibbon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\McScheduleControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\McSearchLookUpEdit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\McSearchLookUpEditCostCenter.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\McVGridControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\MyGridColumn.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\MyGridControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\MyGridHandler.cs" />
+    <Compile Include="DerivedClasses\MyGridRegistration.cs" />
+    <Compile Include="DerivedClasses\MyGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\MyGridViewInfo.cs" />
+    <Compile Include="DerivedClasses\MyPivotGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DerivedClasses\xpDataViewStockInventory.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dialogs\dlgPropertyEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\dlgPropertyEditor.Designer.cs">
+      <DependentUpon>dlgPropertyEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgAskForDate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgAskForDate.Designer.cs">
+      <DependentUpon>xdlgAskForDate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgCalculator.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgCalculator.Designer.cs">
+      <DependentUpon>xdlgCalculator.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgContactInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgContactInfo.Designer.cs">
+      <DependentUpon>xdlgContactInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgCostCenter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgCostCenter.Designer.cs">
+      <DependentUpon>xdlgCostCenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgDocumentInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgDocumentInfo.Designer.cs">
+      <DependentUpon>xdlgDocumentInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgDocumentMedia.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgDocumentMedia.Designer.cs">
+      <DependentUpon>xdlgDocumentMedia.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgDocumentType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgDocumentType.Designer.cs">
+      <DependentUpon>xdlgDocumentType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgExpiryDates.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgExpiryDates.Designer.cs">
+      <DependentUpon>xdlgExpiryDates.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgIcons.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgIcons.Designer.cs">
+      <DependentUpon>xdlgIcons.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgMenuItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgMenuItem.Designer.cs">
+      <DependentUpon>xdlgMenuItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgOverRide.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgPOItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgPOItems.Designer.cs">
+      <DependentUpon>xdlgPOItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgPOS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgPOS.Designer.cs">
+      <DependentUpon>xdlgPOS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgPurchasedItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgPurchasedItems.Designer.cs">
+      <DependentUpon>xdlgPurchasedItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgReportConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgReportConfig.Designer.cs">
+      <DependentUpon>xdlgReportConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgReturnedItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgReturnedItems.Designer.cs">
+      <DependentUpon>xdlgReturnedItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgSoldItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgSoldItems.Designer.cs">
+      <DependentUpon>xdlgSoldItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockAsButtons.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockAsButtons.Designer.cs">
+      <DependentUpon>xdlgStockAsButtons.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockByDescription.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockByDescription.Designer.cs">
+      <DependentUpon>xdlgStockByDescription.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockCategory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockCategory.Designer.cs">
+      <DependentUpon>xdlgStockCategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockClass.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockClass.Designer.cs">
+      <DependentUpon>xdlgStockClass.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockInventory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockInventory.Designer.cs">
+      <DependentUpon>xdlgStockInventory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockInventoryByPRRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockInventoryByPRRequest.Designer.cs">
+      <DependentUpon>xdlgStockInventoryByPRRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockReceiptDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgStockReceiptDetails.Designer.cs">
+      <DependentUpon>xdlgStockReceiptDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgTransactionLog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgTransactionLog.Designer.cs">
+      <DependentUpon>xdlgTransactionLog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xdlgVoucherHeader.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xdlgVoucherHeader.Designer.cs">
+      <DependentUpon>xdlgVoucherHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xfrmAP_Invoices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xfrmAP_Invoices.designer.cs">
+      <DependentUpon>xfrmAP_Invoices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xfrmAR_invoices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xfrmAR_invoices.designer.cs">
+      <DependentUpon>xfrmAR_invoices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xfrmItemTracking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xfrmItemTracking.Designer.cs">
+      <DependentUpon>xfrmItemTracking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xfrmItemTrackingLedger.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xfrmItemTrackingLedger.Designer.cs">
+      <DependentUpon>xfrmItemTrackingLedger.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xfrmItemTrackingSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xfrmItemTrackingSearch.Designer.cs">
+      <DependentUpon>xfrmItemTrackingSearch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xfrmMailDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xfrmMailDialog.Designer.cs">
+      <DependentUpon>xfrmMailDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xfrmSerialNumbers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xfrmSerialNumbers.Designer.cs">
+      <DependentUpon>xfrmSerialNumbers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xfrmTrackedItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xfrmTrackedItems.Designer.cs">
+      <DependentUpon>xfrmTrackedItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\xfrmValidateSales.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\xfrmValidateSales.Designer.cs">
+      <DependentUpon>xfrmValidateSales.cs</DependentUpon>
+    </Compile>
+    <Compile Include="dxEmployeeTimekeepingSetup.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="dxEmployeeTimekeepingSetup.Designer.cs">
+      <DependentUpon>dxEmployeeTimekeepingSetup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="dxUserTimekeepingSetup.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="dxUserTimekeepingSetup.Designer.cs">
+      <DependentUpon>dxUserTimekeepingSetup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EnterpriseDataset.cs">
+      <DependentUpon>EnterpriseDataset.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="EnterpriseDataset.Designer.cs">
+      <DependentUpon>EnterpriseDataset.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Forms\rbnMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\rbnMain.designer.cs">
+      <DependentUpon>rbnMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SplashScreen1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SplashScreen1.designer.cs">
+      <DependentUpon>SplashScreen1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\WaitForm1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\WaitForm1.Designer.cs">
+      <DependentUpon>WaitForm1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\xdlgLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\xdlgLogin.Designer.cs">
+      <DependentUpon>xdlgLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\xfrmBaseForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\xfrmBaseForm.designer.cs">
+      <DependentUpon>xfrmBaseForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\xfrmDataBrowser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\xfrmDataBrowser.Designer.cs">
+      <DependentUpon>xfrmDataBrowser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\xfrmPivotGrid.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\xfrmPivotGrid.Designer.cs">
+      <DependentUpon>xfrmPivotGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\xfrmRRHeader.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\xfrmRRHeader.Designer.cs">
+      <DependentUpon>xfrmRRHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\xfrmUserCredential.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\xfrmUserCredential.Designer.cs">
+      <DependentUpon>xfrmUserCredential.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\xfrmVoucherEntry2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\xfrmVoucherEntry2.Designer.cs">
+      <DependentUpon>xfrmVoucherEntry2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Globals.cs" />
+    <Compile Include="Helpers\bo.cs" />
+    <Compile Include="Helpers\ColorHelper.cs" />
+    <Compile Include="Helpers\EditHelper.cs" />
+    <Compile Include="Helpers\FormHelper.cs" />
+    <Compile Include="Helpers\GridHelper.cs" />
+    <Compile Include="Helpers\GridViewAppearancesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Helpers\GridViewAppearancesForm.designer.cs">
+      <DependentUpon>GridViewAppearancesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\MyDesignerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Helpers\MyGridControlDesigner.cs" />
+    <Compile Include="Helpers\PivotGridControlAppearanceForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Helpers\PivotGridControlAppearanceForm.designer.cs">
+      <DependentUpon>PivotGridControlAppearanceForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\ReportBuilderHelper.cs" />
+    <Compile Include="Helpers\ReportHelper.cs" />
+    <Compile Include="Helpers\RibbonControlHelper.cs" />
+    <Compile Include="Helpers\RichTextBoxHelper.cs" />
+    <Compile Include="Helpers\StringHelpers.cs" />
+    <Compile Include="Helpers\UserControlHelper.cs" />
+    <Compile Include="Helpers\xdlgAppearanceDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Helpers\xdlgAppearanceDialog.Designer.cs">
+      <DependentUpon>xdlgAppearanceDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\BarButtonItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\BarButtonItem.Designer.cs">
+      <DependentUpon>BarButtonItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\CreditButton.cs" />
+    <Compile Include="InheritedControls\GridColumn.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\GridColumn.Designer.cs">
+      <DependentUpon>GridColumn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\LookUpEditBranch.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\LookUpEditBranch.Designer.cs">
+      <DependentUpon>LookUpEditBranch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\LookUpEditDR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\LookUpEditDR.Designer.cs">
+      <DependentUpon>LookUpEditDR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\MyGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\SimpleButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\SimpleButton.Designer.cs">
+      <DependentUpon>SimpleButton.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\SpinEdit.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\SpinEdit.Designer.cs">
+      <DependentUpon>SpinEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\SplitContainerControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\SplitContainerControl.Designer.cs">
+      <DependentUpon>SplitContainerControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\XPDataView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAccountClass.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAccountClass.Designer.cs">
+      <DependentUpon>xpDataViewAccountClass.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAccountFamily.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAccountFamily.Designer.cs">
+      <DependentUpon>xpDataViewAccountFamily.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAgents.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAgents.Designer.cs">
+      <DependentUpon>xpDataViewAgents.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAPConfig.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAPConfig.Designer.cs">
+      <DependentUpon>xpDataViewAPConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAPNTRegister.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAPNTRegister.Designer.cs">
+      <DependentUpon>xpDataViewAPNTRegister.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAPRegister.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewAPRegister.Designer.cs">
+      <DependentUpon>xpDataViewAPRegister.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewARConfig.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewARConfig.Designer.cs">
+      <DependentUpon>xpDataViewARConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewARRegister.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewARRegister.Designer.cs">
+      <DependentUpon>xpDataViewARRegister.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewARSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewARSummary.Designer.cs">
+      <DependentUpon>xpDataViewARSummary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewARTradeSummary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewARTradeSummary.Designer.cs">
+      <DependentUpon>xpDataViewARTradeSummary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewBranch.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewBranch.Designer.cs">
+      <DependentUpon>xpDataViewBranch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCashReceiptHeaderView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCashReceiptHeaderView.Designer.cs">
+      <DependentUpon>xpDataViewCashReceiptHeaderView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCashRegisterDetails.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCashRegisterDetails.Designer.cs">
+      <DependentUpon>xpDataViewCashRegisterDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCashTransactionDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCashTransactionDetail.Designer.cs">
+      <DependentUpon>xpDataViewCashTransactionDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewChartOfAccount.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewChartOfAccount.Designer.cs">
+      <DependentUpon>xpDataViewChartOfAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewContact.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewContact.Designer.cs">
+      <DependentUpon>xpDataViewContact.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewContactLedger.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewContactLedger.Designer.cs">
+      <DependentUpon>xpDataViewContactLedger.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCostCenter.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCostCenter.Designer.cs">
+      <DependentUpon>xpDataViewCostCenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCReportPart.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCReportPart.Designer.cs">
+      <DependentUpon>xpDataViewCReportPart.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCustomer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCustomer.Designer.cs">
+      <DependentUpon>xpDataViewCustomer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCustomerLedger.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewCustomerLedger.Designer.cs">
+      <DependentUpon>xpDataViewCustomerLedger.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewDocumentInfo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewDocumentInfo.Designer.cs">
+      <DependentUpon>xpDataViewDocumentInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewDR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewDR.Designer.cs">
+      <DependentUpon>xpDataViewDR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewDRHeader.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewDRHeader.Designer.cs">
+      <DependentUpon>xpDataViewDRHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewHRISEmployee.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewHRIS_Employee.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewHRIS_Employee.Designer.cs">
+      <DependentUpon>xpDataViewHRIS_Employee.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewMemberLedger.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewMemberLedger.Designer.cs">
+      <DependentUpon>xpDataViewMemberLedger.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewPackage.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewPackage.Designer.cs">
+      <DependentUpon>xpDataViewPackage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewPackageType.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewPackageType.Designer.cs">
+      <DependentUpon>xpDataViewPackageType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewPersonnel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewPersonnel.Designer.cs">
+      <DependentUpon>xpDataViewPersonnel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewPersonnelLedger.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewPersonnelLedger.Designer.cs">
+      <DependentUpon>xpDataViewPersonnelLedger.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewPOHeader.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewPOHeader.Designer.cs">
+      <DependentUpon>xpDataViewPOHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewProvider.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewProvider.Designer.cs">
+      <DependentUpon>xpDataViewProvider.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewProviderLedger.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewProviderLedger.Designer.cs">
+      <DependentUpon>xpDataViewProviderLedger.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewSalesOrderDetails.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewSalesOrderDetails.Designer.cs">
+      <DependentUpon>xpDataViewSalesOrderDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewStockByDescription.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewStockByDescription.Designer.cs">
+      <DependentUpon>xpDataViewStockByDescription.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewStockInventory.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewStockInventory.Designer.cs">
+      <DependentUpon>xpDataViewStockInventory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewStockInventoryView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewStockInventoryView.Designer.cs">
+      <DependentUpon>xpDataViewStockInventoryView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewStockMovementLedger.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewStockMovementLedger.Designer.cs">
+      <DependentUpon>xpDataViewStockMovementLedger.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewStockRequest.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewStockRequest.Designer.cs">
+      <DependentUpon>xpDataViewStockRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewSubsidiary.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewSubsidiary.Designer.cs">
+      <DependentUpon>xpDataViewSubsidiary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewUnAppliedCashReceiptHeaderView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewUnAppliedCashReceiptHeaderView.Designer.cs">
+      <DependentUpon>xpDataViewUnAppliedCashReceiptHeaderView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewVoucherDetail.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewVoucherDetail.Designer.cs">
+      <DependentUpon>xpDataViewVoucherDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewWarehouse.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="InheritedControls\xpDataViewWarehouse.Designer.cs">
+      <DependentUpon>xpDataViewWarehouse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Interfaces\IGridView.cs" />
+    <Compile Include="MyDesignerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MyGridControlDesigner.cs" />
+    <Compile Include="Payroll\xctlDeductionJournal.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xctlDeductionJournal.Designer.cs">
+      <DependentUpon>xctlDeductionJournal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xctlDeductions.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xctlDeductions.Designer.cs">
+      <DependentUpon>xctlDeductions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xctlDeductionsReflected.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xctlDeductionsReflected.Designer.cs">
+      <DependentUpon>xctlDeductionsReflected.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xctlEarnings.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xctlEarnings.Designer.cs">
+      <DependentUpon>xctlEarnings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xctlEarningsPaid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xctlEarningsPaid.Designer.cs">
+      <DependentUpon>xctlEarningsPaid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xctlManhourDeductions.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xctlManhourDeductions.Designer.cs">
+      <DependentUpon>xctlManhourDeductions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xctlManhours.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xctlManhours.Designer.cs">
+      <DependentUpon>xctlManhours.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xctlPayrollJournal.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xctlPayrollJournal.Designer.cs">
+      <DependentUpon>xctlPayrollJournal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xctlPayrollSession.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xctlPayrollSession.Designer.cs">
+      <DependentUpon>xctlPayrollSession.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xctlPayroll_Info.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xctlPayroll_Info.Designer.cs">
+      <DependentUpon>xctlPayroll_Info.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xdlgDeductionEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll\xdlgDeductionEntry.Designer.cs">
+      <DependentUpon>xdlgDeductionEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xdlgIncomeEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll\xdlgIncomeEntry.Designer.cs">
+      <DependentUpon>xdlgIncomeEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xdlgManhourDeductionEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll\xdlgManhourDeductionEntry.Designer.cs">
+      <DependentUpon>xdlgManhourDeductionEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xdlgManhourEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Payroll\xdlgManhourEntry.Designer.cs">
+      <DependentUpon>xdlgManhourEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Payroll\xmctlIncome.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Payroll\xmctlIncome.Designer.cs">
+      <DependentUpon>xmctlIncome.cs</DependentUpon>
+    </Compile>
+    <Compile Include="POS_Functions.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <DependentUpon>Resources.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <DependentUpon>Settings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="rdlgAccountNames.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rdlgAccountNames.Designer.cs">
+      <DependentUpon>rdlgAccountNames.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\DynamicReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\MyCommandHandler.cs" />
+    <Compile Include="Reports\xrptSOA.Designer.cs">
+      <DependentUpon>xrptARSummaryAccordingToSOA</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\xrptStockMasterList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\xrptStockMasterList.Designer.cs">
+      <DependentUpon>xrptStockMasterList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\xrptStockReceiptWithBarcode.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\xrptStockReceiptWithBarcode.Designer.cs">
+      <DependentUpon>xrptStockReceiptWithBarcode.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\xrptVoucher.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\xrptVoucher.Designer.cs">
+      <DependentUpon>xrptVoucher.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\xrptVoucherWithBarcode.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\xrptVoucherWithBarcode.Designer.cs">
+      <DependentUpon>xrptVoucherWithBarcode.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\XtraReport1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\XtraReport1.designer.cs">
+      <DependentUpon>XtraReport1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\XtraReport2.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\XtraReport2.Designer.cs">
+      <DependentUpon>XtraReport2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\XtraReportCashReceipt.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\XtraReportCashReceipt.Designer.cs">
+      <DependentUpon>XtraReportCashReceipt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\XtraReportPriceQuotation.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\XtraReportPriceQuotation.Designer.cs">
+      <DependentUpon>XtraReportPriceQuotation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\XtraReportViewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\XtraReportViewer.Designer.cs">
+      <DependentUpon>XtraReportViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\XtraReportVoucher.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\XtraReportVoucher.Designer.cs">
+      <DependentUpon>XtraReportVoucher.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\XtraReport_PurchaseOrder.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\XtraReport_PurchaseOrder.Designer.cs">
+      <DependentUpon>XtraReport_PurchaseOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="rfrmVoucher2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="rfrmVoucher2.Designer.cs">
+      <DependentUpon>rfrmVoucher2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Sales\SalesDataUploader.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Sales\SalesDataUploader.Designer.cs">
+      <DependentUpon>SalesDataUploader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Sales\xctlPOS.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Sales\xctlPOS.Designer.cs">
+      <DependentUpon>xctlPOS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SDKLib\frmModemInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SDKLib\frmModemInfo.designer.cs">
+      <DependentUpon>frmModemInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SDKLib\frmReadPhoneBook.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SDKLib\frmReadPhoneBook.designer.cs">
+      <DependentUpon>frmReadPhoneBook.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SDKLib\frmReadSMS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SDKLib\frmReadSMS.designer.cs">
+      <DependentUpon>frmReadSMS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SDKLib\frmSMSMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SDKLib\frmSMSMain.designer.cs">
+      <DependentUpon>frmSMSMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SDKLib\gsmSMS.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SDKLib\gsmSMS.Designer.cs">
+      <DependentUpon>gsmSMS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SDKLib\twilio.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="Tools\ReportGenerator.cs" />
+    <Compile Include="Tools\ReportService.cs" />
+    <Compile Include="Tools\ReportTool.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Tools\ReportTool.Designer.cs">
+      <DependentUpon>ReportTool.cs</DependentUpon>
+    </Compile>
+    <Compile Include="tscrnAccountDialog.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="tscrnAccountDialog.Designer.cs">
+      <DependentUpon>tscrnAccountDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="tscrnStockDialog.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="tscrnStockDialog.Designer.cs">
+      <DependentUpon>tscrnStockDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl1.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControl1.Designer.cs">
+      <DependentUpon>UserControl1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlAccountDetails.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlAccountDetails.Designer.cs">
+      <DependentUpon>xctlAccountDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlAdjustDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlAdjustDetail.Designer.cs">
+      <DependentUpon>xctlAdjustDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlAdjustHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlAdjustHeader.Designer.cs">
+      <DependentUpon>xctlAdjustHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlAgentBroker.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlAgentBroker.Designer.cs">
+      <DependentUpon>xctlAgentBroker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlAPEntry.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlAPEntry.Designer.cs">
+      <DependentUpon>xctlAPEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlAPNonTradeEntry.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlAPNonTradeEntry.Designer.cs">
+      <DependentUpon>xctlAPNonTradeEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlAREntry.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlAREntry.Designer.cs">
+      <DependentUpon>xctlAREntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlBranches.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlBranches.Designer.cs">
+      <DependentUpon>xctlBranches.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCargoShipperForwarder.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCargoShipperForwarder.Designer.cs">
+      <DependentUpon>xctlCargoShipperForwarder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCashCount.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCashCount.Designer.cs">
+      <DependentUpon>xctlCashCount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCashDisbursementDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCashDisbursementDetail.Designer.cs">
+      <DependentUpon>xctlCashDisbursementDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCashFooter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCashFooter.Designer.cs">
+      <DependentUpon>xctlCashFooter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCashReceiptDetail2.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCashReceiptDetail2.Designer.cs">
+      <DependentUpon>xctlCashReceiptDetail2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCashReceiptDocument.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCashReceiptDocument.Designer.cs">
+      <DependentUpon>xctlCashReceiptDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlChargeToAccount.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlChargeToAccount.Designer.cs">
+      <DependentUpon>xctlChargeToAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlChartOfAccount.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlChartOfAccount.Designer.cs">
+      <DependentUpon>xctlChartOfAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCheckInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCheckInfo.Designer.cs">
+      <DependentUpon>xctlCheckInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCompany.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCompany.Designer.cs">
+      <DependentUpon>xctlCompany.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlContact.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlContact.Designer.cs">
+      <DependentUpon>xctlContact.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlContactInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlContactInfo.Designer.cs">
+      <DependentUpon>xctlContactInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCostCenter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCostCenter.Designer.cs">
+      <DependentUpon>xctlCostCenter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCustomer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCustomer.Designer.cs">
+      <DependentUpon>xctlCustomer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCustomerHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCustomerHeader.Designer.cs">
+      <DependentUpon>xctlCustomerHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlCVHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlCVHeader.Designer.cs">
+      <DependentUpon>xctlCVHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlDataBrowser.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlDataBrowser.Designer.cs">
+      <DependentUpon>xctlDataBrowser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlDepartments.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlDepartments.Designer.cs">
+      <DependentUpon>xctlDepartments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlDeviceUser.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlDeviceUser.Designer.cs">
+      <DependentUpon>xctlDeviceUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlDivisions.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlDivisions.Designer.cs">
+      <DependentUpon>xctlDivisions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlDRHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlDRHeader.Designer.cs">
+      <DependentUpon>xctlDRHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlEntityType.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlEntityType.Designer.cs">
+      <DependentUpon>xctlEntityType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlFormulationHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlFormulationHeader.Designer.cs">
+      <DependentUpon>xctlFormulationHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlGrid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlGrid.Designer.cs">
+      <DependentUpon>xctlGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlGridBiometricDevices.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlGridBiometricDevices.Designer.cs">
+      <DependentUpon>xctlGridBiometricDevices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlGridNames.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlGridNames.Designer.cs">
+      <DependentUpon>xctlGridNames.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlGridOffices.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlGridOffices.Designer.cs">
+      <DependentUpon>xctlGridOffices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlHousingApplicant.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlHousingApplicant.Designer.cs">
+      <DependentUpon>xctlHousingApplicant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlIssueDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlIssueDetail.Designer.cs">
+      <DependentUpon>xctlIssueDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlIssueHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlIssueHeader.designer.cs">
+      <DependentUpon>xctlIssueHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlJobOrderDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlJobOrderDetail.Designer.cs">
+      <DependentUpon>xctlJobOrderDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlJobOrderHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlJobOrderHeader.Designer.cs">
+      <DependentUpon>xctlJobOrderHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlLoggedUser.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlLoggedUser.Designer.cs">
+      <DependentUpon>xctlLoggedUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlMember.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlMember.Designer.cs">
+      <DependentUpon>xctlMember.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlNameInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlNameInfo.Designer.cs">
+      <DependentUpon>xctlNameInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlOffice.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlOffice.Designer.cs">
+      <DependentUpon>xctlOffice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlPersonalInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlPersonalInfo.Designer.cs">
+      <DependentUpon>xctlPersonalInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlPersonalInfoHousing.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlPersonalInfoHousing.Designer.cs">
+      <DependentUpon>xctlPersonalInfoHousing.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlPOHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlPOHeader.Designer.cs">
+      <DependentUpon>xctlPOHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlPOStockDetail0.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlPOStockDetail0.Designer.cs">
+      <DependentUpon>xctlPOStockDetail0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlPRDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlPRDetail.Designer.cs">
+      <DependentUpon>xctlPRDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlPRHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlPRHeader.Designer.cs">
+      <DependentUpon>xctlPRHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlPrintInventoryTools.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlPrintInventoryTools.Designer.cs">
+      <DependentUpon>xctlPrintInventoryTools.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlProvider.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlProvider.Designer.cs">
+      <DependentUpon>xctlProvider.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlProviderLookUp.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlProviderLookUp.Designer.cs">
+      <DependentUpon>xctlProviderLookUp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlQuotationHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlQuotationHeader.designer.cs">
+      <DependentUpon>xctlQuotationHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlRRHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlRRHeader.Designer.cs">
+      <DependentUpon>xctlRRHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlSalesDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlSalesDetail.Designer.cs">
+      <DependentUpon>xctlSalesDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlSalesFooter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlSalesFooter.Designer.cs">
+      <DependentUpon>xctlSalesFooter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlScheduler.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlSections.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlSections.Designer.cs">
+      <DependentUpon>xctlSections.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlService.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlService.Designer.cs">
+      <DependentUpon>xctlService.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlStockConversionHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlStockConversionHeader.Designer.cs">
+      <DependentUpon>xctlStockConversionHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlStockQuotationDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlStockQuotationDetail.Designer.cs">
+      <DependentUpon>xctlStockQuotationDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlStockTransactionDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlStockTransactionDetail.Designer.cs">
+      <DependentUpon>xctlStockTransactionDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlSubscriberHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlSubscriberHeader.Designer.cs">
+      <DependentUpon>xctlSubscriberHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlVoucherHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlVoucherHeader.Designer.cs">
+      <DependentUpon>xctlVoucherHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xctlVoucherHeader2.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="xctlVoucherHeader2.Designer.cs">
+      <DependentUpon>xctlVoucherHeader2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgAccount.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgAccount.Designer.cs">
+      <DependentUpon>xdlgAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgAccountNames.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgAccountNames.Designer.cs">
+      <DependentUpon>xdlgAccountNames.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xDlgAmount.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xDlgAmount.Designer.cs">
+      <DependentUpon>xDlgAmount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgBank.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgBank.Designer.cs">
+      <DependentUpon>xdlgBank.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgBranch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgBranch.Designer.cs">
+      <DependentUpon>xdlgBranch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgBranches.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgBranches.Designer.cs">
+      <DependentUpon>xdlgBranches.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgContact.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgContact.Designer.cs">
+      <DependentUpon>xdlgContact.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xDlgCount.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xDlgCount.Designer.cs">
+      <DependentUpon>xDlgCount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgCustomers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgCustomers.Designer.cs">
+      <DependentUpon>xdlgCustomers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgExInclusion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgExInclusion.Designer.cs">
+      <DependentUpon>xdlgExInclusion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgJobItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgJobItem.Designer.cs">
+      <DependentUpon>xdlgJobItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgMembers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgMembers.Designer.cs">
+      <DependentUpon>xdlgMembers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgPayment.Designer.cs">
+      <DependentUpon>xdlgPayment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xDlgPersonnel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xDlgPersonnel.Designer.cs">
+      <DependentUpon>xDlgPersonnel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgProviders.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgProviders.Designer.cs">
+      <DependentUpon>xdlgProviders.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xDlgQuantity.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xDlgQuantity.Designer.cs">
+      <DependentUpon>xDlgQuantity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgStock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgStock.Designer.cs">
+      <DependentUpon>xdlgStock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgStockInventory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgStockInventory.Designer.cs">
+      <DependentUpon>xdlgStockInventory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgSubsidiaries.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgSubsidiaries.Designer.cs">
+      <DependentUpon>xdlgSubsidiaries.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xdlgSubsidiary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xdlgSubsidiary.Designer.cs">
+      <DependentUpon>xdlgSubsidiary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmBiometricDeviceUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmBiometricDeviceUser.Designer.cs">
+      <DependentUpon>xfrmBiometricDeviceUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmCompany.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmCompany.Designer.cs">
+      <DependentUpon>xfrmCompany.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmContact.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmContact.Designer.cs">
+      <DependentUpon>xfrmContact.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmCustomer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmCustomer.Designer.cs">
+      <DependentUpon>xfrmCustomer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmDevice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmDevice.Designer.cs">
+      <DependentUpon>xfrmDevice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmDeviceUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmDeviceUser.Designer.cs">
+      <DependentUpon>xfrmDeviceUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmMember.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmMember.Designer.cs">
+      <DependentUpon>xfrmMember.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmOffice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmOffice.Designer.cs">
+      <DependentUpon>xfrmOffice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmPerson.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmPerson.Designer.cs">
+      <DependentUpon>xfrmPerson.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmProvider.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmProvider.Designer.cs">
+      <DependentUpon>xfrmProvider.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmVoucher.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmVoucher.Designer.cs">
+      <DependentUpon>xfrmVoucher.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xfrmVoucherEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xfrmVoucherEntry.Designer.cs">
+      <DependentUpon>xfrmVoucherEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="xwtStock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="xwtStock.Designer.cs">
+      <DependentUpon>xwtStock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="zctlJobOrderDetails.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="zctlJobOrderDetails.Designer.cs">
+      <DependentUpon>zctlJobOrderDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="zctlStockTransactionDetails.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="zctlStockTransactionDetails.Designer.cs">
+      <DependentUpon>zctlStockTransactionDetails.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Common.resx">
+      <DependentUpon>Common.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="cxtlToolButton.resx">
+      <DependentUpon>cxtlToolButton.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DataImportControl.resx">
+      <DependentUpon>DataImportControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\McControl.resx">
+      <DependentUpon>McControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\McDataControl.resx">
+      <DependentUpon>McDataControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\McDataLayoutControl.resx">
+      <DependentUpon>McDataLayoutControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\McLayoutControl.resx">
+      <DependentUpon>McLayoutControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\McSearchLookUpEdit.resx">
+      <DependentUpon>McSearchLookUpEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\McSearchLookUpEditCostCenter.resx">
+      <DependentUpon>McSearchLookUpEditCostCenter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\McVGridControl.resx">
+      <DependentUpon>McVGridControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\MyGridColumn.resx">
+      <DependentUpon>MyGridColumn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\MyGridControl.resx">
+      <DependentUpon>MyGridControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\MyGridView.resx">
+      <DependentUpon>MyGridView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\MyPivotGrid.resx">
+      <DependentUpon>MyPivotGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DerivedClasses\xpDataViewStockInventory.resx">
+      <DependentUpon>xpDataViewStockInventory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\dlgPropertyEditor.resx">
+      <DependentUpon>dlgPropertyEditor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgAskForDate.resx">
+      <DependentUpon>xdlgAskForDate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgCalculator.resx">
+      <DependentUpon>xdlgCalculator.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgContactInfo.resx">
+      <DependentUpon>xdlgContactInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgCostCenter.resx">
+      <DependentUpon>xdlgCostCenter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgDocumentInfo.resx">
+      <DependentUpon>xdlgDocumentInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgDocumentMedia.resx">
+      <DependentUpon>xdlgDocumentMedia.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgDocumentType.resx">
+      <DependentUpon>xdlgDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgExpiryDates.resx">
+      <DependentUpon>xdlgExpiryDates.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgIcons.resx">
+      <DependentUpon>xdlgIcons.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgMenuItem.resx">
+      <DependentUpon>xdlgMenuItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgOverRide.resx">
+      <DependentUpon>xdlgOverRide.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgPOItems.resx">
+      <DependentUpon>xdlgPOItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgPOS.resx">
+      <DependentUpon>xdlgPOS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgPurchasedItems.resx">
+      <DependentUpon>xdlgPurchasedItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgReportConfig.resx">
+      <DependentUpon>xdlgReportConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgReturnedItems.resx">
+      <DependentUpon>xdlgReturnedItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgSoldItems.resx">
+      <DependentUpon>xdlgSoldItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgStockAsButtons.resx">
+      <DependentUpon>xdlgStockAsButtons.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgStockByDescription.resx">
+      <DependentUpon>xdlgStockByDescription.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgStockCategory.resx">
+      <DependentUpon>xdlgStockCategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgStockClass.resx">
+      <DependentUpon>xdlgStockClass.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgStockInventory.resx">
+      <DependentUpon>xdlgStockInventory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgStockInventoryByPRRequest.resx">
+      <DependentUpon>xdlgStockInventoryByPRRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgStockReceiptDetails.resx">
+      <DependentUpon>xdlgStockReceiptDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgTransactionLog.resx">
+      <DependentUpon>xdlgTransactionLog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xdlgVoucherHeader.resx">
+      <DependentUpon>xdlgVoucherHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xfrmAP_Invoices.resx">
+      <DependentUpon>xfrmAP_Invoices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xfrmAR_invoices.resx">
+      <DependentUpon>xfrmAR_invoices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xfrmItemTracking.resx">
+      <DependentUpon>xfrmItemTracking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xfrmItemTrackingLedger.resx">
+      <DependentUpon>xfrmItemTrackingLedger.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xfrmItemTrackingSearch.resx">
+      <DependentUpon>xfrmItemTrackingSearch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xfrmMailDialog.resx">
+      <DependentUpon>xfrmMailDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xfrmSerialNumbers.resx">
+      <DependentUpon>xfrmSerialNumbers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xfrmTrackedItems.resx">
+      <DependentUpon>xfrmTrackedItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\xfrmValidateSales.resx">
+      <DependentUpon>xfrmValidateSales.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="dxEmployeeTimekeepingSetup.resx">
+      <DependentUpon>dxEmployeeTimekeepingSetup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="dxUserTimekeepingSetup.resx">
+      <DependentUpon>dxUserTimekeepingSetup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\rbnMain.resx">
+      <DependentUpon>rbnMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SplashScreen1.resx">
+      <DependentUpon>SplashScreen1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\WaitForm1.resx">
+      <DependentUpon>WaitForm1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\xdlgLogin.resx">
+      <DependentUpon>xdlgLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\xfrmBaseForm.resx">
+      <DependentUpon>xfrmBaseForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\xfrmDataBrowser.resx">
+      <DependentUpon>xfrmDataBrowser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\xfrmPivotGrid.resx">
+      <DependentUpon>xfrmPivotGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\xfrmRRHeader.resx">
+      <DependentUpon>xfrmRRHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\xfrmUserCredential.resx">
+      <DependentUpon>xfrmUserCredential.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\xfrmVoucherEntry2.resx">
+      <DependentUpon>xfrmVoucherEntry2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Helpers\GridViewAppearancesForm.resx">
+      <DependentUpon>GridViewAppearancesForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Helpers\MyDesignerForm.resx">
+      <DependentUpon>MyDesignerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Helpers\PivotGridControlAppearanceForm.resx">
+      <DependentUpon>PivotGridControlAppearanceForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Helpers\xdlgAppearanceDialog.resx">
+      <DependentUpon>xdlgAppearanceDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\LookUpEditBranch.resx">
+      <DependentUpon>LookUpEditBranch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\LookUpEditDR.resx">
+      <DependentUpon>LookUpEditDR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\SimpleButton.resx">
+      <DependentUpon>SimpleButton.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\SplitContainerControl.resx">
+      <DependentUpon>SplitContainerControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewAccountClass.resx">
+      <DependentUpon>xpDataViewAccountClass.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewAccountFamily.resx">
+      <DependentUpon>xpDataViewAccountFamily.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewAPConfig.resx">
+      <DependentUpon>xpDataViewAPConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewAPNTRegister.resx">
+      <DependentUpon>xpDataViewAPNTRegister.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewAPRegister.resx">
+      <DependentUpon>xpDataViewAPRegister.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewARConfig.resx">
+      <DependentUpon>xpDataViewARConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewARRegister.resx">
+      <DependentUpon>xpDataViewARRegister.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewARSummary.resx">
+      <DependentUpon>xpDataViewARSummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewARTradeSummary.resx">
+      <DependentUpon>xpDataViewARTradeSummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewBranch.resx">
+      <DependentUpon>xpDataViewBranch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewCostCenter.resx">
+      <DependentUpon>xpDataViewCostCenter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewCReportPart.resx">
+      <DependentUpon>xpDataViewCReportPart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewDR.resx">
+      <DependentUpon>xpDataViewDR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewPersonnel.resx">
+      <DependentUpon>xpDataViewPersonnel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewPOHeader.resx">
+      <DependentUpon>xpDataViewPOHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewProvider.resx">
+      <DependentUpon>xpDataViewProvider.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewStockByDescription.resx">
+      <DependentUpon>xpDataViewStockByDescription.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewStockInventory.resx">
+      <DependentUpon>xpDataViewStockInventory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewStockInventoryView.resx">
+      <DependentUpon>xpDataViewStockInventoryView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewStockMovementLedger.resx">
+      <DependentUpon>xpDataViewStockMovementLedger.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InheritedControls\xpDataViewStockRequest.resx">
+      <DependentUpon>xpDataViewStockRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MyDesignerForm.resx">
+      <DependentUpon>MyDesignerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xctlDeductionJournal.resx">
+      <DependentUpon>xctlDeductionJournal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xctlDeductions.resx">
+      <DependentUpon>xctlDeductions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xctlDeductionsReflected.resx">
+      <DependentUpon>xctlDeductionsReflected.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xctlEarnings.resx">
+      <DependentUpon>xctlEarnings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xctlEarningsPaid.resx">
+      <DependentUpon>xctlEarningsPaid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xctlManhourDeductions.resx">
+      <DependentUpon>xctlManhourDeductions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xctlManhours.resx">
+      <DependentUpon>xctlManhours.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xctlPayrollJournal.resx">
+      <DependentUpon>xctlPayrollJournal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xctlPayrollSession.resx">
+      <DependentUpon>xctlPayrollSession.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xctlPayroll_Info.resx">
+      <DependentUpon>xctlPayroll_Info.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xdlgDeductionEntry.resx">
+      <DependentUpon>xdlgDeductionEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xdlgIncomeEntry.resx">
+      <DependentUpon>xdlgIncomeEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xdlgManhourDeductionEntry.resx">
+      <DependentUpon>xdlgManhourDeductionEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xdlgManhourEntry.resx">
+      <DependentUpon>xdlgManhourEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Payroll\xmctlIncome.resx">
+      <DependentUpon>xmctlIncome.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rdlgAccountNames.resx">
+      <DependentUpon>rdlgAccountNames.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\xrptStockMasterList.resx">
+      <DependentUpon>xrptStockMasterList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\xrptStockReceiptWithBarcode.resx">
+      <DependentUpon>xrptStockReceiptWithBarcode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\xrptVoucher.resx">
+      <DependentUpon>xrptVoucher.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\xrptVoucherWithBarcode.resx">
+      <DependentUpon>xrptVoucherWithBarcode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\XtraReport1.resx">
+      <DependentUpon>XtraReport1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\XtraReport2.resx">
+      <DependentUpon>XtraReport2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\XtraReportCashReceipt.resx">
+      <DependentUpon>XtraReportCashReceipt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\XtraReportPriceQuotation.resx">
+      <DependentUpon>XtraReportPriceQuotation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\XtraReportViewer.resx">
+      <DependentUpon>XtraReportViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\XtraReportVoucher.resx">
+      <DependentUpon>XtraReportVoucher.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\XtraReport_PurchaseOrder.resx">
+      <DependentUpon>XtraReport_PurchaseOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rfrmVoucher2.resx">
+      <DependentUpon>rfrmVoucher2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sales\SalesDataUploader.resx">
+      <DependentUpon>SalesDataUploader.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sales\xctlPOS.resx">
+      <DependentUpon>xctlPOS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SDKLib\frmModemInfo.resx">
+      <DependentUpon>frmModemInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SDKLib\frmReadPhoneBook.resx">
+      <DependentUpon>frmReadPhoneBook.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SDKLib\frmReadSMS.resx">
+      <DependentUpon>frmReadSMS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SDKLib\frmSMSMain.resx">
+      <DependentUpon>frmSMSMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tools\ReportTool.resx">
+      <DependentUpon>ReportTool.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="tscrnAccountDialog.resx">
+      <DependentUpon>tscrnAccountDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="tscrnStockDialog.resx">
+      <DependentUpon>tscrnStockDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControl1.resx">
+      <DependentUpon>UserControl1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlAccountDetails.resx">
+      <DependentUpon>xctlAccountDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlAdjustDetail.resx">
+      <DependentUpon>xctlAdjustDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlAdjustHeader.resx">
+      <DependentUpon>xctlAdjustHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlAgentBroker.resx">
+      <DependentUpon>xctlAgentBroker.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlAPEntry.resx">
+      <DependentUpon>xctlAPEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlAPNonTradeEntry.resx">
+      <DependentUpon>xctlAPNonTradeEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlAREntry.resx">
+      <DependentUpon>xctlAREntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlBranches.resx">
+      <DependentUpon>xctlBranches.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCargoShipperForwarder.resx">
+      <DependentUpon>xctlCargoShipperForwarder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCashCount.resx">
+      <DependentUpon>xctlCashCount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCashDisbursementDetail.resx">
+      <DependentUpon>xctlCashDisbursementDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCashFooter.resx">
+      <DependentUpon>xctlCashFooter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCashReceiptDetail2.resx">
+      <DependentUpon>xctlCashReceiptDetail2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCashReceiptDocument.resx">
+      <DependentUpon>xctlCashReceiptDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlChargeToAccount.resx">
+      <DependentUpon>xctlChargeToAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlChartOfAccount.resx">
+      <DependentUpon>xctlChartOfAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCheckInfo.resx">
+      <DependentUpon>xctlCheckInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCompany.resx">
+      <DependentUpon>xctlCompany.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlContact.resx">
+      <DependentUpon>xctlContact.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlContactInfo.resx">
+      <DependentUpon>xctlContactInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCostCenter.resx">
+      <DependentUpon>xctlCostCenter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCustomer.resx">
+      <DependentUpon>xctlCustomer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCustomerHeader.resx">
+      <DependentUpon>xctlCustomerHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlCVHeader.resx">
+      <DependentUpon>xctlCVHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlDataBrowser.resx">
+      <DependentUpon>xctlDataBrowser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlDepartments.resx">
+      <DependentUpon>xctlDepartments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlDeviceUser.resx">
+      <DependentUpon>xctlDeviceUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlDivisions.resx">
+      <DependentUpon>xctlDivisions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlDRHeader.resx">
+      <DependentUpon>xctlDRHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlEntityType.resx">
+      <DependentUpon>xctlEntityType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlFormulationHeader.resx">
+      <DependentUpon>xctlFormulationHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlGrid.resx">
+      <DependentUpon>xctlGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlGridBiometricDevices.resx">
+      <DependentUpon>xctlGridBiometricDevices.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlGridNames.resx">
+      <DependentUpon>xctlGridNames.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlGridOffices.resx">
+      <DependentUpon>xctlGridOffices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlHousingApplicant.resx">
+      <DependentUpon>xctlHousingApplicant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlIssueDetail.resx">
+      <DependentUpon>xctlIssueDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlIssueHeader.resx">
+      <DependentUpon>xctlIssueHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlJobOrderDetail.resx">
+      <DependentUpon>xctlJobOrderDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlJobOrderHeader.resx">
+      <DependentUpon>xctlJobOrderHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlLoggedUser.resx">
+      <DependentUpon>xctlLoggedUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlMember.resx">
+      <DependentUpon>xctlMember.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlNameInfo.resx">
+      <DependentUpon>xctlNameInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlOffice.resx">
+      <DependentUpon>xctlOffice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlPersonalInfo.resx">
+      <DependentUpon>xctlPersonalInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlPersonalInfoHousing.resx">
+      <DependentUpon>xctlPersonalInfoHousing.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlPOHeader.resx">
+      <DependentUpon>xctlPOHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlPOStockDetail0.resx">
+      <DependentUpon>xctlPOStockDetail0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlPRDetail.resx">
+      <DependentUpon>xctlPRDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlPRHeader.resx">
+      <DependentUpon>xctlPRHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlPrintInventoryTools.resx">
+      <DependentUpon>xctlPrintInventoryTools.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlProvider.resx">
+      <DependentUpon>xctlProvider.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlProviderLookUp.resx">
+      <DependentUpon>xctlProviderLookUp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlQuotationHeader.resx">
+      <DependentUpon>xctlQuotationHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlRRHeader.resx">
+      <DependentUpon>xctlRRHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlSalesDetail.resx">
+      <DependentUpon>xctlSalesDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlSalesFooter.resx">
+      <DependentUpon>xctlSalesFooter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlScheduler.resx">
+      <DependentUpon>xctlScheduler.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlSections.resx">
+      <DependentUpon>xctlSections.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlService.resx">
+      <DependentUpon>xctlService.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlStockConversionHeader.resx">
+      <DependentUpon>xctlStockConversionHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlStockQuotationDetail.resx">
+      <DependentUpon>xctlStockQuotationDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlStockTransactionDetail.resx">
+      <DependentUpon>xctlStockTransactionDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlSubscriberHeader.resx">
+      <DependentUpon>xctlSubscriberHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlVoucherHeader.resx">
+      <DependentUpon>xctlVoucherHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xctlVoucherHeader2.resx">
+      <DependentUpon>xctlVoucherHeader2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgAccount.resx">
+      <DependentUpon>xdlgAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgAccountNames.resx">
+      <DependentUpon>xdlgAccountNames.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xDlgAmount.resx">
+      <DependentUpon>xDlgAmount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgBank.resx">
+      <DependentUpon>xdlgBank.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgBranch.resx">
+      <DependentUpon>xdlgBranch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgBranches.resx">
+      <DependentUpon>xdlgBranches.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgContact.resx">
+      <DependentUpon>xdlgContact.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xDlgCount.resx">
+      <DependentUpon>xDlgCount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgCustomers.resx">
+      <DependentUpon>xdlgCustomers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgExInclusion.resx">
+      <DependentUpon>xdlgExInclusion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgJobItem.resx">
+      <DependentUpon>xdlgJobItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgMembers.resx">
+      <DependentUpon>xdlgMembers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgPayment.resx">
+      <DependentUpon>xdlgPayment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xDlgPersonnel.resx">
+      <DependentUpon>xDlgPersonnel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgProviders.resx">
+      <DependentUpon>xdlgProviders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xDlgQuantity.resx">
+      <DependentUpon>xDlgQuantity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgStock.resx">
+      <DependentUpon>xdlgStock.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgStockInventory.resx">
+      <DependentUpon>xdlgStockInventory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgSubsidiaries.resx">
+      <DependentUpon>xdlgSubsidiaries.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xdlgSubsidiary.resx">
+      <DependentUpon>xdlgSubsidiary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmBiometricDeviceUser.resx">
+      <DependentUpon>xfrmBiometricDeviceUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmCompany.resx">
+      <DependentUpon>xfrmCompany.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmContact.resx">
+      <DependentUpon>xfrmContact.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmCustomer.resx">
+      <DependentUpon>xfrmCustomer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmDevice.resx">
+      <DependentUpon>xfrmDevice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmDeviceUser.resx">
+      <DependentUpon>xfrmDeviceUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmMember.resx">
+      <DependentUpon>xfrmMember.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmOffice.resx">
+      <DependentUpon>xfrmOffice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmPerson.resx">
+      <DependentUpon>xfrmPerson.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmProvider.resx">
+      <DependentUpon>xfrmProvider.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmVoucher.resx">
+      <DependentUpon>xfrmVoucher.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xfrmVoucherEntry.resx">
+      <DependentUpon>xfrmVoucherEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="xwtStock.resx">
+      <DependentUpon>xwtStock.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zctlJobOrderDetails.resx">
+      <DependentUpon>zctlJobOrderDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="zctlStockTransactionDetails.resx">
+      <DependentUpon>zctlStockTransactionDetails.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\Collapsed.svg" />
+    <Content Include="Reports\Expanded.svg" />
+    <None Include="Resources\bofileattachment_32x32.png" />
+    <None Include="Resources\new_32x321.png" />
+    <None Include="Resources\employeedirectory_32x32.png" />
+    <None Include="Resources\clear_32x321.png" />
+    <None Include="Resources\clearformatting_32x32.png" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Datasets\AccountingDataset.xsc">
+      <DependentUpon>AccountingDataset.xsd</DependentUpon>
+    </None>
+    <None Include="Datasets\AccountingDataset.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>AccountingDataset.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Datasets\AccountingDataset.xss">
+      <DependentUpon>AccountingDataset.xsd</DependentUpon>
+    </None>
+    <None Include="EnterpriseDataset.xsc">
+      <DependentUpon>EnterpriseDataset.xsd</DependentUpon>
+    </None>
+    <None Include="EnterpriseDataset.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>EnterpriseDataset.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="EnterpriseDataset.xss">
+      <DependentUpon>EnterpriseDataset.xsd</DependentUpon>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Resources\wraptext_32x32.png" />
+    <None Include="Resources\spellcheck_32x32.png" />
+    <None Include="Resources\spellcheck_16x16.png" />
+    <None Include="Resources\saveHS.png" />
+    <None Include="Resources\save_32x32.png" />
+    <None Include="Resources\save_16x16.png" />
+    <None Include="Resources\removesheetrows_32x321.png" />
+    <None Include="Resources\removesheetrows_32x32.png" />
+    <None Include="Resources\removesheetrows_16x161.png" />
+    <None Include="Resources\removesheetrows_16x16.png" />
+    <None Include="Resources\printsortdesc_32x321.png" />
+    <None Include="Resources\printsortdesc_32x32.png" />
+    <None Include="Resources\printsortdesc_16x161.png" />
+    <None Include="Resources\printsortdesc_16x16.png" />
+    <None Include="Resources\printsortasc_32x321.png" />
+    <None Include="Resources\printsortasc_32x32.png" />
+    <None Include="Resources\printsortasc_16x161.png" />
+    <None Include="Resources\printsortasc_16x16.png" />
+    <None Include="Resources\philippines_bsp_500_pesos150x62.png" />
+    <None Include="Resources\philippines_bsp_500_pesos.jpg" />
+    <None Include="Resources\philippines_bsp_50_pesos150x61.png" />
+    <None Include="Resources\philippines_bsp_50_pesos.jpg" />
+    <None Include="Resources\philippines_bsp_5_pesos.jpg" />
+    <None Include="Resources\philippines_bsp_5_cents.jpg" />
+    <None Include="Resources\philippines_bsp_25_cents.jpg" />
+    <None Include="Resources\philippines_bsp_200_pesosx150x62.png" />
+    <None Include="Resources\philippines_bsp_200_pesos.jpg" />
+    <None Include="Resources\philippines_bsp_20_pesos150x62.png" />
+    <None Include="Resources\philippines_bsp_20_pesos.jpg" />
+    <None Include="Resources\philippines_bsp_1000_pesos150x62.png" />
+    <None Include="Resources\philippines_bsp_1000_pesos.jpg" />
+    <None Include="Resources\philippines_bsp_100_pesosx200.png" />
+    <None Include="Resources\philippines_bsp_100_pesos150x60.png" />
+    <None Include="Resources\philippines_bsp_100_pesos.jpg" />
+    <None Include="Resources\philippines_bsp_10_pesos.jpg" />
+    <None Include="Resources\philippines_bsp_10_cents.jpg" />
+    <None Include="Resources\philippines_bsp_1_peso.jpg" />
+    <None Include="Resources\noimage.jpg" />
+    <None Include="Resources\New_32x32.png" />
+    <None Include="Resources\navigate_left.png" />
+    <None Include="Resources\importmap_32x32.png" />
+    <None Include="Resources\importmap_16x16.png" />
+    <None Include="Resources\HomeHS.png" />
+    <None Include="Resources\formatastable_32x32.png" />
+    <None Include="Resources\formatastable_16x16.png" />
+    <None Include="Resources\FloppyDisk.png" />
+    <None Include="Resources\editdatasource_32x32.png" />
+    <None Include="Resources\editdatasource_16x16.png" />
+    <None Include="Resources\edit.png" />
+    <None Include="Resources\deletelist_32x32.png" />
+    <None Include="Resources\deletelist_16x16.png" />
+    <None Include="Resources\clear_32x32.png" />
+    <None Include="Resources\clear_16x16.png" />
+    <None Include="Resources\checkbuttons_32x32.png" />
+    <None Include="Resources\borules_32x32.png" />
+    <None Include="Resources\borules_16x16.png" />
+    <None Include="Resources\boresume_32x32.png" />
+    <None Include="Resources\boresume_16x16.png" />
+    <None Include="Resources\bocustomer_32x32.png" />
+    <None Include="Resources\bocustomer_16x16.png" />
+    <None Include="Resources\bocountry_32x32.png" />
+    <None Include="Resources\bocountry_16x16.png" />
+    <None Include="Resources\Annotation_New.png" />
+    <None Include="Resources\addfile_32x32.png" />
+    <None Include="Resources\addfile_16x16.png" />
+    <None Include="Resources\112_ArrowReturnLeft_Blue_24x24_72.png" />
+    <None Include="Resources\109_AllAnnotations_Default_32x32_721.png" />
+    <None Include="Resources\109_AllAnnotations_Default_32x32_72.png" />
+    <None Include="Resources\075b_UpFolder_32x32_72.png" />
+    <None Include="Resources\ClassDiagram1.cd" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Reports\xrptARSummaryAccordingToSOA">
+      <SubType>Component</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Enterprise\Enterprise.XPO\Enterprise.Types.Xpo.NET4.5.2.v19.1.csproj">
+      <Project>{662a951f-70ac-45fb-b9ab-1c300805b136}</Project>
+      <Name>Enterprise.Types.Xpo.NET4.5.2.v19.1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\McREAD.Classes2\McREAD.Classes.csproj">
+      <Project>{0f3145d5-900f-42be-ab36-4e79187e5bbb}</Project>
+      <Name>McREAD.Classes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADClassLibrary\McREADClassLibrary.NET4.vbproj">
+      <Project>{7f20c0a5-a0db-4967-8960-d818820c1d74}</Project>
+      <Name>McREADClassLibrary.NET4</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADCSharpLIb\McREADCSharpLib.NET4.7.2.v24.2.csproj">
+      <Project>{b052f6e4-c757-41e6-b6bb-399d713c2ca2}</Project>
+      <Name>McREADCSharpLib.NET4.7.2.v24.2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADDataEngine\McREADDataEngine.NET4.vbproj">
+      <Project>{9da511d3-25a6-467b-b800-b3f3bfd709c0}</Project>
+      <Name>McREADDataEngine.NET4</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADDialogs\McREADDialogs.NET4.5.2.v19.1.vbproj">
+      <Project>{3ce31da5-ae83-4e3e-90b3-90a6bb61b1ab}</Project>
+      <Name>McREADDialogs.NET4.5.2.v19.1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREADForms\McREADForms.NET4.5.2.v19.1.csproj">
+      <Project>{ae4375e7-59f0-0ef5-0991-71053a5d75a9}</Project>
+      <Name>McREADForms.NET4.5.2.v19.1</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McReadInterfaces\McREADInterfaces.csproj">
+      <Project>{fd7109d8-b34e-4e26-9f98-5930da5250aa}</Project>
+      <Name>McREADInterfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\McREAD\McREAD.NET4.5.2.v19.1.vbproj">
+      <Project>{a6410694-b5a4-444b-894c-11893f04a235}</Project>
+      <Name>McREAD.NET4.5.2.v19.1</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="zkemkeeper">
+      <Guid>{FE9DED34-E159-408E-8490-B720A5E632C7}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

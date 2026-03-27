@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataBaseObjectModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="efe57fd7-58ff-42c9-b942-60e6e483764f" dbName="Database" connectionInfo="77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxEZXZFeHByZXNzWHBvR2VuZXJhdG9yU2V0dGluZ3MgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSIgeG1sbnM6eHNkPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYSIgcHJvdmlkZXJLZXk9IiZsdDtDdXN0b20gY29ubmVjdGlvbiBzdHJpbmcmZ3Q7Ij4NCiAgPHBhcmFtZXRlcj4NCiAgICA8Q29ubmVjdGlvblBhZ2VTZXR0aW5nc0l0ZW0gbmFtZT0iJmx0O0N1c3RvbSBjb25uZWN0aW9uIHN0cmluZyZndDsiIHZhbHVlPSJYcG9Qcm92aWRlcj1NU1NxbFNlcnZlcjtkYXRhIHNvdXJjZT0uXDt1c2VyIGlkPXNhO3Bhc3N3b3JkPWN5YmVyZ2VuZTtpbml0aWFsIGNhdGFsb2c9U291dGhlcm5VbmlvbjIwMjI7UGVyc2lzdCBTZWN1cml0eSBJbmZvPXRydWUiIC8+DQogIDwvcGFyYW1ldGVyPg0KPC9EZXZFeHByZXNzWHBvR2VuZXJhdG9yU2V0dGluZ3M+" namespace="Enterprise.Types.Generated.XPO.SMSMessaging" connectionString="XpoProvider=MSSqlServer;data source=.\;user id=sa;password=cybergene;initial catalog=SouthernUnion2022;Persist Security Info=true" dataBaseShemaInfo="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" generateConnectionHelper="true" generateStoredProcedures="false" fieldNameCase="Unchanged" generateDefaultConstructors="false" createdInVersion="20.2.3.0" generateJsonSerializationContractResolver="true" generateServiceCollectionExtensions="false" lastModifiedInVersion="20.2.3.0" name="ORMDataModelMSMessaging" xmlns="http://schemas.microsoft.com/dsltools/ORMDataModel">
+  <classes>
+    <dataBaseObjectModelHasClasses Id="0eca894e-0aad-426f-9b29-7b2bb1b57316">
+      <xpObject Id="a72e3a7c-e358-40df-b1aa-99362460b155" name="SMS_Inbox" baseClass="XPCustomObject" userFileName="SMS_Inbox" designerFileName="SMS_Inbox.Designer" className="SMS_Inbox" virtualBaseClass="XPCustomObject" persistent="SMS_Inbox" virtualName="SMS_Inbox">
+        <fields>
+          <generalXpObjectHasFields Id="5c0e10bd-9905-42e8-b117-9d9e33cc1148">
+            <field Id="39b85beb-d6c2-4f57-be41-0115ec83ff51" name="SMS_InboxId" columnType="Int32" key="true" isIdentity="true" persistent="SMS_InboxId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="55a6a3a1-d1ba-47b1-9bcb-3ccf6508dae0">
+            <field Id="2be24c65-b26c-4c9a-bf79-183b9506af81" name="Message" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a1e1b9b5-4f51-4b9a-93e0-fbe094e5a194">
+            <field Id="11ac0754-a782-4bf9-9523-e5c58063a3fc" name="TimeStamp" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7087e4e8-09c2-4759-a1be-b65499943365">
+            <field Id="f3e34f49-31e5-4ec9-ba85-fb39f5d839d0" name="SenderPhone" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ec3646ab-e6ab-4e09-9343-5627fb70f33e">
+            <field Id="1905e2ad-94fb-4fc7-90d8-e18affb14b90" name="SMSC" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0f71554b-309c-4dba-8605-f47763cad225">
+            <field Id="d01daaa2-5a89-4a6b-a73b-c60a811acd49" name="MessagePart" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6c2a6aea-306a-4ae3-be8e-18063239eafe">
+            <field Id="a28bb0fc-dca4-4afd-a968-87c64aaf1781" name="IsRead" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="63f9e112-95d0-4edf-b3d0-dd65cc25ee33">
+      <xpObject Id="ecc5740e-89ac-444c-a97a-be01d6f1dd03" name="PhoneContact" baseClass="XPCustomObject" userFileName="PhoneContact" designerFileName="PhoneContact.Designer" className="PhoneContact" virtualBaseClass="XPCustomObject" persistent="PhoneContact" virtualName="PhoneContact">
+        <fields>
+          <generalXpObjectHasFields Id="b8114ea4-3635-487f-a2c0-dc638d9177b1">
+            <field Id="44d8b585-c668-4968-9389-259c9a15617c" name="PhoneNumber" key="true" persistent="PhoneNumber" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="85903a0e-b068-47b1-a437-20fe6c57f48d">
+            <field Id="f2d462b7-7ed8-4c09-befe-de427bffaa1c" name="PhoneContactAlias" virtualColumnType="String" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8dc5ae88-7395-4945-8855-d1d531c76c93">
+            <field Id="5e90f3cb-2ba4-4aec-ba02-93c5da0955bf" name="ContactInfoId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4cb25d30-fe30-474b-b950-1a506dc17293">
+            <field Id="852abfb7-3c46-4097-9793-758bf9c39a2b" name="ContactId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0a854251-aa50-4c89-9f82-fd03f1a2913b">
+            <field Id="29e40fa6-d33a-4449-befe-16f24d580c86" name="CustomerId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="70c88afe-c4fa-4805-843d-182df929637d">
+            <field Id="ff1d2b59-7f12-48bb-8b16-c66e4f127775" name="PersonnelId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="81a16362-55f1-4526-9b8c-68641278e456">
+            <field Id="2627456a-96b4-4a9a-b7a6-8e3e354ac437" name="ProviderId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9c95eba9-fc63-4ea7-b300-dbd56a67694c">
+            <field Id="68306e17-f749-4f01-8c18-104a9e449465" name="MemberId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c2beb3dc-7a66-42f2-baec-8b248a496598">
+            <field Id="5838ee4a-84d3-4a33-bbbe-b26346883bae" name="BranchId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9341d5eb-69f1-4887-bf18-6d7c0fb166ad">
+            <field Id="ea31af79-3c65-449a-abb6-686111775e9e" name="SubsidiaryAccountId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9beba0de-88b7-410c-92c9-91421aa95f4a">
+            <field Id="78cb017d-9597-4d2a-8d6e-e9c7cc60c8a7" name="HostBranchId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="da08223d-2d08-429a-b67c-fce28dc5a688">
+            <field Id="c24e0bb1-983c-4b14-a9fb-d1a982dbf32e" name="ClientId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="bd10469e-b26b-490b-9b12-dc83115d0d7a">
+      <xpObject Id="a99e7b11-5074-4e9d-9577-d7dfcae6e791" name="SMS_Outbox" baseClass="XPCustomObject" userFileName="SMS_Outbox" designerFileName="SMS_Outbox.Designer" className="SMS_Outbox" virtualBaseClass="XPCustomObject" persistent="SMS_Outbox" virtualName="SMS_Outbox">
+        <fields>
+          <generalXpObjectHasFields Id="afe98451-6710-4369-a6c5-cc68a4fb86a8">
+            <field Id="04ae2339-9ed1-4e39-b418-654e4128346c" name="SMS_OutboxId" columnType="Int32" key="true" isIdentity="true" persistent="SMS_OutboxId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="13b6fad4-60fc-4bc7-8906-46afd2ffe416">
+            <field Id="40baa0ba-8f43-455d-a005-de9c88301001" name="Message" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="555cacf2-c7af-4ef2-bfd2-45aa589e0a94">
+            <field Id="4d8e7ddd-814a-45ca-95d4-d00d2e3f14a4" name="SentTimeStamp" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="17198607-dc95-4c3a-bf60-a27a753c2dc6">
+            <field Id="050d1619-1f2d-4a91-a448-8616877f2df2" name="ReceiverPhone" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="Unlimited" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="49196baa-b919-425f-960b-3f5cd019544f">
+            <field Id="4412f718-2ca2-4f41-8b07-e3b684cd6b72" name="SMSC" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6b66774b-79a7-4afc-855d-85aadf70d144">
+            <field Id="64ed2a32-17c3-4c24-9785-54f2e6ed2c02" name="MessagePart" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="517b5186-419b-4fe2-a679-a2dfff5e81ee">
+            <field Id="5e0bfb08-2392-436d-bbca-41141a03c01b" name="RequestTimeStamp" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0af68f22-3240-4805-81e0-b7742f3b050b">
+            <field Id="0683372b-6b9f-4db5-8fc6-8d64f5f2bdeb" name="PersonnelId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="27da5273-978e-4594-9bc7-b036d7bf23d8">
+            <field Id="0b377c11-a6c2-4815-bef3-c9e5dcc7993d" name="IsSystemGenerated" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="977b6293-a9f1-45d2-a242-77c058bb0612">
+            <field Id="b366d0e3-4323-42a2-9620-c9e78af24887" name="Remarks" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="16fbcb59-9941-4dfb-9982-842496f2652a">
+            <field Id="a924321a-e1c7-4284-982d-8b59ac59d152" name="IsSent" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" defaultValue="Boolean#False" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="32785ff1-a79f-4ae8-b3cb-e7c6ab85e12f">
+            <field Id="af8229cd-afde-42f0-b59c-a49ca213e58e" name="NumberOfRetries" columnType="Int16" virtualColumnType="Int16" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7a753c3b-1366-47c8-ba5e-bb02d869332f">
+            <field Id="4eeffb52-d0c8-499e-a321-1bbfdf14c0c5" name="HostBranchId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="32c17fa9-2750-487a-bedd-e58d207e3e66">
+      <xpObject Id="4d20f650-5005-4e22-a8a4-ec4c4521cad4" name="SMS_Stat" baseClass="XPCustomObject" userFileName="SMS_Stat" designerFileName="SMS_Stat.Designer" className="SMS_Stat" virtualBaseClass="XPCustomObject" virtualName="SMS_Stat">
+        <fields>
+          <generalXpObjectHasFields Id="445fa58d-881d-4a4f-9e47-73b60f2777b2">
+            <field Id="eab8eb5f-d249-4041-96ee-6725906e228a" name="SMS_StatId" columnType="Int32" key="true" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d14fe199-14a9-46b0-8857-cd7f283d6eed">
+            <field Id="4176ec77-b9d7-40cb-99ad-21c5f7f2458d" name="SMS_Received" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="80d35290-c125-467f-967f-f80de99e091e">
+            <field Id="112c7bb0-64f3-484a-b89c-ff41590d5338" name="SMS_Sent" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="15fd10a3-7b84-444e-9eff-8ba19631c0db">
+            <field Id="61d83e57-b8be-4d20-894f-66ceb927ce9b" name="Request" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="08a839f9-c8ef-4f4a-998c-62a60a361817">
+            <field Id="36f3a72f-534d-4be6-815d-45f74c0e8fec" name="RequestServed" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+  </classes>
+</dataBaseObjectModel>

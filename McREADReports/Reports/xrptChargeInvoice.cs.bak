@@ -1,0 +1,40 @@
+﻿using System;
+using System.Drawing;
+using System.Collections;
+using System.ComponentModel;
+using DevExpress.XtraReports.UI;
+using Enterprise.Types.GeneratedTypes.XPO;
+
+namespace Enterprise.UI.Inventory
+{
+    public partial class xrptChargeInvoice : DevExpress.XtraReports.UI.XtraReport
+    {
+        public Personnel approvedBy1
+        { get; set; }
+        public Personnel approvedBy2
+        { get; set; }
+        public Personnel preparedBy
+        { get; set; }
+
+        public xrptChargeInvoice()
+        {
+            InitializeComponent();
+        }
+
+        public xrptChargeInvoice(object obj)
+        {
+            InitializeComponent();
+            this.DataSource = obj;
+        }
+
+        private Inventory.InventoryDatasetTableAdapters.DocumentInfoViewTableAdapter documentInfoViewTableAdapter;
+        private Inventory.InventoryDatasetTableAdapters.StockReceiptDetailViewTableAdapter stockReceiptDetailViewTableAdapter;
+        private Inventory.InventoryDataset inventoryDataset1 = null;
+        private Inventory.InventoryDatasetTableAdapters.StockReceiptHeaderViewTableAdapter stockReceiptHeaderViewTableAdapter;
+
+        private void xrLabelPreparedBy_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        {
+
+        }
+    }
+}

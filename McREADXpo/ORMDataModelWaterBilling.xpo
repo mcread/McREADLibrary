@@ -1,0 +1,433 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataBaseObjectModel xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="13c8f030-62d3-4c87-9ca0-71feb7d31e3b" dbName="mcread_lgujasaanwater_db" connectionInfo="77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxEZXZFeHByZXNzWHBvR2VuZXJhdG9yU2V0dGluZ3MgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSIgeG1sbnM6eHNkPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYSIgcHJvdmlkZXJLZXk9Ik1TU3FsU2VydmVyIj4NCiAgPHBhcmFtZXRlcj4NCiAgICA8Q29ubmVjdGlvblBhZ2VTZXR0aW5nc0l0ZW0gbmFtZT0ic2VydmVyIiB2YWx1ZT0iMTI3LjAuMC4xIiAvPg0KICAgIDxDb25uZWN0aW9uUGFnZVNldHRpbmdzSXRlbSBuYW1lPSJkYXRhYmFzZSIgdmFsdWU9Im1jcmVhZF9sZ3VqYXNhYW53YXRlcl9kYiIgLz4NCiAgICA8Q29ubmVjdGlvblBhZ2VTZXR0aW5nc0l0ZW0gbmFtZT0idXNlSW50ZWdyYXRlZFNlY3VyaXR5IiB2YWx1ZT0iRmFsc2UiIC8+DQogICAgPENvbm5lY3Rpb25QYWdlU2V0dGluZ3NJdGVtIG5hbWU9InVzZXJpZCIgdmFsdWU9InNhIiAvPg0KICAgIDxDb25uZWN0aW9uUGFnZVNldHRpbmdzSXRlbSBuYW1lPSJwYXNzd29yZCIgdmFsdWU9ImN5YmVyZ2VuZSIgLz4NCiAgICA8Q29ubmVjdGlvblBhZ2VTZXR0aW5nc0l0ZW0gbmFtZT0icmVhZCBvbmx5IiB2YWx1ZT0iMSIgLz4NCiAgICA8Q29ubmVjdGlvblBhZ2VTZXR0aW5nc0l0ZW0gbmFtZT0iZ2VuZXJhdGVDb25uZWN0aW9uSGVscGVyIiB2YWx1ZT0idHJ1ZSIgLz4NCiAgPC9wYXJhbWV0ZXI+DQo8L0RldkV4cHJlc3NYcG9HZW5lcmF0b3JTZXR0aW5ncz4=" namespace="Enterprise.Types.GeneratedTypes.XPO.Billing" connectionString="XpoProvider=MSSqlServer;data source=127.0.0.1;user id=sa;password=cybergene;initial catalog=mcread_lgujasaanwater_db;Persist Security Info=true" dataBaseShemaInfo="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" generateConnectionHelper="true" generateStoredProcedures="false" fieldNameCase="Unchanged" generateJsonSerializationContractResolver="false" generateServiceCollectionExtensions="false" lastModifiedInVersion="19.2.3.0" name="odmWaterBilling" xmlns="http://schemas.microsoft.com/dsltools/ORMDataModel">
+  <classes>
+    <dataBaseObjectModelHasClasses Id="254ebdeb-0cd6-4cf8-9e19-d74c5a60c6ff">
+      <xpObject Id="40be83b1-e6ba-4b5c-81ca-f5e9a1ba00ca" name="Subscriber" baseClass="XPCustomObject" userFileName="Subscriber" designerFileName="Subscriber.Designer" className="Subscriber" virtualBaseClass="XPCustomObject" persistent="Subscriber" virtualName="Subscriber">
+        <fields>
+          <generalXpObjectHasFields Id="79739b2b-c086-4097-ada4-2110a912c5a5">
+            <field Id="14cca2a8-04cb-47a6-b25b-a9ea2d9ae8fe" name="SubscriberId" columnType="Int32" key="true" isIdentity="true" persistent="SubscriberId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="edf812bf-2a2b-4326-b7ee-fba608bd97d0">
+            <field Id="326d55cb-2605-4292-922e-65ecd3eb5dbf" name="BranchId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9fe73a5d-a584-47ac-8ea5-c80d210f1d83">
+            <field Id="35f4eef0-600b-4f9c-9a12-f2b3b0851c37" name="SubscriberClassCode" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="1" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8221c3e5-9e28-42dc-85d9-cc718d10b00f">
+            <field Id="01214d8c-0e7d-4db1-bd1e-fc357f013feb" name="WaterSourceCode" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="1" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7fa1f1eb-fcea-43b1-a373-c8eb9479e993">
+            <field Id="3eacc8d6-47b8-4e6a-a81c-0a43b45c0746" name="PipeSize" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="4" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f56c8dad-7c0b-4570-a438-e6cea61c68cc">
+            <field Id="728cd0fd-f18b-4445-a275-aed1dd06d4d5" name="MeterNumber" displayName="Meter No." persistent="MeterNumber" virtualColumnType="String" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7675f502-879b-48db-9876-747bd0423cfd">
+            <field Id="ae5fdd03-cb45-427d-982e-e6f4f4ec8fdf" name="CustomerId" columnType="Int32" displayName="Customer Id" persistent="CustomerId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ac5d5094-6068-4f19-8198-1569665e7bc2">
+            <field Id="f9b0f251-ad65-468e-9c57-c9c0b8e98efe" name="DateInstalled" columnType="DateTime" persistent="DateInstalled" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ef760b05-e280-46e3-a32a-4b26e4eb2e1d">
+            <field Id="592bc256-fbdc-416c-9236-880c59eb5a9c" name="StatusId" columnType="Int32" persistent="StatusId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="84496070-e02a-434e-849e-0bf63b8e2331">
+            <field Id="03e52d59-52ce-494f-a305-0baa94678f4b" name="DistrictId" columnType="Int32" persistent="DistrictId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="aa24292e-09b5-473f-a9ff-867be4489db1">
+            <field Id="4c056879-141d-44de-bf6f-80eba8533e50" name="DateRegistered" columnType="DateTime" persistent="DateRegistered" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0252d8e3-2db5-4f87-bf29-9740cf54eb50">
+            <field Id="fb6b8ab5-89bd-4b55-9f74-9f098b883765" name="ContactInfoId" columnType="Int32" persistent="ContactInfoId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ab5a46a2-65d2-4bb0-bd25-076ef4ddd2a6">
+            <field Id="eb0105f5-08fa-4f9b-bed5-1349ad7b3409" name="LastMeterReadId" columnType="Int32" persistent="LastMeterReadId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ff8af116-67b5-4a4e-81cb-5715a230a7a3">
+            <field Id="a8220454-6d56-4433-a11c-c219711081f0" name="Phase" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="5" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2c5297c9-f704-412b-8769-7dc52d5285ad">
+            <field Id="da5ef681-dcb1-4866-9954-6d1a2306bcb3" name="Block" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="2" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="20491022-ce17-498f-8a32-23b8c4e97b0d">
+            <field Id="5f498d1b-a311-42fd-8320-d3ad619b3adc" name="Lot" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="10" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="860fbd4b-0b2a-4033-a240-67a15e9352f7">
+            <field Id="116d188c-75b5-42a8-94c5-ee0f6d2bc110" name="AcctNo" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="10" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="daf077ed-24bc-4221-a4ba-056e5b9c2b64">
+            <field Id="8ee6246a-63cc-465c-97e9-66c2880c4b8f" name="IsMeterRead" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0cfb855d-e86b-42e1-98d6-70c22ee33ea2">
+            <field Id="b5600840-19c8-4b67-86c3-38201fcb86e3" name="IsAllowDiscount" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="cd9bf844-f7d1-4ef1-b064-ce45f21d6617">
+            <field Id="e14e3ba9-feb3-4f79-913b-b41a4e0f716b" name="SubsidiaryAccountId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8c3bf6c5-0817-43b5-9603-9fdb14138f87">
+            <field Id="f93fe179-b8d7-44d3-99de-323ec260a081" name="Remarks" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="cf642852-8a46-4350-9802-08b1eae2907a">
+            <field Id="5fa4db20-f9bb-4a60-9c5d-74d6d47e7e59" name="DiscountRate" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="133e64bd-126d-4f23-bc69-5c16302d720f">
+      <xpObject Id="d683224f-1f76-4595-a600-1ccc4bc9d1cd" name="MeterReading" baseClass="XPCustomObject" userFileName="MeterReading" designerFileName="MeterReading.Designer" className="MeterReading" virtualBaseClass="XPCustomObject" persistent="MeterReading" virtualName="MeterReading">
+        <fields>
+          <generalXpObjectHasFields Id="2ff63686-1e1c-401b-ab97-ff28688a0dce">
+            <field Id="4e0523a4-1cd6-45ad-8156-66b12dfd3121" name="MeterReadId" columnType="Int32" key="true" isIdentity="true" persistent="MeterReadId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a4952817-4196-44fe-ae60-d0968a6588b4">
+            <field Id="cdfec899-4554-4f22-b490-b34a063eb35f" name="SubscriberId" columnType="Int32" persistent="SubscriberId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="1a8e1dff-8811-4bd1-85d7-ef57805a686b">
+            <field Id="605420b8-312b-4e3c-b84a-9a9fb444d9db" name="PreviousReading" columnType="Decimal" displayName="Previous" persistent="PreviousReading" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="218d0afb-b594-4062-b39c-42216a304048">
+            <field Id="e956dac6-3a0e-4048-8e8c-e806f79cfc96" name="CurrentReading" columnType="Decimal" displayName="Current" persistent="CurrentReading" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="aed054f4-46d0-4f1c-a065-30c8ec7c91b3">
+            <field Id="4df0d757-f0f8-4780-8d8c-150b1876b942" name="TotalConsumption" columnType="Decimal" displayName="Total Consumed" persistent="TotalConsumption" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a7da8d58-1f57-4550-b1c9-cc9e31ac469b">
+            <field Id="76fc5153-c3af-46ac-b132-122f3a6fd50c" name="ReadingDate" columnType="DateTime" displayName="Reading Date" persistent="ReadingDate" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4c4b7c0e-e546-4fb5-a734-20dad2eafed8">
+            <field Id="73c7a58b-7aa5-4c24-9f81-3bce43a76241" name="BillPeriodId" columnType="Int32" displayName="Bill Period" persistent="BillPeriodId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="3880ef74-5de2-4032-86ae-b82b51363e0e">
+            <field Id="80fb8d26-f7d4-4b6e-82b0-a29346ef4f94" name="PreviousReadingDate" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="31010f59-9311-439a-80a4-c0fd414035ac">
+            <field Id="f1b237da-23e6-46b2-8044-d4f5ab3b28ec" name="BranchId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="ec18aa0e-adbf-47bd-8e85-485b25083afe">
+      <xpObject Id="12b1fdad-a73a-4ecd-b82d-31287e34f946" name="BillPeriod" baseClass="XPCustomObject" userFileName="BillPeriod" designerFileName="BillPeriod.Designer" className="BillPeriod" virtualBaseClass="XPCustomObject" persistent="BillPeriod" virtualName="BillPeriod">
+        <fields>
+          <generalXpObjectHasFields Id="0c794e13-09ab-490b-ae36-f2656ee980fd">
+            <field Id="fbe4caa3-f7c7-466d-8ddb-e09fb97565a0" name="BillPeriodId" columnType="Int32" key="true" isIdentity="true" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="8f8dfd17-cb2c-4751-9e91-9bddb5dec2fe">
+            <field Id="ca7b2677-e06c-493c-a3b6-2b9639af0f49" name="PeriodFrom" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="2efe78b1-8f72-4423-82f5-c4cdf3be9d44">
+            <field Id="501b90f3-064e-4334-be8f-f60606d59f9d" name="PeriodTo" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="99393c39-3eff-405d-aa52-36e92bd13a56">
+            <field Id="25d2aa09-9862-4e20-ae35-d1b07d37d80a" name="DueDate" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="76f633d6-0971-4942-94c0-b48575567382">
+            <field Id="c3ddb5f8-d5d0-490c-aaa2-6a1a8899856b" name="IsActive" columnType="Boolean" persistent="IsActive" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c1aba09d-531b-460d-9814-0902d6b02342">
+            <field Id="de76c7e8-ebb7-4a37-a825-e9192748a955" name="BillMonth" persistent="BillMonth" virtualColumnType="String" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="69142e9f-c916-409a-b2ab-ca84834ccf20">
+            <field Id="2a70f33f-7c40-4b2f-8d5a-748c899d0547" name="ReadingDate" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a27cea04-2ceb-4725-89ac-3ddb8fc63b55">
+            <field Id="b5785ef0-a30c-4b5f-b75d-88bd04b827bc" name="VoucherId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="fcb6c4f7-8e6b-4d9a-afae-816c37de93a6">
+      <xpObject Id="4dfdf50d-9346-425b-b8db-2666cebfb117" name="BillRate" baseClass="XPCustomObject" userFileName="BillRate" designerFileName="BillRate.Designer" className="BillRate" virtualBaseClass="XPCustomObject" persistent="BillRate" virtualName="BillRate">
+        <fields>
+          <generalXpObjectHasFields Id="ebe5ff8f-49ae-442c-b4cd-68f38f05f23b">
+            <field Id="45485ac4-4ff7-4903-8028-1dc0bd346318" name="RateId" columnType="Int32" key="true" isIdentity="true" persistent="RateId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a6b4999e-4f0b-48ba-8154-4da7aff9dac6">
+            <field Id="a5a24bf2-5fd5-4a80-8cd2-2995fd2d89ee" name="BranchId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="216c984f-3eb9-43fe-b590-0731d028b619">
+            <field Id="9fd21561-3235-413e-8208-d74f7586ac0f" name="SubscriberClassCode" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="5" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ef8da12d-c5ba-4229-a34c-5801aff1a640">
+            <field Id="b36d29d5-2ede-4c6d-bb86-5fe8c74d694c" name="WaterSourceCode" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="1" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f52b6680-c971-4126-85ae-3c4d12fe5f05">
+            <field Id="bcea10f4-e3d9-4762-937e-028c11d8a9dc" name="PipeSize" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="4" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4fb9f709-39b4-4080-8026-131cd7129b49">
+            <field Id="0ad5ab0c-b6b6-4bdf-8ece-56319971de53" name="MinimumRate" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="35420c51-90c4-4189-84da-f7db4594f35c">
+            <field Id="1c37d530-cfd7-4081-92aa-c9064f3593f7" name="MinimumConsumption" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="91a1bec3-0e7a-4fca-a953-59ffd26c853f">
+            <field Id="d11c384f-d77e-4e89-9c6e-8592dc498125" name="Rate" columnType="Double" persistent="Rate" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0769682b-93fc-4433-bf76-8020472634ef">
+            <field Id="a63860a8-8eb2-4554-a8ab-58df43a55ead" name="IsActive" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="13224896-7969-41f9-b6d4-89696fc0ce17">
+            <field Id="2b4e7c4f-33b8-4677-9405-7336029238ee" name="DateRevised" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ed392a18-dfa4-4321-a676-eba55a5e6f8e">
+            <field Id="d2de93c4-8c18-42e2-85d2-e03fb6ae4993" name="ExcessTen" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ed17ece8-307e-4c5f-9a23-503534dbd5cf">
+            <field Id="b7168d24-4ab6-46a7-b53f-c5704c531e13" name="ExcessTwenty" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="351ff09b-7a1f-4c81-8b47-b1e4634d485e">
+            <field Id="02b73b10-fed1-4ea6-811f-c42b94cbf446" name="ExcessThirty" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e8a3314e-57e4-471f-ab20-c9347b9d2b5b">
+            <field Id="27151ba0-8e75-49fd-8db2-c6f921f3a010" name="ExcessForty" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6662eab1-467e-4ee0-b1b8-56e2112c9f42">
+            <field Id="ed815b39-3deb-48b0-8fb6-cbbf3cd64936" name="ExcessFifty" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5fec8c13-ac2c-4880-8cb0-0425636f69ec">
+            <field Id="16ed32eb-9792-4a14-9bad-baab4f7d0220" name="ExcessSixty" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f86ecbc9-4d94-4822-a605-e5b856a830e8">
+            <field Id="40c9dd6d-31a6-4877-b412-ed35af617515" name="ReconnectionFee" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d325f331-e406-4299-b27e-8198499e9022">
+            <field Id="05ed59df-9cdf-42b7-8296-a9105d6c8dd6" name="SurchargeRate" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f4a7082e-b049-4524-8917-f8b5e61bcde3">
+            <field Id="82f52b36-1570-41ea-a8c8-9dd6f995a231" name="ReconnectionAccountId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="7a00ce29-9f1f-441b-be4c-54eb8e4acfa1">
+            <field Id="903c691b-545c-4ae3-8c7b-348b9a5dec8d" name="SurchargeAccountId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0019f465-4d1c-456f-9dad-bec13295c98b">
+            <field Id="0d2ee0f1-6c7d-43f5-9964-648fc4a16cdc" name="MeterCharge" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0f22bcc6-d3b8-40a1-9ff8-81eb65bf5fbc">
+            <field Id="f2acfc7b-643b-4b02-be91-b5ce22f16ef6" name="MeterChargeAccountId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5e3330d5-5bf3-42df-bac3-f0cba2cdafad">
+            <field Id="a6aa37f8-af43-4ecc-905b-278cde31534e" name="DiscountRate" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="163757ae-e86b-4267-869a-cdf0190f67ef">
+            <field Id="e6a45ab0-477b-408e-a49c-6892a04cc0f3" name="DiscountAccountId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="67bc5f8b-4aa2-4b67-bae2-526cdc237bed">
+            <field Id="0a7914d7-9828-4064-a2a3-a85c2556e519" name="SurchargeGracePeriod" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a4a97470-df0c-47de-8afa-9a9869f2f376">
+            <field Id="c50defe4-2a96-4acc-bc68-5abcef0468ff" name="OtherChargesAccountId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="2a45b1ad-854d-42fc-a911-99cb28936976">
+      <xpObject Id="dff33ec4-42a6-4eb7-8fc6-f49bc06fcf03" name="District" baseClass="XPCustomObject" userFileName="District" designerFileName="District.Designer" className="District" virtualBaseClass="XPCustomObject" persistent="District" virtualName="District">
+        <fields>
+          <generalXpObjectHasFields Id="d8d6c754-2be4-4e9e-8819-1d20bd355154">
+            <field Id="8fe845f3-8ee8-4864-ae41-8c06bb196b5b" name="DistrictId" columnType="Int32" key="true" isIdentity="true" persistent="DistrictId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4eebd618-80e4-4449-a977-0bece5375f20">
+            <field Id="f41de1fb-b0c1-48de-a419-e55effe26d01" name="DistrictName" displayName="District Name" persistent="DistrictName" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="25" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="26086b9e-bbd5-4aed-b646-51c5e27ca5db">
+      <xpObject Id="8f33e91c-d402-44f2-8769-17cca0b2bf41" name="Bill" baseClass="MeterReading" userFileName="WaterBill" designerFileName="WaterBill.Designer" className="Bill" virtualBaseClass="MeterReading" persistent="WaterBill" virtualName="Bill">
+        <fields>
+          <generalXpObjectHasFields Id="b2293b39-5e00-4490-bafb-e1e42173328b">
+            <field Id="27311a4f-91ec-4ac8-8aa4-51bf84c7ce91" name="CurrentCharge" columnType="Double" persistent="CurrentBill" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="fc928db2-1da9-4e74-ad55-0dbeb9f1396f">
+            <field Id="8ff26c93-4f6a-4eed-97f4-820f5308887a" name="Surcharge" columnType="Double" persistent="Surcharge" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5e0ceba7-e4e9-45bf-901b-355cbfb28b43">
+            <field Id="6015878f-08f4-41ca-abb3-472e457a2e70" name="DueDate" columnType="DateTime" persistent="DueDate" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f1d26626-3608-424e-91c9-3cdc191ce96d">
+            <field Id="9a7948a2-461e-4155-9022-4634648d45b9" name="IsGLPosted" columnType="Boolean" persistent="IsGLPosted" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9a170ffa-8cca-4c3e-b920-a362b474c0b0">
+            <field Id="45f21e7d-5558-424f-8609-5784edbfe0dc" name="ARAccountId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="083c2824-e3e3-4039-a9a9-1c11b7443edc">
+            <field Id="9b81fdc5-d3ac-4bb0-b51f-d564111fb8ec" name="IsPaid" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b7821550-1f87-4d3e-986d-065f760c0ee4">
+            <field Id="1b85794c-9196-48e8-a654-b3ef1bc1067d" name="IsSurcharged" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="a82bf779-aa40-427f-9052-c662fa6a5d46">
+            <field Id="5efce16f-89d3-490c-9c84-50fcf6c0af43" name="Remarks" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4b3b3673-4117-4e7e-a9f1-06c021f37f8d">
+            <field Id="b23c899e-850e-4271-9b95-4f53a4fbd300" name="CustomerId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="1fb9f546-5612-4b87-9900-18faad5f2e36">
+            <field Id="862a1437-87b4-41cf-894f-02b95e955819" name="Arrears" columnType="Double" persistent="Arrears" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="33b36941-6216-4bdf-ad2a-18da2243bab8">
+            <field Id="3230ab30-6d0e-4450-864a-521043b86c4d" name="TotalDue" columnType="Double" persistent="TotalCharges" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9a6e25ad-8bc9-443e-b813-7835b6272d5f">
+            <field Id="ef80ba32-e378-4a94-a936-c4e16beef2de" name="Tax" columnType="Double" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6c8769ed-b701-4345-8ace-51a262dc5243">
+            <field Id="a7c36e60-0223-4dfe-a683-a4d5cd53cd9d" name="IsAddTax" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="3b2e3332-5343-497e-8b45-230f7ccd74b4">
+            <field Id="1875f29f-8ba6-4b66-a28d-4bc0e904678a" name="Discount" columnType="Double" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5004667e-8719-48fb-ab02-ab6a56941870">
+            <field Id="d10c2f29-8fee-41c9-93bd-5fd97dba6c23" name="OtherCharges" columnType="Double" virtualColumnType="Double" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="41844d67-00a6-408a-80fc-85ba9c236689">
+            <field Id="8644daaa-6176-497f-89db-0acbc04b5185" name="RateId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+        </fields>
+        <superClass>
+          <inheritance Id="f04c8a98-b15b-4751-ae07-dcc9274dfb50">
+            <xpObjectMoniker Id="d683224f-1f76-4595-a600-1ccc4bc9d1cd" />
+          </inheritance>
+        </superClass>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="f3b06b7c-b9ba-487a-a3a2-b8b22b70b53d">
+      <xpObject Id="0402a2a2-eb96-4896-b0da-8c4261a635c2" name="SubscriberStatus" baseClass="XPCustomObject" userFileName="SubscriberStatus" designerFileName="SubscriberStatus.Designer" className="SubscriberStatus" virtualBaseClass="XPCustomObject" persistent="SubscriberStatus" virtualName="SubscriberStatus">
+        <fields>
+          <generalXpObjectHasFields Id="52856c24-3086-4341-81a9-3672a9f99ddd">
+            <field Id="9550f45f-28b5-4682-9477-c9cef1d52157" name="StatusId" columnType="Int32" key="true" isIdentity="true" persistent="StatusId" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="348a580d-36ec-4d42-b3ca-d88dd2ee57ea">
+            <field Id="9c24b27f-4249-425f-a2c9-963ed0e0b6ac" name="Description" persistent="Description" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="25" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="e01231b7-7089-4a96-b0be-e1341d6c8802">
+      <xpObject Id="d59a596d-48e7-472b-8575-02347706326c" name="BillSummary" baseClass="XPCustomObject" userFileName="BillSummary" designerFileName="BillSummary.Designer" className="BillSummary" virtualBaseClass="XPCustomObject" persistent="BillSummary" virtualName="BillSummary">
+        <fields>
+          <generalXpObjectHasFields Id="1d2de88c-eb63-4ebc-8cc0-f49eda499f84">
+            <field Id="7a65d4e0-1a9f-45c2-a1bf-33d04afc98b2" name="CurrentCharge" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="f1f3c889-511f-44f1-b9c1-b554f9cd9d9c">
+            <field Id="7b7bc972-37e6-4548-b3ad-93b322e7ddb8" name="Arrears" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ebaf968c-c00a-4d35-b4e0-4c1eafe4731e">
+            <field Id="f46efbc1-fafb-4ab6-9c5b-4fe1b5a80023" name="DueDate" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e6d4f776-a99e-4f16-b528-cfb06a4fb486">
+            <field Id="af246cfe-ddc2-43ab-9a66-af15ae0d764c" name="TotalCharges" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d1c15873-ff4c-4dc2-950b-f9d6cd013972">
+            <field Id="1af16134-cb0f-4691-aaf6-3a524ecefbed" name="Surcharge" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="235efaea-ecab-4029-95cd-03ec97b20641">
+            <field Id="d8ea4b7e-a1a6-4f85-b0ce-f04f77c720aa" name="TotalConsumption" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="b5b036aa-476d-4987-88a2-1ddee7090310">
+            <field Id="a94d0222-9d75-4446-ade1-1184b7a60303" name="PresentReading" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c549ce6c-5cf1-46a1-93ed-89b05af864b0">
+            <field Id="448d08cc-12f9-46ed-981e-8638a4b319fe" name="ReadingDate" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="ce27f43a-6d5c-4a32-b748-328c1c4954ec">
+            <field Id="4ab98cc8-a815-422d-b3c0-130bfe7cb185" name="PreviousReading" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="1d6b2fa4-4315-48d3-ad34-1ea903afde62">
+            <field Id="85eda84b-50eb-467c-8ae6-b9fcdb4f8210" name="PreviousReadingDate" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="13cdddcf-80e2-4cc7-a0fb-17ca08ce7737">
+            <field Id="16d5a635-74fa-44fb-a88f-17b77c60f5a6" name="MeterReadId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="bb520884-2f55-48f8-83f0-c9c3db849844">
+            <field Id="0977e26d-2cd7-490f-b31a-3bc0d99583de" name="SubscriberId" columnType="Int32" key="true" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0b83aa30-4ca7-4628-8d7a-54914fad5a62">
+            <field Id="ba8098e3-61d0-4d25-9365-cb99fdd3c1ba" name="BillPeriodId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="c8f4eabc-a0ca-4132-a6b2-572ceb51ad48">
+            <field Id="835bdfd4-6ad6-4115-924b-fb5ee5e059df" name="IsGLPosted" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="9b555507-4a3e-4c5d-8a95-8ce336293c73">
+            <field Id="5f33d053-e563-4dbc-8bbf-59171492b3c4" name="IsSurcharged" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5eef6ddc-c2f8-4b08-974d-18512bc5ec76">
+            <field Id="0373a1c4-ea86-4a47-9074-9b8e45410ff1" name="LastMeterReadId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="d89a0391-5869-46a8-a18a-35d04c737fbe">
+      <xpObject Id="79144df5-4600-460b-9066-502c421c7ca7" name="BatchReading" baseClass="XPCustomObject" userFileName="BatchReading" designerFileName="BatchReading.Designer" className="BatchReading" virtualBaseClass="XPCustomObject" virtualName="BatchReading">
+        <fields>
+          <generalXpObjectHasFields Id="cbfe0d06-7d6f-4329-bbc3-af0d5547a0ab">
+            <field Id="7459fbdf-684e-4119-9f3f-003fae0ed67c" name="SubscriberId" columnType="Int32" key="true" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="314522ab-7a57-4962-9024-fa736d1ac73f">
+            <field Id="bdf849dc-b064-4a9a-94dd-fa5ce3a1e86d" name="CustomerName" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="4a696bc2-0d5c-4b3f-ac07-0b0177a9c080">
+            <field Id="d6f187b4-f871-473d-a6af-e878cf5efff7" name="DistrictId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="750416f3-5211-41cd-93ec-4ad7c6577329">
+            <field Id="2143174c-3094-4b2e-a485-c754ab3db00d" name="Phase" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="189c159e-272d-4948-9d9c-e1a9b3c26c60">
+            <field Id="0d23d4e7-cda1-48a8-b295-e581bf594f83" name="Block" virtualColumnType="String" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="72c661e8-497f-44cb-a144-e13fbffba4a3">
+            <field Id="27536446-6ec2-4b56-8e4e-a0400ba4c3bb" name="Lot" virtualColumnType="String" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="5feec568-76b2-4979-95f5-7054049950af">
+            <field Id="8a7e5d2e-9f45-407a-bfa1-7147c3143b39" name="PreviousReadingDate" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="621ca3c3-00f5-4a8f-b238-4c97414f7c01">
+            <field Id="038233cf-0175-4ebe-96f7-995233723812" name="PreviousReading" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="71ce1f31-3831-4ec5-ae08-e2d5ecf9f83d">
+            <field Id="97b0e66c-1dc1-4dce-99bc-8f21e0bffd1c" name="CurrentReadingDate" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="caa60c31-c775-4838-8a90-b3eb1172c6da">
+            <field Id="6c30cf2d-07b1-4ed2-b8b1-588480d3b3a1" name="CurrentReading" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="6f28e4f8-b4a8-4cfd-b6ce-74a5f661d179">
+            <field Id="b48b594a-79bf-478a-a4d3-18c27a8d879b" name="TotalConsumption" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="e0d55c67-c5b4-4261-9182-c9418ba03ce0">
+            <field Id="ef2fa5b0-0f77-4a32-8c51-63d0f4a8d580" name="Rebate" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d93df7f9-202a-451e-ba27-123821e78a40">
+            <field Id="001933f8-c9df-41e2-8876-5f87b48cdbba" name="MeterReadId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="42274128-203e-4ba9-bb8e-ca81080588d3">
+            <field Id="1c443753-e971-43a4-adb3-01afe2062abf" name="IsPosted" columnType="Boolean" virtualColumnType="Boolean" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="d124ad21-1afe-461b-920c-2bbf951a1a71">
+            <field Id="96d69b90-162f-4b3f-a63f-9672b067dad6" name="DueDate" columnType="DateTime" virtualColumnType="DateTime" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="648042d3-cd73-4b9c-9dfa-b86a54122582">
+            <field Id="791fd350-9f79-451d-853f-bbe3079d41de" name="CurrentCharge" columnType="Decimal" virtualColumnType="Decimal" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="04bcadca-99da-44d2-a795-37affe0173f5">
+            <field Id="bb956d1f-477b-4c66-b693-51a3c5c5d8ad" name="BranchId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="0a234043-6bff-463a-849f-d639ab276b67">
+            <field Id="71319100-44fc-417b-974a-046e4a6af000" name="StatusId" columnType="Int32" virtualColumnType="Int32" delayedUpdateModifiedOnly="false" isNullable="true" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+    <dataBaseObjectModelHasClasses Id="ea8166ad-0d48-4c0d-9e13-2e9182d84293">
+      <xpObject Id="e9bfbcdf-70f9-4bab-9e58-6dbda192513a" name="SubscriberClass" baseClass="XPObject" userFileName="SubscriberClass" designerFileName="SubscriberClass.Designer" className="SubscriberClass" virtualName="SubscriberClass">
+        <fields>
+          <generalXpObjectHasFields Id="4a36a286-16f5-4a05-8d78-b1afaaf9016b">
+            <field Id="f774b938-10aa-4fab-b4cc-e6f76a357ed4" name="SubscriberClassCode" virtualColumnType="String" delayedUpdateModifiedOnly="false" size="5" />
+          </generalXpObjectHasFields>
+          <generalXpObjectHasFields Id="010ca6c0-c7cb-47ba-9bb8-0b5c65b443ad">
+            <field Id="bb7fcd5a-6858-4a47-be40-fb6fbb02b504" name="Description" virtualColumnType="String" delayedUpdateModifiedOnly="false" />
+          </generalXpObjectHasFields>
+        </fields>
+      </xpObject>
+    </dataBaseObjectModelHasClasses>
+  </classes>
+</dataBaseObjectModel>

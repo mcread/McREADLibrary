@@ -1,0 +1,941 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PurchaseOrderDetailForStock" Collapsed="true">
+    <Position X="16.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACCCoDABQAAgEIQBFAAAIAACAAIACCAEQCAIoQAAABk=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.AccountFamily" Collapsed="true">
+    <Position X="2.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAAACBAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.DocumentType" Collapsed="true">
+    <Position X="0.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAgBABAAOBiKAxEEBAAAACKAIAAAAAwBAAAEAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CheckRegister" Collapsed="true">
+    <Position X="0.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAwQgAAIAsAJIIkABJgACUAIAQxAIRsSAGAgMSIAgBI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Division" Collapsed="true">
+    <Position X="18" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAJAAAAAIAAEAAAAEAAAAAAAAAAAIAQAAABBEA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.AccountsReceivableNonTradeLedger" Collapsed="true">
+    <Position X="11" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EEGAAAgAJIAAiIBBAgAAAIEAEAACAIEAAAAAUCBAAAI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockMovementLedger" Collapsed="true">
+    <Position X="9.25" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAGIoAtCTIVgQIJBECAAQAwEABAAAQIAQYkoEyAEBCA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CashForm" Collapsed="true">
+    <Position X="4" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAAICAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PackageDetail" Collapsed="true">
+    <Position X="18" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACCAAAAQAAAAIEAAAAAAAAAAAAAAABAAAAAhAAACAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PackageType" Collapsed="true">
+    <Position X="19.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABgAAAAACABIAAAAAAAAAAAAAAAAAAAAAAAAAEAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CollectionTallyDetail" Collapsed="true">
+    <Position X="12.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAKAIAAAAAAANAAAAgAABgAAAKAQAEACAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Barangay" Collapsed="true">
+    <Position X="18" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAACAAIIAQAAAAAAAAAAAAAAAAAAAASEBAAAg=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.ProviderLedger" Collapsed="true">
+    <Position X="9.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kAAEgEgIFKgAAKAhBoAAQAAAEAAEEIAQAAAAECAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.BinsCategory" Collapsed="true">
+    <Position X="0.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgCIAAAAAAAAIAAAAAAAAAAAAAAAAABAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.TypeOfMake" Collapsed="true">
+    <Position X="12.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAIIAAAAAAAAAAAAAAAAAAAAAAAAAgAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockFamily" Collapsed="true">
+    <Position X="19.75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAAAAAAAAAAICAAABEAAAAAAAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.VoucherDetail" Collapsed="true">
+    <Position X="18" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAggAAIAYgBBIABhgEAIQACUCAAAJkGEAAAMKAACCI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Client" Collapsed="true">
+    <Position X="4" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIBAgEUgAQBEAIBAhgQQAAQAAgAIAAEQQBQCCABAgAg=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockReceipt" Collapsed="true">
+    <Position X="12.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EgAAgAwIIAAgCKABBAEAQAAAAEAAACEAAEAAMCHAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CashRegister" Collapsed="true">
+    <Position X="11" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABQWgAAAgKEAAIAAAAYAAAAIAEAAgAAAAMgAAACHAEA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.JournalHeader" Collapsed="true">
+    <Position X="4" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAACgAhIAYAAAIAChCEQQQQkACAAABkCAQAAMCEAAAI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CustomerLedger" Collapsed="true">
+    <Position X="9.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kACEhAgAFKggAKAhAoAAUABAEAAEEJgAAAAAUCAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.AccountClass" Collapsed="true">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAACAAAABChAIAAAAAAAAIAAAACAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.AccountingPeriod" Collapsed="true">
+    <Position X="4" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAEBAABAAIAAEAAAABAgAAAEAAAAAEAAAEAQAAE=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SalesPerson" Collapsed="true">
+    <Position X="12.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAEAAAAAAAIIAAAAAAAAAAAgAAAQAAAAAAAAgAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.TransactionLog" Collapsed="true">
+    <Position X="2.25" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIAAIggIAAACAEAUIEAAAAAAACAQAAECAAAAQ=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PurchaseOrderDetailForService" Collapsed="true">
+    <Position X="14.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACACAgAAAggIABAAAAIAACAAAAiiAAAAAAgQAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.ServiceDetail" Collapsed="true">
+    <Position X="5.75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAACAgAAAAhIAAAAgAAAAAAAAAAAAAAAAABAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Company" Collapsed="true">
+    <Position X="16.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgwEAAAAIAgIAACACCQEACAAkAIgAEAkARAAAACAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockClass" Collapsed="true">
+    <Position X="12.75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIABgAAEAACAAIAAEAAAAAAAAAAQAQAAAAAAAAAACgA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockGenericDescription" Collapsed="true">
+    <Position X="0.5" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAQgAAECAAAgIQAEABAAAAAAAAQAAAAAGAAAABAAgA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CashRegisterTransactionDetail" Collapsed="true">
+    <Position X="12.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgAIABBgVAAICAAAQAAAAAAAAAAAABQCAECAwgAYA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Incentive" Collapsed="true">
+    <Position X="14.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAAEAgICAMAAQAAAAAAAAAAAAAAAAAACAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PurchaseReturnDetail" Collapsed="true">
+    <Position X="2.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgCoAAAAAEgAIABAAAAIAAAAAAAAAAESAgIgwAAEAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.LoanRegister" Collapsed="true">
+    <Position X="7.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>GpXE/UYhFEoBhYPaLgXAgkNoRNbOQZdwKBDBFiQAgUA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.ContactInfo" Collapsed="true">
+    <Position X="0.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AKIAggAAgmAEYI4ALKgEAAFAEBgIABNCIAAAYEFUFAg=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.ClientCreditLimit" Collapsed="true">
+    <Position X="5.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAABIAAgAAAQAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CheckPrintSetting" Collapsed="true">
+    <Position X="18" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIgAAAIAwIAAgIgAAAgAABAACAgCogAAALAQAAACYAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PriceQuotation" Collapsed="true">
+    <Position X="5.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EBAAgAgMEBAABIAABiAAQAAEAAAAAAEAgAAAMCAgAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockReturnType" Collapsed="true">
+    <Position X="18" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAYAAAAAIAAAAAAAQAAAAAAAAAAAAAAAAAEAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CashReceiptDetail" Collapsed="true">
+    <Position X="9.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAIAAAKAAACABAgCAABAAAAQAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockQuotation" Collapsed="true">
+    <Position X="11" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ADCAoDABQBAAIIQABAAAIAAAAAIACCAEQCAIIQAAABk=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.EmploymentLog" Collapsed="true">
+    <Position X="9.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAJAACgCABAAAIABAQgAQBAgIAAAAAAAAAAAAUACAAE=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CustomerCreditLimit" Collapsed="true">
+    <Position X="5.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABIAAAAAAQAAAAAAAABgAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockReceiptDetail" Collapsed="true">
+    <Position X="14.5" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CgCAoAAAQAAgEIABEAACIAUAAAQAAAAEQMAIAQCAIAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SalesHeader" Collapsed="true">
+    <Position X="7.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAYgIhAAAAAAIAgBDEIQSAFAUEAABkCAQAgOCVBBQI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Department" Collapsed="true">
+    <Position X="14.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAFAAIAgIAAEAAAAAACAAAAAAAAAQAAAABRAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Location" Collapsed="true">
+    <Position X="9.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAABABAAICIAAAAAAAAAAAAAAAAAAAAQBAAAABAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockClassBrand" Collapsed="true">
+    <Position X="14.5" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAEAAAAAKAAAAAAAAAAAAAQAAAAAAAAIAAQEAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SecurityTag" Collapsed="true">
+    <Position X="2.25" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAGIAAAAAEQAIAAAAAAAAAAAAAAQIACAACAAAAAQAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.JournalDetail" Collapsed="true">
+    <Position X="0.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ECAggAAIAQgAAIADhgEAAQACUCAAAJkGEJAAIIAAAiI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockIssuance" Collapsed="true">
+    <Position X="5.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAIgAoBAIAkAKAABCEAQQAAAAEAABkCABAAECAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CheckReceipt" Collapsed="true">
+    <Position X="19.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAABEAAAIAAAggACAAAARgAIAQQAGAAAAAAgIA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Collector" Collapsed="true">
+    <Position X="14.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQABAAiIAAAAAAAAAAACAAAAAAAAAAAAACAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SubsidiaryAccount" Collapsed="true">
+    <Position X="19.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kACAAAABAggABIABEgAEGAAAEAAAAIAgAASAAEAAQAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockClassCategory" Collapsed="true">
+    <Position X="16.25" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAEAAEBAAAAIAAAAAAAAAAAAAQAAAAAEAAAABAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PersonnelClass" Collapsed="true">
+    <Position X="4" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAEgAIAAAAAAAAIAAAAAAAAAAQAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CustomerDiscount" Collapsed="true">
+    <Position X="7.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AkAAAEAAAAAAAIAAMAAAEAAAAAABAAAAAAAIAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.AccountsReceivableNonTrade" Collapsed="true">
+    <Position X="9.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gEABgAyABICAAKAAQikCQSCAAAgGQRkCAABQsCCFBAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.InventoryExpiryDate" Collapsed="true">
+    <Position X="18" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAAAAEAAIAAAAAAAAAAQAABAAAAAQgAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SalesReturnDetail" Collapsed="true">
+    <Position X="18" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQACIAAAAAEgAIABAAgAIAAAAAACAAAEQggIgQAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.MeasurementUnit" Collapsed="true">
+    <Position X="14.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACDoAAAAAAAAIAAAABAAAAAAAAAAAEEAAAAgAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.AccountsReceivableTradeLedger" Collapsed="true">
+    <Position X="14.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAGIgAgAJIEAiIBJAgAAQAAAEAAIAJAAAABAECBQAII=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CityTown" Collapsed="true">
+    <Position X="2.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAAAAIIAAABkBAAAAAAABAAABAAEAAEgAAAg=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CashReceipt" Collapsed="true">
+    <Position X="7.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAEEgIgBBQAQEYCAgCMAQACAgBAgAZ0AAAgAMCAAAAI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.DepositedItem" Collapsed="true">
+    <Position X="16.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAACAoAAAAAgKAAAAAAACACAACBACAAAQEgEAAAAEA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.DeliveryDetail" Collapsed="true">
+    <Position X="12.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IACCKAECQAIQAIAABAAAAAQAAAAAAAAEQAAIgAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.JournalHeaderArchive" Collapsed="true">
+    <Position X="5.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAIAAAIACACAQQAQEACAAAAEAAAAAMCAAAAI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockClassUnitOfMeasure" Collapsed="true">
+    <Position X="18" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAEAAAAAIAAAAAAAAAAAAAQAAAEAAQABAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockGenericName" Collapsed="true">
+    <Position X="2.25" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAFkAAAAAQAAYAAEACAAAAAAAAAAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.TrialBalanceHeader" Collapsed="true">
+    <Position X="7.5" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAkBAAGAAIAAECAAQBAsAAAAAAAgQAgAAEAAABE=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.MakeType" Collapsed="true">
+    <Position X="12.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAIIAAAAAAAAAAAAAAAAAAAAAAAAAgAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Provider" Collapsed="true">
+    <Position X="7.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAgEQIIABBAIAgHCAAAAAEAAgACIAQAQQSBAAQAAQ=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockCategory" Collapsed="true">
+    <Position X="11" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAABgAABAAAAAIAAEAAAAAIAACAAAAAAAEAAAABAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Province" Collapsed="true">
+    <Position X="11" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAAAAQIAAAAgAIACAAAAIAAAAAAAAAABAAAg=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.ExpiryStock" Collapsed="true">
+    <Position X="12.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAIAAAAAAAIQIAAAIAAAAAAEAAAQAAAQAAIAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Section" Collapsed="true">
+    <Position X="19.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAFAAIAiIgAEAAAAAAACAAAAAAAAAAAAAARAAM=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Brand" Collapsed="true">
+    <Position X="2.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAAAAAIAAAAACAAAAAAAAAABAAAAABAAQEAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.LocationType" Collapsed="true">
+    <Position X="11" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAACAAAAIAAAAAAAAAAAAIAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CheckPayment" Collapsed="true">
+    <Position X="16.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAwQgAkIAMAAAIAABAEASACAAQgAIQEQAGAAMSACgAI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PurchaseRequest" Collapsed="true">
+    <Position X="18" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAgAgAAoEAAIBAAiAAYAAAAIAAAIEAAAAAMCCgAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Customer">
+    <Position X="4" Y="3.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>EsAAkGUhAAJhCIhAHgURIgQAQggEAZkQARQCCApNgAg=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.TrialBalanceDetail" Collapsed="true">
+    <Position X="5.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAABAAEAAoAgIABAgAAgAAAEAAAAIAAQAAIAAARAAI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Route" Collapsed="true">
+    <Position X="6" Y="7" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAAAAIAAAAAAAAEEACAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Employee" Collapsed="true">
+    <Position X="2.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>PartialClasses\Employee.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.TrialBalanceHeaderArchive" Collapsed="true">
+    <Position X="9.25" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAgBAAGAAIAAECAAQBAsAAAAAAAAQAgAAEAAAAE=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.TypeOfMeasure" Collapsed="true">
+    <Position X="14.5" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAAAAAAAIAAAAAAAAAAAAAAAAAEAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Package" Collapsed="true">
+    <Position X="16.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IACAoAAARECABYQAAAAIBEBEEBAAAAEEQAIIBCAMAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.ClientDiscount" Collapsed="true">
+    <Position X="7.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAEAAAAAAAIAAMAAAEQAAAAABAAAAAAAIAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockInventory" Collapsed="true">
+    <Position X="5.75" Y="11.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AISAoABFREVoAIAAEIFUIDCCAAjACSAMYIxIAQACAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Cashier" Collapsed="true">
+    <Position X="5.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABEAAIAAAAQAAAAAAAAAAAAAAAAAAAgCAQA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Warehouse" Collapsed="true">
+    <Position X="0.5" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQgABAAAAAAIAAACIAAAAAAAAAAAACBAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SalesOrder" Collapsed="true">
+    <Position X="9.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAGAgAAAAAAIAAACAEQAAEAAAAARkAAQAgMCAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SalesReturn" Collapsed="true">
+    <Position X="16.25" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAAQggIABACBAQQAEAAACABkAAgAAMCAEEAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Employment" Collapsed="true">
+    <Position X="7.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAIABAQAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Personnel" Collapsed="true">
+    <Position X="0.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AKIgoEEBAAMBgOhAPyQdIQQEAggAAQECFTAECADigAk=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.TrialBalanceArchive" Collapsed="true">
+    <Position X="2.25" Y="11.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAABAAEAAoAgIABAgAAgAAAEAAAAIAAQAAIAAARAAI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.AccountsReceivableTrade" Collapsed="true">
+    <Position X="12.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EEBBgAyARICAiOAAAimCUCGKAAAAATkAAABwuCAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.TypeOfCustomer" Collapsed="true">
+    <Position X="11" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AkAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Contact" Collapsed="true">
+    <Position X="19.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AYAAgEEIAQABAIBAngUwAAQQAhgAABkAQBCACABAgAg=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockReOrder" Collapsed="true">
+    <Position X="16.25" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAIAgAQAAAACAIAAAAAAQAAAAggAAAAAQAAIAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.ServiceQuotation" Collapsed="true">
+    <Position X="7.5" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAACAIABAAgIAABAAAIAgAAAAAAAAAABAAgQAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SecurityLog" Collapsed="true">
+    <Position X="0.5" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAABIAAAAAAIAEAAAAEQIAAAAAAAAAAAAQAABAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.InventoryCostingMethod" Collapsed="true">
+    <Position X="16.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAgAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.AccountsPayable" Collapsed="true">
+    <Position X="7.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEABAAiIAAAIAKAABCkCQCCCQAAAASEAAABAsCAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.VoucherHeader">
+    <Position X="19.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>sAgGgJtIAZUIAsAChDMUQYUkALAiAR8CAQEAMCGgQQI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SubsidiarySetup" Collapsed="true">
+    <Position X="0.5" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABEAAAAAAgCAIAAggAAEIACAIAAAAAAAAAABAIAQgA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.AccountingReportHeader" Collapsed="true">
+    <Position X="5.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAkAAAAAAKAAAAAAQBAgAAAAAAAAQgACAEAQAEE=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SalesDetail" Collapsed="true">
+    <Position X="5.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>KACCoAAIQAAwAICBBIAAICQEEAAAAEEOQlBIiQggAIA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Delivery" Collapsed="true">
+    <Position X="11" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgCAAIQAIAAJAABQAQAAAAAgBwAAEAAABAAAEA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.EntityType" Collapsed="true">
+    <Position X="11" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAJQAAAAAAAIAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.DocumentLog" Collapsed="true">
+    <Position X="19.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAgAgEAAKBiIwBAABBQAAAIACAAAUAQAAAMSARAAM=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.TypeOfStockIssuance" Collapsed="true">
+    <Position X="16.25" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAQAAAAAAgAIAAAAAAAAIAAAAAAAAAAAAIAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.JournalDetailArchive" Collapsed="true">
+    <Position X="2.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EACAAAAMAAIAgIADBAEAAAgAECAAANkAABAAIEARAgI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PurchaseReturn" Collapsed="true">
+    <Position X="0.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAgAgIAAAgEIABBCBAQQAEACAAAAEAAAAAMiCEEAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.ClientLedger" Collapsed="true">
+    <Position X="9.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kABEgAgAFagAAKAhgIAAQAAAEQAMMIAAAAAAECAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PersonnelAction" Collapsed="true">
+    <Position X="2.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BABAAEAAAAAAAIAAAAAAAAAgAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.JobPosition" Collapsed="true">
+    <Position X="19.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAIAACAAAAAAgABAAAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SalesOrderDetail" Collapsed="true">
+    <Position X="11" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CACAAAAAZAAAAIAQAAAQEAAAAAAAAAAEQUAoACAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CompanyAccountingSetup" Collapsed="true">
+    <Position X="18" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEASqAKQgQIOgMAAIADgBDEgQAAAgwkAQBAA4ARQAGA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.BeginningBalance" Collapsed="true">
+    <Position X="19.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>lFAAgAiMIosAhJBAVoEGEgAAAAAAABkCAAQAMCAxAAI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.StockIssuanceDetail" Collapsed="true">
+    <Position X="7.5" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CACCoAIBwAAgAYABAAAAIAAAEgAAAAAAQEAYgQAAACA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Bank" Collapsed="true">
+    <Position X="16.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAAAgIAICAgAAIABBwgAAAAABCgAAANAALSAAQAEAEA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.ChartOfAccount" Collapsed="true">
+    <Position X="14.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACCgjgBBAjwBEIAAUgAAQAQAAIgCAwMAApSKAIAASAI=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Stock" Collapsed="true">
+    <Position X="9.25" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACCRsIQFSAkgoaQAUMCAQgaIACASwBAEQGIIIijhABA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.EmployeePayrollSetup" Collapsed="true">
+    <Position X="5.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAgIAgABAFCCAOUCMIgAAAAgCAhAAFAIQCCAEIhiACA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PurchaseRequestDetail" Collapsed="true">
+    <Position X="19.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACoDAAAQAAgIQAAgAAIAAAAAAAAAAEQKAIgAAgAAE=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.ContactLedger" Collapsed="true">
+    <Position X="2.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kAAEgAgAFKgIAKAhAoMARAAAEAAAEIEAAACAECAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.PurchaseOrder" Collapsed="true">
+    <Position X="12.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EBgAgAkIABEQBJAAFCgAQAYGBAACQCUCgAAAMCAAAQA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.EmployeeBenefit" Collapsed="true">
+    <Position X="6" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAEAAAAAABIAAIABASgAACCAAAAAAIAAAAAQAAADAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.CollectionTally" Collapsed="true">
+    <Position X="11" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAQiIACAAAAABIAAAAAAAAAAACEAAgACQA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.SalesRebate" Collapsed="true">
+    <Position X="14.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AGCACAAAAAAEAIAACAAAAEAgAAAAEBwAAABIAAAAQKQ=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Enterprise.Types.GeneratedTypes.XPO.Service" Collapsed="true">
+    <Position X="5.75" Y="8.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAACAAAAAAgIAAAAAAAwAAAAAAIAAAAAAAAAAAAAA=</HashCode>
+      <FileName>EnterpriseXPO.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

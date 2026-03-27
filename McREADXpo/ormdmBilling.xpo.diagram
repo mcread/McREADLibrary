@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<visualDesignerDiagram dslVersion="1.0.0.0" Id="05511569-dcf5-4383-9c16-3777a5f9c359" absoluteBounds="0, 0, 11, 8.5" name="ormdmBilling">
+  <dataBaseObjectModelMoniker Id="d1e90a68-c920-43d8-8a7d-e7ac8fcf1b00" />
+  <nestedChildShapes>
+    <xpObjectShape Id="39bd42bd-1615-4734-911c-6e62c35dfe08" absoluteBounds="0.5, 0.5, 1.65625, 2.1396761067708332">
+      <xpObjectMoniker Id="d6edbb0b-fb90-48f6-a887-0d2206071bd1" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8f106867-a48a-4a64-acb7-55c5d6fdaf49" absoluteBounds="0.515, 0.81, 1.6262500000000002, 1.2108968098958333" name="Fields" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="bce1069d-f64b-4fb5-b92b-d3060d5974aa" isExpanded="false" absoluteBounds="0.515, 2.0308968098958333, 1.6262500000000002, 0.2493896484375" name="Indexes" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="d519fcb0-2026-49ec-bc81-4c8a8f257b13" isExpanded="false" absoluteBounds="0.515, 2.2902864583333331, 1.6262500000000002, 0.2493896484375" name="Collections" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </xpObjectShape>
+    <xpObjectShape Id="7951a2b6-c1d4-44f9-905b-385c65bc777f" absoluteBounds="2.375, 0.5, 1.5, 1.9473746744791667">
+      <xpObjectMoniker Id="e6aea154-80d8-414a-852b-00d8cc0cc964" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f278a187-061c-4c39-a079-461a3419dc42" absoluteBounds="2.3899999999999997, 0.81, 1.4700000000000002, 1.0185953776041665" name="Fields" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="e43c4fed-2b5d-4293-84d9-d460dc42a2fa" absoluteBounds="2.3899999999999997, 1.8385953776041666, 1.4700000000000002, 0.2493896484375" name="Indexes" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="3cf40a74-733a-4538-afc5-fa5941046450" absoluteBounds="2.3899999999999997, 2.0979850260416666, 1.4700000000000002, 0.2493896484375" name="Collections" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </xpObjectShape>
+    <inheritaceConnector Id="49424083-9aaa-4d93-9885-bc908d261e47" edgePoints="[(2.375 : 1.47368733723958); (2.15625 : 1.47368733723958)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <inheritanceMoniker Id="4d7cdf7b-7ece-459f-b1ff-5c218e943d05" />
+      <nodes>
+        <xpObjectShapeMoniker Id="7951a2b6-c1d4-44f9-905b-385c65bc777f" />
+        <xpObjectShapeMoniker Id="39bd42bd-1615-4734-911c-6e62c35dfe08" />
+      </nodes>
+    </inheritaceConnector>
+    <xpObjectShape Id="b594164c-2631-4254-bd01-7c587dff4e1d" absoluteBounds="0.5, 3, 1.6875, 2.5242789713541658">
+      <xpObjectMoniker Id="1ce49fe2-39db-4d5b-a4be-1e08b68de150" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7be55bf9-c5bb-4c5f-b4f2-7f09c2b3afd9" absoluteBounds="0.515, 3.31, 1.6575000000000002, 1.5954996744791665" name="Fields" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="9e7e746c-56fb-4a12-a53b-64de278aa7c2" absoluteBounds="0.515, 4.9154996744791664, 1.6575000000000002, 0.2493896484375" name="Indexes" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="73094d13-3a2a-406b-9389-1c1fab4dbe3d" absoluteBounds="0.515, 5.1748893229166661, 1.6575000000000002, 0.2493896484375" name="Collections" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </xpObjectShape>
+    <xpObjectShape Id="d2b6046f-cca8-4b1d-9607-15dfce8f13da" absoluteBounds="4, 0.5, 1.5, 1.5627718098958328">
+      <xpObjectMoniker Id="be884280-c3fb-4cdb-82f8-e45d0d13c4d6" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ab8e136b-d83e-48c0-97ba-51b8509703b6" absoluteBounds="4.0150000000000006, 0.81, 1.4700000000000002, 0.63399251302083326" name="Fields" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="92f19f35-a04f-440a-bea5-48fdbd90dc44" absoluteBounds="4.0150000000000006, 1.4539925130208333, 1.4700000000000002, 0.2493896484375" name="Indexes" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="9a447271-0ecd-46da-ab71-e6df8373bb9c" absoluteBounds="4.0150000000000006, 1.7133821614583331, 1.4700000000000002, 0.2493896484375" name="Collections" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </xpObjectShape>
+    <xpObjectShape Id="c1e985e1-b218-491a-891b-fd4de86eb884" absoluteBounds="5.625, 0.5, 2.020833333333333, 2.1396761067708328">
+      <xpObjectMoniker Id="9a1da863-59f8-4c16-9403-fdc4372d090b" />
+      <nestedChildShapes>
+        <elementListCompartment Id="12962488-88e4-48b7-a8bc-0110177f0106" absoluteBounds="5.6400000000000006, 0.81, 1.990833333333333, 1.2108968098958333" name="Fields" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="8e42aa76-73c2-4060-8173-d7354baf3ee5" absoluteBounds="5.6400000000000006, 2.0308968098958333, 1.990833333333333, 0.2493896484375" name="Indexes" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="2b3a2717-5ed5-421f-95a3-96945f6ffe82" absoluteBounds="5.6400000000000006, 2.2902864583333331, 1.990833333333333, 0.2493896484375" name="Collections" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </xpObjectShape>
+  </nestedChildShapes>
+</visualDesignerDiagram>

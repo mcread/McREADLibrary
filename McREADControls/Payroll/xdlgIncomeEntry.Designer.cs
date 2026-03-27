@@ -1,0 +1,329 @@
+﻿namespace Enterprise.Controls.Payroll
+{
+    partial class xdlgIncomeEntry
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xdlgIncomeEntry));
+            this.xpDataViewIncome = new Enterprise.Controls.InheritedControls.XPDataView();
+            this.mcLayoutControl1 = new Enterprise.Controls.DerivedClasses.McLayoutControl();
+            this.listBoxControl1 = new DevExpress.XtraEditors.ListBoxControl();
+            this.calcEditAmount = new DevExpress.XtraEditors.CalcEdit();
+            this.textEditEmployeeName = new DevExpress.XtraEditors.TextEdit();
+            this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
+            this.layoutControlItemEmployeeName = new DevExpress.XtraLayout.LayoutControlItem();
+            this.layoutControlItemAmount = new DevExpress.XtraLayout.LayoutControlItem();
+            this.layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
+            ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.printingSystem0)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ribbonControl0)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl0)).BeginInit();
+            this.panelControl0.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.progressBarControl0.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.xpDataViewIncome)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.mcLayoutControl1)).BeginInit();
+            this.mcLayoutControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.listBoxControl1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.calcEditAmount.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textEditEmployeeName.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItemEmployeeName)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItemAmount)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem1)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // biStartingDate
+            // 
+            this.biStartingDate.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("biStartingDate.ImageOptions.Image")));
+            this.biStartingDate.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("biStartingDate.ImageOptions.LargeImage")));
+            // 
+            // biEndingDate
+            // 
+            this.biEndingDate.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("biEndingDate.ImageOptions.Image")));
+            this.biEndingDate.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("biEndingDate.ImageOptions.LargeImage")));
+            // 
+            // iSaveLayoutToCommon
+            // 
+            this.iSaveLayoutToCommon.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("iSaveLayoutToCommon.ImageOptions.Image")));
+            this.iSaveLayoutToCommon.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iSaveLayoutToCommon.ImageOptions.LargeImage")));
+            // 
+            // iRestoreLayoutFromCommon
+            // 
+            this.iRestoreLayoutFromCommon.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("iRestoreLayoutFromCommon.ImageOptions.Image")));
+            this.iRestoreLayoutFromCommon.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iRestoreLayoutFromCommon.ImageOptions.LargeImage")));
+            // 
+            // iBranchSelection
+            // 
+            this.iBranchSelection.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("iBranchSelection.ImageOptions.Image")));
+            this.iBranchSelection.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iBranchSelection.ImageOptions.LargeImage")));
+            // 
+            // iSaveToXML
+            // 
+            this.iSaveToXML.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("iSaveToXML.ImageOptions.Image")));
+            this.iSaveToXML.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iSaveToXML.ImageOptions.LargeImage")));
+            // 
+            // iRestoreLayout
+            // 
+            this.iRestoreLayout.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("iRestoreLayout.ImageOptions.Image")));
+            // 
+            // barAndDockingController0
+            // 
+            this.barAndDockingController0.PropertiesBar.AllowLinkLighting = false;
+            // 
+            // defaultBarAndDockingController0
+            // 
+            this.defaultBarAndDockingController0.Controller.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Flat;
+            this.defaultBarAndDockingController0.Controller.LookAndFeel.UseDefaultLookAndFeel = false;
+            this.defaultBarAndDockingController0.Controller.LookAndFeel.UseWindowsXPTheme = true;
+            // 
+            // iPrint
+            // 
+            this.iPrint.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iPrint.ImageOptions.LargeImage")));
+            // 
+            // iPrintPreview
+            // 
+            this.iPrintPreview.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iPrintPreview.ImageOptions.LargeImage")));
+            // 
+            // iNew
+            // 
+            this.iNew.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iNew.ImageOptions.LargeImage")));
+            // 
+            // iClose
+            // 
+            this.iClose.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iClose.ImageOptions.LargeImage")));
+            // 
+            // iRefresh
+            // 
+            this.iRefresh.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("iRefresh.ImageOptions.Image")));
+            this.iRefresh.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iRefresh.ImageOptions.LargeImage")));
+            // 
+            // bsiUtil
+            // 
+            this.bsiUtil.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("bsiUtil.ImageOptions.Image")));
+            this.bsiUtil.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("bsiUtil.ImageOptions.LargeImage")));
+            // 
+            // iDefaultLayout
+            // 
+            this.iDefaultLayout.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("iDefaultLayout.ImageOptions.Image")));
+            // 
+            // iSave
+            // 
+            this.iSave.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iSave.ImageOptions.LargeImage")));
+            // 
+            // iOK
+            // 
+            this.iOK.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("iOK.ImageOptions.Image")));
+            this.iOK.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iOK.ImageOptions.LargeImage")));
+            // 
+            // iEdit
+            // 
+            this.iEdit.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("iEdit.ImageOptions.Image")));
+            this.iEdit.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iEdit.ImageOptions.LargeImage")));
+            // 
+            // iDelete
+            // 
+            this.iDelete.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("iDelete.ImageOptions.Image")));
+            this.iDelete.ImageOptions.LargeImage = ((System.Drawing.Image)(resources.GetObject("iDelete.ImageOptions.LargeImage")));
+            // 
+            // ribbonControl0
+            // 
+            this.ribbonControl0.ExpandCollapseItem.Id = 0;
+            this.ribbonControl0.Size = new System.Drawing.Size(956, 182);
+            // 
+            // panelControl0
+            // 
+            this.panelControl0.Controls.Add(this.mcLayoutControl1);
+            this.panelControl0.Size = new System.Drawing.Size(956, 263);
+            // 
+            // ribbonStatusBar0
+            // 
+            this.ribbonStatusBar0.Location = new System.Drawing.Point(0, 445);
+            this.ribbonStatusBar0.Size = new System.Drawing.Size(956, 33);
+            // 
+            // progressBarControl0
+            // 
+            this.progressBarControl0.Properties.LookAndFeel.UseDefaultLookAndFeel = false;
+            // 
+            // xpDataViewIncome
+            // 
+            this.xpDataViewIncome.Properties.AddRange(new DevExpress.Xpo.DataViewProperty[] {
+            new DevExpress.Xpo.DataViewProperty("Income_Id", typeof(string)),
+            new DevExpress.Xpo.DataViewProperty("Description", typeof(string))});
+            this.xpDataViewIncome.session = null;
+            this.xpDataViewIncome.ViewName = "IncomeSetup";
+            this.xpDataViewIncome.WhereClause = null;
+            // 
+            // mcLayoutControl1
+            // 
+            this.mcLayoutControl1.Controls.Add(this.listBoxControl1);
+            this.mcLayoutControl1.Controls.Add(this.calcEditAmount);
+            this.mcLayoutControl1.Controls.Add(this.textEditEmployeeName);
+            this.mcLayoutControl1.CurrentLayoutControlItem = null;
+            this.mcLayoutControl1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mcLayoutControl1.IsResizing = false;
+            this.mcLayoutControl1.Location = new System.Drawing.Point(2, 2);
+            this.mcLayoutControl1.Name = "mcLayoutControl1";
+            this.mcLayoutControl1.OptionsCustomizationForm.ShowPropertyGrid = true;
+            this.mcLayoutControl1.OptionsSerialization.RestoreAppearanceItemCaption = true;
+            this.mcLayoutControl1.OptionsSerialization.RestoreLayoutItemEnabled = true;
+            this.mcLayoutControl1.OptionsSerialization.StoreAppearance = DevExpress.Utils.DefaultBoolean.True;
+            this.mcLayoutControl1.OptionsSerialization.StoreEnabledState = DevExpress.Utils.DefaultBoolean.True;
+            this.mcLayoutControl1.OptionsSerialization.StorePrintOptions = DevExpress.Utils.DefaultBoolean.True;
+            this.mcLayoutControl1.OptionsSerialization.StoreSpaceOptions = DevExpress.Utils.DefaultBoolean.True;
+            this.mcLayoutControl1.OptionsSerialization.StoreText = DevExpress.Utils.DefaultBoolean.True;
+            this.mcLayoutControl1.ParentFormName = null;
+            this.mcLayoutControl1.Root = this.layoutControlGroup1;
+            this.mcLayoutControl1.Size = new System.Drawing.Size(952, 259);
+            this.mcLayoutControl1.TabIndex = 8;
+            this.mcLayoutControl1.Text = "mcLayoutControl1";
+            this.mcLayoutControl1.PopupMenuShowing += new DevExpress.XtraLayout.PopupMenuShowingEventHandler(this.mcLayoutControl1_PopupMenuShowing);
+            // 
+            // listBoxControl1
+            // 
+            this.listBoxControl1.DataSource = this.xpDataViewIncome;
+            this.listBoxControl1.DisplayMember = "Description";
+            this.listBoxControl1.Location = new System.Drawing.Point(12, 64);
+            this.listBoxControl1.Name = "listBoxControl1";
+            this.listBoxControl1.Size = new System.Drawing.Size(667, 183);
+            this.listBoxControl1.SortOrder = System.Windows.Forms.SortOrder.Ascending;
+            this.listBoxControl1.StyleController = this.mcLayoutControl1;
+            this.listBoxControl1.TabIndex = 8;
+            this.listBoxControl1.ValueMember = "Income_Id";
+            this.listBoxControl1.SelectedValueChanged += new System.EventHandler(this.listBoxControl1_SelectedValueChanged);
+            // 
+            // calcEditAmount
+            // 
+            this.calcEditAmount.Location = new System.Drawing.Point(683, 80);
+            this.calcEditAmount.MenuManager = this.ribbonControl0;
+            this.calcEditAmount.Name = "calcEditAmount";
+            this.calcEditAmount.Properties.Appearance.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.calcEditAmount.Properties.Appearance.Options.UseFont = true;
+            this.calcEditAmount.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.calcEditAmount.Size = new System.Drawing.Size(257, 32);
+            this.calcEditAmount.StyleController = this.mcLayoutControl1;
+            this.calcEditAmount.TabIndex = 5;
+            // 
+            // textEditEmployeeName
+            // 
+            this.textEditEmployeeName.Location = new System.Drawing.Point(12, 28);
+            this.textEditEmployeeName.MenuManager = this.ribbonControl0;
+            this.textEditEmployeeName.Name = "textEditEmployeeName";
+            this.textEditEmployeeName.Properties.Appearance.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textEditEmployeeName.Properties.Appearance.Options.UseFont = true;
+            this.textEditEmployeeName.Size = new System.Drawing.Size(928, 32);
+            this.textEditEmployeeName.StyleController = this.mcLayoutControl1;
+            this.textEditEmployeeName.TabIndex = 7;
+            // 
+            // layoutControlGroup1
+            // 
+            this.layoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
+            this.layoutControlGroup1.GroupBordersVisible = false;
+            this.layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] {
+            this.layoutControlItemEmployeeName,
+            this.layoutControlItemAmount,
+            this.layoutControlItem1});
+            this.layoutControlGroup1.Name = "layoutControlGroup1";
+            this.layoutControlGroup1.Size = new System.Drawing.Size(952, 259);
+            this.layoutControlGroup1.TextVisible = false;
+            // 
+            // layoutControlItemEmployeeName
+            // 
+            this.layoutControlItemEmployeeName.Control = this.textEditEmployeeName;
+            this.layoutControlItemEmployeeName.Location = new System.Drawing.Point(0, 0);
+            this.layoutControlItemEmployeeName.Name = "layoutControlItemEmployeeName";
+            this.layoutControlItemEmployeeName.Size = new System.Drawing.Size(932, 52);
+            this.layoutControlItemEmployeeName.Text = "Employee Name";
+            this.layoutControlItemEmployeeName.TextLocation = DevExpress.Utils.Locations.Top;
+            this.layoutControlItemEmployeeName.TextSize = new System.Drawing.Size(77, 13);
+            // 
+            // layoutControlItemAmount
+            // 
+            this.layoutControlItemAmount.Control = this.calcEditAmount;
+            this.layoutControlItemAmount.CustomizationFormText = "Amount";
+            this.layoutControlItemAmount.Location = new System.Drawing.Point(671, 52);
+            this.layoutControlItemAmount.Name = "layoutControlItemAmount";
+            this.layoutControlItemAmount.Size = new System.Drawing.Size(261, 187);
+            this.layoutControlItemAmount.Text = "Amount";
+            this.layoutControlItemAmount.TextLocation = DevExpress.Utils.Locations.Top;
+            this.layoutControlItemAmount.TextSize = new System.Drawing.Size(77, 13);
+            // 
+            // layoutControlItem1
+            // 
+            this.layoutControlItem1.Control = this.listBoxControl1;
+            this.layoutControlItem1.Location = new System.Drawing.Point(0, 52);
+            this.layoutControlItem1.Name = "layoutControlItem1";
+            this.layoutControlItem1.Size = new System.Drawing.Size(671, 187);
+            this.layoutControlItem1.TextSize = new System.Drawing.Size(0, 0);
+            this.layoutControlItem1.TextVisible = false;
+            // 
+            // xdlgIncomeEntry
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(956, 502);
+            this.Name = "xdlgIncomeEntry";
+            this.Text = "Earnings Entry";
+            this.OnRestoreLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnRestoreLayoutActivatedEventHandler(this.xdlgIncomeEntry_OnRestoreLayoutActivatedEvent);
+            this.OnSaveLayoutActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnSaveLayoutActivatedEventHandler(this.xdlgIncomeEntry_OnSaveLayoutActivatedEvent);
+            this.OnAcceptActivatedEvent += new McREAD.Utilities.xfrmBaseForm.OnAcceptActivatedEventHandler(this.xdlgIncomeEntry_OnAcceptActivatedEvent);
+            this.Load += new System.EventHandler(this.xdlgIncomeEntry_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.barAndDockingController0)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.defaultBarAndDockingController0.Controller)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.printingSystem0)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ribbonControl0)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.panelControl0)).EndInit();
+            this.panelControl0.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.progressBarControl0.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.xpDataViewIncome)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.mcLayoutControl1)).EndInit();
+            this.mcLayoutControl1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.listBoxControl1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.calcEditAmount.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textEditEmployeeName.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItemEmployeeName)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItemAmount)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem1)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+        private InheritedControls.XPDataView xpDataViewIncome;
+        private DevExpress.XtraEditors.CalcEdit calcEditAmount;
+        private DevExpress.XtraEditors.TextEdit textEditEmployeeName;
+        private DerivedClasses.McLayoutControl mcLayoutControl1;
+        private DevExpress.XtraLayout.LayoutControlGroup layoutControlGroup1;
+        private DevExpress.XtraLayout.LayoutControlItem layoutControlItemEmployeeName;
+        private DevExpress.XtraLayout.LayoutControlItem layoutControlItemAmount;
+        private DevExpress.XtraEditors.ListBoxControl listBoxControl1;
+        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem1;
+    }
+}
