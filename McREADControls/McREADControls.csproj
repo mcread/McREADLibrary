@@ -1116,6 +1116,26 @@
     <Compile Include="Sales\xctlPOS.Designer.cs">
       <DependentUpon>xctlPOS.cs</DependentUpon>
     </Compile>
+    <Compile Include="SDKLib\frmModemInfo.cs" />
+    <Compile Include="SDKLib\frmModemInfo.designer.cs">
+      <DependentUpon>frmModemInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SDKLib\frmReadPhoneBook.cs" />
+    <Compile Include="SDKLib\frmReadPhoneBook.designer.cs">
+      <DependentUpon>frmReadPhoneBook.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SDKLib\frmReadSMS.cs" />
+    <Compile Include="SDKLib\frmReadSMS.designer.cs">
+      <DependentUpon>frmReadSMS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SDKLib\frmSMSMain.cs" />
+    <Compile Include="SDKLib\frmSMSMain.designer.cs">
+      <DependentUpon>frmSMSMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SDKLib\gsmSMS.cs" />
+    <Compile Include="SDKLib\gsmSMS.Designer.cs">
+      <DependentUpon>gsmSMS.cs</DependentUpon>
+    </Compile>
     <Compile Include="Settings.cs" />
     <Compile Include="Tools\DocumentService.cs" />
     <Compile Include="Tools\ReportGenerator.cs" />
@@ -2125,6 +2145,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Sales\xctlPOS.resx">
       <DependentUpon>xctlPOS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SDKLib\frmModemInfo.resx">
+      <DependentUpon>frmModemInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SDKLib\frmReadPhoneBook.resx">
+      <DependentUpon>frmReadPhoneBook.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SDKLib\frmReadSMS.resx">
+      <DependentUpon>frmReadSMS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SDKLib\frmSMSMain.resx">
+      <DependentUpon>frmSMSMain.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Tools\ReportTool.resx">
       <DependentUpon>ReportTool.cs</DependentUpon>
